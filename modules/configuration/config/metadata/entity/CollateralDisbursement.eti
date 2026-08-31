@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A disbursement from Collateral"
+  displayName="Collateral Disbursement"
+  entity="CollateralDisbursement"
+  supertype="Disbursement">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.disbursement.CollateralDisbursementPublicMethods"
+    impl="com.guidewire.bc.domain.disbursement.impl.CollateralDisbursementImpl"/>
+  <foreignkey
+    columnName="CollateralID"
+    desc="The associated collateral, if applicable"
+    fkentity="Collateral"
+    name="Collateral"
+    nullok="true"/>
+</subtype>

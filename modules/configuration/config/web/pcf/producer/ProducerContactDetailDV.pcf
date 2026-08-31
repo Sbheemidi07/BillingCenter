@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ProducerContactDetailDV">
+    <Require
+      name="producerContact"
+      type="ProducerContact"/>
+    <Require
+      name="isNew"
+      type="Boolean"/>
+    <Variable
+      initialValue="new gw.api.address.ContactAddressOwner(producerContact.Contact)"
+      name="addressOwner"
+      recalculateOnRefresh="true"
+      type="gw.api.address.AddressOwner"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.ContactInformation&quot;)"/>
+      <TextInput
+        id="Type"
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.Type&quot;)"
+        value="producerContact.Contact.Subtype.DisplayName">
+        <PostOnChange/>
+      </TextInput>
+      <InputSetRef
+        def="NameInputSet(new gw.api.name.BCNameOwner(producerContact.Contact))"
+        mode="producerContact.Contact typeis Person ? &quot;Person&quot; : &quot;Contact&quot;"/>
+      <InputDivider
+        visible="CurrentLocation.InEditMode"/>
+      <InputSetRef
+        def="GlobalAddressInputSet(addressOwner)"
+        id="globalAddressContainer"
+        mode="gw.api.address.AddressCountrySettings.getSettings(addressOwner.SelectedCountry).PCFMode"
+        widgets="globalAddressContainer"/>
+      <InputDivider
+        visible="CurrentLocation.InEditMode"/>
+      <InputSetRef
+        def="GlobalPhoneInputSet(new gw.api.phone.BusinessPhoneOwner(new gw.api.phone.ContactPhoneDelegate(producerContact.Contact, Contact#WorkPhone), DisplayKey.get(&quot;Web.ContactDetailDV.Phone&quot;), false))"/>
+      <TextInput
+        editable="true"
+        id="Email"
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.Email&quot;)"
+        value="producerContact.Contact.EmailAddress1"/>
+      <ListViewInput
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.Roles&quot;)">
+        <Toolbar>
+          <IteratorButtons
+            iterator="RolesLV"/>
+        </Toolbar>
+        <ListViewPanel
+          id="RolesLV">
+          <RowIterator
+            editable="true"
+            elementName="producerContactRole"
+            hideCheckBoxesIfReadOnly="true"
+            toAdd="producerContact.addToRoles(producerContactRole)"
+            toRemove="producerContact.removeFromRoles(producerContactRole)"
+            value="producerContact.Roles"
+            valueType="entity.ProducerContactRole[]">
+            <Row>
+              <TypeKeyCell
+                editable="true"
+                id="Role"
+                label="DisplayKey.get(&quot;Web.ContactDetailDV.Role&quot;)"
+                requestValidationExpression="VALUE != ProducerRole.TC_PRIMARY || hasPrimaryContact()== null ? null : DisplayKey.get(&quot;Web.ProducerContacts.ErrorMessage.ProducerCannotHaveMoreThanOnePrimaryContact&quot;, hasPrimaryContact())"
+                unique="true"
+                value="producerContactRole.Role"
+                valueType="typekey.ProducerRole"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </ListViewInput>
+    </InputColumn>
+    <Code><![CDATA[uses gw.api.util.LocaleUtil
+    uses gw.api.util.LocationUtil
+
+function hasPrimaryContact() : String {
+  var producer = producerContact.getProducer()
+  for(c in producer.getContacts()){
+    if(c != producerContact && c.PrimaryProducer == producer){
+      return c.getContact().DisplayName
+    }
+  }
+  return null
+}
+]]></Code>
+  </DetailViewPanel>
+</PCF>

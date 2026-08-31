@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  PolicyPeriodContact  ============================================================================================================ -->
+<Entity
+  name="PolicyPeriodContact">
+  <Columns>
+    <Column
+      beanPath="PolicyPeriodContact.Contact"
+      name="contact"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[return contact.DisplayName;]]></DisplayName>
+</Entity>

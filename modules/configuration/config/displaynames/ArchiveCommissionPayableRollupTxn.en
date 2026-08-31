@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Entity
+  name="ArchiveCommissionPayableRollupTxn">
+  <Columns>
+    <Column
+      beanPath="Transaction.Subtype"
+      name="Subtype"/>
+    <Column
+      beanPath="ArchiveCommissionPayableRollupTxn.ProducerCode"
+      displayName="true"
+      name="ProducerCode"/>
+    <Column
+      beanPath="ArchiveCommissionPayableRollupTxn.Role"
+      name="Role"/>
+    <Column
+      beanPath="ArchiveCommissionPayableRollupTxn.DebitLineItems"
+      name="DebitLineItems"/>
+    <Column
+      beanPath="ArchiveCommissionPayableRollupTxn.CreditLineItems"
+      name="CreditLineItems"/>
+  </Columns>
+  <DisplayName><![CDATA[Subtype.DisplayName]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.ArchiveCommissionPayableRollupTxn.Short")]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[
+var PolicyPeriod = (!DebitLineItems.IsEmpty && DebitLineItems.single().TAccount.Owner typeis PolicyPeriod) ? DebitLineItems.single().TAccount.Owner : ((!CreditLineItems.IsEmpty && CreditLineItems.single().TAccount.Owner typeis PolicyPeriod) ? CreditLineItems.single().TAccount.Owner : null) as PolicyPeriod
+return gw.api.locale.DisplayKey.get("DisplayName.ArchiveCommissionPayableRollupTxn", ProducerCode, PolicyPeriod, Role)]]></DisplayName>
+</Entity>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    autosaveable="false"
+    canEdit="true"
+    countsAsWork="false"
+    id="OrganizationGroupTreePopup"
+    returnType="Group"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.Admin.BrowseGroups&quot;)">
+    <LocationEntryPoint
+      signature="OrganizationGroupTreePopup()"/>
+    <Screen
+      id="OrganizationGroupTreePopupScreen">
+      <Toolbar/>
+      <TreeViewPanel
+        id="OrganizationGroupTreePopup">
+        <Variable
+          initialValue="gw.api.admin.GroupPickerTreeNode.createNode(null)"
+          type="gw.api.admin.GroupPickerTreeNode"
+          name="rootGroup"/>
+        <TreeView
+          elementLabel="group"
+          elementName="group"
+          elementType="Group"
+          id="OrganizationGroupTreePopupPicker"
+          onClickElement="CurrentLocation.pickValueAndCommit(group)"
+          value="rootGroup"/>
+      </TreeViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

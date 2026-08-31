@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  InvoicePaidStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The payment status of an invoice"
+  final="true"
+  name="InvoicePaidStatus">
+  <typecode
+    code="unpaid"
+    desc="No paymnent has been applied to this invoice"
+    name="Unpaid"/>
+  <typecode
+    code="fullypaid"
+    desc="This invoice has been paid fully"
+    name="Fully Paid"/>
+  <typecode
+    code="partiallypaid"
+    desc="This invoice has been paid partially"
+    name="Partially Paid"/>
+</typelist>

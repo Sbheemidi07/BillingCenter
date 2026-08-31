@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="Roles.go()"
+    afterCommit="Roles.go()"
+    canEdit="true"
+    canVisit="perm.System.admintabview and perm.System.useradmin"
+    id="Roles"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.Admin.Roles.Title&quot;)">
+    <Variable
+      initialValue="Role.finder.allOrderedByName()"
+      name="AllRoles"
+      type="gw.api.database.IQueryBeanResult&lt;Role&gt;"/>
+    <Screen
+      id="RolesScreen">
+      <PanelRef
+        def="RolesLV(AllRoles)">
+        <Toolbar>
+          <ToolbarButton
+            action="NewRole.go()"
+            id="Roles_NewRoleButton"
+            label="DisplayKey.get(&quot;Web.Admin.NewRole&quot;)"
+            shortcut="R"/>
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="gw.api.admin.BaseAdminUtil.deleteRoles(CheckedValues)"
+            flags="any Role"
+            id="Roles_DeleteButton"
+            iterator="RolesLV.RolesLV"
+            label="DisplayKey.get(&quot;Web.Admin.Roles.Delete&quot;)"
+            shortcut="R"
+            visible="perm.Role.delete"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

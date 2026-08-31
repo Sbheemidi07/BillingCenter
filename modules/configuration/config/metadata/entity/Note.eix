@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<internalExtension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="Note">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.impl.NoteCoreExtMethods"
+    impl="com.guidewire.bc.domain.note.impl.NoteCoreExtMethodsImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The related Account"
+    fkentity="Account"
+    name="Account"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="PolicyID"
+    desc="The related Policy"
+    fkentity="Policy"
+    name="Policy"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The related Producer"
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="TroubleTicketID"
+    desc="The related trouble ticket"
+    fkentity="TroubleTicket"
+    name="TroubleTicket"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <typekey
+    desc="The subject the note is related to"
+    name="RelatedTo"
+    nullok="true"
+    typelist="RelatedTo"/>
+  <events/>
+</internalExtension>

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  OutgoingPaymentStatus  ==================================================================== Last merged version from stable: 15 -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The status of an outgoing payment"
+  name="OutgoingPaymentStatus">
+  <typecode
+    code="draft"
+    desc="Draft; not yet submitted to a back-end accounting system"
+    name="Draft"/>
+  <typecode
+    code="requesting"
+    desc="In the process of being requested from the accounting system"
+    name="Requesting"/>
+  <typecode
+    code="requested"
+    desc="Requested of the accounting system"
+    name="Requested"/>
+  <typecode
+    code="pendingvoid"
+    desc="A void request is pending"
+    name="Pending void"/>
+  <typecode
+    code="voided"
+    desc="The payment is voided"
+    name="Voided"/>
+  <typecode
+    code="pendingstop"
+    desc="A stop payment request is pending"
+    name="Pending stop"/>
+  <typecode
+    code="stopped"
+    desc="A stop payment has been issued for this payment"
+    name="Stopped"/>
+  <typecode
+    code="issued"
+    desc="Payment has been issued"
+    name="Issued"/>
+  <typecode
+    code="cleared"
+    desc="Payment has cleared"
+    name="Cleared"/>
+</typelist>

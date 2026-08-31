@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.admintabview and perm.System.chargebreakdowncategorytypeview"
+    id="ChargeBreakdownCategoryTypes"
+    title="DisplayKey.get(&quot;Web.ChargeBreakdownCategoryTypes.Title&quot;)">
+    <Screen
+      id="ChargeBreakdownCategoryTypesScreen">
+      <PanelRef>
+        <Toolbar>
+          <ToolbarButton
+            action="NewChargeBreakdownCategoryType.go()"
+            id="NewChargeBreakdownCategoryTypeButton"
+            label="DisplayKey.get(&quot;Web.Admin.Menu.NewChargeBreakdownCategoryType&quot;)"
+            visible="perm.System.chargebreakdowncategorytypecreate"/>
+        </Toolbar>
+        <ListViewPanel
+          id="ChargeBreakdownCategoryTypesLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="categoryType"
+            value="gw.api.database.Query.make(ChargeBreakdownCategoryType).select()"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.ChargeBreakdownCategoryType &gt;">
+            <Row>
+              <TextCell
+                action="ChargeBreakdownCategoryTypeDetail.go(categoryType)"
+                id="Code"
+                label="DisplayKey.get(&quot;Web.ChargeBreakdownCategoryType.Code&quot;)"
+                value="categoryType.Code"/>
+              <TextCell
+                action="ChargeBreakdownCategoryTypeDetail.go(categoryType)"
+                grow="true"
+                id="Name"
+                label="DisplayKey.get(&quot;Web.ChargeBreakdownCategoryType.Name&quot;)"
+                value="categoryType.Name"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

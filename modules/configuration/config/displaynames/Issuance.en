@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<Entity
+  name="Issuance">
+  <Columns>
+    <Column
+      beanPath="Issuance.Subtype"
+      name="Subtype"/>
+  </Columns>
+  <DisplayName><![CDATA[Subtype.DisplayName]]></DisplayName>
+</Entity>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ChargeHoldStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the kinds of charge hold status"
+  name="ChargeHoldStatus">
+  <typecode
+    code="none"
+    desc="No Hold"
+    name="Not Held"/>
+  <typecode
+    code="manual"
+    desc="Manual Hold"
+    name="Held"/>
+  <typecode
+    code="finalaudit"
+    desc="Hold For Final Audit"
+    name="Held: Release on Final Audit"/>
+  <typecode
+    code="finalauditunbilled"
+    desc="Hold For Final Audit (Unbilled items only)"
+    name="Held: Release on Final Audit (Unbilled items only)"/>
+</typelist>

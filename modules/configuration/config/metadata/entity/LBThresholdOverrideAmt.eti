@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="LBThresholdOverrideAmt"
+  desc="Entity representing currency specific low balance threshold override amount"
+  table="lbthresholdoverrideamt"
+  type="retireable">
+  <implementsEntity
+    name="MonetaryOverrideAmt"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.MonetaryOverrideAmtPublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.LBThresholdOverrideAmtImpl"/>
+  <foreignkey
+    desc="Associated Low Balance Threshold Override"
+    fkentity="LowBalThresholdOverride"
+    name="LowBalThresholdOverride"
+    nullok="false"/>
+  <index
+    desc="Index for uniqueness to ensure we do not have more than one record for the same currency pointing back to the same override"
+    name="ForUniqueCurrency"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="LowBalThresholdOverride"/>
+    <indexcol
+      keyposition="2"
+      name="Currency"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

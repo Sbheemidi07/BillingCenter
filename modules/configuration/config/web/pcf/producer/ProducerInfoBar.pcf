@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InfoBar
+    id="ProducerInfoBar">
+    <Require
+      name="Producer"
+      type="Producer"/>
+    <InfoBarElement
+      id="Name"
+      value="DisplayKey.get(&quot;Web.ProducerInfoBar.Name&quot;, Producer)"/>
+    <InfoBarElement
+      id="CurrentDate"
+      nullString="-"
+      value="gw.api.util.DateUtil.currentDate()"/>
+  </InfoBar>
+</PCF>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DelinquencyStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Delinquency Status"
+  final="true"
+  name="DelinquencyStatus">
+  <typecode
+    code="InGoodStanding"
+    desc="In Good Standing"
+    name="In Good Standing"/>
+  <typecode
+    code="Delinquent"
+    desc="Delinquent"
+    name="Delinquent"/>
+</typelist>

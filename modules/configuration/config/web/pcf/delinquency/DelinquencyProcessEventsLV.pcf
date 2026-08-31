@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="DelinquencyProcessEventsLV"
+    stretch="true">
+    <Require
+      name="DelinquencyProcess"
+      type="DelinquencyProcess"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="today"
+      type="java.util.Date"/>
+    <RowIterator
+      editable="true"
+      elementName="event"
+      pageSize="0"
+      value="DelinquencyProcess.OrderedEvents?.toTypedArray()"
+      valueType="entity.DelinquencyProcessEvent[]">
+      <Row>
+        <CheckBoxCell
+          id="Completed"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessActivitiesLV.Complete&quot;)"
+          value="event.Completed"/>
+        <DateCell
+          fontColor="getEventTargetDateColor(event)"
+          id="TargetDate"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessEventsLV.TargetDate&quot;)"
+          value="event.TargetDate"
+          valueVisible="event.hasTargetDate()"/>
+        <DateCell
+          id="CompletionDate"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessEventsLV.CompletionDate&quot;)"
+          value="event.CompletionTime"
+          valueVisible="event.Completed"/>
+        <TextCell
+          grow="true"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessEventsLV.Description&quot;)"
+          value="event.EventName.Description"/>
+        <TextCell
+          grow="true"
+          id="Trigger"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessEventsLV.TriggerBasis&quot;)"
+          value="getTriggerBasisMessage( event )"
+          wrap="false"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[uses gw.api.web.color.GWColor
+// helper functions
+    function getEventTargetDateColor(event : entity.DelinquencyProcessEvent) : GWColor {
+      if (!event.Completed && event.TargetDate <= today) return GWColor.THEME_PROGRESS_OVERDUE;
+      return null;
+    }
+
+    function getTriggerBasisMessage(event : entity.DelinquencyProcessEvent) : String {
+      if ((event.OffsetDays == null) || (event.OffsetDays == null) || (event.OffsetDays == 0)) {
+        return event.TriggerBasis.DisplayName
+      } else if (event.OffsetDays < -1) {
+        return DisplayKey.get("Web.DelinquencyProcessEventsLV.TriggerBasis.WithNegativeOffsetDays", event.TriggerBasis, (-event.OffsetDays))
+      } else if (event.OffsetDays < 0) {
+        return DisplayKey.get("Web.DelinquencyProcessEventsLV.TriggerBasis.WithNegativeOffsetDay", event.TriggerBasis, (-event.OffsetDays))
+      } else if (event.OffsetDays < 2) {
+        return DisplayKey.get("Web.DelinquencyProcessEventsLV.TriggerBasis.WithPositiveOffsetDay", event.TriggerBasis, event.OffsetDays)
+      }
+      return DisplayKey.get("Web.DelinquencyProcessEventsLV.TriggerBasis.WithPositiveOffsetDays", event.TriggerBasis, event.OffsetDays)
+    }
+    ]]></Code>
+  </ListViewPanel>
+</PCF>

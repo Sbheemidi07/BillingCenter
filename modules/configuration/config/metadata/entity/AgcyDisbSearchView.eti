@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyDisbursementSearchView  ==================================================================== -->
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of AgencyDisbursement lists in BillingCenter's views."
+  entity="AgcyDisbSearchView"
+  exportable="false"
+  primaryEntity="AgencyDisbursement"
+  supertypeEntity="DisbursementSearchView">
+</viewEntity>

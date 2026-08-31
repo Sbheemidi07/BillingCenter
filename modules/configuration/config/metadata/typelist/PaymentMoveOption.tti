@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PaymentMoveOption  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the type of target for the moved (new) Payment"
+  name="PaymentMoveOption">
+  <typecode
+    code="accountoption"
+    desc="Account Option"
+    name="Account Option"/>
+  <typecode
+    code="suspensepaymentoption"
+    desc="Suspense Payment Option"
+    name="Suspense Payment Option"/>
+</typelist>

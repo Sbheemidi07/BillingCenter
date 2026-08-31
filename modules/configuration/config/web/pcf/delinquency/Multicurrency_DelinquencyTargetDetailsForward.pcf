@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Forward
+    id="Multicurrency_DelinquencyTargetDetailsForward">
+    <LocationEntryPoint
+      signature="Multicurrency_DelinquencyTargetDetailsForward(target : gw.api.domain.delinquency.DelinquencyTarget)"/>
+    <Variable
+      name="target"
+      type="gw.api.domain.delinquency.DelinquencyTarget"/>
+    <ForwardCondition
+      action="Multicurrency_PolicyOverview.go( target as PolicyPeriod )"
+      condition="target typeis PolicyPeriod"/>
+    <ForwardCondition
+      action="Multicurrency_AccountOverview.go( target as Account )"
+      condition="target typeis Account"/>
+  </Forward>
+</PCF>

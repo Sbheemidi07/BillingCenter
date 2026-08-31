@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="DisbApprActivity"
+  final="true"
+  supertype="ActivityCreatedByAppr">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.DisbApprActivityInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.DisbApprActivityImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ApprovableActivitySharedInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.DisbApprActivityImpl"/>
+  <foreignkey
+    columnName="DisbursementID"
+    desc="The associated disbursement for approval"
+    fkentity="Disbursement"
+    name="Disbursement"
+    nullok="false"/>
+  <index
+    desc="Prevents more than one OPEN activity created for a single disbursement "
+    name="oneOpenActivity"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="DisbursementID"/>
+    <indexcol
+      keyposition="2"
+      name="Status"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</subtype>

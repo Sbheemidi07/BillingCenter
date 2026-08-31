@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="AccountPaymentPlanLV">
+    <Require
+      name="account"
+      type="Account"/>
+    <ExposeIterator
+      valueType="PaymentPlan"
+      widget="PaymentPlanRowIterator"/>
+    <RowIterator
+      editable="false"
+      elementName="paymentPlan"
+      id="PaymentPlanRowIterator"
+      pickLocation="AccountAddPaymentPlanPopup.push(account, account.PaymentPlans)"
+      toAdd="account.addToPaymentPlans(paymentPlan)"
+      value="account.PaymentPlans"
+      valueType="java.util.List&lt;entity.PaymentPlan&gt;">
+      <Row>
+        <TextCell
+          action="PaymentPlanDetail.go(paymentPlan)"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.PaymentPlansLV.Name&quot;)"
+          value="paymentPlan.Name"/>
+        <TextCell
+          id="Description"
+          label="DisplayKey.get(&quot;Web.PaymentPlansLV.Description&quot;)"
+          value="paymentPlan.Description"/>
+        <DateCell
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.PaymentPlansLV.EffectiveDate&quot;)"
+          value="paymentPlan.EffectiveDate"/>
+        <DateCell
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.PaymentPlansLV.ExpirationDate&quot;)"
+          value="paymentPlan.ExpirationDate"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

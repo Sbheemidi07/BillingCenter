@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="perm.System.agencybillplanedit"
+    id="AgencyBillPlanDetailPopup"
+    title="DisplayKey.get(&quot;Web.AgencyBillPlanDetail.Title&quot;, agencyBillPlan.Name)">
+    <LocationEntryPoint
+      signature="AgencyBillPlanDetailPopup(agencyBillPlan : AgencyBillPlan)"/>
+    <Variable
+      name="agencyBillPlan"
+      type="AgencyBillPlan"/>
+    <ScreenRef
+      def="AgencyBillPlanDetailScreen(agencyBillPlan)"/>
+  </Popup>
+</PCF>

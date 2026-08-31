@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canEdit="perm.System.colagencyedit"
+    id="CollectionAgencyDetail"
+    parent="CollectionAgencies()"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.CollectionAgencyDetail.Title&quot;, collectionAgency)">
+    <LocationEntryPoint
+      signature="CollectionAgencyDetail(collectionAgency : CollectionAgency)"/>
+    <Variable
+      name="collectionAgency"
+      type="CollectionAgency"/>
+    <ScreenRef
+      def="CollectionAgencyDetailScreen(collectionAgency)"/>
+  </Page>
+</PCF>

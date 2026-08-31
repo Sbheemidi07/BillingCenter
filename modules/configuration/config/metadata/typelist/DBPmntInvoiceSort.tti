@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="DBPmntInvoiceSort criteria"
+  name="DBPmntInvoiceSort">
+  <typecode
+    code="invoicedate"
+    desc="Sort by the invoice's invoice date"
+    name="Invoice Date"/>
+  <typecode
+    code="duedate"
+    desc="Sort by the invoice's due date"
+    name="Due Date"/>
+</typelist>

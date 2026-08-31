@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<entity
+  admin="true"
+  extendable="false"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="PlanCurrency"
+  desc="Links a plan to a currency"
+  table="plancurrency"
+  type="retireable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="MultiCurrencyPlanID"
+    desc="The plan this PlanCurrency is associated with"
+    fkentity="MultiCurrencyPlan"
+    name="Plan"
+    nullok="false"/>
+</entity>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Onset Charge Billing Instruction                                          =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="@deprecated (Since 3.0.0) (see BC-12230): Creates onset charges and invoice items to be placed on the statement invoices of a target producer when transferring an agency bill policy period from one producer to another"
+  displayName="OnsetChargeBI"
+  entity="OnsetChargeBI"
+  supertype="BaseGeneral">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.PlcyBillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.OnsetChargeBIImpl"/>
+  <edgeForeignKey
+    desc="Original BillingInstruction that this Onset Charge Billing Instruction was created to onset"
+    edgeTableName="onsetorigbi"
+    extractable="true"
+    fkentity="BillingInstruction"
+    name="BIThatWasOnset"
+    nullok="false"/>
+</subtype>

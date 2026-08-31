@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="AuthorityLimitProfileDetailScreen">
+    <Require
+      name="authorityLimitProfile"
+      type="AuthorityLimitProfile"/>
+    <Toolbar
+      visible="perm.System.alpmanage">
+      <EditButtons/>
+    </Toolbar>
+    <PanelRef
+      def="AuthorityLimitProfileDV(authorityLimitProfile)"/>
+    <PanelRef
+      def="LocalizedValuesDV(authorityLimitProfile, { &quot;Name&quot;, &quot;Description&quot;}, { DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDV.Name&quot;), DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDV.Description&quot;) })"/>
+  </Screen>
+</PCF>

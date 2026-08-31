@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="billingLevelChangeHelper.updateBillingLevel()"
+    canEdit="true"
+    id="BillingLevelChangerPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.ModifyBillingLevel&quot;)">
+    <LocationEntryPoint
+      signature="BillingLevelChangerPopup(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.account.BillingLevelChangeHelper(account)"
+      name="billingLevelChangeHelper"
+      type="gw.account.BillingLevelChangeHelper"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.PolicyGroup&quot;)"
+            id="BillingLevelInvoiceByAccount"
+            label="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.InvoiceBy&quot;)"
+            required="true"
+            trueLabel="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.Account&quot;)"
+            value="billingLevelChangeHelper.isInvoiceBy"
+            visible="!account.isListBill()">
+            <PostOnChange
+              onChange="if (billingLevelChangeHelper.isInvoiceBy) {billingLevelChangeHelper.isSeparateIncomingFunds = true}"/>
+          </BooleanRadioInput>
+          <BooleanRadioInput
+            editable="!billingLevelChangeHelper.isInvoiceBy"
+            falseLabel="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.Enabled&quot;)"
+            id="BillingLevelSeparateIncomingFundsByAccount"
+            label="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.SeparateIncomingFundsBy&quot;)"
+            required="true"
+            trueLabel="DisplayKey.get(&quot;Web.AccountDetailDV.Billing.Disabled&quot;)"
+            value="billingLevelChangeHelper.isSeparateIncomingFunds"
+            visible="!account.isListBill()"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

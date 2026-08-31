@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Wizard flow that should guide the user through the process of creating a generic charge -->
+  <Wizard
+    beforeCommit="helper.BillingInstruction.execute()"
+    canVisit="perm.Transaction.gentxn"
+    cancelWarning="DisplayKey.get(&quot;Web.NewRecaptureWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="Multicurrency_AccountNewRecaptureWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountNewRecaptureWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.accounting.Multicurrency_NewRecaptureChargeHelper(account)"
+      name="helper"
+      type="gw.accounting.Multicurrency_NewRecaptureChargeHelper"/>
+    <!-- Specify the steps of the New Recapture Wizard -->
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewRecaptureWizard.Charges.Label&quot;)"
+      screen="Multicurrency_RecaptureDetailsScreen(helper, account)"
+      title="DisplayKey.get(&quot;Web.NewRecaptureWizard.Charges.Title&quot;)"/>
+  </Wizard>
+</PCF>

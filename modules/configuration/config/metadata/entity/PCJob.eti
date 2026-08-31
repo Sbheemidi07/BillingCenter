@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="PCJob"
+  table="pcjobpaymentplanchange"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    name="JobNumber"
+    nullok="false"
+    type="varchar">
+    <columnParam
+      name="size"
+      value="30"/>
+  </column>
+  <column
+    name="StepId"
+    nullok="false"
+    type="integer"/>
+  <index
+    desc="Index for search by Job number"
+    name="JobNumberIndex"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="JobNumber"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>  
+</entity>

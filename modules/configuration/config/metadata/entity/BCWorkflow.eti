@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Workflow -                                                            ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="BC workflows"
+  entity="BCWorkflow"
+  final="false"
+  supertype="Workflow">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Assignable"/>
+  <implementsEntity
+    name="BCAssignable"/>
+</subtype>

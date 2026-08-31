@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InfoBar
+    id="AccountInfoBar">
+    <Require
+      name="account"
+      type="Account"/>
+    <InfoBarElement
+      icon="&quot;delinquent&quot;"
+      iconType="svgFileName"
+      id="DelinquencyFlag"
+      tooltip="DisplayKey.get(&quot;Web.AccountInfoBar.Delinquent&quot;)"
+      visible="account.hasActiveDelinquencyProcess()"/>
+    <InfoBarElement
+      icon="&quot;trouble_ticket&quot;"
+      iconType="svgFileName"
+      id="TroubleTicketsFlag"
+      tooltip="DisplayKey.get(&quot;Web.AccountInfoBar.HasTroubleTickets&quot;)"
+      visible="account.HasActiveTroubleTickets"/>
+    <InfoBarElement
+      icon="account.AccountType == TC_LISTBILL ? &quot;list_account&quot; : &quot;account&quot;"
+      iconType="svgFileName"
+      id="ListBillFlag"
+      tooltip="account.AccountType.DisplayName"/>
+    <InfoBarElement
+      action="AccountOverview.go(account)"
+      id="AccountName"
+      label="DisplayKey.get(&quot;Web.AccountInfoBar.AccountName&quot;)"
+      value="account.AccountName"/>
+    <InfoBarElement
+      action="AccountOverview.go(account)"
+      id="AccountNumber"
+      label="DisplayKey.get(&quot;Web.AccountInfoBar.AccountNumber&quot;)"
+      value="account.AccountNumber"/>
+    <InfoBarElement
+      id="CurrentDate"
+      value="gw.api.util.DateUtil.currentDate()"/>
+  </InfoBar>
+</PCF>

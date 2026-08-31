@@ -1,0 +1,45 @@
+{
+  "schemaName": "gw.content.bc.billing.v1.billing_content-1.0",
+  "combine": [
+    "gw.content.bc.common.v1.common_content-1.0",
+    "gw.core.bc.billing.v1.billing_core-1.0"
+  ],
+  "mappers": {
+    "Account": {
+      "schemaDefinition": "Account",
+      "root": "entity.Account",
+      "properties": {
+        "accountNameKanji": {
+          "path": "Account.AccountNameKanji"
+        }
+      }
+    },
+    "AccountContact": {
+      "schemaDefinition": "AccountContact",
+      "root": "entity.AccountContact",
+      "properties": {
+        "taxId": {
+          "path": "AccountContact.Contact.RestV1_MaskedTaxId"
+        }
+      }
+    },
+    "PolicyPeriodContact": {
+      "schemaDefinition": "PolicyPeriodContact",
+      "root": "entity.PolicyPeriodContact",
+      "properties": {
+        "taxId": {
+          "path": "PolicyPeriodContact.Contact.RestV1_MaskedTaxId"
+        }
+      }
+    },
+    "ProducerContact": {
+      "schemaDefinition": "ProducerContact",
+      "root": "entity.ProducerContact",
+      "properties": {
+        "taxId": {
+          "path": "ProducerContact.Contact.RestV1_MaskedTaxId"
+        }
+      }
+    }
+  }
+}

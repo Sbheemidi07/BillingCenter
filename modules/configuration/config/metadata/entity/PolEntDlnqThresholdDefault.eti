@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<entity
+  admin="true"
+  desc="The default PolEnterDelinquencyThreshold value in a given currency for the DelinquencyPlan it is linked with"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolEntDlnqThresholdDefault"
+  table="polentdelinqthshlddefault"
+  type="retireable"
+  extendable="false">
+  <implementsEntity
+    name="FeeThresholdDefault"/>
+  <implementsEntity
+    name="RequiredDefaultZeroFeeThresholdDefault"/>
+  <foreignkey
+    columnName="DelinquencyPlanID"
+    desc="The delinquency plan this threshold is associated with"
+    fkentity="DelinquencyPlan"
+    name="DelinquencyPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyCycleDist  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Dist for direct bill payments"
+  entity="DirectBillPayment"
+  supertype="BaseDist">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.DirectBillPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.DirectBillPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.DirectBillPaymentInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.DirectBillPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.DirectBillPaymentImpl"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.payment.DirectBillPaymentDBCheckBuilder"/>
+</subtype>

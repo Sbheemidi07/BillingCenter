@@ -1,0 +1,27 @@
+{
+  "schemaName": "gw.core.bc.common.v1.common_core-1.0",
+  "combine": [
+    "gw.core.bc.framework.v1.framework_core-1.0",
+    "gw.core.pl.common.v1.common_pl-1.0"
+  ],
+  "updaters": {
+    "Note": {
+      "schemaDefinition": "Note",
+      "root": "entity.Note",
+      "properties": {
+        "language": {
+          "path": "Note.Language",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "relatedTo": {
+          "path": "Note.RelatedTo",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    }
+  }
+}

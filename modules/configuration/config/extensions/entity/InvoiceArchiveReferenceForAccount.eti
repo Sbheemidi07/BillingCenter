@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Summary info about the invoice items that belonged to the linked account on the linked invoice. The linked invoice is frozen and may or may not have had some of its invoice items archived, and therefore this summary info should be consulted instead."
+  entity="InvoiceArchiveReferenceForAccount"
+  final="true"
+  supertype="InvoiceArchiveReferenceByChargeOwner">
+  <foreignkey
+    columnName="AccountID"
+    desc="The account that everything under this archive reference belonged to"
+    fkentity="Account"
+    name="Account"
+    nullok="false"/>
+  <implementsInterface
+    iface="gw.archiving.ArchiveReferenceByChargeOwner"
+    impl="gw.archiving.InvoiceArchiveReferenceForAccountImpl"/>
+</subtype>

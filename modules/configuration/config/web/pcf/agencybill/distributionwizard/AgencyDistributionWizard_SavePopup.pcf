@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="AgencyDistributionWizard_SavePopup"
+    startInEditMode="true"
+    title="generateWizardTitle(wizardState)">
+    <LocationEntryPoint
+      signature="AgencyDistributionWizard_SavePopup(wizardState : gw.agencybill.AgencyDistributionWizardHelper)"/>
+    <Variable
+      name="wizardState"
+      type="gw.agencybill.AgencyDistributionWizardHelper"/>
+    <Variable
+      initialValue="wizardState.MoneySetup.Money"
+      name="money"
+      type="entity.BaseMoneyReceived"/>
+    <Screen>
+      <Toolbar>
+        <ToolbarButton
+          action="wizardState.finishSave(CurrentLocation)"
+          id="FinishButton"
+          label="DisplayKey.get(&quot;Button.OK&quot;)"/>
+        <ToolbarButton
+          action="wizardState.cancelSave(CurrentLocation)"
+          id="CancelButton"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <AlertBar
+        id="SimilarDistributionExists"
+        label="getSimilarDistributionText()"
+        showConfirmMessage="false"
+        visible="wizardState.SimilarSavedDistributionExists"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextInput
+            id="Producer"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.SavePopup.Producer&quot;)"
+            value="wizardState.MoneySetup.Producer"
+            valueType="entity.Producer"/>
+          <TextInput
+            id="PaymentInstrument"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.SavePopup.PaymentInstrument&quot;)"
+            value="wizardState.PaymentMoneySetup.Money.PaymentInstrument"
+            valueType="entity.PaymentInstrument"
+            visible="wizardState.IsPayment"/>
+          <MonetaryAmountInput
+            currency="wizardState.MoneySetup.Producer.Currency"
+            formatType="currency"
+            id="Amount"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.SavePopup.Amount&quot;)"
+            value="money.Amount"/>
+          <AltUserInput
+            id="SavedBy"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.SavePopup.SavedBy&quot;)"
+            value="User.util.CurrentUser"/>
+          <DateInput
+            id="SavedDate"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.SavePopup.SavedDate&quot;)"
+            value="gw.api.util.DateUtil.currentDate()"/>
+          <TextInput
+            editable="true"
+            id="Name"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.SavePopup.Name&quot;)"
+            value="wizardState.AgencyCycleDistView.AgencyCycleDist.BaseMoneyReceived.Name"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function getSimilarDistributionText() : String {
+  if (wizardState.IsCreditDistribution) {
+    return DisplayKey.get("Web.AgencyDistributionWizard.SavePopup.SimilarCreditDistributionExists")
+  } else if (wizardState.IsPayment) {
+    return DisplayKey.get("Web.AgencyDistributionWizard.SavePopup.SimilarPaymentExists")  
+  } else {
+    return DisplayKey.get("Web.AgencyDistributionWizard.SavePopup.SimilarPromiseExists")
+  }
+}
+
+static function generateWizardTitle(wizardHelper: gw.agencybill.AgencyDistributionWizardHelper) : String {
+  if (wizardHelper.IsCreditDistribution) {
+    return DisplayKey.get("Web.AgencyDistributionWizard.SavePopup.Title.CreditDistribution")
+  } else if (wizardHelper.IsPayment) {
+    return DisplayKey.get("Web.AgencyDistributionWizard.SavePopup.Title.Payment")
+  } else {
+    return DisplayKey.get("Web.AgencyDistributionWizard.SavePopup.Title.Promise")
+  }  
+}]]></Code>
+  </Popup>
+</PCF>

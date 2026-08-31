@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="gw.api.web.producer.agencybill.ExceptionItemUtil.applyCommentToInvoiceItems(exceptionItemViews*.ExceptionItem, exceptionCommentsText, CurrentLocation)"
+    canEdit="true"
+    id="AgencyExceptionItemCommentsPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AgencyExceptionItemCommentsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyExceptionItemCommentsPopup(exceptionItemViews : gw.api.web.invoice.ExceptionItemView[] )"/>
+    <Variable
+      name="exceptionItemViews"
+      type="gw.api.web.invoice.ExceptionItemView[]"/>
+    <Variable
+      initialValue="gw.api.web.producer.agencybill.ExceptionItemUtil.getInitialItemExceptionComments(exceptionItemViews*.ExceptionItem)"
+      name="exceptionCommentsText"
+      type="java.lang.String"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextAreaInput
+            boldLabel="true"
+            editable="true"
+            id="exceptionComments"
+            label="DisplayKey.get(&quot;Web.AgencyExceptionItemCommentsPopup.CommentsExplanation&quot;)"
+            labelAbove="true"
+            numRows="8"
+            value="exceptionCommentsText"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="AgencyBillExceptionsLV(exceptionItemViews, false, false)"/>
+    </Screen>
+  </Popup>
+</PCF>

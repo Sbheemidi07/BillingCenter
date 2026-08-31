@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="Collateral">
+  <Columns>
+    <Column
+      beanPath="Collateral.Account.MainCurrencyAccount.AccountNumber"
+      name="AccountNumber"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.Collateral", AccountNumber)]]></DisplayName>
+  <DisplayName
+    type="AgencyView"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.Collateral", AccountNumber)]]></DisplayName>
+</Entity>

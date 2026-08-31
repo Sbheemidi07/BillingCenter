@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Audit Billing Instruction                                            =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to make changes to an existing policy as part of an audit"
+  displayName="Audit"
+  entity="Audit"
+  supertype="ExistingPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.ExistingPlcyPeriodBIPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.AuditImpl"/>
+  <column
+    default="false"
+    desc="True if this Audit's charge represents total premium for the policy, instead of delta"
+    name="TotalPremium"
+    nullok="false"
+    type="bit"/>
+  <column
+    default="false"
+    desc="True if this is a Final Audit"
+    name="FinalAudit"
+    nullok="false"
+    type="bit"/>
+</subtype>

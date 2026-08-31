@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="History events involving a policy and producers"
+  entity="ProducerPolicyHistory"
+  supertype="PolicyHistory">
+  <typekey
+    desc="The role transferred."
+    name="RoleTransferred"
+    nullok="true"
+    typelist="PolicyRole"/>
+  <foreignkey
+    columnName="PolicyTransferID"
+    desc="The associated PolicyTransfer entity."
+    fkentity="PolicyTransfer"
+    name="PolicyTransfer"
+    nullok="false"/>
+</subtype>

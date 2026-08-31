@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../../pcf.xsd">
+  <ListViewPanel
+    id="BulkRestorePolicyPeriodInRestoreRecordLV">
+    <ExposeIterator
+      valueType="entity.BulkRestoreRecord"
+      widget="BulkRestorePolicyPeriodInRestoreRecordLV"/>
+    <Require
+      name="bulkRestoreRecord"
+      type="entity.BulkRestoreRecord"/>
+    <Variable
+      initialValue="new gw.api.archive.BulkRestoreArchivedPolicyPeriodsHelper()"
+      name="bulkRestoreArchivedPolicyPeriodsHelper"
+      type="gw.api.archive.BulkRestoreArchivedPolicyPeriodsHelper"/>
+    <RowIterator
+      editable="false"
+      elementName="policyPeriodInRestoreRecord"
+      hideCheckBoxesIfReadOnly="true"
+      value="bulkRestoreArchivedPolicyPeriodsHelper.getBulkRestoreEntityInRestoreRecord(bulkRestoreRecord)"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.EntityInRestoreRecord&gt;"
+      pageSize="50">
+      <Row>
+        <TextCell
+          editable="false"
+          id="Policy"
+          label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.BulkRestorePolicyPeriodsRecordDetailDV.BulkRestorePolicyPeriodInRestoreRecordLV.PolicyNumber&quot;)"
+          printWidth="0.75"
+          sortOrder="1"
+          unique="true"
+          value="(policyPeriodInRestoreRecord.BulkRestoreEntity as PolicyPeriod).PolicyNumber"
+          valueType="String"/>
+        <TextCell
+          editable="false"
+          id="PolicyPeriod"
+          label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.BulkRestorePolicyPeriodsRecordDetailDV.BulkRestorePolicyPeriodInRestoreRecordLV.PolicyPeriod&quot;)"
+          printWidth="0.75"
+          sortOrder="2"
+          unique="true"
+          value="(policyPeriodInRestoreRecord.BulkRestoreEntity as PolicyPeriod).DisplayName"
+          valueType="String"/>
+        <TextCell
+          id="ArchiveStatus"
+          label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.BulkRestorePolicyPeriodsRecordDetailDV.BulkRestorePolicyPeriodInRestoreRecordLV.ArchiveState&quot;)"
+          value="bulkRestoreArchivedPolicyPeriodsHelper.getPolicyPeriodArchiveStateFromPolicyPeriodInRestoreRecord(policyPeriodInRestoreRecord)"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

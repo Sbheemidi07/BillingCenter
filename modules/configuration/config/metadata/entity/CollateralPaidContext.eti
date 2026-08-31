@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context when a non-receivable collateral is paid"
+  entity="CollateralPaidContext"
+  supertype="NonReceivableItemContext">
+  <foreignkey
+    columnName="CollateralID"
+    desc="The collateral associated with this transaction"
+    fkentity="Collateral"
+    ignoreforevents="true"
+    name="Collateral"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

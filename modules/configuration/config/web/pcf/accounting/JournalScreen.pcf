@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="JournalScreen">
+    <Require
+      name="tAccountOwner"
+      type="TAccountOwner"/>
+    <Require
+      name="relatedTAccountOwners"
+      type="TAccountOwner[]"/>
+    <AlertBar
+      allowDismiss="false"
+      id="PolicyArchivedAlert"
+      label="DisplayKey.get(&quot;Web.Archive.PolicyPeriod.ArchivedAlertBar&quot;, (tAccountOwner as PolicyPeriod).ArchiveDate.AsUIStyle)"
+      visible="tAccountOwner typeis PolicyPeriod &amp;&amp; tAccountOwner.Archived"/>
+    <ListDetailPanel
+      selectionName="selectedTAccountOwner"
+      selectionType="TAccountOwner">
+      <PanelRef
+        def="TAccountOwnersLV(tAccountOwner, relatedTAccountOwners)">
+        <Toolbar/>
+      </PanelRef>
+      <CardViewPanel>
+        <Card
+          id="Transactions"
+          title="DisplayKey.get(&quot;Web.Journal.Transactions&quot;)">
+          <PanelRef
+            def="TransactionsLV(selectedTAccountOwner.Transactions as gw.api.database.IQueryBeanResult&lt;Transaction&gt;, false)">
+            <Toolbar/>
+          </PanelRef>
+        </Card>
+      </CardViewPanel>
+    </ListDetailPanel>
+  </Screen>
+</PCF>

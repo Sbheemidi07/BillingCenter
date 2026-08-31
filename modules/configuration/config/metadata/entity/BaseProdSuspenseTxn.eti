@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================ Base Suspense Payment Transaction and subtypes ============================================================================================================ -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Abstract base transaction for transactions involving transfer of money between a producer's unapplied t-account and suspense t-account"
+  displayName="Base Producer Suspense Transaction"
+  entity="BaseProdSuspenseTxn"
+  supertype="BaseSuspenseTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.BaseProdSuspenseTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.BaseProdSuspenseTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.BaseProdSuspenseTxnImpl"/>
+</subtype>

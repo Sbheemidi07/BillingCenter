@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ActiveStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Used to filter open/closed processes"
+  name="ActiveStatus">
+  <typecode
+    code="Open"
+    desc="Open"
+    name="Open"/>
+  <typecode
+    code="Closed"
+    desc="Closed"
+    name="Closed"/>
+</typelist>

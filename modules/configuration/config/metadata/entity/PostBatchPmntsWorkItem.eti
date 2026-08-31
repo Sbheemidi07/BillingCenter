@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  desc="Creates payments for entries in batch payments whose status is posting."
+  xmlns="http://guidewire.com/datamodel"
+  entity="PostBatchPmntsWorkItem"
+  table="postbatchpmntsworkitem"
+  final="false"
+  loadable="false"
+  platform="false"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.payment.impl.PostBatchPmntsWorkItemImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    exportable="false"
+    fkentity="BatchPayment"
+    name="BatchPayment"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

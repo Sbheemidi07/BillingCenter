@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Entity
+  name="TAccountOwnerPattern">
+  <Columns>
+    <Column
+      beanPath="TAccountOwnerPattern.TAccountOwner"
+      name="name"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[
+                uses com.guidewire.bc.domain.accounting.config.impl.TAccountOwnerPatternImpl
+
+                var key = TAccountOwnerPattern.getDisplayKeyFor(name)
+                return key == null
+                        ? name
+                        : key
+        ]]></DisplayName>
+</Entity>

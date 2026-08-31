@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base type for account-level transactions."
+  displayName="Account Transaction"
+  entity="AccountTransaction"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.AccountTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.AccountTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountTransactionImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="AccountContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="AccountContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

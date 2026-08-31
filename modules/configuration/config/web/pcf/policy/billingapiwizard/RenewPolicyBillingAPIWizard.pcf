@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="PolicySummaryForward.go(prevPolicyPeriod)"
+    afterFinish="renewalHelper.execute(renewalMessage);PolicySummaryForward.go(prevPolicyPeriod.NextPolicyPeriod)"
+    beforeCommit="chargesStepView.beforeCommit(); renewalMessage = renewalHelper.createAndPopulateMessage();"
+    canVisit="perm.PolicyPeriod.plcyrenew"
+    id="RenewPolicyBillingAPIWizard">
+    <LocationEntryPoint
+      signature="RenewPolicyBillingAPIWizard(prevPolicyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="prevPolicyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView(renewalHelper)"
+      name="chargesStepView"
+      type="gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView"/>
+    <Variable
+      initialValue="new gw.web.policy.billingapiwizard.RenewalBillingAPIWizardHelper(prevPolicyPeriod.Account, prevPolicyPeriod)"
+      name="renewalHelper"
+      type="gw.web.policy.billingapiwizard.RenewalBillingAPIWizardHelper"/>
+    <Variable
+      name="renewalMessage"
+      type="gw.webservice.policycenter.bc5080.entity.types.complex.RenewalInfo"/>
+    <WizardStep
+      allowFinish="false"
+      id="CurrencyStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Currencies.Label&quot;)"
+      onExit="gw.api.web.account.AccountUtil.validatePlansAreSupported(renewalHelper.Account, renewalHelper.InvolvedCurrencies.toTypedArray())"
+      screen="RenewPolicyBillingAPIWizardScreenCurrenciesStepScreen(renewalHelper)"
+      title="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Currencies.Title&quot;)"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Basics.Label&quot;)"
+      onExit="renewalHelper.validatePlansSupported()"
+      screen="RenewPolicyBillingAPIWizardBasicsStepScreen(prevPolicyPeriod, renewalHelper)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ChargeStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Charges.Label&quot;)"
+      screen="RenewPolicyBillingAPIWizardChargeStepScreen(renewalHelper, chargesStepView)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Charges.Title&quot;)"/>
+  </Wizard>
+</PCF>

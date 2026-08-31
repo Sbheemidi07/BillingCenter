@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<delegate
+  extendable="true"
+  xmlns="http://guidewire.com/datamodel"
+  name="BusinessRuleOverride">
+  <fulldescription>Abstract base delegate for business rule overrides to administrative and plan elements</fulldescription>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.BusinessRuleOverrideImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.RemoveCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.BusinessRuleOverrideImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.BusinessRuleOverrideImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.BusinessRuleOverrideInternalMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.BusinessRuleOverrideImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.BusinessRuleOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.BusinessRuleOverrideImpl"/>
+  <column
+    default="false"
+    desc="Whether or not this override has been used at least once"
+    name="InUse"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <column
+    desc="The effective date for the given override"
+    name="EffectiveDate"
+    nullok="false"
+    type="datetime">
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </column>
+  <column
+    desc="If any, the expiration date for the given override"
+    name="ExpirationDate"
+    nullok="true"
+    type="datetime">
+  </column>
+  <typekey
+    desc="If any, the Policy Type against which the override applies"
+    name="Product"
+    nullok="true"
+    typelist="LOBCode">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <typekey
+    desc="If any, the jurisdiction against which the override applies"
+    name="Jurisdiction"
+    nullok="true"
+    typelist="Jurisdiction">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <foreignkey
+    desc="If any, the payment plan against which the override applies"
+    fkentity="PaymentPlan"
+    name="PaymentPlan"
+    nullok="true">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </foreignkey>
+  <typekey
+    desc="If any, the Underwriting Company against which the override applies"
+    name="UWCompany"
+    nullok="true"
+    typelist="UWCompany">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <typekey
+    desc="If any, the service tier against which the override applies"
+    name="ServiceTier"
+    nullok="true"
+    typelist="CustomerServiceTier">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <typekey
+    desc="If populated, the specific policy period billing method to which the override applies"
+    name="BillingMethod"
+    nullok="true"
+    typelist="PolicyPeriodBillingMethod">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+</delegate>

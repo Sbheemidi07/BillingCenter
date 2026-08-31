@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="PlanMultiCurrencyInputSet">
+    <Require
+      name="plan"
+      type="MultiCurrencyPlan"/>
+    <Variable
+      initialValue="isMultiCurrencyMode()"
+      name="multiCurrencyMode"
+      type="Boolean"/>
+    <TextInput
+      id="Currency"
+      label="DisplayKey.get(&quot;Web.PlanMultiCurrencyInputSet.Currency&quot;)"
+      value="plan.getCurrencies()[0]"
+      valueType="typekey.Currency"
+      visible="!multiCurrencyMode"/>
+    <ListViewInput
+      id="CurrencyListInput"
+      label="DisplayKey.get(&quot;Web.PlanMultiCurrencyInputSet.Currencies&quot;)"
+      validationExpression="plan.Currencies.IsEmpty ? DisplayKey.get(&quot;Web.PlanMultiCurrencyInputSet.Currencies.Error&quot;) : null"
+      visible="multiCurrencyMode">
+      <Toolbar>
+        <AddButton
+          hideIfReadOnly="true"
+          id="AddButton"
+          label="DisplayKey.get(&quot;Button.Add&quot;)">
+          <AddMenuItemIterator
+            elementName="newCurrency"
+            value="typekey.Currency.AllTypeKeys.subtract(Arrays.asList(plan.Currencies)).toList()"
+            valueType="List&lt;Currency&gt;">
+            <AddMenuItem
+              id="currencySelection"
+              iterator="PlanCurrencies"
+              label="(newCurrency as Currency).DisplayName"
+              toCreateAndAdd="addFeesForCurrency(newCurrency as Currency)"/>
+          </AddMenuItemIterator>
+        </AddButton>
+        <RemoveButton
+          hideIfReadOnly="true"
+          id="RemoveButton"
+          iterator="PlanCurrencies"
+          label="DisplayKey.get(&quot;Button.Remove&quot;)"/>
+      </Toolbar>
+      <ListViewPanel
+        id="CurrencyListLV">
+        <RowIterator
+          checkBoxVisible="pc.New"
+          editable="true"
+          elementName="pc"
+          forceRefreshDespiteChangedEntries="true"
+          hasCheckBoxes="true"
+          id="PlanCurrencies"
+          toRemove="plan.removeFromCurrencies(pc.Currency)"
+          value="plan.PlanCurrencies //Changing this to be backed by a query will almost certainly cause this page to break because of the use of forceRefresh property on the iterator"
+          valueType="entity.PlanCurrency[]">
+          <Row>
+            <TypeKeyCell
+              enableSort="false"
+              id="Currency"
+              label="DisplayKey.get(&quot;Web.PlanMultiCurrencyInputSet.Currency&quot;)"
+              outputConversion="pc.getDisplayName(&quot;PlanUI&quot;)"
+              sortOrder="1"
+              value="pc.Currency"
+              valueType="typekey.Currency">
+              <PostOnChange/>
+            </TypeKeyCell>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </ListViewInput>
+    <Code><![CDATA[function isMultiCurrencyMode(): boolean {
+  return gw.api.util.CurrencyUtil.isMultiCurrencyMode() and Currency.getTypeKeys(true).Count > 1
+}
+
+function addFeesForCurrency(currency: Currency): PlanCurrency {
+  plan.addToCurrencies(currency)
+  return plan.getPlanCurrencies().singleWhere(\elt -> elt.Currency == currency)
+}]]></Code>
+  </InputSet>
+</PCF>

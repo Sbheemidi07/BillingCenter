@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  entity="DelayedCmsnPayment"
+  supertype="CommissionPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.impl.DelayedCmsnPaymentInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.DelayedCmsnPaymentImpl"/>
+  <typekey
+    desc="The payment time for paying the commission."
+    name="PaymentTime"
+    nullok="false"
+    typelist="CommissionPaymentTime"/>
+  <column
+    desc="The date on which to make the payment. Only applicable when PaymentTime == &quot;payondate&quot;"
+    name="PayOn"
+    nullok="true"
+    type="datetime"/>
+</subtype>

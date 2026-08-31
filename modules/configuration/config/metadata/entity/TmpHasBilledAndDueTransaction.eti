@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- ********************************************************************************************************************
+    Temp table used during load of ChargePaidFromAccountCtx, BaseDistItem, and DistItem tables.
+    This is used during upgrade from BC 2.1 to 3.0.3.
+  ******************************************************************************************************************** -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Temp table used during update of InvoiceItem table."
+  entity="TmpHasBilledAndDueTransaction"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  table="TmpHasChargeBilledAndDue"
+  temporary="true"
+  type="nonkeyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The associated invoice item has a charge billed transaction"
+    name="HasChargeBilledTransaction"
+    nullok="false"
+    type="bit"/>
+  <column
+    desc="The associated invoice item has a charge due transaction"
+    name="HasChargeDueTransaction"
+    nullok="false"
+    type="bit"/>
+  <column
+    desc="InvoiceItemId"
+    name="InvoiceItemId"
+    nullok="false"
+    type="softentityreference"/>
+</entity>

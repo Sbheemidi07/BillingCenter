@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    alternateEntryStyle="false"
+    id="Multicurrency_TransferDetailsLV"
+    mode="Account">
+    <ExposeIterator
+      name="TransferDetailsLV"
+      valueType="entity.FundsTransfer"
+      widget="TransferDetailsLV"/>
+    <Require
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <Require
+      name="canEditPage"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter(StringCriterionMode.TC_STARTSWITH)"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_TransferDetailsLVHelper()"
+      name="screenHelper"
+      type="gw.api.web.account.Multicurrency_TransferDetailsLVHelper"/>
+    <Variable
+      initialValue="fundsTransferUtil.SourceOwner.Currency"
+      name="currency"
+      type="Currency"/>
+    <RowIterator
+      editable="canEditPage"
+      elementName="singleTransfer"
+      hideCheckBoxesIfReadOnly="true"
+      toCreateAndAdd="screenHelper.createAndAddTransfer(fundsTransferUtil, CurrentLocation)"
+      toRemove="screenHelper.removeRow(singleTransfer, fundsTransferUtil)"
+      value="fundsTransferUtil.TransferTargets"
+      valueType="entity.FundsTransfer[]">
+      <Row
+        highlighted="singleTransfer.OpenApprovalActivity != null">
+        <PickerCell
+          editable="canEditPage"
+          enableSort="false"
+          id="TargetAccount"
+          inputConversion="accountSearchConverter.getAccount(VALUE, currency)"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.TargetAccount&quot;)"
+          outputConversion="VALUE.MainCurrencyAccount.AccountNumber"
+          pickLocation="Multicurrency_AccountSearchPopup.push(currency)"
+          required="true"
+          value="singleTransfer.TargetAccount"
+          valueType="entity.Account">
+          <PostOnChange/>
+        </PickerCell>
+        <RangeCell
+          editable="canEditPage"
+          id="TargetUnappliedFund"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.TargetUnappliedFund&quot;)"
+          required="true"
+          value="singleTransfer.TargetUnapplied"
+          valueRange="singleTransfer.TargetAccount.UnappliedFundsSortedByDisplayName"
+          valueType="entity.UnappliedFund"/>
+        <MonetaryAmountCell
+          currency="singleTransfer.Currency"
+          editable="canEditPage"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.TransferAmount&quot;)"
+          required="true"
+          value="singleTransfer.Amount"/>
+        <TypeKeyCell
+          editable="canEditPage"
+          id="Reason"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.Reason&quot;)"
+          value="singleTransfer.Reason"
+          valueType="typekey.TransferReason"/>
+        <TextCell
+          bold="true"
+          id="Activity"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.Activity&quot;)"
+          value="singleTransfer.ApprovalRequiredForCurrentUser ? DisplayKey.get(&quot;Web.TransferDetailsDV.ApprovalRequired&quot;) : null"
+          visible="not canEditPage"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

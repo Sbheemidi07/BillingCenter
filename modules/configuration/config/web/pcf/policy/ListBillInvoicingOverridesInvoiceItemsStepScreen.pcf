@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="ListBillInvoicingOverridesInvoiceItemsStepScreen">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="listBillHelper"
+      type="gw.api.web.policy.ListBillInvoicingOverridesHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <BooleanRadioInput
+          editable="true"
+          falseLabel="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillInvoiceItemsStepScreen.PlannedInvoiceItemsOnly&quot;)"
+          id="PaymentPlanChangeOption"
+          label="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillInvoiceItemsStepScreen.MoveInvoiceItemsOption&quot;)"
+          required="true"
+          trueLabel="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillInvoiceItemsStepScreen.AllInvoiceItems&quot;)"
+          value="listBillHelper.RefactorAllInvoiceItems"/>
+        <BooleanRadioInput
+          editable="true"
+          hideIfReadOnly="true"
+          id="Redistribute"
+          label="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillInvoiceItemsStepScreen.RedistributePaymentsOption&quot;)"
+          required="policyPeriod.isPaymentHasBeenApplied() and policyPeriod.PaymentPlan != listBillHelper.PaymentPlan"
+          value="listBillHelper.RedistributePaymentsWhenChangingPaymentPlan"
+          visible="policyPeriod.isPaymentHasBeenApplied() and policyPeriod.PaymentPlan != listBillHelper.PaymentPlan"/>
+        <RangeInput
+          editable="true"
+          id="reversePayments"
+          label="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillInvoiceItemsStepScreen.ReversePayments&quot;)"
+          required="policyPeriod.isPaymentHasBeenApplied() and policyPeriod.PaymentPlan == listBillHelper.PaymentPlan"
+          value="listBillHelper.ReversePaymentsWhenMovingInvoiceItems"
+          valueRange="gw.api.domain.invoice.ReversePaymentsWhenMovingInvoiceItem.values()"
+          valueType="gw.api.domain.invoice.ReversePaymentsWhenMovingInvoiceItem"
+          visible="policyPeriod.isPaymentHasBeenApplied() and policyPeriod.PaymentPlan == listBillHelper.PaymentPlan"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[function clearOverridesOnListBillPayerChange() {
+  if(!listBillHelper.ListBillAccount.PaymentPlans.contains(listBillHelper.PaymentPlan)){
+    listBillHelper.PaymentPlan = null
+  }
+   listBillHelper.InvoiceStream = null
+}]]></Code>
+  </Screen>
+</PCF>

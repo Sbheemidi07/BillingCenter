@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Entity
+  name="ActivityPattern">
+  <Columns>
+    <Column
+      beanPath="ActivityPattern.Code"
+      name="code"
+      sortOrder="1"/>
+  </Columns>
+  <DisplayName><![CDATA[uses gw.api.locale.DisplayKey
+
+if (code == "approval") {
+  return DisplayKey.get('DisplayName.ActivityPattern.Approval')
+} else if (code == "notification") {
+    return DisplayKey.get('DisplayName.ActivityPattern.Notification')
+} else if (code == "attemptedwriteoff") {
+  return DisplayKey.get('DisplayName.ActivityPattern.AttemptedWriteoff')
+} else if (code == "retrieve_from_archive_complete") {
+  return DisplayKey.get('DisplayName.ActivityPattern.ArchiveRetrieveComplete')
+} else if (code == "retrieve_from_archive_failed") {
+  return DisplayKey.get('DisplayName.ActivityPattern.ArchiveRetrieveFailed')
+} else if (code == "personal_data_destruction_error") {
+  return DisplayKey.get('DisplayName.ActivityPattern.PersonalDataDestructionError')
+} else {
+  return code //Default English
+}]]></DisplayName>
+</Entity>

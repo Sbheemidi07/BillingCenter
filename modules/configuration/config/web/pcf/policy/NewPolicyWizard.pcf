@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="AccountOverview.go(account)"
+    afterFinish="AccountOverview.go(account)"
+    beforeCommit="chargesStepView.beforeCommit(); gw.api.web.policy.PolicyPeriodUtil.validatePolicyPeriodCreatedFromUI(issuance); issuance.execute()"
+    canVisit="perm.PolicyPeriod.create"
+    id="NewPolicyWizard">
+    <LocationEntryPoint
+      signature="NewPolicyWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.api.web.policy.NewPolicyUtil.createNewPolicyPeriod(account)"
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="gw.api.web.policy.NewPolicyUtil.createIssuance(account, policyPeriod)"
+      name="issuance"
+      type="Issuance"/>
+    <Variable
+      initialValue="new gw.invoice.InvoicingOverridesView(policyPeriod)"
+      name="invoicingOverridesView"
+      type="gw.invoice.InvoicingOverridesView"/>
+    <Variable
+      initialValue="com.google.common.collect.Maps.newHashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;()"
+      name="chargeToInvoicingOverridesViewMap"
+      type="java.util.HashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;"/>
+    <Variable
+      initialValue="new gw.web.policy.PolicyWizardChargeStepScreenView(policyPeriod, issuance)"
+      name="chargesStepView"
+      type="gw.web.policy.PolicyWizardChargeStepScreenView"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyWizard.Basics.Label&quot;)"
+      onExit="invoicingOverridesView.update()"
+      screen="NewPolicyWizardSummaryStepScreen(account, policyPeriod, issuance.ProducerCodes, invoicingOverridesView, issuance)"
+      title="DisplayKey.get(&quot;Web.NewPolicyWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ChargeStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyWizard.Charges.Label&quot;)"
+      screen="NewPolicyWizardChargeStepScreen(account, policyPeriod, issuance, chargeToInvoicingOverridesViewMap, chargesStepView)"
+      title="DisplayKey.get(&quot;Web.NewPolicyWizard.Charges.Title&quot;)"/>
+  </Wizard>
+</PCF>

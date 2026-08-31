@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    editable="false"
+    id="AgencyDistributionWizard_ReceivePaymentConfirmationScreen">
+    <Require
+      name="money"
+      type="AgencyBillMoneyRcvd"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.ReceivePaymentConfirmation.ClickFinish&quot;)"/>
+        <TextInput
+          id="PaymentInstrument"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.ReceivePaymentConfirmation.PaymentInstrument&quot;)"
+          value="money.PaymentInstrument"
+          valueType="entity.PaymentInstrument"/>
+        <TextInput
+          id="RefNumber"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.ReceivePaymentConfirmation.RefNumber&quot;)"
+          value="money.RefNumber"/>
+        <MonetaryAmountInput
+          currency="money.Currency"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.ReceivePaymentConfirmation.PaymentAmount&quot;)"
+          value="money.Amount"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

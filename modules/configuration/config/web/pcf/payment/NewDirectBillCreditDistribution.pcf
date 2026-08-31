@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    beforeCommit="paymentView.execute( CurrentLocation )"
+    canEdit="true"
+    canVisit="perm.DirectBillMoneyRcvd.pmntmanproc"
+    id="NewDirectBillCreditDistribution"
+    parent="AccountGroup(account)"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewDirectBillCreditDistribution.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewDirectBillCreditDistribution(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="createDirectBillPaymentView()"
+      name="paymentView"
+      type="gw.api.web.payment.DirectBillPaymentView"/>
+    <ScreenRef
+      def="EditDBPaymentScreen(paymentView)"/>
+    <Code>uses gw.api.web.payment.DirectBillPaymentView
+
+    function createDirectBillPaymentView() : DirectBillPaymentView {
+      var view = gw.api.web.payment.DirectBillPaymentView.createView(account, true);
+      if (account.ListBill) {
+        view.IncludeOnlyCriteria = DistributionLimitType.TC_OUTSTANDING
+      } else {
+        view.IncludeOnlyCriteria = account.DistributionLimitTypeFromPlan;
+      }
+      return view
+    }
+</Code>
+  </Page>
+</PCF>

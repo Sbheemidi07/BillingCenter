@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="The archive summary for a PolicyCommission associated with an archived PolicyPeriod."
+  entity="PolicyCommissionArchiveSummary"
+  loadable="false"
+  setterScriptability="hidden"
+  table="plcycmsnarchivesummary"
+  type="versionable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.impl.FreezableInternalMethods"
+    impl="com.guidewire.bc.domain.archive.impl.PolicyCommissionArchiveSummaryImpl"/>
+  <implementsEntity
+    name="ArchiveSummary"/>
+  <implementsEntity
+    name="Freezable"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.Freezable"
+    impl="com.guidewire.bc.domain.archive.impl.PolicyCommissionArchiveSummaryImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.impl.PolicyCommissionArchiveSummaryInternalMethods"
+    impl="com.guidewire.bc.domain.archive.impl.PolicyCommissionArchiveSummaryImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="PolicyPeriodArchiveSummaryID"
+    desc="The containing parent ArchiveSummary for this PolicyCommission ArchiveSummary."
+    fkentity="PolicyPeriodArchiveSummary"
+    name="PolicyPeriodArchiveSummary"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    name="Role"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PolicyRole"/>
+  <column
+    desc="Whether or not this ProducerCode was the default one for the Role on the archived PolicyPeriod. At most one PolicyCommission may have been the default for a particular Role on the archived PolicyPeriod."
+    name="DefaultForPolicy"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+  <foreignkey
+    columnName="ProducerCodeID"
+    desc="The related ProducerCode."
+    fkentity="ProducerCode"
+    name="ProducerCode"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="PrimaryPolicyPeriodID"
+    desc="The archived policy period for which this is the primary ProducerCode. (If set, DefaultForPolicy must be true as well.) Referenced as a one-to-one."
+    fkentity="PolicyPeriod"
+    name="PrimaryPolicyPeriod"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="PolicyCmsnExpense"
+    desc="Total policy commission expense for the ProducerCode/Role for the archived PolicyPeriod."
+    name="PolicyCmsnExpense"
+    nullok="true"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="ChargeCmsnEarnedRetained"
+    desc="Total charge commission earned and retained for the ProducerCode/Role for the archived PolicyPeriod."
+    name="ChargeCmsnEarnedRetained"
+    nullok="true"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="ChargeCmsnWrittenOff"
+    desc="Total charge commission written off for the ProducerCode/Role for the archived PolicyPeriod."
+    name="ChargeCmsnWrittenOff"
+    nullok="true"
+    scaleToCurrency="true"/>
+</entity>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    cancelWarning="DisplayKey.get(&quot;Web.ProducerFundsTransferWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="ProducerTransferFundsWizard">
+    <LocationEntryPoint
+      signature="ProducerTransferFundsWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="entity.Producer"/>
+    <Variable
+      initialValue="createFundTransferUtil()"
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Label&quot;)"
+      screen="TransferDetailsScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Label&quot;)"
+      onExit="fundsTransferUtil.setSources(); validateTransferAmount(); fundsTransferUtil.createTransfers();"
+      screen="TransferConfirmationScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Title&quot;)"/>
+    <Code><![CDATA[function createFundTransferUtil() : gw.api.web.transaction.FundsTransferUtil{
+  var transferUtil = new gw.api.web.transaction.FundsTransferUtil()
+  transferUtil.SourceOwner = producer
+  transferUtil.TargetType = TAccountOwnerType.TC_PRODUCER
+  transferUtil.addToTransfers(new FundsTransfer(producer.Currency))
+  return transferUtil;
+}
+
+
+function validateTransferAmount() {
+  if (!fundsTransferUtil.validateAmounts()) {
+    throw new gw.api.util.DisplayableException(DisplayKey.get("Web.NewTransferWizard.InsufficientUnappliedFundsForTransfer"))
+  }
+}]]></Code>
+  </Wizard>
+</PCF>

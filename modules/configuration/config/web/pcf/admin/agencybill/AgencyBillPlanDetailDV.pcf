@@ -1,0 +1,303 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="true"
+    id="AgencyBillPlanDetailDV">
+    <Require
+      name="agencyBillPlan"
+      type="AgencyBillPlan"/>
+    <Variable
+      initialValue="not agencyBillPlan.InUse"
+      name="planNotInUse"
+      type="Boolean"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PlanInfo&quot;)"/>
+      <TextInput
+        editable="planNotInUse"
+        id="Name"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.Name&quot;)"
+        required="true"
+        value="agencyBillPlan.Name">
+        <PostOnChange/>
+      </TextInput>
+      <RangeInput
+        editable="planNotInUse"
+        id="WorkflowType"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.WorkflowType&quot;)"
+        required="true"
+        value="agencyBillPlan.WorkflowPlan"
+        valueRange="gw.api.web.producer.agencybill.AgencyBillPlanUtil.getAgencyBillWorkflows()"
+        valueType="typekey.Workflow"/>
+      <DateInput
+        editable="planNotInUse"
+        id="EffectiveDate"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.EffectiveDate&quot;)"
+        required="true"
+        value="agencyBillPlan.EffectiveDate"/>
+      <DateInput
+        editable="planNotInUse"
+        id="ExpirationDate"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.ExpirationDate&quot;)"
+        validationExpression="agencyBillPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+        value="agencyBillPlan.ExpirationDate"/>
+      <InputSetRef
+        def="PlanMultiCurrencyInputSet(agencyBillPlan)"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.CycleCloseDOM&quot;)"/>
+      <TypeKeyInput
+        editable="planNotInUse"
+        id="CycleCloseDOMLogic"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.CycleCloseDOMLogic&quot;)"
+        required="true"
+        value="agencyBillPlan.CycleCloseDayOfMonthLogic"
+        valueType="typekey.DayOfMonthLogic">
+        <PostOnChange/>
+      </TypeKeyInput>
+      <TextInput
+        editable="planNotInUse"
+        id="CycleCloseDOM"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.DOM&quot;)"
+        required="requireDayOfMonth(agencyBillPlan.CycleCloseDayOfMonthLogic)"
+        validationExpression="isValidDayOfMonth(agencyBillPlan.CycleCloseDayOfMonth) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.DayOfMonthError&quot;)"
+        value="agencyBillPlan.CycleCloseDayOfMonth"
+        valueType="java.lang.Integer"
+        visible="requireDayOfMonth(agencyBillPlan.CycleCloseDayOfMonthLogic)"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.Terms&quot;)"/>
+      <TextInput
+        editable="planNotInUse"
+        id="PaymentTermsDays"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PaymentTermsDays&quot;)"
+        required="true"
+        validationExpression="(agencyBillPlan.PaymentTermsInDays &gt; 0) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.GreaterThanZeroError&quot;)"
+        value="agencyBillPlan.PaymentTermsInDays"
+        valueType="java.lang.Integer"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="GeneratePastDueException"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.GeneratePastDueException&quot;)"
+        required="false"
+        value="agencyBillPlan.ExceptionForPastDueStatement"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.Statements&quot;)"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SendStatement"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendStatement&quot;)"
+        required="false"
+        value="agencyBillPlan.StatementSentAfterCycleClose">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <TextInput
+        editable="planNotInUse"
+        id="SendStatementDays"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendStatementDays&quot;)"
+        required="agencyBillPlan.StatementSentAfterCycleClose"
+        validationExpression="(agencyBillPlan.DaysAfterCycleCloseToSendStmnt &gt;= 0) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PositiveNumberError&quot;)"
+        value="agencyBillPlan.DaysAfterCycleCloseToSendStmnt"
+        valueType="java.lang.Integer"
+        visible="agencyBillPlan.StatementSentAfterCycleClose"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SnapshotNonPastDueItems"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.ShowPreviousNonPastDueAmounts&quot;)"
+        required="false"
+        value="agencyBillPlan.SnapshotNonPastDueItems"
+        visible="agencyBillPlan.StatementSentAfterCycleClose">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SupressStatement"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SuppressStatement&quot;)"
+        required="false"
+        value="agencyBillPlan.StatementsWithLowNetSuppressed"
+        visible="agencyBillPlan.StatementSentAfterCycleClose">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(agencyBillPlan, AgencyBillPlan#NetThresholdForSuppressingStmtDefaults.PropertyInfo, DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SuppressStatementThreshold&quot;), agencyBillPlan.StatementsWithLowNetSuppressed, false, null)"
+        id="NetThresholdForSuppressingStmtDefaults"
+        visible="agencyBillPlan.StatementSentAfterCycleClose &amp;&amp; agencyBillPlan.StatementsWithLowNetSuppressed"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.AccountCurrent&quot;)"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SendReminder"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendReminder&quot;)"
+        required="false"
+        value="agencyBillPlan.ReminderSentIfPromiseNotRcvd">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <TextInput
+        editable="planNotInUse"
+        id="SendReminderDays"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendReminderDays&quot;)"
+        required="agencyBillPlan.ReminderSentIfPromiseNotRcvd"
+        validationExpression="(agencyBillPlan.DaysUntilPromiseReminderSent &gt;= 0) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PositiveNumberError&quot;)"
+        value="agencyBillPlan.DaysUntilPromiseReminderSent"
+        valueType="java.lang.Integer"
+        visible="agencyBillPlan.ReminderSentIfPromiseNotRcvd"/>
+      <TextInput
+        editable="planNotInUse"
+        id="PromiseDueDays"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PromiseDueDays&quot;)"
+        required="true"
+        validationExpression="(agencyBillPlan.PromiseDueInDays &gt;= 0) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PositiveNumberError&quot;)"
+        value="agencyBillPlan.PromiseDueInDays"
+        valueType="java.lang.Integer"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="GeneratePromisePastDueException"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.GeneratePromisePastDueException&quot;)"
+        required="false"
+        value="agencyBillPlan.ExceptionIfPromiseNotReceived">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SendPromiseExceptions"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendPromiseExceptions&quot;)"
+        required="false"
+        value="agencyBillPlan.PromiseExceptionsSent"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.Payment&quot;)"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="AutoProcess"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.AutoProcess&quot;)"
+        required="false"
+        value="agencyBillPlan.AutoProcessWhenPaymentMatches"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SendPaymentExceptions"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendPaymentExceptions&quot;)"
+        required="false"
+        value="agencyBillPlan.PaymentExceptionsSent"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SendDunningOne"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendDunningOne&quot;)"
+        required="false"
+        value="agencyBillPlan.FirstDunningSentIfNotPaid">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <TextInput
+        editable="planNotInUse"
+        id="SendDunningOneDays"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendDunningOneDays&quot;)"
+        required="agencyBillPlan.FirstDunningSentIfNotPaid"
+        validationExpression="(agencyBillPlan.DaysUntilFirstDunningSent &gt;= 0) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.PositiveNumberError&quot;)"
+        value="agencyBillPlan.DaysUntilFirstDunningSent"
+        valueType="java.lang.Integer"
+        visible="agencyBillPlan.FirstDunningSentIfNotPaid"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="SendDunningTwo"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendDunningTwo&quot;)"
+        required="false"
+        validationExpression="(agencyBillPlan.FirstDunningSentIfNotPaid) ? null : DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SecondDunningCannotBeTrueWithoutFirstDunning&quot;)"
+        value="agencyBillPlan.SecondDunningSentIfNotPaid"
+        visible="agencyBillPlan.FirstDunningSentIfNotPaid">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <TextInput
+        editable="planNotInUse"
+        id="SendDunningTwoDays"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.SendDunningTwoDays&quot;)"
+        required="agencyBillPlan.SecondDunningSentIfNotPaid"
+        validationExpression="validateSendDunningTwoDays()"
+        value="agencyBillPlan.DaysUntilSecondDunningSent"
+        valueType="java.lang.Integer"
+        visible="agencyBillPlan.FirstDunningSentIfNotPaid &amp;&amp; agencyBillPlan.SecondDunningSentIfNotPaid"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(agencyBillPlan, AgencyBillPlan#ProducerWriteoffThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.ProducerWriteoffThreshold&quot;), true, false, null)"
+        id="ProducerWriteoffThresholdDefaults"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.ClearingLogic&quot;)"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="CommissionCleared"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.CommissionCleared&quot;)"
+        required="false"
+        value="agencyBillPlan.LowCommissionCleared">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(agencyBillPlan, AgencyBillPlan#ClearCommissionThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.CommissionClearedThreshold&quot;), agencyBillPlan.LowCommissionCleared, false, null)"
+        id="ClearCommissionThresholdDefaults"
+        visible="agencyBillPlan.LowCommissionCleared"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="GrossCleared"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.GrossCleared&quot;)"
+        required="false"
+        value="agencyBillPlan.LowGrossCleared">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(agencyBillPlan, AgencyBillPlan#ClearGrossThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.GrossClearedThreshold&quot;), agencyBillPlan.LowGrossCleared, false, null)"
+        id="ClearGrossThresholdDefaults"
+        visible="agencyBillPlan.LowGrossCleared"/>
+      <TypeKeyInput
+        editable="planNotInUse"
+        id="ClearingLogicTarget"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.ClearingLogicTarget&quot;)"
+        value="agencyBillPlan.ClearingLogicTarget"
+        valueType="typekey.ClearingLogicTarget"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.AffectBilledStatements&quot;)"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="OnItemMoved"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.OnItemMoved&quot;)"
+        required="false"
+        value="agencyBillPlan.CreateOffsetsOnBilledInvoices">
+        <PostOnChange/>
+      </BooleanRadioInput>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="OnPaymentScheduleChange"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.OnPaymentScheduleChange&quot;)"
+        required="false"
+        value="agencyBillPlan.PmntSchdChngOffsetsOnBilled">
+        <PostOnChange/>
+      </BooleanRadioInput>
+    </InputColumn>
+    <InputFooterSection>
+      <InputDivider/>
+    </InputFooterSection>
+    <Code><![CDATA[function validateSendDunningTwoDays() : String {
+  if (!agencyBillPlan.FirstDunningSentIfNotPaid) {
+    return DisplayKey.get("Web.AgencyBillPlanDetailDV.SecondDunningCannotBeTrueWithoutFirstDunning");
+  } else if (agencyBillPlan.DaysUntilSecondDunningSent < agencyBillPlan.DaysUntilFirstDunningSent) {
+    return DisplayKey.get("Web.AgencyBillPlanDetailDV.SecondDunningMustBeGreaterThanFirstDunning");
+  } else {
+    return null;
+  }
+}
+
+public static function isValidDayOfMonth(x : java.lang.Double) : boolean {
+  return x > 0 and x < 32
+}
+
+function requireDayOfMonth(x : DayOfMonthLogic) : boolean {
+  return x != DayOfMonthLogic.TC_LASTBUSINESSDAY and x != DayOfMonthLogic.TC_FIRSTBUSINESSDAY
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

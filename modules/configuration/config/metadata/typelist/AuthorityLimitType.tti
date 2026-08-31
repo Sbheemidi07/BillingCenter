@@ -1,0 +1,133 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AuthorityLimitType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Types of authority limits"
+  final="true"
+  name="AuthorityLimitType">
+  <typecode
+    code="advancecommission"
+    desc="Create an advance commission payment"
+    name="Advance Commission"/>
+  <typecode
+    code="bonuscommission"
+    desc="Create a bonus commission payment"
+    name="Bonus Commission"/>
+  <typecode
+    code="approvedisbursement"
+    desc="Approve a disbursement"
+    name="Approve Disbursement"/>
+  <typecode
+    code="negativewriteoff"
+    desc="Create a negative writeoff"
+    name="Negative Writeoff"/>
+  <typecode
+    code="negwtoffagbillchrg"
+    desc="Create an Agency Bill negative writeoff from a charge due t-account"
+    name="Agency Bill Charge Negative Writeoff"
+    retired="true"/>
+  <typecode
+    code="negwtoffagbillcmsn"
+    desc="Create an Agency Bill negative writeoff from a commission t-account"
+    name="Agency Bill Commission Negative Writeoff"
+    retired="true"/>
+  <typecode
+    code="negwtoffagbillprodunap"
+    desc="Create an Agency Bill negative writeoff from the Producer Unapplied t-account"
+    name="Agency Bill Negative Writeoff From Producer Unapplied"/>
+  <typecode
+    code="reversecharge"
+    desc="Reverse a charge"
+    name="Reverse Charge"/>
+  <typecode
+    code="writeoff"
+    desc="Create a writeoff"
+    name="Writeoff"/>
+  <typecode
+    code="writoeffitemgross"
+    desc="Writeoff an Invoice Item's unsettled gross amount."
+    name="Item Gross Writeoff"/>
+  <typecode
+    code="writeoffagbillchrg"
+    desc="Create an Agency Bill writeoff from a charge due t-account"
+    name="Agency Bill Charge Writeoff"
+    retired="true"/>
+  <typecode
+    code="writeoffagbillcmsn"
+    desc="Create an Agency Bill writeoff from a commission t-account"
+    name="Agency Bill Commission Writeoff"
+    retired="true"/>
+  <typecode
+    code="writeoffagbillprodunap"
+    desc="Create an Agency Bill writeoff from the Producer Unapplied t-account"
+    name="Agency Bill Writeoff From Producer Unapplied"/>
+  <typecode
+    code="writeoffchargecommission"
+    desc="Create a Commission Writeoff for a Charge"
+    name="Charge Commission Writeoff"/>
+  <typecode
+    code="writeoffitemcommission"
+    desc="Writeoff an Item Commission's unsettled commission amount."
+    name="Item Commission Writeoff"/>
+  <typecode
+    code="transfer"
+    desc="Transfer funds"
+    name="Transfer Funds"/>
+  <typecode
+    code="accountcreditgoodwill"
+    desc="Account level goodwill credit transaction"
+    name="Goodwill Credit"/>
+  <typecode
+    code="accountcreditcollections"
+    desc="Account level collections credit transaction"
+    name="Collections Credit"/>
+  <typecode
+    code="accountcreditinterest"
+    desc="Account level interest credit transaction"
+    name="Interest Credit"/>
+  <typecode
+    code="accountcreditother"
+    desc="Account level other credit transaction"
+    name="Other Credit"/>
+  <typecode
+    code="producercashtopayabletransfer"
+    desc="Producer CommissionsPayable to Producer Cash Transfer transaction"
+    name="Producer CommissionsPayable to Producer Cash Transfer"/>
+  <typecode
+    code="producerpayabletransfer"
+    desc="Producer CommissionsPayable Transfer transaction"
+    name="Producer CommissionsPayable Transfer"/>
+  <!-- Reversals -->
+  <typecode
+    code="feereversal"
+    desc="Fee Reversal"
+    name="Fee Reversal"/>
+  <typecode
+    code="negwtoffreversal"
+    desc="Nevative Writeoff Reversal"
+    name="Negative Writeoff Reversal"/>
+  <typecode
+    code="xferfundsreversal"
+    desc="Transfer Funds Refersal"
+    name="Transfer Funds Reversal"/>
+  <typecode
+    code="wtoffreversal"
+    desc="Writeoff Reversal"
+    name="Writeoff Reversal"/>
+  <typecode
+    code="accountcreditgoodwillreversal"
+    desc="Account level goodwill credit transaction reversal"
+    name="Goodwill Credit Reversal"/>
+  <typecode
+    code="accountcreditcollectionsreversal"
+    desc="Account level collections credit transaction reversal"
+    name="Collections Credit Reversal"/>
+  <typecode
+    code="accountcreditinterestreversal"
+    desc="Account level interest credit transaction reversal"
+    name="Interest Credit Reversal"/>
+  <typecode
+    code="accountcreditotherreversal"
+    desc="Account level other credit transaction reversal"
+    name="Other Credit Reversal"/>
+</typelist>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="An automatic payment to a producer"
+  displayName="Automatic Payment"
+  entity="AutoPayment"
+  supertype="ProducerPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.AutoPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.producer.impl.AutoPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.impl.AutoPaymentInternalMethods"
+    impl="com.guidewire.bc.domain.producer.impl.AutoPaymentImpl"/>
+</subtype>

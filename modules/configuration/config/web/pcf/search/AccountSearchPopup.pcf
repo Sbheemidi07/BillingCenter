@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="AccountSearchPopup"
+    returnType="Account"
+    title="DisplayKey.get(&quot;Web.AccountSearchPopup&quot;)">
+    <LocationEntryPoint
+      signature="AccountSearchPopup()"/>
+    <ScreenRef
+      def="AccountSearchScreen(false, false)"/>
+  </Popup>
+</PCF>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="ThresholdOverrideType" desc="Threshold Override Type">
+  <typecode
+    code="Disbursement"
+    desc="Automatic Disbursement/Credit Writeoff Threshold"
+    name="Automatic Disbursement/Credit Writeoff"/>
+  <typecode
+    code="Writeoff"
+    desc="Automatic Writeoff Threshold"
+    name="Automatic Writeoff"/>
+  <typecode
+    code="DisbApproval"
+    desc="Disbursement Approval Threshold"
+    name="Disbursement Approval"/>
+  <typecode
+    code="Invoicing"
+    desc="Invoicing Low Balance Threshold"
+    name="Invoicing"/>
+  <typefilter
+    desc="Disbursement Threshold Filter"
+    name="DisbFilter">
+    <include
+      code="Disbursement"/>
+    <include
+      code="DisbApproval"/>
+  </typefilter>
+  <typefilter
+    desc="Invoicing Threshold Filter"
+    name="InvFilter">
+    <include
+      code="Invoicing"/>
+  </typefilter>
+  <typefilter
+    desc="WriteOff Filter"
+    name="WOFilter">
+    <include
+      code="Writeoff"/>
+  </typefilter>
+</typelist>

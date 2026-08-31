@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="AccountGeneral">
+  <Columns/>
+  <DisplayName><![CDATA[return ""]]></DisplayName>
+</Entity>

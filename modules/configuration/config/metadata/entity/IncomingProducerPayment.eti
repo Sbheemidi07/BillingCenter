@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents the details of a payment from a producer."
+  entity="IncomingProducerPayment"
+  platform="false"
+  table="incomingproducerpayment"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.IncomingProducerPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.producer.impl.IncomingProducerPaymentImpl"/>
+  <implementsEntity
+    name="PaymentReceipt"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <column
+    desc="The date on which the payment was reversed, if any. Null if the payment has not been reversed."
+    exportable="false"
+    name="ReversalDate"
+    nullok="true"
+    setterScriptability="hidden"
+    type="datetime"/>
+  <typekey
+    desc="Reason why the payment has been reversed, if any. Null indicates that the payment has not been reversed."
+    exportable="false"
+    loadable="false"
+    name="ReversalReason"
+    nullok="true"
+    setterScriptability="hidden"
+    typelist="PaymentReversalReason"/>
+  <foreignkey
+    columnName="ProducerID"
+    fkentity="Producer"
+    name="Producer"
+    nullok="false"/>
+  <index
+    desc="Legacy"
+    name="refnumberdenorm">
+    <indexcol
+      keyposition="1"
+      name="RefNumberDenorm"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.IncomingProducerPaymentDBCheckBuilder"/>
+</entity>

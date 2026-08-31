@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="DesktopGroup.go()"
+    afterFinish="DesktopGroup.go()"
+    beforeCommit="uiWriteoff.doWriteOff()"
+    canVisit="perm.Transaction.acctwo or perm.Transaction.plcywo"
+    cancelWarning="DisplayKey.get(&quot;Web.NewWriteoffWizard.CancelConfirmation&quot;)"
+    id="NewWriteoffWizard">
+    <LocationEntryPoint
+      signature="NewWriteoffWizard()"/>
+    <LocationEntryPoint
+      signature="NewWriteoffWizard(passedInTarget : entity.TAccountOwner)"/>
+    <Variable
+      name="passedInTarget"
+      type="TAccountOwner"/>
+    <Variable
+      initialValue="createTargetOfWriteoffReference()"
+      name="targetOfWriteoff"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      allowNext="targetOfWriteoff.TAccountOwner != null"
+      id="TargetStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Target.Label&quot;)"
+      onExit="onExitTargetStep()"
+      screen="WizardsStep1AccountPolicySearchScreen(targetOfWriteoff, selectPolicyOrAccount(), false, true)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Target.Title&quot;)"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Label&quot;)"
+      onExit="uiWriteoff.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff.WriteOff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Label&quot;)"
+      screen="NewWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[
+              function selectPolicyOrAccount() : TAccountOwnerType {
+                if (perm.Transaction.acctwo) {
+                  if (perm.Transaction.plcywo) {
+                    return null;
+                    // both are allowed
+                  } else {
+                    return TAccountOwnerType.TC_ACCOUNT;
+                  }
+                }
+                // assuming that at least one of them is allowed
+                return TAccountOwnerType.TC_POLICYPERIOD;
+              }
+
+              function onExitTargetStep() {
+                if (uiWriteoff == null || uiWriteoff.WriteOff.TAccountOwner != targetOfWriteoff.TAccountOwner) {
+                  createNewUIWriteoff()
+                }
+              }
+
+              function createNewUIWriteoff() {
+                if (uiWriteoff != null) {
+                  uiWriteoff.cleanupBeforeDiscard()
+                }
+                var writeOffFactory = new gw.api.web.accounting.WriteOffFactory(CurrentLocation)
+                var writeOff = writeOffFactory.createChargeGrossWriteOff(targetOfWriteoff.TAccountOwner)
+                uiWriteoff = new gw.api.web.accounting.UIWriteOffCreation(writeOff)
+              }
+
+              function createTargetOfWriteoffReference() : gw.api.web.accounting.TAccountOwnerReference {
+                var target = new gw.api.web.accounting.TAccountOwnerReference()
+                target.TAccountOwner = passedInTarget
+                return target
+              }
+      ]]></Code>
+  </Wizard>
+</PCF>

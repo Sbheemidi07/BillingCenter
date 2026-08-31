@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterFinish="policyChangeHelper.execute(policyChangeMessage); PolicyDetailForward.go(policyPeriod)"
+    beforeCommit="chargesStepView.beforeCommit(); policyChangeMessage = policyChangeHelper.createAndPopulateMessage();"
+    id="PolicyChangeBillingAPIWizard">
+    <LocationEntryPoint
+      signature="PolicyChangeBillingAPIWizard(policyPeriod: PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView(policyChangeHelper)"
+      name="chargesStepView"
+      type="gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView"/>
+    <Variable
+      initialValue="new gw.web.policy.billingapiwizard.PolicyChangeBillingAPIWizardHelper(policyPeriod.Account, policyPeriod)"
+      name="policyChangeHelper"
+      type="gw.web.policy.billingapiwizard.PolicyChangeBillingAPIWizardHelper"/>
+    <Variable
+      name="policyChangeMessage"
+      type="gw.webservice.policycenter.bc5080.entity.types.complex.PolicyChangeInfo"/>
+    <WizardStep
+      allowFinish="false"
+      id="CurrencyStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Currencies.Label&quot;)"
+      onExit="gw.api.web.account.AccountUtil.validatePlansAreSupported(policyChangeHelper.Account, policyChangeHelper.InvolvedCurrencies.toTypedArray())"
+      screen="PolicyChangeBillingAPIWizardScreenCurrenciesStepScreen(policyChangeHelper)"
+      title="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Currencies.Title&quot;)"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Basics.Label&quot;)"
+      screen="PolicyChangeBillingAPIWizardBasicsStepScreen(policyChangeHelper)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ChargeStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Charges.Label&quot;)"
+      screen="PolicyChangeBillingAPIWizardChargesStepScreen(policyPeriod, policyChangeHelper, chargesStepView)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Charges.Title&quot;)"/>
+  </Wizard>
+</PCF>

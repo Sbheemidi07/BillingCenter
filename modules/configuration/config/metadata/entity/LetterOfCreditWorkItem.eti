@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A letterOfCredit expiration work item"
+  entity="LetterOfCreditWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="letterofcreditworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="LetterOfCreditID"
+    desc="The LOC to be closed"
+    exportable="false"
+    fkentity="LetterOfCredit"
+    getterScriptability="doesNotExist"
+    name="LetterOfCredit"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

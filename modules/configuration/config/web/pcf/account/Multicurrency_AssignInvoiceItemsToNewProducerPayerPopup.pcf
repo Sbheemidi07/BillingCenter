@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="invoiceUtil.assignItemsToPayerProducer(newPayerProducerCode, chargesToAssign, newPayerProducer, overridingInvoiceStream, isReversePaymentsSelected, itemsToAssign)"
+    canEdit="true"
+    id="Multicurrency_AssignInvoiceItemsToNewProducerPayerPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AssignInvoiceItemsToNewProducerPayerPopup(invoiceItems : InvoiceItem[], chargesToAssign : Charge[], currentAccount : Account)"/>
+    <Variable
+      initialValue="new gw.api.web.invoice.Multicurrency_InvoiceUtil()"
+      name="invoiceUtil"
+      type="gw.api.web.invoice.Multicurrency_InvoiceUtil"/>
+    <Variable
+      name="invoiceItems"
+      type="InvoiceItem[]"/>
+    <Variable
+      name="currentAccount"
+      type="Account"/>
+    <Variable
+      name="newPayerProducer"
+      type="Producer"/>
+    <Variable
+      name="newPayerProducerCode"
+      type="ProducerCode"/>
+    <Variable
+      initialValue="false"
+      name="isAssignAllItemsSelected"
+      type="boolean"/>
+    <Variable
+      initialValue="invoiceUtil.computeItemsToAssign(isAssignAllItemsSelected, invoiceItems)"
+      name="itemsToAssign"
+      type="InvoiceItem[]"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter()"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <Variable
+      initialValue="false"
+      name="isReversePaymentsSelected"
+      type="boolean"/>
+    <Variable
+      name="chargesToAssign"
+      type="Charge[]"/>
+    <Variable
+      name="overridingInvoiceStream"
+      type="InvoiceStream"/>
+    <Screen
+      id="AssignInvoiceItemsToNewPayerScreen">
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          updateLabel="DisplayKey.get(&quot;Button.Execute&quot;)"
+          updateVisible="newPayerProducerCode != null &amp;&amp; newPayerProducer != null &amp;&amp; !invoiceUtil.producerHasNoAgblPlan(newPayerProducer)"/>
+      </Toolbar>
+      <AlertBar
+        id="notOwnerOrPayerWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ProducerNotOwnerOrPayerWarning&quot;, newPayerProducer.DisplayName)"
+        visible="invoiceUtil.hasNonOwnedOrPaidItem(invoiceItems, currentAccount)"/>
+      <AlertBar
+        id="producerNotAgblWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ProducerNotAgblWarning&quot;, newPayerProducer.DisplayName)"
+        visible="invoiceUtil.producerHasNoAgblPlan(newPayerProducer)"/>
+      <AlertBar
+        id="filteringFrozenItemsWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.FilteringFrozenItemsWarning&quot;)"
+        visible="invoiceUtil.showFilteringFrozenItemsWarning(isAssignAllItemsSelected, invoiceItems)"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <PickerInput
+            editable="true"
+            id="Producer"
+            inputConversion="producerSearchConverter.getProducer( VALUE )"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewProducerPayerPopup.NewProducerPayerAccount&quot;)"
+            onPick="newPayerProducerCode = invoiceUtil.autoSelectSoleProducerCode(newPayerProducer, newPayerProducerCode); overridingInvoiceStream = null"
+            pickLocation="ProducerSearchPopup.push()"
+            value="newPayerProducer"
+            valueType="entity.Producer">
+            <PostOnChange
+              onChange="newPayerProducerCode = invoiceUtil.autoSelectSoleProducerCode(newPayerProducer, newPayerProducerCode); overridingInvoiceStream = null"/>
+          </PickerInput>
+          <RangeInput
+            editable="true"
+            id="ProducerCode"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewProducerPayerPopup.ProducerCode&quot;)"
+            optionLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewProducerPayerPopup.CurrencyProducerCodes&quot;,VALUE.Code, VALUE.Currency)"
+            required="true"
+            value="newPayerProducerCode"
+            valueRange="newPayerProducer.ActiveProducerCodesForAllCurrencies"
+            valueType="entity.ProducerCode">
+            <PostOnChange/>
+          </RangeInput>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.AssignOnlyNotFullyPaid&quot;)"
+            id="WhatItemsToAssign"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.WhatItemsToAssign&quot;)"
+            trueLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.AssignAllItems&quot;)"
+            value="isAssignAllItemsSelected">
+            <PostOnChange
+              onChange="itemsToAssign = invoiceUtil.computeItemsToAssign(isAssignAllItemsSelected, invoiceItems)"/>
+          </BooleanRadioInput>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePaymentsNo&quot;)"
+            id="ReversePayments"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePayments&quot;)"
+            trueLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePaymentsYes&quot;)"
+            value="isReversePaymentsSelected"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <CardViewPanel>
+        <Card
+          id="invoiceItemsCard"
+          title="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.InvoiceItemsToAssign&quot;)">
+          <PanelRef
+            def="Multicurrency_InvoiceItemsLV(itemsToAssign, null, false)"
+            editable="false"
+            id="invoiceItemsLV"/>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

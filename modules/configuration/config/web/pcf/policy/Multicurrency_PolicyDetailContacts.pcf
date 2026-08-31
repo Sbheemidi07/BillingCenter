@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="perm.PolicyPeriodContact.edit"
+    canVisit="perm.System.plcytabview and perm.System.plcycontview"
+    id="Multicurrency_PolicyDetailContacts"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailContacts.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyDetailContacts(plcyPeriod : PolicyPeriod)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyDetailContacts(plcyPeriod : PolicyPeriod, contactToSelectOnEnter : PolicyPeriodContact)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      name="contactToSelectOnEnter"
+      type="PolicyPeriodContact"/>
+    <Screen
+      id="PolicyDetailContactsScreen">
+      <Toolbar>
+        <EditButtons/>
+        <IteratorButtons
+          addVisible="false"
+          iterator="PolicyDetailContactsLV"/>
+        <ToolbarButton
+          hideIfReadOnly="true"
+          id="addNewContact"
+          label="DisplayKey.get(&quot;Button.Add&quot;)">
+          <MenuItem
+            action="NewPolicyContactPopup.push(plcyPeriod, Company)"
+            id="addNewCompany"
+            label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddNewCompany&quot;)"/>
+          <MenuItem
+            action="NewPolicyContactPopup.push(plcyPeriod, Person)"
+            id="addNewPerson"
+            label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddNewPerson&quot;)"/>
+        </ToolbarButton>
+        <PickerToolbarButton
+          action="ContactSearchPopup.push(false)"
+          available="true"
+          hideIfReadOnly="true"
+          id="addExistingContact"
+          label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddExistingContact&quot;)"
+          onPick="gw.contact.ContactConnection.connectContactToPolicy(PickedValue, plcyPeriod)"/>
+      </Toolbar>
+      <AlertBar
+        allowDismiss="false"
+        id="ArchivedAlert"
+        label="DisplayKey.get(&quot;Web.Archive.PolicyPeriod.ArchivedAlertBar&quot;, plcyPeriod.ArchiveDate.AsUIStyle)"
+        visible="plcyPeriod.Archived"/>
+      <ListDetailPanel
+        id="ListDetailPanel"
+        selectionName="selectedContact"
+        selectionOnEnter="contactToSelectOnEnter"
+        selectionType="PolicyPeriodContact">
+        <ListViewPanel
+          id="PolicyDetailContactsLV">
+          <RowIterator
+            editable="true"
+            elementName="policyPeriodContact"
+            hideCheckBoxesIfReadOnly="true"
+            id="policyContactIterator"
+            toRemove="plcyPeriod.removeFromContacts(policyPeriodContact)"
+            value="plcyPeriod.Contacts"
+            valueType="entity.PolicyPeriodContact[]">
+            <Row>
+              <TextCell
+                id="ContactName"
+                label="DisplayKey.get(&quot;Web.PolicyDetailContacts.Name&quot;)"
+                sortOrder="1"
+                value="policyPeriodContact"
+                valueType="entity.PolicyPeriodContact"/>
+              <TextCell
+                id="ContactAddress"
+                label="DisplayKey.get(&quot;Web.PolicyDetailContacts.Address&quot;)"
+                value="policyPeriodContact.Contact.PrimaryAddress"
+                valueType="entity.Address"/>
+              <TextCell
+                id="ContactRoles"
+                label="DisplayKey.get(&quot;Web.PolicyDetailContacts.Roles&quot;)"
+                value="gw.api.web.policy.PolicyPeriodUtil.getRolesForDisplay(policyPeriodContact)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+        <CardViewPanel>
+          <Card
+            id="ContactDetailCard"
+            title="org.apache.commons.lang.StringUtils.isNotBlank(selectedContact.DisplayName) ? selectedContact.DisplayName : DisplayKey.get(&quot;Web.PolicyDetailContacts.NewContact&quot;)">
+            <PanelRef
+              def="PolicyContactDetailDV(selectedContact, false)"/>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+  </Page>
+</PCF>

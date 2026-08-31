@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="handleOneTime()"
+    canEdit="true"
+    id="NewPaymentInstrumentPopup"
+    returnType="PaymentInstrument"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewPaymentInstrument.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewPaymentInstrumentPopup(paymentMethodOptions : java.util.List&lt;PaymentMethod&gt;, oneTimeIsEditable : boolean)"/>
+    <LocationEntryPoint
+      signature="NewPaymentInstrumentPopup(paymentMethodOptions : java.util.List&lt;PaymentMethod&gt;,account : Account, oneTimeIsEditable : boolean)"/>
+    <LocationEntryPoint
+      signature="NewPaymentInstrumentPopup(paymentMethodOptions : java.util.List&lt;PaymentMethod&gt;, producer : Producer, oneTimeIsEditable : boolean)"/>
+    <Variable
+      initialValue="new PaymentInstrument()"
+      name="paymentInstrument"
+      type="PaymentInstrument"/>
+    <Variable
+      name="paymentMethodOptions"
+      type="java.util.List&lt;PaymentMethod&gt;"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="oneTimeIsEditable"
+      type="boolean"/>
+    <Variable
+      initialValue="initializeOneTime()"
+      name="oneTime"
+      type="boolean"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          pickValue="paymentInstrument"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <RangeInput
+            editable="true"
+            id="PaymentMethod"
+            label="DisplayKey.get(&quot;Web.NewPaymentInstrument.Method&quot;)"
+            required="true"
+            value="paymentInstrument.PaymentMethod"
+            valueRange="paymentMethodOptions"
+            valueType="typekey.PaymentMethod">
+            <PostOnChange/>
+          </RangeInput>
+          <ContentInput>
+            <Link
+              action="NewCreditCardPopup.push(paymentInstrument, account)"
+              id="CreditCardLink"
+              label="DisplayKey.get(&quot;Web.NewCreditCard.Title&quot;)"
+              retainScrollPosition="true"
+              showConfirmMessage="false"
+              styleClass="bigButton"
+              visible="gw.api.system.BCConfigParameters.InboundPaymentIntegrationEnabled.Value and paymentInstrument.PaymentMethod == PaymentMethod.TC_CREDITCARD"/>
+          </ContentInput>
+          <TextInput
+            editable="true"
+            id="Token"
+            label="DisplayKey.get(&quot;Web.NewPaymentInstrument.Token&quot;)"
+            required="paymentInstrument.PaymentMethod == PaymentMethod.TC_CREDITCARD"
+            value="paymentInstrument.Token"/>
+          <TextInput
+            editable="true"
+            id="Detail"
+            label="DisplayKey.get(&quot;Web.NewPaymentInstrument.Detail&quot;)"
+            required="false"
+            value="paymentInstrument.Detail"
+            visible="paymentInstrument.PaymentMethod == PaymentMethod.TC_CREDITCARD"/>
+          <CheckBoxInput
+            available="oneTimeIsEditable"
+            editable="true"
+            id="OneTime"
+            label="DisplayKey.get(&quot;Web.NewPaymentInstrument.OneTime&quot;)"
+            required="false"
+            value="oneTime"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function initializeOneTime() : boolean {
+    var initialOneTimeValue = false
+    if (!oneTimeIsEditable && (account == null && producer == null)) {
+        initialOneTimeValue = true
+    }  
+    return initialOneTimeValue
+}
+
+function handleOneTime() {
+  if (!oneTime) {
+    if (account != null) {
+      paymentInstrument.Account = account
+    } else if (producer != null) {
+      paymentInstrument.Producer = producer
+    } else {
+      throw DisplayKey.get("Web.NewPaymentInstrument.OneTime.Error")
+    }
+  }
+}]]></Code>
+  </Popup>
+</PCF>

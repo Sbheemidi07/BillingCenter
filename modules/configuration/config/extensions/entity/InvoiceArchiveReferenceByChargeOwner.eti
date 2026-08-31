@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<entity
+  final="false"
+  typelistTableName="invoicearchrefbychrgowner"
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Summary info about the invoice items that belonged to the linked policy period/collateral requirement/collateral/account on the linked invoice. These invoice items are probably either currently archived or soon to be archived, so this summary info gives the replacement information for the archived data"
+  entity="InvoiceArchiveReferenceByChargeOwner"
+  loadable="false"
+  table="invoicearchrefbychrgowner"
+  type="editable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="InvoiceArchiveReferenceID"
+    desc="The invoice level archive reference for the frozen invoice. The foreign key to this instead of the invoice itself is intentional."
+    fkentity="InvoiceArchiveReference"
+    name="InvoiceArchiveReference"
+    nullok="false"/>
+  <monetaryamount
+    amountColumnName="Gross"
+    desc="The sum of the gross amount across all of the invoice items this archive reference is replacing"
+    name="Gross"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="GrossPaid"
+    desc="The sum of the gross paid amount across all of the invoice items this archive reference is replacing"
+    name="GrossPaid"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="GrossWrittenOff"
+    desc="The sum of the gross amount written off across all of the invoice items this archive reference is replacing."
+    name="GrossWrittenOff"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="Commission"
+    desc="The sum of the active primary commission amount across all of the invoice items this archive reference is replacing."
+    name="Commission"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="CommissionApplied"
+    desc="The sum of the active primary commission amount applied across all of the invoice items this archive reference is replacing."
+    name="CommissionApplied"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="CommissionWrittenOff"
+    desc="The sum of the active primary commission amount written off across all of the invoice items this archive reference is replacing."
+    name="CommissionWrittenOff"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <implementsInterface
+    iface="gw.archiving.ArchiveReferenceByChargeOwner"/>
+</entity>

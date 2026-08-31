@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A relationship (join entity) between a trouble ticket and an account/policy/producer.  Exactly one of {Account, Policy, PolicyPeriod, Producer, Transaction} must be non-null"
+  entity="TroubleTicketJoinEntity"
+  loadable="false"
+  table="troubleticketjoinentity"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.impl.TroubleTicketJoinEntityInternalMethods"
+    impl="com.guidewire.bc.domain.troubleticket.impl.TroubleTicketJoinEntityImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.troubleticket.impl.TroubleTicketJoinEntityImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.troubleticket.impl.TroubleTicketJoinEntityImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <!-- side of join for Account, Policy, PolicyPeriod, Producer or Transaction -->
+  <foreignkey
+    columnName="AccountID"
+    desc="The related account"
+    fkentity="Account"
+    importableagainstexistingobject="false"
+    name="Account"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="PolicyID"
+    desc="The related policy"
+    fkentity="Policy"
+    name="Policy"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="PolicyPeriodID"
+    desc="The related policy period"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The related producer"
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="none"
+    columnName="TransactionID"
+    desc="The related transaction"
+    fkentity="Transaction"
+    name="Transaction"
+    nullok="true"
+    setterScriptability="hidden">
+    <tag
+      name="CrossDomainPublicID"
+      value="ArchivedTransactionPublicID"/>
+  </foreignkey>
+  <column
+    desc="Contains the PublicID of the transaction, if the transaction used to be non null but has been archived "
+    name="ArchivedTransactionPublicID"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="publicid"/>
+  <!-- side of join for Trouble Ticket -->
+  <foreignkey
+    columnName="TroubleTicketID"
+    desc="The related trouble ticket"
+    fkentity="TroubleTicket"
+    name="TroubleTicket"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.domain.troubleticket.dbchecks.TroubleTicketJoinEntityDBCheckBuilder"/>
+  <index
+    desc="Ensures that join entities are unique, only one exists for each trouble ticket/related entity pair"
+    name="relatedEntity"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="TroubleTicketID"/>
+    <indexcol
+      keyposition="2"
+      name="AccountID"/>
+    <indexcol
+      keyposition="3"
+      name="ProducerID"/>
+    <indexcol
+      keyposition="4"
+      name="TransactionID"/>
+    <indexcol
+      keyposition="5"
+      name="ArchivedTransactionPublicID"/>
+    <indexcol
+      keyposition="6"
+      name="PolicyPeriodID"/>
+    <indexcol
+      keyposition="7"
+      name="PolicyID"/>
+    <indexcol
+      keyposition="8"
+      name="Retired"/>
+  </index>
+</entity>

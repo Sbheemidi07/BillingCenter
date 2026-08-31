@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Subtype specific context for an ArchiveChargePaidFromProducerRollupTxn."
+  entity="ArchiveChargePaidFromProducerRollupCtx"
+  setterScriptability="doesNotExist"
+  table="archiveprodpdrollupctx"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="The owning transaction for which this context exists."
+    fkentity="ArchiveChargePaidFromProducerRollupTxn"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ChargePatternID"
+    desc="The ChargePattern for which the transaction is a rollup."
+    fkentity="ChargePattern"
+    name="ChargePattern"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ProducerCodeID"
+    desc="The ProducerCode for which the transaction is a rollup."
+    fkentity="ProducerCode"
+    name="ProducerCode"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

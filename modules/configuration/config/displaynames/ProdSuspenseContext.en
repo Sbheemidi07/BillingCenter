@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="ProdSuspenseContext">
+  <Columns>
+    <Column
+      beanPath="ProdSuspenseContext.ProducerWithSuspense"
+      displayName="true"
+      name="Producer"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    Producer
+  ]]></DisplayName>
+</Entity>

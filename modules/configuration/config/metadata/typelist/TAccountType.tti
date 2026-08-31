@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TAccountType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the legal t-account types"
+  final="true"
+  name="TAccountType">
+  <typecode
+    code="asset"
+    desc="Asset"
+    name="Asset"/>
+  <typecode
+    code="equity"
+    desc="Equity"
+    name="Equity"/>
+  <typecode
+    code="expense"
+    desc="Expense"
+    name="Expense"/>
+  <typecode
+    code="liability"
+    desc="Liability"
+    name="Liability"/>
+  <typecode
+    code="revenue"
+    desc="Revenue"
+    name="Revenue"/>
+</typelist>

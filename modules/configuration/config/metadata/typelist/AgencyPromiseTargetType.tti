@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyPromiseTarget                                                   ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="List of potential targets of an Agency Payment used in the New Agency Payment Wizard."
+  final="true"
+  name="AgencyPromiseTargetType">
+  <typecode
+    code="savedpromise"
+    desc="Load a previously saved promise and continue the wizard with those values."
+    name="Saved Promise"/>
+  <typecode
+    code="statement"
+    desc="Make a brand new promise against a statement."
+    name="Statement"/>
+</typelist>

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterReturnFromPopup="if (popupCommitted) CurrentLocation.commit()"
+    canEdit="true"
+    canVisit="perm.System.accttabview and perm.System.acctdisbview"
+    id="Multicurrency_ProducerDisbursements"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.ProducerDisbursements.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_ProducerDisbursements(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="new gw.api.web.disbursement.DisbursementUtil()"
+      name="disbursementUtil"
+      type="gw.api.web.disbursement.DisbursementUtil"/>
+    <Variable
+      initialValue="disbursementUtil.getProducerDisbursementsForAllCurrencies(producer)"
+      name="disbursements"
+      recalculateOnRefresh="true"
+      type="java.util.List&lt;entity.Disbursement&gt;"/>
+    <Screen
+      id="ProducerDisbursementsScreen">
+      <Toolbar>
+        <ToolbarFilter
+          id="selectedCurrencyFilter"
+          iterator="DisbursementIterator"
+          label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+          name="selectedCurrency">
+          <ToolbarFilterOptionGroup
+            filterType="gw.api.filters.IBeanFilter"
+            filters="gw.pcf.currencyfilters.ProducerCurrencyFilters.getProducerDisbursementCurrencyFilters(producer)"/>
+        </ToolbarFilter>
+      </Toolbar>
+      <PanelRef
+        def="Multicurrency_DisbursementsLV(disbursements, null)"></PanelRef>
+    </Screen>
+  </Page>
+</PCF>

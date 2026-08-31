@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A gross rollup transaction for the Charge Paid From Account transactions of an archived PolicyPeriod."
+  displayName="Archived Charge Paid from Account"
+  entity="ArchiveChargePaidFromAccountRollupTxn"
+  final="true"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.archive.ArchiveChargePaidFromAccountRollupTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveChargePaidFromAccountRollupTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveChargePaidFromAccountRollupTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveChargePaidFromAccountRollupTxnImpl"/>
+  <onetoone
+    desc="Related archive rollup context."
+    fkentity="ArchiveChargePaidFromAccountRollupCtx"
+    name="RollupContext"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

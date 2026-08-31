@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- Agency Payment Transactions -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Abstract supertype to link the money received transactions as related."
+  displayName="Money Received"
+  entity="MoneyReceivedTransaction"
+  final="false"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.MoneyReceivedTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.MoneyReceivedTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.MoneyReceivedTransactionImpl"/>
+</subtype>

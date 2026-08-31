@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterReturnFromPopup="if (popupCommitted)     {account.addHistoryFromGosu( java.util.Date.CurrentDate, HistoryEventType.TC_NOTESUPDATED, DisplayKey.get(&quot;Java.AccountHistory.NotesUpdated&quot;), null as Transaction, null, true );     account.Bundle.commit()}"
+    canEdit="false"
+    canVisit="perm.System.accttabview and perm.System.acctnoteview"
+    id="AccountDetailNotes"
+    parent="AccountGroup(account)"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailNotes.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountDetailNotes(account : Account, isClearBundle : Boolean)"/>
+    <LocationEntryPoint
+      signature="AccountDetailNotes(account : Account, isClearBundle : Boolean, latestNote : Note)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="isClearBundle"
+      type="Boolean"/>
+    <Variable
+      name="latestNote"
+      type="Note"/>
+    <Screen
+      id="AccountDetailNotesScreen">
+      <Toolbar/>
+      <SearchPanel
+        cachingEnabled="latestNote == null"
+        criteriaName="NoteSearchCriteria"
+        resultsName="notes"
+        search="return NoteSearchCriteria.performSearch(isClearBundle)"
+        searchCriteria="createNoteSearchCriteria()"
+        searchCriteriaType="entity.NoteSearchCriteria"
+        searchOnEnter="latestNote != null"
+        searchResultsType="gw.api.database.IQueryBeanResult&lt;Note&gt;">
+        <DetailViewPanel
+          id="NoteSearchDV">
+          <InputColumn>
+            <TextInput
+              editable="true"
+              id="TextSearch"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.Text&quot;)"
+              value="NoteSearchCriteria.Text"/>
+            <RangeInput
+              editable="true"
+              id="Author"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.Author&quot;)"
+              noneSelectedLabel="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.Any&quot;)"
+              value="NoteSearchCriteria.Author"
+              valueRange="account.NoteAuthors"
+              valueType="entity.User"/>
+            <TypeKeyInput
+              editable="true"
+              id="RelatedToSearch"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.RelatedTo&quot;)"
+              noneSelectedLabel="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.Any&quot;)"
+              value="NoteSearchCriteria.RelatedToEntity"
+              valueType="typekey.RelatedTo"/>
+          </InputColumn>
+          <InputColumn>
+            <DateCriterionChoiceInput
+              editable="true"
+              id="DateSearch2"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.DateRange&quot;)"
+              value="NoteSearchCriteria.DateCriterionChoice"/>
+            <TypeKeyInput
+              editable="true"
+              id="Language"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.Language&quot;)"
+              noneSelectedLabel="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.Any&quot;)"
+              value="NoteSearchCriteria.Language"
+              valueType="typekey.LanguageType"
+              visible="LanguageType.getTypeKeys( false ).Count &gt; 1"/>
+          </InputColumn>
+          <InputColumn>
+            <TypeKeyInput
+              editable="true"
+              id="SortByOption"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.SortBy&quot;)"
+              required="true"
+              value="NoteSearchCriteria.SortBy"
+              valueType="typekey.SortByRange"/>
+            <BooleanRadioInput
+              editable="true"
+              falseLabel="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.SortDescending&quot;)"
+              id="SortAscending"
+              label="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.SortOrder&quot;)"
+              trueLabel="DisplayKey.get(&quot;Web.AccountDetailNotes.NotesSearch.SortAscending&quot;)"
+              value="NoteSearchCriteria.SortAscending"/>
+          </InputColumn>
+          <InputFooterSection>
+            <InputSetRef
+              def="SearchAndResetInputSet()"/>
+          </InputFooterSection>
+        </DetailViewPanel>
+        <PanelRef
+          def="NotesLV(notes)">
+          <TitleBar
+            title="DisplayKey.get(&quot;Web.AccountDetailNotes.Results&quot;)"/>
+          <Toolbar/>
+        </PanelRef>
+      </SearchPanel>
+    </Screen>
+    <Code><![CDATA[function createNoteSearchCriteria() : NoteSearchCriteria {
+  var nsc = new NoteSearchCriteria()
+  nsc.Account = account
+  if (latestNote != null) {
+    var dcc = new DateCriterionChoice();
+    dcc.SearchType = SearchObjectType.TC_NOTE
+    dcc.DateSearchType = DateSearchType.TC_ENTEREDRANGE
+    dcc.StartDate = latestNote.AuthoringDate.addWeeks(-1)
+    nsc.DateCriterionChoice = dcc
+  }
+  return nsc
+}]]></Code>
+  </Page>
+</PCF>

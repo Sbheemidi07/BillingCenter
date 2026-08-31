@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    afterCommit="AccountCollateral.go(requirement.Collateral.Account)"
+    beforeCommit="collateralUtil.allocateRequirementIfNewEffectiveDateIsToday(requirement)"
+    canEdit="true"
+    canVisit="perm.Account.collateralreqedit"
+    id="EditCollateralRequirementPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.EditCollateralRequirement.Title&quot;)">
+    <LocationEntryPoint
+      signature="EditCollateralRequirementPopup(requirement:CollateralRequirement)"/>
+    <Variable
+      name="requirement"
+      type="CollateralRequirement"/>
+    <Variable
+      initialValue="new gw.api.web.account.CollateralUtil()"
+      name="collateralUtil"
+      type="gw.api.web.account.CollateralUtil"/>
+    <Screen
+      id="EditCollateralRequirementScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <AlertBar
+        id="amountWarning"
+        label="DisplayKey.get(&quot;Web.EditCollateralRequirement.AmountWarning&quot;)"
+        visible="(requirement.OriginalVersion as CollateralRequirement).Required &lt; requirement.Required and requirement.RequirementType == TC_CASH"/>
+      <AlertBar
+        id="dateWarning"
+        label="DisplayKey.get(&quot;Web.EditCollateralRequirement.DateWarning&quot;)"
+        visible="gw.api.util.DateUtil.compareIgnoreTime ( (requirement.OriginalVersion as CollateralRequirement).EffectiveDate, requirement.EffectiveDate) &gt; 0 and requirement.RequirementType == TC_CASH"/>
+      <PanelRef>
+        <DetailViewPanel>
+          <InputColumn>
+            <Label
+              label="DisplayKey.get(&quot;Web.EditCollateralRequirement.Details&quot;)"/>
+            <MonetaryAmountInput
+              currency="requirement.Currency"
+              formatType="currency"
+              id="cash"
+              label="DisplayKey.get(&quot;Web.EditCollateralRequirement.Cash&quot;)"
+              value="requirement.CashAllocated"/>
+            <MonetaryAmountInput
+              currency="requirement.Currency"
+              formatType="currency"
+              id="loc"
+              label="DisplayKey.get(&quot;Web.EditCollateralRequirement.LOC&quot;)"
+              value="requirement.LOCAllocated">
+              <PostOnChange/>
+            </MonetaryAmountInput>
+            <MonetaryAmountInput
+              boldLabel="true"
+              currency="requirement.Currency"
+              formatType="currency"
+              id="total"
+              label="DisplayKey.get(&quot;Web.EditCollateralRequirement.Total&quot;)"
+              value="collateralUtil.getTotalRequirementHeld( requirement )"/>
+            <MonetaryAmountInput
+              boldLabel="true"
+              currency="requirement.Currency"
+              formatType="currency"
+              id="surplus"
+              label="DisplayKey.get(&quot;Web.EditCollateralRequirement.Surplus&quot;)"
+              value="collateralUtil.getSurplus( requirement )"/>
+            <InputDivider/>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelRef>
+      <PanelRef
+        def="CollateralRequirementDV(requirement, isEffectiveDateEditable())"/>
+    </Screen>
+    <Code><![CDATA[
+function isEffectiveDateEditable() : Boolean{
+        return (requirement.Compliance == TC_PENDING)
+      }
+    ]]></Code>
+  </Popup>
+</PCF>

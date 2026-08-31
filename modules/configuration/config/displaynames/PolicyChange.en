@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<Entity
+  name="PolicyChange">
+  <Columns>
+    <Column
+      beanPath="PolicyChange.Subtype"
+      name="Subtype"/>
+  </Columns>
+  <DisplayName><![CDATA[Subtype.DisplayName]]></DisplayName>
+</Entity>

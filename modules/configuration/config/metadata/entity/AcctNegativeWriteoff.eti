@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A negative writeoff against an account"
+  entity="AcctNegativeWriteoff"
+  supertype="NegativeWriteoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.AcctNegativeWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.AcctNegativeWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.AcctNegativeWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.AcctNegativeWriteoffImpl"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The Account with which the negative writeoff is associated (to which the UnappliedFund belongs)."
+    fkentity="Account"
+    name="Account"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="UnappliedFundID"
+    desc="The UnappliedFund against which the negative writeoff is made."
+    fkentity="UnappliedFund"
+    name="UnappliedFund"
+    nullok="false"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.AcctNegativeWriteoffDBCheckBuilder"/>
+</subtype>

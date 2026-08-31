@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base type for the two Commissions Reserve Writeoff transaction types which both must link to a   CommissionWriteoffDistItem entity"
+  displayName="Commissions Reserve Writeoff"
+  entity="CommissionsReserveWriteoffTxn"
+  supertype="CommissionsReserveTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveWriteoffTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveWriteoffTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.CommissionsReserveWriteoffTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveWriteoffTxnImpl"/>
+</subtype>

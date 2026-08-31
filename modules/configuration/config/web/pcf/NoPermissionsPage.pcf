@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="true"
+    id="NoPermissionsPage"
+    parent="FirstPage()"
+    title="DisplayKey.get(&quot;Web.NoPermissionsPage.Title&quot;)">
+    <LocationEntryPoint
+      signature="NoPermissionsPage()"/>
+    <Screen
+      id="NoPermissionsScreen">
+      <DetailViewPanel
+        id="NoPermissionsPageDV">
+        <InputColumn>
+          <TextInput
+            boldLabel="true"
+            id="NoPermissionsText"
+            label="DisplayKey.get(&quot;Web.NoPermissionsPage.Text&quot;)"
+            labelAbove="true"
+            value="&quot;&quot;"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Page>
+</PCF>

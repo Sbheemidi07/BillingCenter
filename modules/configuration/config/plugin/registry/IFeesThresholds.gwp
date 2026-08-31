@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<plugin
+  interface="IFeesThresholds"
+  name="IFeesThresholds">
+  <plugin-gosu
+    gosuclass="gw.module.impl.FeesThresholds"/>
+</plugin>

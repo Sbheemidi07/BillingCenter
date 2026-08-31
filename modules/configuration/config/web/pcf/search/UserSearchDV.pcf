@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="UserSearchDV">
+    <Require
+      name="SearchCriteria"
+      type="UserSearchCriteria"/>
+    <InputColumn>
+      <TextInput
+        editable="true"
+        id="UsernameCriterion"
+        label="DisplayKey.get(&quot;Web.UserSearch.Username&quot;)"
+        value="SearchCriteria.Username"/>
+      <InputSetRef
+        def="GlobalPersonNameInputSet( new gw.api.name.SearchNameOwner (SearchCriteria.Contact)) "
+        mode="gw.api.name.NameLocaleSettings.PCFMode"/>
+      <TextInput
+        editable="true"
+        id="GroupNameCriterion"
+        label="(gw.api.util.LocaleUtil.CurrentLocaleType == LocaleType.TC_JA_JP) ? DisplayKey.get(&quot;Web.UserSearch.GroupNamePhonetic&quot;) : DisplayKey.get(&quot;Web.UserSearch.GroupName&quot;)"
+        value="SearchCriteria.GroupName"/>
+      <TextInput
+        editable="true"
+        id="GroupNameCriterionKanji"
+        label="DisplayKey.get(&quot;Web.UserSearch.GroupName&quot;)"
+        value="SearchCriteria.GroupNameKanji"
+        visible="gw.api.util.LocaleUtil.CurrentLocaleType == LocaleType.TC_JA_JP"/>
+      <BooleanRadioInput
+        editable="true"
+        id="NotInAnyGroupCriterion"
+        label="DisplayKey.get(&quot;Web.UserSearch.NotInAnyGroup&quot;)"
+        value="SearchCriteria.NotInAnyGroup"/>
+      <RangeInput
+        editable="true"
+        id="Role"
+        label="DisplayKey.get(&quot;Web.UserSearch.Role&quot;)"
+        value="SearchCriteria.Role"
+        valueRange="SearchCriteria.getAllRoles()"
+        valueType="entity.Role"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

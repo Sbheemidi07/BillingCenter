@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="EditLOCPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.EditLOCPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="EditLOCPopup(loc:LetterOfCredit)"/>
+    <Variable
+      name="loc"
+      type="LetterOfCredit"/>
+    <Screen
+      id="EditLOCScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="LOCDV(loc)"/>
+    </Screen>
+  </Popup>
+</PCF>

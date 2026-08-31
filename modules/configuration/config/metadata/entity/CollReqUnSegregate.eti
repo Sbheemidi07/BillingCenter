@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Move money from the collateral requirement to the collateral"
+  displayName="Collateral Requirement UnSegregate"
+  entity="CollReqUnSegregate"
+  supertype="CollReqTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollReqUnSegregateImpl"/>
+</subtype>

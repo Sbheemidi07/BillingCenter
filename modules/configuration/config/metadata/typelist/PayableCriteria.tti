@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PayableCriteria  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines how commission becomes payable."
+  final="true"
+  name="PayableCriteria">
+  <typecode
+    code="firstpaymentreceived"
+    desc="Commission becomes fully payable when the first payment is received."
+    name="On First Payment Rec'd"
+    priority="1"/>
+  <typecode
+    code="percentpaymentreceived"
+    desc="Commission becomes fully payable when a percentage of the total value of the policy period has been paid off"
+    name="On Percentage Payment Received"
+    priority="2"/>
+  <typecode
+    code="paymentreceived"
+    desc="Commission becomes payable in proportion to payment received."
+    name="On Payment Rec'd"
+    priority="3"/>
+  <typecode
+    code="binding"
+    desc="Commission becomes fully payable when policy is bound."
+    name="On Binding"
+    priority="4"/>
+  <typecode
+    code="billing"
+    desc="Commission becomes payable in proportion to amount billed."
+    name="On Billing"
+    priority="5"/>
+  <typecode
+    code="invoicepaid"
+    desc="Commission becomes payable in proportion to amount billed on fully paid invoices."
+    name="On Invoice Fully Paid"
+    priority="6"/>
+  <typecode
+    code="effectivedate"
+    desc="Commission becomes fully payable on the policy effective date."
+    name="On Effective Date"
+    priority="7"/>
+  <typecode
+    code="expirationdate"
+    desc="Commission becomes fully payable on the policy expiration date."
+    name="On Expiration Date"
+    priority="8"/>
+  <typecode
+    code="custom"
+    desc="Commission becomes payable based on a call to a plugin deciding how much to earn."
+    name="Custom"
+    priority="9"/>
+</typelist>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="General billing instruction for an existing policy"
+  displayName="General"
+  entity="General"
+  supertype="ExistingPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.ExistingPlcyPeriodBIPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.GeneralImpl"/>
+</subtype>

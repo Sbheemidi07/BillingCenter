@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterCancel="DesktopSuspensePayments.go()"
+    afterCommit="DesktopSuspensePayments.go()"
+    beforeCommit="finalizeSuspensePayment() "
+    canEdit="true"
+    id="NewSuspensePayment"
+    parent="DesktopSuspensePayments()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewSuspensePayment&quot;)">
+    <LocationEntryPoint
+      signature="NewSuspensePayment(currency : Currency)"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <Variable
+      initialValue="new SuspensePayment(CurrentLocation, currency)"
+      name="suspensePayment"
+      type="entity.SuspensePayment"/>
+    <Variable
+      initialValue="suspensePayment.CurrentApplyTo"
+      name="applyTo"
+      type="typekey.SuspensePaymentApplyTo"/>
+    <Variable
+      initialValue="suspensePayment.AccountNumber"
+      name="accountNumber"
+      type="java.lang.String"/>
+    <Variable
+      initialValue="suspensePayment.PolicyNumber"
+      name="policyNumber"
+      type="java.lang.String"/>
+    <Variable
+      initialValue="suspensePayment.ProducerName"
+      name="producerName"
+      type="java.lang.String"/>
+    <Variable
+      initialValue="suspensePayment.Description"
+      name="description"
+      type="java.lang.String"/>
+    <Variable
+      initialValue="new gw.payment.PaymentInstrumentRange( getInitialSuspensePaymentInstruments() )"
+      name="paymentInstrumentRange"
+      type="gw.payment.PaymentInstrumentRange"/>
+    <Screen
+      id="NewSuspensePaymentScreen">
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.NewSuspensePayment&quot;)"/>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"/>
+      </Toolbar>
+      <DetailViewPanel
+        id="NewSuspensePaymentDV">
+        <InputColumn>
+          <DateInput
+            editable="true"
+            id="paymentDate"
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.PaymentDate&quot;)"
+            required="true"
+            value="suspensePayment.PaymentDate"/>
+          <TextInput
+            id="Currency"
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.Currency&quot;)"
+            value="suspensePayment.Currency"
+            valueType="typekey.Currency"/>
+          <MonetaryAmountInput
+            currency="suspensePayment.Currency"
+            editable="true"
+            id="amount"
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.Amount&quot;)"
+            required="true"
+            value="suspensePayment.Amount"/>
+          <RangeInput
+            editable="true"
+            id="PaymentInstrument"
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.PaymentInstrument&quot;)"
+            onPick="paymentInstrumentRange.addPaymentInstrument(suspensePayment.PaymentInstrument)"
+            required="true"
+            value="suspensePayment.PaymentInstrument"
+            valueRange="paymentInstrumentRange.AvailableInstruments"
+            valueType="entity.PaymentInstrument">
+            <MenuItem
+              action="NewPaymentInstrumentPopup.push(gw.payment.PaymentInstrumentFilters.suspensePaymentInstrumentOptions,false)"
+              id="CreateNewPaymentInstrument"
+              label="DisplayKey.get(&quot;Web.NewPaymentInstrument.CreateNewPaymentInstrument&quot;)"/>
+            <PostOnChange/>
+          </RangeInput>
+          <InputSetRef
+            def="PaymentReceiptInputSet(suspensePayment)"
+            mode="suspensePayment.PaymentInstrument.PaymentMethod"/>
+          <TextInput
+            editable="true"
+            id="InvoiceNumber"
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.InvoiceNumber&quot;)"
+            value="suspensePayment.InvoiceNumber"/>
+          <Label
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.Target&quot;)"/>
+          <Choice
+            id="AccountChoice"
+            option="SuspensePaymentApplyTo.TC_ACCOUNT.Code"
+            value="applyTo"
+            valueType="typekey.SuspensePaymentApplyTo">
+            <TextInput
+              conversionExpression="(PickedValue as Account).AccountNumber"
+              editable="true"
+              id="AccountNumber"
+              label="DisplayKey.get(&quot;Web.NewSuspensePayment.AccountNumber&quot;)"
+              value="accountNumber">
+              <MenuItem
+                action="AccountSearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="AccountPicker"/>
+            </TextInput>
+          </Choice>
+          <Choice
+            id="PolicyChoice"
+            option="SuspensePaymentApplyTo.TC_POLICY.Code"
+            value="applyTo"
+            valueType="typekey.SuspensePaymentApplyTo">
+            <TextInput
+              conversionExpression="(PickedValue as PolicyPeriod).PolicyNumber"
+              editable="true"
+              id="PolicyNumber"
+              label="DisplayKey.get(&quot;Web.NewSuspensePayment.PolicyNumber&quot;)"
+              value="policyNumber">
+              <MenuItem
+                action="PolicySearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="PolicyPicker"/>
+            </TextInput>
+          </Choice>
+          <Choice
+            id="ProducerChoice"
+            option="SuspensePaymentApplyTo.TC_PRODUCER.Code"
+            value="applyTo"
+            valueType="typekey.SuspensePaymentApplyTo">
+            <TextInput
+              conversionExpression="(PickedValue as Producer).Name"
+              editable="true"
+              id="ProducerName"
+              label="DisplayKey.get(&quot;Web.NewSuspensePayment.ProducerName&quot;)"
+              value="producerName">
+              <MenuItem
+                action="ProducerSearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="ProducerPicker"/>
+            </TextInput>
+          </Choice>
+          <TextAreaInput
+            editable="true"
+            id="Description"
+            label="DisplayKey.get(&quot;Web.NewSuspensePayment.Description&quot;)"
+            numRows="4"
+            value="description"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function getInitialSuspensePaymentInstruments() : java.util.List<PaymentInstrument> {
+  var instruments = new java.util.ArrayList<PaymentInstrument>() { 
+    gw.api.web.payment.PaymentInstrumentFactory.getCashPaymentInstrument(),
+    gw.api.web.payment.PaymentInstrumentFactory.getCheckPaymentInstrument()
+  }
+    
+  return instruments
+}
+
+function finalizeSuspensePayment() {
+  suspensePayment.setApplyToTarget(applyTo, accountNumber, policyNumber, producerName)
+  suspensePayment.Description = description
+  suspensePayment.createSuspensePayment()
+}]]></Code>
+  </Page>
+</PCF>

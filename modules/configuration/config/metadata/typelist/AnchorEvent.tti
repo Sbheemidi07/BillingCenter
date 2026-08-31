@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The anchor event for a trigger"
+  name="AnchorEvent">
+  <typecode
+    code="DelinquencyInception"
+    desc="Delinquency Inception"
+    name="Delinquency Inception"
+    priority="1"/>
+  <typecode
+    code="PolicyCanceled"
+    desc="Policy canceled"
+    name="Policy Canceled"
+    priority="2"/>
+  <typecode
+    code="DelinquencyUnapplied"
+    desc="The cancellation is rescinded, or the policy is reinstated"
+    name="Rescission or Reinstatement"/>
+</typelist>

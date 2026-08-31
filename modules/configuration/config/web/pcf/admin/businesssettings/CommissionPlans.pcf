@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canEdit="true"
+    canVisit="perm.System.admintabview and perm.System.commplanview"
+    id="CommissionPlans"
+    title="DisplayKey.get(&quot;Web.CommissionPlans.Title&quot;)">
+    <Variable
+      initialValue="gw.api.database.Query.make(CommissionPlan).select()"
+      name="commissionPlans"
+      type="gw.api.database.IQueryBeanResult&lt;entity.CommissionPlan&gt;"/>
+    <Screen
+      id="CommissionPlansScreen">
+      <Toolbar/>
+      <PanelRef
+        def="CommissionPlansLV(commissionPlans)"/>
+    </Screen>
+  </Page>
+</PCF>

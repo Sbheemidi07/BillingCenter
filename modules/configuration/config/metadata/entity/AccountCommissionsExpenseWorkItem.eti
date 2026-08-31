@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="AccountCommissionsExpenseWorkItem"
+  table="acctcmsnexpenseworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The Account for which Commission Expense TAccount will be deleted"
+    fkentity="Account"
+    getterScriptability="doesNotExist"
+    name="Account"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

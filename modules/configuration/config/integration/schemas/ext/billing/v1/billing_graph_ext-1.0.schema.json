@@ -1,0 +1,7 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-gw-combine": [
+    "gw.content.bc.billing.v1.billing_graph_content-1.0"
+  ],
+  "definitions": { }
+}

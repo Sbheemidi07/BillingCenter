@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="PolicyActivityLV"
+    mode="itemlevel">
+    <Require
+      name="agencyBillStatementView"
+      type="gw.api.web.invoice.AgencyBillStatementView"/>
+    <Require
+      name="viewOption"
+      type="InvoiceItemViewOption"/>
+    <Variable
+      initialValue="new gw.api.web.producer.PolicyLeadersFeeHelper()"
+      name="leadersFeeHelper"
+      type="gw.api.web.producer.PolicyLeadersFeeHelper"/>
+    <RowIterator
+      editable="false"
+      elementName="invoiceItemView"
+      value="getInvoiceItemViews()"
+      valueType="gw.api.web.invoice.AgencyBillInvoiceItemView[]">
+      <Row>
+        <TextCell
+          action="pushPolicyPeriodDetails(invoiceItemView.InvoiceItem.PolicyPeriod)"
+          groupedOnEnter="true"
+          id="PolicyNumber"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.PolicyNumber&quot;)"
+          sortOrder="1"
+          value="invoiceItemView.InvoiceItem.PolicyPeriod.PolicyNumber"/>
+        <BooleanRadioCell
+          icon="gw.web.util.BCIconHelper.getAgencyBillPaymentExceptionIcon(invoiceItemView.InvoiceItem)"
+          iconColor="gw.web.util.BCIconHelper.getAgencyBillPaymentExceptionIconColor(invoiceItemView.InvoiceItem)"
+          iconLabel="gw.web.util.BCIconHelper.getAgencyBillPaymentExceptionIconLabel(invoiceItemView.InvoiceItem)"
+          iconType="svgFileName"
+          id="ExceptionFlag"
+          showHeaderIcon="false"
+          value="invoiceItemView.HasBeenPaymentException"/>
+        <TextCell
+          id="LineNumber"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.LineNumber&quot;)"
+          value="invoiceItemView.LineNumber"
+          valueType="java.lang.Integer"/>
+        <TextCell
+          action="AgencyBillStatementDetail.go((invoiceItemView.Invoice as StatementInvoice).AgencyBillCycle)"
+          actionAvailable="invoiceItemView.Invoice typeis StatementInvoice"
+          id="StatementNumber"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.StatementNumber&quot;)"
+          value="invoiceItemView.StatementNumber"/>
+        <TextCell
+          id="Status"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.Status&quot;)"
+          value="invoiceItemView.Status"/>
+        <DateCell
+          footerLabel="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.Total&quot;)"
+          id="StatementDate"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.StatementDate&quot;)"
+          value="invoiceItemView.Invoice.EventDate"/>
+        <TextCell
+          action="InvoiceItemHistoryPopup.push( invoiceItemView.InvoiceItem )"
+          id="ItemDescription"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.ItemDescription&quot;)"
+          value="invoiceItemView.ItemDescription"
+          wrap="false"/>
+        <TextCell
+          id="ItemContext"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.ItemContext&quot;)"
+          value="invoiceItemView.InvoiceItem.Charge.BillingInstruction"
+          valueType="entity.BillingInstruction"/>
+        <MonetaryAmountCell
+          action="InvoiceItemHistoryPopup.push( invoiceItemView.InvoiceItem )"
+          currency="invoiceItemView.InvoiceItem.Currency"
+          footerSumValue="invoiceItemView.getGross( viewOption )"
+          formatType="currency"
+          id="Gross"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.GrossAmount&quot;)"
+          value="invoiceItemView.getGross( viewOption )"/>
+        <MonetaryAmountCell
+          currency="invoiceItemView.InvoiceItem.Currency"
+          footerSumValue="invoiceItemView.getCommissionBasis( viewOption )"
+          formatType="currency"
+          id="CommissionBasis"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.CommissionBasis&quot;)"
+          value="invoiceItemView.getCommissionBasis( viewOption )"/>        
+        <MonetaryAmountCell
+          currency="invoiceItemView.InvoiceItem.Currency"
+          footerSumValue="invoiceItemView.getCommission( viewOption )"
+          formatType="currency"
+          id="CommissionAmount"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.CommissionAmount&quot;)"
+          value="invoiceItemView.getCommission( viewOption )"/>
+        <TextCell
+          align="right"
+          id="CommissionPercent"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.CommissionPercent&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 3)"
+          value="invoiceItemView.getCommissionPercentAsBigDecimal( viewOption )"
+          valueType="java.math.BigDecimal"/>
+        <TextCell
+          align="right"
+          id="LeadersFee"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.LeadersFee&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 3)"
+          value="leadersFeeHelper.getLeadersFee(invoiceItemView.InvoiceItem.PolicyPeriod)"
+          valueType="java.math.BigDecimal"/>      
+        <MonetaryAmountCell
+          currency="invoiceItemView.InvoiceItem.Currency"
+          footerSumValue="invoiceItemView.getNet( viewOption )"
+          formatType="currency"
+          id="NetAmount"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.NetAmount&quot;)"
+          value="invoiceItemView.getNet( viewOption )"/>
+        <TextCell
+          action="InvoiceItemCommentsPopup.push(invoiceItemView.InvoiceItem, agencyBillStatementView)"
+          id="Comments"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.Comments&quot;)"
+          outputConversion="VALUE == null ? &quot;...&quot; : VALUE.summarize(20)"
+          value="invoiceItemView.InvoiceItem.Comments">
+          <PostOnChange/>
+        </TextCell>
+        <TextCell
+          id="InsuredName"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.InsuredName&quot;)"
+          value="invoiceItemView.InsuredName"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[uses gw.api.web.invoice.AgencyBillInvoiceItemView
+
+function getInvoiceItemViews() : AgencyBillInvoiceItemView[] {
+ if (agencyBillStatementView == null) {
+   return null
+ } else {
+   return agencyBillStatementView.getPolicyPeriodInvoiceItemsFilteredAsArray(viewOption).flatMap( \ policyPeriodInfo ->  policyPeriodInfo.FilteredInvoiceItemViewsArray)
+ }
+}
+
+function pushPolicyPeriodDetails(policyPeriod : PolicyPeriod) {
+  if (policyPeriod.AgencyBill) {
+    AgencyBillPolicyDetailsPopup.push(policyPeriod)
+  } else {
+    pcf.PolicySummary.push(policyPeriod)
+  }
+}]]></Code>
+  </ListViewPanel>
+</PCF>

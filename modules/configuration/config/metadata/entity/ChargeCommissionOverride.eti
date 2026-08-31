@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CommissionRateOverride  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Override of commission for a particular PolicyRole on a Charge"
+  entity="ChargeCommissionOverride"
+  supertype="CommissionOverride">
+  <foreignkey
+    columnName="ChargeID"
+    fkentity="Charge"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="Charge"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    desc="The amount of the override"
+    loadable="false"
+    name="Amount"
+    nullok="true"
+    scaleToCurrency="true"
+    setterScriptability="hidden"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.ChargeCommissionAmountOverrideDBCheckBuilder"/>
+  <checkconstraint
+    predicate="(Rate IS NULL AND Amount IS NOT NULL) OR (Rate IS NOT NULL AND Amount IS NULL)"
+    applicabletostagingtable="false"
+    desc="Must populate either Rate or Amount, but not both." />
+  <index
+    desc="Legacy"
+    name="ChargeUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="Role"/>
+    <indexcol
+      keyposition="2"
+      name="ChargeID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</subtype>

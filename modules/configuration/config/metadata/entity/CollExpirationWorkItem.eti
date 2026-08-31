@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A Collateral Requirement expiration work item"
+  entity="CollExpirationWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="collexpirationworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="CollateralRequirementID"
+    desc="The collateralRequirement to expire"
+    exportable="false"
+    fkentity="CollateralRequirement"
+    getterScriptability="doesNotExist"
+    name="CollateralRequirement"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

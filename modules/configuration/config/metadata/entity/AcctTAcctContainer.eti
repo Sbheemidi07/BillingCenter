@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="AcctTAcctContainer"
+  supertype="ChargeTAcctContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ChargeTAcctContainerInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.AcctTAcctContainerImpl"/>
+  <onetoone
+    fkentity="Account"
+    linkField="HiddenTAccountContainer"
+    name="Account"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

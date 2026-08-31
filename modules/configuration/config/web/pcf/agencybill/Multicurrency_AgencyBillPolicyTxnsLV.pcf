@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_AgencyBillPolicyTxnsLV">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="libraries.TransactionRelation.TC_POLICY"
+      name="transactionContext"
+      type="libraries.TransactionRelation"/>
+    <RowIterator
+      editable="false"
+      elementName="transactionWrapper"
+      id="ChargesLV"
+      pageSize="0"
+      value="policyPeriod.getChargeTransactionWrappers()"
+      valueType="gw.transaction.TransactionWrapper[]">
+      <Row>
+        <TextCell
+          id="TransactionType"
+          label="DisplayKey.get(&quot;Web.AgencyBillPolicyTxnsLV.TransactionType&quot;)"
+          value="transactionWrapper.transactionType"
+          valueType="gw.transaction.TransactionWrapper.TransactionType"/>
+        <DateCell
+          id="Date"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Date&quot;)"
+          sortOrder="1"
+          value="transactionWrapper.transaction.TransactionDate"/>
+        <TextCell
+          action="TransactionDetailPopup.push(transactionWrapper.transaction)"
+          id="TransactionNumber"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.TransactionNumber&quot;)"
+          value="transactionWrapper.transaction.TransactionNumber"/>
+        <TextCell
+          enableSort="false"
+          id="Item"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Item&quot;)"
+          value="transactionWrapper.transaction.ShortDisplayName"/>
+        <TypeKeyCell
+          enableSort="false"
+          id="Event"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Event&quot;)"
+          value="transactionWrapper.transaction.Subtype"
+          valueType="typekey.Transaction"/>
+        <MonetaryAmountCell
+          currency="transactionWrapper.transaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Gross"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Gross&quot;)"
+          value="transactionWrapper.transaction.getGrossAmount( transactionContext )"/>
+        <MonetaryAmountCell
+          currency="transactionWrapper.transaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="CommissionBasis"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.CommissionBasis&quot;)"
+          value="transactionWrapper.transaction.getCommissionBasis( transactionContext )"/>        
+        <MonetaryAmountCell
+          currency="transactionWrapper.transaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Commission"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Commission&quot;)"
+          value="transactionWrapper.transaction.getCommissionAmount( transactionContext )"/>
+        <TextCell
+          align="right"
+          enableSort="false"
+          id="Rate"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.CommissionRate&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="transactionWrapper.transaction.getCommissionRate( transactionContext )"
+          valueType="java.math.BigDecimal"/>
+        <MonetaryAmountCell
+          currency="transactionWrapper.transaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Net"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Net&quot;)"
+          value="transactionWrapper.transaction.getNetAmount( transactionContext )"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

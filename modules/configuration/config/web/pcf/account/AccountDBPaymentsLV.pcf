@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="AccountDBPaymentsLV"
+    stretch="true">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="moneyReceiveds"
+      type="gw.api.database.IQueryBeanResult&lt;PaymentMoneyReceived&gt;"/>
+    <Require
+      name="showTargets"
+      type="boolean"/>
+    <Variable
+      initialValue="new java.util.HashMap&lt;entity.PaymentMoneyReceived, Boolean&gt;().toAutoMap(\ c -&gt; c.Modified)"
+      name="isMoneyModifiedMap"
+      type="java.util.Map&lt;entity.PaymentMoneyReceived, java.lang.Boolean&gt;"/>
+    <RowIterator
+      editable="false"
+      elementName="moneyReceived"
+      id="MoneyReceivedIterator"
+      value="moneyReceiveds"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.PaymentMoneyReceived&gt;">
+      <Variable
+        initialValue="moneyReceived.BaseDist as DirectBillPayment"
+        name="payment"
+        type="DirectBillPayment"/>
+      <Row>
+        <ButtonCell
+          available="!moneyReceived.Reversed &amp;&amp; !(moneyReceived typeis ZeroDollarReversal) &amp;&amp; !isMoneyModifiedMap[moneyReceived]"
+          hideIfDisabled="false"
+          id="ActionButton"
+          value="(moneyReceived.Frozen &amp;&amp; (moneyReceived typeis ZeroDollarDMR)) ? &quot;&quot; : (moneyReceived.Reversed || isMoneyModifiedMap[moneyReceived]) ? DisplayKey.get(&quot;Web.AccountPaymentsLV.Reversed&quot;) : DisplayKey.get(&quot;Web.AccountPaymentsLV.Actions&quot;)">
+          <MenuItem
+            action="ModifyDirectBillPaymentPopup.push(account, moneyReceived as DirectBillMoneyRcvd, gw.api.web.payment.WhenModifyingDirectBillMoney.DoNotEditDistribution)"
+            available="!(moneyReceived typeis ZeroDollarDMR) &amp;&amp; !moneyReceived.Frozen &amp;&amp; moneyReceived.BaseDist == null"
+            id="ModifyMoney"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.ModifyMoney&quot;)"/>
+          <MenuItem
+            action="ModifyDirectBillPaymentPopup.push(account, moneyReceived as DirectBillMoneyRcvd, gw.api.web.payment.WhenModifyingDirectBillMoney.EditDistribution)"
+            available="!(moneyReceived typeis ZeroDollarReversal) &amp;&amp; !moneyReceived.Frozen"
+            id="ModifyDistribution"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.ModifyDistribution&quot;)"/>
+          <MenuItem
+            action="DBPaymentReversalConfirmationPopup.push(moneyReceived as DirectBillMoneyRcvd)"
+            available="!(moneyReceived typeis ZeroDollarReversal) &amp;&amp; !moneyReceived.Reversed &amp;&amp; !isMoneyModifiedMap[moneyReceived] &amp;&amp; !moneyReceived.Frozen &amp;&amp; (payment == null || !payment.hasFrozenDistItem())"
+            id="ReversePayment"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.ReversePayment&quot;)"/>
+          <MenuItem
+            action="MoveDirectBillPayment.push(account, moneyReceived as DirectBillMoneyRcvd)"
+            available="!(moneyReceived typeis ZeroDollarDMR) &amp;&amp; !moneyReceived.Frozen &amp;&amp; (payment == null || !payment.hasFrozenDistItem())"
+            id="MoveToAccount"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.MoveToAccount&quot;)"/>
+          <MenuItem
+            action="MovePaymentToSuspense.push(account, moneyReceived as DirectBillMoneyRcvd)"
+            available="!(moneyReceived typeis ZeroDollarDMR) &amp;&amp; !moneyReceived.Frozen and (payment == null || !payment.hasFrozenDistItem())"
+            id="MoveToSuspense"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.MoveToSuspense&quot;)"/>
+          <MenuItem
+            action="DBUndistributePaymentConfirmationPopup.push(payment)"
+            available="!(moneyReceived typeis ZeroDollarDMR) &amp;&amp; payment != null &amp;&amp; payment.DistributedDate != null &amp;&amp; moneyReceived.DistributedDenorm &amp;&amp; !moneyReceived.Frozen and !payment.hasFrozenDistItem()"
+            id="Undistribute"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.Undistribute&quot;)"/>
+          <MenuItem
+            action="AccountTransactionDetail.push(account, getMoneyTransactionOnlyWhenGoingToTransactionDetail(moneyReceived))"
+            available="!(moneyReceived typeis ZeroDollarDMR) &amp;&amp; moneyReceived.Executed"
+            id="ViewTransaction"
+            label="DisplayKey.get(&quot;Web.AccountPaymentsLV.Transaction&quot;)"/>
+        </ButtonCell>
+        <DateCell
+          enableSort="false"
+          id="Date"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.PaymentDate&quot;)"
+          value="moneyReceived.ReceivedDate"/>
+        <DateCell
+          enableSort="false"
+          id="Reversed"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.Reversed&quot;)"
+          value="moneyReceived.ReversalDate"/>
+        <TextCell
+          enableSort="false"
+          id="Method"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.PaymentInstrument&quot;)"
+          value="moneyReceived.PaymentInstrument"
+          valueType="entity.PaymentInstrument"/>
+        <TextCell
+          enableSort="false"
+          grow="true"
+          id="CheckRef"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.CheckRef&quot;)"
+          value="moneyReceived.RefNumber"/>
+        <TextCell
+          enableSort="false"
+          id="UnappliedFund"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.UnappliedFund&quot;)"
+          value="(moneyReceived as DirectBillMoneyRcvd).UnappliedFund"
+          valueType="entity.UnappliedFund"/>
+        <MonetaryAmountCell
+          currency="moneyReceived.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.Amount&quot;)"
+          value="moneyReceived.Amount"/>
+        <MonetaryAmountCell
+          currency="moneyReceived.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="amountDistributed"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.AmountDistributed&quot;)"
+          value="getAmountDistributed(moneyReceived, payment)"/>
+        <TextCell
+          action="PolicySummary.go((moneyReceived as DirectBillMoneyRcvd).PolicyPeriod)"
+          enableSort="false"
+          grow="true"
+          id="Policy"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.Policy&quot;)"
+          value="(moneyReceived as DirectBillMoneyRcvd).PolicyPeriod"
+          valueType="entity.PolicyPeriod"
+          visible="showTargets"/>
+        <TextCell
+          action="AccountDetailInvoices.go(account, ((moneyReceived as DirectBillMoneyRcvd).Invoice) as AccountInvoice)"
+          enableSort="false"
+          id="Invoice"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.Invoice&quot;)"
+          value="(moneyReceived as DirectBillMoneyRcvd).Invoice"
+          valueType="entity.Invoice"
+          visible="showTargets"/>
+        <MonetaryAmountCell
+          currency="moneyReceived.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="amountInSuspense"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.AmountSuspense&quot;)"
+          value="getSuspenseAmount(moneyReceived, payment)"/>
+        <MonetaryAmountCell
+          currency="moneyReceived.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="amountInCollateral"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.AmountCollateral&quot;)"
+          value="getCollateralAmount(moneyReceived, payment)"/>
+        <CheckBoxCell
+          enableSort="false"
+          id="Frozen"
+          label="DisplayKey.get(&quot;Web.AccountPaymentsLV.IsFrozen&quot;)"
+          value="moneyReceived.Frozen"
+          visible="gw.api.system.PLConfigParameters.ArchiveEnabled.Value"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function getAmountDistributed(moneyReceived: entity.PaymentMoneyReceived, payment: entity.DirectBillPayment) : gw.pl.currency.MonetaryAmount {
+  return moneyReceived.DistributedDenorm ? payment.NetDistributedToInvoiceItems : 0bd.ofCurrency(account.Currency)
+}
+
+function getSuspenseAmount(moneyReceived: entity.PaymentMoneyReceived, payment: entity.DirectBillPayment) : gw.pl.currency.MonetaryAmount {
+  return moneyReceived.DistributedDenorm ? payment.SuspDistItemsThatHaveNotBeenReleased.sum(account.Currency, \ b -> b.GrossAmountToApply) : 0bd.ofCurrency(account.Currency)
+}
+
+function getCollateralAmount(moneyReceived: entity.PaymentMoneyReceived, payment: entity.DirectBillPayment) : gw.pl.currency.MonetaryAmount {
+  return moneyReceived.DistributedDenorm ? payment.CollateralPaymentItems.where(\ c -> c.ReversedDate == null).sum(account.Currency, \ b -> b.GrossAmountToApply) : 0bd.ofCurrency(account.Currency)
+}
+
+// For performance reasons as this will only get evaluated when the Transaction action is clicked rather then at page render time
+function getMoneyTransactionOnlyWhenGoingToTransactionDetail(moneyReceived: PaymentMoneyReceived) : Transaction {
+   return moneyReceived.MoneyReceivedTransaction
+}]]></Code>
+  </ListViewPanel>
+</PCF>

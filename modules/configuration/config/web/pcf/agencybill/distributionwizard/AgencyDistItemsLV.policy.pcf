@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    id="AgencyDistItemsLV"
+    mode="policy">
+    <Require
+      name="agencyCycleDistView"
+      type="gw.api.web.producer.agencybill.distributionwizard.AgencyCycleDistView"/>
+    <Require
+      name="wizardState"
+      type="gw.agencybill.AgencyDistributionWizardHelper"/>
+    <RowIterator
+      editable="true"
+      elementName="policyPeriodView"
+      forceRefreshDespiteChangedEntries="true"
+      id="PolicyPeriodInvoiceItems"
+      value="agencyCycleDistView.ChargeOwners"
+      valueType="java.util.List&lt;gw.api.web.producer.agencybill.distributionwizard.AgencyCycleDistChargeOwnerView&gt;">
+      <Row>
+        <TextCell
+          action="AgencyChargeOwnerDetailForward.push(policyPeriodView)"
+          actionAvailable="policyPeriodView.ChargeOwner typeis PolicyPeriod or policyPeriodView.ChargeOwner typeis Account"
+          id="PolicyDescription"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.PolicyNumber&quot;)"
+          sortBy="policyPeriodView.ChargeOwnerTypeName, policyPeriodView.DisplayName"
+          value="policyPeriodView.DisplayName"
+          valueVisible="PolicyPeriod.Type.isAssignableFrom(typeof policyPeriodView.ChargeOwner)"/>
+        <TextCell
+          action="AccountSummaryPopup.push(policyPeriodView.Account)"
+          id="OwnerAccount"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.Account&quot;)"
+          value="getAccountDisplayName(policyPeriodView)"/>
+        <MonetaryAmountCell
+          currency="policyPeriodView.NetAmountOwed.Currency"
+          formatType="currency"
+          id="NewOwed"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.NetOwed&quot;)"
+          value="policyPeriodView.NetAmountOwed"/>
+        <LinkCell
+          id="FillDefaultsButtonCell"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.Copy&quot;)"
+          tooltip="">
+          <Link
+            action="policyPeriodView.TotalNetAmountToDistribute = policyPeriodView.NetAmountOwed"
+            icon="&quot;copy_over&quot;"
+            iconType="svgFileName"
+            id="FillDefaultsButton"
+            tooltip="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.FillDefaultsButtonInfo&quot;)"
+            visible="policyPeriodView.NetModifiable"/>
+        </LinkCell>
+        <MonetaryAmountCell
+          currency="policyPeriodView.TotalNetAmountToDistribute.Currency"
+          editable="policyPeriodView.NetModifiable"
+          formatType="currency"
+          id="NetToApply"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.NetToApply&quot;)"
+          value="policyPeriodView.TotalNetAmountToDistribute">
+          <PostOnChange
+            deferUpdate="false"
+            onChange="if (policyPeriodView.NetAmountToApplyException) throw new gw.api.util.DisplayableException(DisplayKey.get(&quot;Java.Error.AgencyCycleDistChargeOwnerView.InvalidNetDistributionAmount&quot;))"/>
+        </MonetaryAmountCell>
+        <LinkCell
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.DetailsHeader&quot;)">
+          <Link
+            action="AgencyDistributionWizard_DetailsPopup.push(policyPeriodView, policyPeriodView.TotalNetAmountToDistribute, wizardState)"
+            icon="&quot;view_detail&quot;"
+            iconType="svgFileName"
+            id="DetailsButton"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.DetailsButton&quot;)"
+            tooltip="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.DetailsButton.Tooltip&quot;)"/>
+        </LinkCell>
+        <MonetaryAmountCell
+          currency="policyPeriodView.NetAmountOwed.Currency"
+          formatType="currency"
+          id="Difference"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.Difference&quot;)"
+          value="policyPeriodView.NetAmountOwed - policyPeriodView.TotalNetAmountToDistribute"/>
+        <BooleanRadioCell
+          icon="&quot;completed&quot;"
+          iconType="svgFileName"
+          iconLabel="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.Comments.PolicyLevelTooltip&quot;)"
+          id="Comments"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.Comments&quot;)"
+          showHeaderIcon="false"
+          value="policyPeriodView.hasDistItemsComments()"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function getAccountDisplayName(chargeOwnerView : gw.api.web.producer.agencybill.distributionwizard.AgencyCycleDistChargeOwnerView) : String {
+  return chargeOwnerView typeis gw.api.web.producer.agencybill.distributionwizard.AgencyCycleDistPolicyView ? chargeOwnerView.Account.DisplayName : chargeOwnerView.DisplayName
+}]]></Code>
+  </ListViewPanel>
+</PCF>

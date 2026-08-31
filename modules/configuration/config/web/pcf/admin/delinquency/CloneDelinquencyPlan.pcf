@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="DelinquencyPlanDetail.go(delinquencyPlan)"
+    afterCommit="DelinquencyPlanDetail.go(clonedDelinquencyPlan)"
+    canEdit="true"
+    id="CloneDelinquencyPlan"
+    parent="DelinquencyPlans()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.CloneDelinquencyPlan.Title&quot;, delinquencyPlan)">
+    <LocationEntryPoint
+      signature="CloneDelinquencyPlan(delinquencyPlan : DelinquencyPlan, includeSpecs : boolean)"/>
+    <Variable
+      name="delinquencyPlan"
+      type="DelinquencyPlan"/>
+    <Variable
+    name="includeSpecs"
+    type="boolean"/>
+    <Variable
+      initialValue="gw.plugin.Plugins.get(gw.module.IFeesThresholds).cloneDelinquencyPlan(delinquencyPlan, includeSpecs)"
+      name="clonedDelinquencyPlan"
+      type="entity.DelinquencyPlan"/>
+    <ScreenRef
+      def="DelinquencyPlanDetailScreen(clonedDelinquencyPlan)"/>
+  </Page>
+</PCF>

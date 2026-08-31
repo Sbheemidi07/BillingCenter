@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_CycleExceptionsLV"
+    stretch="true">
+    <ExposeIterator
+      flags="CycleException"
+      valueType="entity.AgencyCycleProcess"
+      widget="Multicurrency_CycleExceptionsLV"/>
+    <Require
+      name="agencyCyclesWithException"
+      type="AgencyCycleProcess[]"/>
+    <Require
+      name="isLatePayments"
+      type="boolean"/>
+    <Require
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="new gw.api.web.producer.agencybill.Multicurrency_CycleExceptionsHelper()"
+      name="uiHelper"
+      type="gw.api.web.producer.agencybill.Multicurrency_CycleExceptionsHelper"/>
+    <RowIterator
+      checkBoxVisible="true"
+      editable="false"
+      elementName="agencyCycleWithException"
+      hasCheckBoxes="true"
+      value="agencyCyclesWithException"
+      valueType="entity.AgencyCycleProcess[]">
+      <Variable
+        initialValue="agencyCycleWithException.AgencyBillCycle.StatementInvoice"
+        name="statementInvoice"
+        type="entity.StatementInvoice"/>
+      <ToolbarFlag
+        name="CycleException"/>
+      <ToolbarFilter
+        id="selectedCurrencyFilter"
+        label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+        name="selectedCurrency">
+        <ToolbarFilterOptionGroup
+          filterType="gw.api.filters.IBeanFilter"
+          filters="gw.pcf.currencyfilters.ProducerCurrencyFilters.getProducerAgencyCycleProcessExceptionCurrencyFilters(producer)"/>
+      </ToolbarFilter>
+      <Row>
+        <TextCell
+          action="AgencyBillStatementDetail.go(agencyCycleWithException.AgencyBillCycle)"
+          id="statementNumber"
+          label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.StatementNumber&quot;)"
+          value="statementInvoice.InvoiceNumber"/>
+        <DateCell
+          id="statementDate"
+          label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.StatementDate&quot;)"
+          value="statementInvoice.EventDate"/>
+        <TextCell
+          id="statementStatus"
+          label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.StatementStatus&quot;)"
+          sortBy="statementInvoice.Status"
+          value="statementInvoice.StatusForUI"/>
+        <DateCell
+          id="dueDate"
+          label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.DueDate&quot;)"
+          value="uiHelper.getDueDate(agencyCycleWithException, isLatePayments)"/>
+        <MonetaryAmountCell
+          currency="statementInvoice.Currency"
+          id="StatementAmount"
+          label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.StatementAmount&quot;)"
+          value="statementInvoice.NetAmount"/>
+        <MonetaryAmountCell
+          currency="statementInvoice.Currency"
+          id="UnpaidAmount"
+          label="isLatePayments ? DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.UnpaidAmount&quot;) : DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.UnpromisedAmount&quot;)"
+          value="isLatePayments ? statementInvoice.NetAmountUnsettled : statementInvoice.NetAmountUnsettledIncludingPromises"/>
+        <TextCell
+          grow="true"
+          id="Comments"
+          label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.Comments&quot;)"
+          value="isLatePayments? agencyCycleWithException.PaymentPastDueComments : agencyCycleWithException.PromisePastDueComments"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

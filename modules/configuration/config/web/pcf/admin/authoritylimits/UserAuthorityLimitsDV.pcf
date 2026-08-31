@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="UserAuthorityLimitsDV">
+    <Require
+      name="user"
+      type="User"/>
+    <Variable
+      initialValue="gw.api.web.admin.UserAuthorityLimitUtil.getOrCreateCustomProfile(user)"
+      name="customProfile"
+      type="entity.AuthorityLimitProfile"/>
+    <InputColumn>
+      <RangeInput
+        align="left"
+        editable="true"
+        id="AuthorityLimitsProfile"
+        label="DisplayKey.get(&quot;Web.Admin.UserAuthorityLimits.AuthorityLimitProfile&quot;)"
+        sortValueRange="false"
+        value="user.ModifiedAuthorityProfile"
+        valueRange="getValueRange()"
+        valueType="entity.AuthorityLimitProfile">
+        <PostOnChange/>
+      </RangeInput>
+      <TextInput
+        align="left"
+        id="Description"
+        label="DisplayKey.get(&quot;Web.Admin.UserAuthorityLimits.AuthorityLimitProfile.Description&quot;)"
+        value="user.AuthorityProfile.Description"/>
+      <ListViewInput
+        def="EditableAuthorityLimitsLV(user)"
+        editable="user.AuthorityProfile != null and user.AuthorityProfile.Custom"
+        id="AuthorityLimits"
+        label="DisplayKey.get(&quot;Web.Admin.UserAuthorityLimits.AuthorityLimitProfile.AuthorityLimits&quot;)"
+        validationExpression="user.AuthorityProfile != null and !user.AuthorityProfile.resolveAuthorityLimits() ? DisplayKey.get(&quot;Java.Error.AuthorityLimit&quot;) : null">
+        <Toolbar>
+          <IteratorButtons
+            iterator="AuthorityLimits.EditableAuthorityLimitsLV"/>
+        </Toolbar>
+      </ListViewInput>
+    </InputColumn>
+    <Code><![CDATA[uses gw.api.database.Query
+uses gw.api.web.admin.UserAuthorityLimitUtil
+
+function getValueRange(): java.util.List <AuthorityLimitProfile> {
+  var profiles = UserAuthorityLimitUtil.getNonCustomProfiles()
+  profiles.add(0, customProfile)
+  return profiles
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

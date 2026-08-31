@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="PaymentInstrumentInputSet"
+    mode="misc">
+    <Require
+      name="paymentInstrument"
+      type="PaymentInstrument"/>
+    <TextInput
+      id="TokenForMisc"
+      label="DisplayKey.get(&quot;Web.PaymentInstrument.Token&quot;)"
+      required="false"
+      value="paymentInstrument.Token"/>
+  </InputSet>
+</PCF>

@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="Multicurrency_DisbursementDetailDV">
+    <Require
+      name="disbursement"
+      type="Disbursement"/>
+    <Variable
+      initialValue="perm.Transaction.disbpayeeedit"
+      name="canEditDisbursementPayee"
+      type="Boolean"/>
+    <Variable
+      initialValue="disbursement.isEditable()"
+      name="isEditable"
+      type="Boolean"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.Details&quot;)"/>
+
+      <InputSetRef
+        def="DisbursementDetailsInputSet(disbursement)"
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"/>
+      <Label
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.AccountInfo&quot;)"/>
+      <TextInput
+        action="Multicurrency_AccountSummary.push((disbursement as AccountDisbursement).Account.MainCurrencyAccount)"
+        available="disbursement typeis AccountDisbursement"
+        id="accountNumber"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.AccountNumber&quot;)"
+        value="disbursement typeis AccountDisbursement ? disbursement.Account.MainCurrencyAccount.AccountNumber : null"/>
+      <TextInput
+        id="insured"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.Insured&quot;)"
+        value="disbursement typeis AccountDisbursement ? disbursement.Account.AccountNameLocalized : null"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.Options&quot;)"/>
+      <TextInput
+        id="refNumber"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.RefNumber&quot;)"
+        value="disbursement.OutgoingPayment.RefNumber"
+        visible="disbursement.Status == TC_SENT"/>
+      <DateInput
+        editable="isEditable"
+        id="dueDate"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.DueDate&quot;)"
+        validationExpression="gw.api.util.DateUtil.verifyDateOnOrAfterToday(disbursement.DueDate)? null : DisplayKey.get(&quot;Web.DisbursementDetail.DueDateInPast&quot;)"
+        value="disbursement.DueDate"
+        visible="disbursement.Status != TC_REJECTED">
+        <PostOnChange
+          deferUpdate="false"/>
+      </DateInput>
+      <TextInput
+        editable="isEditable and canEditDisbursementPayee"
+        id="payTo"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.PayTo&quot;)"
+        required="true"
+        value="disbursement.PayTo">
+        <PostOnChange/>
+      </TextInput>
+      <TextInput
+        editable="isEditable and canEditDisbursementPayee"
+        id="mailTo"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.MailTo&quot;)"
+        required="true"
+        value="disbursement.MailTo">
+        <PostOnChange/>
+      </TextInput>
+      <TextAreaInput
+        editable="isEditable and canEditDisbursementPayee"
+        id="mailToAddress"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.MailToAddress&quot;)"
+        numRows="4"
+        required="true"
+        value="disbursement.Address">
+        <PostOnChange/>
+      </TextAreaInput>
+      <TextInput
+        editable="isEditable and canEditDisbursementPayee"
+        id="memo"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.Memo&quot;)"
+        value="disbursement.Memo"/>
+      <TextInput
+        editable="true"
+        id="internalComment"
+        label="DisplayKey.get(&quot;Web.DisbursementDetail.InternalComment&quot;)"
+        value="disbursement.InternalComment"/>
+    </InputColumn>
+    <InputColumn/>
+  </DetailViewPanel>
+</PCF>

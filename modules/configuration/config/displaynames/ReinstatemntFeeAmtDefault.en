@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="ReinstatemntFeeAmtDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.ReinstatemntFeeAmtDefault") </DisplayName>
+</Entity>

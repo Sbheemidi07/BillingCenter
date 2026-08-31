@@ -1,0 +1,4 @@
+# GAR START: config/portal/capabilities/gatewaybilling.gwproperties [/opt/teamcity/agent/work/45c3a2f1b8ee4237/gpm-generator/downloads/edge/backend/xcenter-config/xcenter-utils/bc-utils/../../../Capabilities/gpa-billing/src/main]
+handlers.directBillPayment=edge.capabilities.billing.demo.GatewayDemoInstantPaymentProcessor
+handlers.billingData=edge.capabilities.billing.GatewayBillingHandler
+# GAR END

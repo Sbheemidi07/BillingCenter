@@ -1,0 +1,29 @@
+@import "./gw-theme--cloud-banff";
+
+$high-contrast--lightest-gray: #757575;
+
+$gw-app--bg: #FFFFFF;
+$gw-app--col: #000000;
+$gw-app--border--col: $high-contrast--lightest-gray;
+
+$gw-app--palette--red: #D73E2D;
+$gw-app--palette--green: #1C8721;
+$gw-app--palette--orange: #B3610F;
+$gw-app--palette--blue: #4D73C7;
+$gw-app--inputs--placeholder--col: $high-contrast--lightest-gray;
+
+$gw-app--AlertBar--icon-col: #B35908;
+
+$gw-app--HeaderCell--sort--hide-icon-on-sort: true;
+// icons should usually have a 3:1 contrast ratio, but this icon is very small and needs as much contrast as possible
+$gw-app--HeaderCell--sort--generic--col: black;
+
+$gw-app--NorthPanel--active-tab-bottom-bar-bg: #FFFFFF;
+
+$gw-app--panels--bg: $gw-app--bg;
+$gw-app--panels--col: $gw-app--col;
+
+// high contrast as background against white text and as text against light-gray background
+$gw-app--progress-bar--bar-color-default: #4067AA;
+
+$gw-app--links--underline-always: true;

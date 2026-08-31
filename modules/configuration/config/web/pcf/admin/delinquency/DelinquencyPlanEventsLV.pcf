@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    id="DelinquencyPlanEventsLV"
+    stretch="true">
+    <ExposeIterator
+      flags="checkedEvents"
+      valueType="entity.DelinquencyPlanEvent"
+      widget="DelinquencyPlanEventsLV"/>
+    <Require
+      name="dlnqPlanReason"
+      type="DelinquencyPlanReason"/>
+    <Variable
+      initialValue="not dlnqPlanReason.DelinquencyPlan.InUse"
+      name="planNotInUse"
+      type="boolean"/>
+    <RowIterator
+      checkBoxVisible="true"
+      editable="true"
+      elementName="planEvent"
+      hideCheckBoxesIfReadOnly="true"
+      pickLocation="DelinquencyPlanEventPopup.push( dlnqPlanReason )"
+      toAdd="planEvent.DelinquencyPlanReason.addToPlanEvents( planEvent )"
+      toRemove="dlnqPlanReason.removeFromPlanEvents(planEvent)"
+      value="dlnqPlanReason.getOrderedEvents()?.toTypedArray()"
+      valueType="entity.DelinquencyPlanEvent[]">
+      <ToolbarFlag
+        name="checkedEvents"/>
+      <Row>
+        <TypeKeyCell
+          editable="true"
+          grow="true"
+          id="EventName"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanEventsLV.EventName&quot;)"
+          validationExpression="gw.api.web.delinquency.DelinquencyPlanUtil.validateDelinquencyPlanEventUnique( planEvent )"
+          value="planEvent.EventName"
+          valueType="typekey.DelinquencyEventName"/>
+        <RangeCell
+          editable="true"
+          id="TriggerBasis"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanEventsLV.TriggerBasis&quot;)"
+          value="planEvent.TriggerBasis"
+          valueRange="DelinquencyTriggerBasis.getTypeKeys(false)"
+          valueType="typekey.DelinquencyTriggerBasis"
+          wrap="false"/>
+        <TextCell
+          editable="true"
+          id="OffsetDays"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanEventsLV.OffsetDays&quot;)"
+          value="planEvent.OffsetDays"
+          valueType="java.lang.Integer"/>
+        <TextCell
+          editable="true"
+          id="RelativeOrder"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanEventsLV.RelativeOrder&quot;)"
+          value="planEvent.RelativeOrder"
+          valueType="java.lang.Integer"/>
+        <BooleanRadioCell
+          editable="true"
+          id="Automatic"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanEventsLV.Automatic&quot;)"
+          value="planEvent.Automatic"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[
+/**
+       */
+      function newDelinquencyPlanEvent() : DelinquencyPlanEvent {
+        var newDelinquencyPlanEvent = new DelinquencyPlanEvent()
+        newDelinquencyPlanEvent.DelinquencyPlanReason = dlnqPlanReason
+        return newDelinquencyPlanEvent
+      }
+    ]]></Code>
+  </ListViewPanel>
+</PCF>

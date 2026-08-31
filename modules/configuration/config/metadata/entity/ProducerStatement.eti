@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="ProducerStatement"
+  overwrittenInStagingTable="true"
+  table="producerstatement"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.impl.ProducerStatementInternalMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerStatementImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerStatementImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.ProducerStatementPublicMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerStatementImpl"/>
+  <implementsEntity
+    name="Validatable"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="ProducerID"
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"/>
+  <monetaryamount
+    amountColumnName="PreviousBalance"
+    desc="The balance on the previous statement."
+    name="PreviousBalance"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="NetAmountSentAndReceived"
+    desc="Not valid until the statement has been processed. Gets the commission payments that were sent to the producer minus the commission payments that were received from the producer for this statement. This includes not only the auto-payment that goes with this statement, but also any manual or delayed commission payments and incoming producer payments that were made during this period."
+    name="NetAmountSentAndReceived"
+    nullok="true"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="Balance"
+    desc="Not valid until the statement has been processed. Returns the balance of any commission that the producer was eligible for, but that was not actually sent out on a payment, either due to low balance or being negative."
+    name="Balance"
+    nullok="true"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"/>
+  <column
+    name="StatementDate"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="datetime"/>
+  <column
+    desc="The number for this statement"
+    name="StatementNumber"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="shorttext"/>
+  <typekey
+    default="production"
+    desc="Type of this producer statement. Should be Production, if not used for Upgrade."
+    loadable="false"
+    name="Type"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="ProducerStatementType"/>
+  <events/>
+  <column
+    default="false"
+    desc="indicates whether the statement has been processed by the ProducerPayment batch"
+    exportable="false"
+    loadable="false"
+    name="Processed"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+</entity>

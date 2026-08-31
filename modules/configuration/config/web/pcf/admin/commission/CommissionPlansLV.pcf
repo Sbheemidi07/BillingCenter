@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    id="CommissionPlansLV"
+    stretch="true">
+    <Require
+      name="commissionPlans"
+      type="gw.api.database.IQueryBeanResult&lt;CommissionPlan&gt;"/>
+    <Variable
+      initialValue="new gw.api.web.plan.PlanHelper()"
+      name="PlanHelper"
+      type="gw.api.web.plan.PlanHelper"/>
+    <RowIterator
+      editable="false"
+      elementName="CommissionPlan"
+      value="commissionPlans"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.CommissionPlan&gt;">
+      <ToolbarFilter
+        label="DisplayKey.get(&quot;Web.CommissionPlansLV.Show&quot;)"
+        name="Filter">
+        <ToolbarFilterOptionGroup
+          filters="new gw.api.web.plan.PlanListFilterSet().FilterOptions"/>
+      </ToolbarFilter>
+      <Row>
+        <TextCell
+          align="left"
+          id="PlanOrder"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.PlanOrder&quot;)"
+          sortOrder="1"
+          value="CommissionPlan.PlanOrder"
+          valueType="java.lang.Integer"/>
+        <TextCell
+          action="CommissionPlanDetail.go(CommissionPlan)"
+          grow="true"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.Name&quot;)"
+          value="CommissionPlan.Name"/>
+        <TextCell
+          enableSort="false"
+          id="BasePercentage"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.BasePercentage&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="CommissionPlan.DefaultSubPlan.getBaseRate(TC_PRIMARY)"
+          valueType="java.math.BigDecimal"/>
+        <BooleanRadioCell
+          enableSort="false"
+          id="IncludesIncentives"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.IncludesIncentives&quot;)"
+          value="CommissionPlan.DefaultSubPlan.Incentives.length &gt; 0"/>
+        <DateCell
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.EffectiveDate&quot;)"
+          value="CommissionPlan.EffectiveDate"/>
+        <DateCell
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.ExpirationDate&quot;)"
+          value="CommissionPlan.ExpirationDate"/>
+        <LinkCell
+          id="MovePriority"
+          label="DisplayKey.get(&quot;Web.CommissionPlansLV.PlanOrder.MovePriority&quot;)">
+          <Link
+            action="PlanHelper.moveUp(CommissionPlan);"
+            available="perm.System.commplanedit"
+            icon="&quot;arrow_up&quot;"
+            iconType="svgFileName"
+            id="MoveUp"
+            tooltip="DisplayKey.get(&quot;Web.CommissionPlansLV.PlanOrder.MoveUp&quot;)"
+            visible="CommissionPlan.PlanOrder &gt; 1"/>
+          <Link
+            action="PlanHelper.moveDown(CommissionPlan);"
+            available="perm.System.commplanedit"
+            icon="&quot;arrow_down&quot;"
+            iconType="svgFileName"
+            id="MoveDown"
+            tooltip="DisplayKey.get(&quot;Web.CommissionPlansLV.PlanOrder.MoveDown&quot;)"
+            visible="!CommissionPlan.hasHighestPlanOrder()"/>
+        </LinkCell>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

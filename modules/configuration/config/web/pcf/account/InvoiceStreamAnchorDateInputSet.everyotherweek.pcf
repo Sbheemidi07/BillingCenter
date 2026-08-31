@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="InvoiceStreamAnchorDateInputSet"
+    mode="everyotherweek">
+    <Require
+      name="invoiceDayChangeHelper"
+      type="gw.api.web.invoice.InvoiceDayChangeHelper"/>
+    <Require
+      name="isEditMode"
+      type="boolean"/>
+    <DateInput
+      id="AccountEveryOtherWeekInvoiceAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.AccountEveryOtherWeekInvoiceDate&quot;)"
+      value="invoiceDayChangeHelper.PayerDefaultAnchorDateViews[0].Date"/>
+    <BooleanRadioInput
+      editable="isEditMode"
+      id="OverrideInvoiceDayOfMonth"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverrideAccountInvoiceDay&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverrideAnchorDates"
+      visible="CurrentLocation.InEditMode">
+      <PostOnChange/>
+    </BooleanRadioInput>
+    <DateInput
+      editable="isEditMode &amp;&amp; invoiceDayChangeHelper.OverrideAnchorDates"
+      id="OverridingEveryOtherWeekInvoiceAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverridingEveryOtherWeekInvoiceAnchorDate&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverridingAnchorDateViews[0].Date"
+      visible="invoiceDayChangeHelper.OverrideAnchorDates">
+      <PostOnChange/>
+    </DateInput>
+  </InputSet>
+</PCF>

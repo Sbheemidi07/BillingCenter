@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CancellationType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The three cancellation types for policy cancellation"
+  name="CancellationType">
+  <typecode
+    code="flat"
+    desc="Flat"
+    name="Flat"/>
+  <typecode
+    code="prorata"
+    desc="Pro rata"
+    name="Pro rata"/>
+  <typecode
+    code="shortrate"
+    desc="Short rate"
+    name="Short rate"/>
+</typelist>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="Multicurrency_AccountSearchPopup"
+    returnType="Account"
+    title="DisplayKey.get(&quot;Web.AccountSearchPopup&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountSearchPopup(currency : Currency)"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <ScreenRef
+      def="Multicurrency_AccountSearchScreen(false, false, currency)"/>
+  </Popup>
+</PCF>

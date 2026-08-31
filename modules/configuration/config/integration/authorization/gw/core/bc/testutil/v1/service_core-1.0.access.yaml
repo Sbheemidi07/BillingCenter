@@ -1,0 +1,14 @@
+resources:
+  TestUtilOpenApiSchema:
+    permissions:
+      view: true
+  TestUtilPlan:
+    permissions:
+      view: true
+      edit: true
+      mark-in-use: true
+  TestUtilRoles:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A DirectBillMoneyReceived used for credit distributions.  The amount is always $0."
+  entity="ZeroDollarDMR"
+  supertype="DirectBillMoneyRcvd">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.ZeroDollarDMRImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.payment.impl.ZeroDollarDMRImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.ZeroDollarDMRPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.ZeroDollarDMRImpl"/>
+  <checkconstraint
+    desc="The amount of a ZeroDollarDMR must be 0"
+    predicate="Amount = 0"/>
+</subtype>

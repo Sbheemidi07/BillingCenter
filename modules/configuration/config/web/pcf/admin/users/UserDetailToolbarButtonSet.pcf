@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ToolbarButtonSet
+    id="UserDetailToolbarButtonSet">
+    <Require
+      name="User"
+      type="User"/>
+    <EditButtons
+      editVisible="User.isEditable()"
+      updateVisible="User.isEditable()"/>
+    <ToolbarButton
+      action="gw.api.web.admin.UserUtil.delete(User); Admin.go()"
+      available="User.SafeToDelete"
+      confirmMessage="DisplayKey.get(&quot;Web.Admin.UserDetail.DeleteConfirm&quot;)"
+      hideIfEditable="true"
+      id="UserDetailToolbarButtons_DeleteUserButton"
+      label="DisplayKey.get(&quot;Button.DeleteUser&quot;)"
+      shortcut="U"
+      visible="perm.User.delete and perm.System.useradmin and User.isEditable()"/>
+  </ToolbarButtonSet>
+</PCF>

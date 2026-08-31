@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="AgencyBillPlanDetailScreen">
+    <Require
+      name="agencyBillPlan"
+      type="AgencyBillPlan"/>
+    <Toolbar>
+      <EditButtons/>
+      <ToolbarButton
+        action="CloneAgencyBillPlan.go(agencyBillPlan)"
+        hideIfEditable="true"
+        id="Clone"
+        label="DisplayKey.get(&quot;Web.AgencyBillPlanDetailScreen.Clone&quot;)"
+        visible="perm.System.agencybillplancreate"/>
+    </Toolbar>
+    <PanelRef
+      def="AgencyBillPlanDetailDV(agencyBillPlan)"/>
+    <PanelRef
+      def="LocalizedValuesDV(agencyBillPlan, { &quot;Name&quot;}, { DisplayKey.get(&quot;Web.AgencyBillPlanDetailDV.Name&quot;) })"
+      editable="not agencyBillPlan.InUse"/>
+  </Screen>
+</PCF>

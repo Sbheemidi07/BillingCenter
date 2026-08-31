@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PlacementOfNewItemsOption  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Options placing new agency bill items, and whether or not they should be allowed on billed statements"
+  final="true"
+  name="PlacementOfNewItemsOption">
+  <typecode
+    code="allowbilled"
+    desc="Allows the placement of new Agency Bill Items onto Billed or Due Invoices."
+    name="Allow Placement on Billed"/>
+  <typecode
+    code="plannedonly"
+    desc="Only allow the placement of new Agency Bill Items onto invoices that are planned.  Any items that belong on previously billed statements, will be placed on the first planned statement."
+    name="Only Place on Planned"/>
+</typelist>

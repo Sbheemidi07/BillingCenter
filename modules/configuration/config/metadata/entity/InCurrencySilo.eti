@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="InCurrencySilo">
+  <implementsInterface
+    iface="com.guidewire.pl.domain.persistence.callback.SOAPPopulateCallback"
+    impl="com.guidewire.bc.domain.accounting.impl.InCurrencySiloImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.entity.PreInitCallback"
+    impl="com.guidewire.bc.domain.accounting.impl.InCurrencySiloImpl"/>
+  <fulldescription><![CDATA[An entity that is part of a currency silo.
+
+CurrencySilo-ed entities have restrictions on the relationships they
+have with each other, in that two CurrencySilo-ed entities should only
+be put in a relationship if they operate using the same currency.
+
+Note:  Any entity that has a field of type Currency must implement exactly
+one of the delegates:  InCurrencySilo or NotInCurrencySilo.]]></fulldescription>
+  <typekey
+    desc="The currency used by this entity's silo."
+    name="Currency"
+    nullok="false"
+    required="true"
+    typelist="Currency"/>
+</delegate>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Temp table used during PolicyPeriod T-Account removal during upgrade."
+  entity="TmpPolicyTAccount"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  table="TmpPolicyTAccount"
+  temporary="true"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="ID for Policy T-Account"
+    name="PlcyTAccountID"
+    nullok="true"
+    type="softentityreference"/>
+  <column
+    desc="ID for T-Account on associated Account"
+    name="AcctTAccountID"
+    nullok="true"
+    type="softentityreference"/>
+  <column
+    desc="Name of T-Account"
+    name="TAccountName"
+    nullok="true"
+    type="shorttext"/>
+  <index
+    desc="Legacy"
+    name="PlcyTAccountID"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="PlcyTAccountID"/>
+  </index>
+</entity>

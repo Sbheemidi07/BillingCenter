@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="CoinsuranceParty"
+  desc="A financial coinsurance participant on a coinsurance agreement"
+  table="coinsuranceparty"
+  type="retireable">
+  <implementsEntity
+    name="Extractable"/>
+  <implementsEntity
+    name="AgreementParty"/>
+  <foreignkey
+    desc="The agreement with which this coinsurance party is associated"
+    fkentity="PolicyPeriodCIAgreement"
+    name="CoinsuranceAgreement"
+    nullok="false"/>
+  <array
+    arrayfield="CoinsuranceParty"
+    desc="The charges associated with this coinsurance party"
+    arrayentity="Charge"
+    name="Charges"/>
+  <index
+    desc="Uniqueness index for coinsurance parties"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CoinsuranceAgreement"/>
+    <indexcol
+      keyposition="2"
+      name="PartyCode"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+  <index
+    desc="Uniqueness index for coinsurance parties, by fixed ID"
+    name="UniqueFixedID"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CoinsuranceAgreement"/>
+    <indexcol
+      keyposition="2"
+      name="FixedID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

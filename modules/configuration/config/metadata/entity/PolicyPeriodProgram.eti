@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<entity
+  abstract="true"
+  final="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolicyPeriodProgram"
+  desc="Represents a grouping of policy layers (in a tower) and/or coinsurance agreements. These will attach to one policy period in PolicyCenter, but must be separate policy periods in BillingCenter. There will be a primary policy period in BillingCenter for each program, used to facilitate integration with PolicyCenter"
+  table="policyperiodprogram"
+  type="retireable">
+  <implementsEntity
+    name="Extractable"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="MainPolicyPeriodID"
+    desc="The central (initial) policy for the group, corresponding to the policy period sent from PolicyCenter. This policy period will always be independent of any CI agreement or risk layer, and may be devoid of any charges if all period costs are subject to a CI agreement or risk layer"
+    fkentity="PolicyPeriod"
+    name="MainPolicyPeriod"
+    nullok="false"/>
+</entity>

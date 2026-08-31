@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Status of the delinquency process"
+  final="true"
+  name="DelinquencyProcessStatus">
+  <typecode
+    code="OnHold"
+    desc="On Hold"
+    name="On Hold"/>
+  <typecode
+    code="Open"
+    desc="Open"
+    name="Open"/>
+  <typecode
+    code="Closed"
+    desc="Closed"
+    name="Closed"/>
+  <typecode
+    code="Error"
+    desc="Error"
+    name="Error"/>
+</typelist>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when money is 'received' from the Producer as part of an Agency Payment. Credits Producer Unapplied and debits Producer Cash."
+  displayName="Agency Money Received"
+  entity="AgencyBillMoneyReceivedTxn"
+  supertype="MoneyReceivedTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.AgencyBillMoneyReceivedTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AgencyBillMoneyReceivedTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.AgencyBillMoneyReceivedTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AgencyBillMoneyReceivedTxnImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="AgencyBillMoneyReceivedContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="AgencyBillMoneyReceivedContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

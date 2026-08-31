@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Policy-specific history events"
+  entity="PolicyHistory"
+  supertype="AccountHistory">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.PolicyHistoryPublicMethods"
+    impl="com.guidewire.bc.domain.history.impl.PolicyHistoryImpl"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="The related policy period."
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="false"/>
+</subtype>

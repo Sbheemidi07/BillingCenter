@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="MonetaryOverrideAmt">
+  <fulldescription>Abstract base delegate for currency specific amounts for Monetary Overrides</fulldescription>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.MonetaryOverrideAmtInternalMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideAmtImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.MonetaryOverrideAmtPublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideAmtImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideAmtImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideAmtImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.RemoveCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideAmtImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.entity.PreInitCallback"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideAmtImpl"/>
+  <column
+    default="false"
+    desc="Whether or not this override amount has been used at least once"
+    name="InUse"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit">
+  </column>
+  <monetaryamount
+    amountColumnName="Value"
+    amountRange="nonnegative"
+    desc="The amount of the given fee/threshold"
+    name="Value"
+    nullok="false"
+    scaleToCurrency="true">
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </monetaryamount>
+</delegate>

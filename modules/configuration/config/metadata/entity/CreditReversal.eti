@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="type for credit reversals"
+  entity="CreditReversal"
+  loadable="true"
+  platform="false"
+  table="creditreversal"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.CreditReversalInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.CreditReversalImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.CreditReversalPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.CreditReversalImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.accounting.impl.CreditReversalImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Approvable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.CreditReversalImpl"/>
+  <foreignkey
+    columnName="CreditID"
+    desc="The credit to reverse."
+    fkentity="Credit"
+    importableagainstexistingobject="false"
+    name="Credit"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <column
+    name="CreditReversalDate"
+    nullok="true"
+    type="datetime"/>
+  <array
+    arrayentity="CreditReversalApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.CreditReversalDBCheckBuilder"/>
+</entity>

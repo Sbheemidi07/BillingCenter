@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- LocationGroup for the "Policy" tab pages -->
+  <LocationGroup
+    acceleratedMenuActions="PolicyDetailAcceleratedMenuActions(plcyPeriod)"
+    afterEnter="gw.api.web.policy.PolicyPeriodUtil.addToRecentlyViewedPolicyPeriods(plcyPeriod)"
+    canVisit="plcyPeriod.ViewableByCurrentUser"
+    id="Multicurrency_PolicyGroup"
+    infoBar="Multicurrency_PolicyInfoBar(plcyPeriod, new gw.web.policy.PolicyInfoBarHelper(plcyPeriod))"
+    menuActions="Multicurrency_PolicyDetailMenuActions(plcyPeriod)"
+    parent="PolicyForward()"
+    tabBar="TabBar()"
+    title="&quot;&quot;">
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyGroup(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <LocationRef
+      location="Multicurrency_PolicyOverview(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailContacts(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailTransactions(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailCharges(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailPayments(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailCommissions(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailHistory(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailTroubleTickets(plcyPeriod, true, true)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailDocuments(plcyPeriod.Policy, plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailNotes(plcyPeriod, true)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailLedger(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailJournal(plcyPeriod)"/>
+    <LocationRef
+      location="Multicurrency_PolicyDetailDelinquencies(plcyPeriod)"/>
+    <!-- Policy needs to be passed on the entry point to avoid usage of outdated cached searches, where policies have been transferred to different accounts -->
+  </LocationGroup>
+</PCF>

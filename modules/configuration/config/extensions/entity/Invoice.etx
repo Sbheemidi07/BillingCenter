@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="Invoice">
+  <onetoone
+    desc="the invoice archive reference if this invoice is frozen"
+    fkentity="InvoiceArchiveReference"
+    name="InvoiceArchiveReference"
+    nullok="true"/>
+</extension>

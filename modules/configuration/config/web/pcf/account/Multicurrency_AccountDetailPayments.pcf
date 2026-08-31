@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <LocationGroup
+    id="Multicurrency_AccountDetailPayments"
+    title="DisplayKey.get(&quot;Web.AccountDetailPayments.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailPayments(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <LocationRef
+      location="Multicurrency_AccountPayments(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountCreditDistributions(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountPaymentRequests(account)"/>
+  </LocationGroup>
+</PCF>

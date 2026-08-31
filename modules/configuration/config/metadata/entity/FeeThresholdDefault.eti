@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="FeeThresholdDefault">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.plan.impl.FeeThresholdDefaultImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.plan.impl.FeeThresholdDefaultImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.entity.PreInitCallback"
+    impl="com.guidewire.bc.domain.plan.impl.FeeThresholdDefaultImpl"/>
+  <monetaryamount
+    amountColumnName="Value"
+    amountRange="nonnegative"
+    desc="The amount of the given fee/threshold"
+    name="Value"
+    nullok="true"
+    scaleToCurrency="true"/>
+</delegate>

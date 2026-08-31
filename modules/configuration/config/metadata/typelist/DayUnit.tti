@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DayOfMonthLogic  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines unit of a quantity of days, what it means to add days to a date."
+  final="true"
+  name="DayUnit">
+  <typecode
+    code="calendar"
+    desc="All days on the calendar are considered."
+    name="Calendar Days"/>
+  <typecode
+    code="business"
+    desc="Only business days are considered."
+    name="Business Days"/>
+</typelist>

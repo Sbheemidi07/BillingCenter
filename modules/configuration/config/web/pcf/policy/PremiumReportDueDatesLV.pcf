@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="PremiumReportDueDatesLV">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <RowIterator
+      editable="false"
+      elementName="premiumReportDueDate"
+      value="policyPeriod.getUnmatchedPremiumReportDueDates()"
+      valueType="entity.PremiumReportDueDate[]">
+      <Row>
+        <DateCell
+          id="PeriodStartDate"
+          label="DisplayKey.get(&quot;Web.PremiumReportDueDatesLV.PeriodStartDate&quot;)"
+          value="premiumReportDueDate.PeriodStartDate"/>
+        <DateCell
+          id="PeriodEndDate"
+          label="DisplayKey.get(&quot;Web.PremiumReportDueDatesLV.PeriodEndDate&quot;)"
+          value="premiumReportDueDate.PeriodEndDate"/>
+        <DateCell
+          id="DueDate"
+          label="DisplayKey.get(&quot;Web.PremiumReportDueDatesLV.DueDate&quot;)"
+          value="premiumReportDueDate.DueDate"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

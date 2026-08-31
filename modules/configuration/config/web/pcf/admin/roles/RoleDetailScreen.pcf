@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="RoleDetailScreen">
+    <Require
+      name="Role"
+      type="Role"/>
+    <Toolbar>
+      <EditButtons
+        editVisible="perm.Role.edit"/>
+    </Toolbar>
+    <CardViewPanel>
+      <Card
+        id="RoleDetail_PermissionsCard"
+        title="DisplayKey.get(&quot;Web.Admin.RoleDetail.Permissions&quot;)">
+        <PanelRef
+          def="RoleDetailDV(Role)"/>
+        <PanelRef
+          def="LocalizedValuesDV(Role, { &quot;Name&quot;, &quot;Description&quot;}, { DisplayKey.get(&quot;Web.Admin.RoleDetailDV.Name&quot;), DisplayKey.get(&quot;Web.Admin.RoleDetailDV.Description&quot;)})"/>
+      </Card>
+      <Card
+        id="RoleDetail_UsersCard"
+        title="DisplayKey.get(&quot;Web.Admin.RoleDetail.Users&quot;)">
+        <PanelRef
+          def="RoleUsersLV(Role)"
+          editable="perm.User.grantroles and perm.System.useradmin">
+          <Toolbar>
+            <IteratorButtons
+              iterator="RoleUsersLV.RoleUsersLV"/>
+          </Toolbar>
+        </PanelRef>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

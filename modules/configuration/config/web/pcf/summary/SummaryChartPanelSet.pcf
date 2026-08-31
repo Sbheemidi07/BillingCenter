@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <PanelSet
+    editable="false"
+    id="SummaryChartPanelSet">
+    <Require
+      name="summaryChartEntries"
+      type="List&lt;gw.web.summary.SummaryChartEntry&gt;"/>
+    <Variable
+      initialValue="new gw.web.summary.SummaryChartHelper(summaryChartEntries)"
+      name="summaryChartHelper"
+      recalculateOnRefresh="true"
+      type="gw.web.summary.SummaryChartHelper"/>
+    <ChartPanel
+      allowSeriesToggling="false"
+      height="195"
+      id="ValueChart"
+      legendPosition="right"
+      legendWidth="50"
+      type="Pie"
+      visible="summaryChartEntries.countWhere( \ elt -&gt; gw.api.util.BCBigDecimalUtil.isNegative(elt.ChartValue)) == 0"
+      width="460">
+      <DataSeries
+        categoryLabel="value.Label"
+        dataValueType="gw.web.summary.SummaryChartEntry"
+        dataValues="summaryChartHelper.ChartEntries"
+        fillColor="summaryChartEntries.map(\elt -&gt; elt.Color)"
+        strokeColor="summaryChartEntries.map(\elt -&gt; elt.Color)"
+        value="value.ChartValue"/>
+    </ChartPanel>
+  </PanelSet>
+</PCF>

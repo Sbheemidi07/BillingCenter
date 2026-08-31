@@ -1,0 +1,3029 @@
+swagger: "2.0"
+info:
+  title: "BillingCenter Billing API"
+  description: "APIs for billing-related objects"
+  version: "1.10.0"
+basePath: /billing/v1
+consumes:
+- application/json
+produces:
+- application/json
+x-gw-combine:
+- gw.core.pl.framework.v1.framework_pl-1.0
+- gw.core.pl.batch.v1.batch_pl-1.0
+x-gw-schema-import:
+  billing: gw.core.bc.billing.v1.billing_core-1.0
+x-gw-apihandlers:
+- gw.rest.core.bc.billing.v1.BillingApiCoreHandler
+paths:
+  /accounts:
+    get:
+      summary: "Retrieve a collection of accounts"
+      description: "Retrieve a collection of accounts"
+      operationId: getAccounts
+      x-gw-extensions:
+        childResourceType: Account
+        operationType: get-collection
+        resourceType: Accounts
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountList"
+    post:
+      summary: "Create a new account"
+      description: "Create a new account"
+      operationId: createAccount
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Account
+        operationType: post-collection
+        resourceType: Accounts
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created Account"
+          schema:
+            $ref: "#/definitions/AccountResponse"
+  "/accounts/{accountId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve details of an account"
+      description: "Retrieve details of an account"
+      operationId: getAccount
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Account
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountResponse"
+    patch:
+      summary: "Update an account"
+      description: "Update an account"
+      operationId: updateAccount
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: Account
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountResponse"
+  "/accounts/{accountId}/charges":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a collection of charges from an account"
+      description: "Retrieve a collection of charges from an account"
+      operationId: getAccountCharges
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: Charge
+        operationType: get-collection
+        resourceType: AccountCharges
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ChargeList"
+  "/accounts/{accountId}/contacts":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "The contacts associated with a given account"
+      description: "The contacts associated with a given account"
+      operationId: getAccountContacts
+      x-gw-extensions:
+        childResourceType: AccountContact
+        operationType: get-collection
+        resourceType: AccountContacts
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/AccountContactList"
+    post:
+      summary: "Create a new contact on the given account"
+      description: "Create a new contact on the given account"
+      operationId: createAccountContact
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: AccountContact
+        operationType: post-collection
+        resourceType: AccountContacts
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountContactRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/AccountContactResponse"
+  "/accounts/{accountId}/contacts/{contactId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/contactId"
+    get:
+      summary: "Retrieve details of an account contact"
+      description: "Retrieve details of an account contact"
+      operationId: getAccountContact
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AccountContact
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountContactResponse"
+    patch:
+      summary: "Update an account contact"
+      description: "Update an account contact"
+      operationId: updateAccountContact
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: AccountContact
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountContactRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountContactResponse"
+    delete:
+      summary: "Delete an account contact"
+      description: "Delete an account contact"
+      operationId: deleteAccountContact
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: AccountContact
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/accounts/{accountId}/contacts/{contactId}/initialize-authorization-id":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/contactId"
+    post:
+      summary: "Initialize authorization ID on a contact"
+      description: "Initialize authorization ID on a contact"
+      operationId: initializeAuthorizationIDForAccountContact
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: AccountContact
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successfully initialized authorization ID"
+          schema:
+            $ref: "#/definitions/AccountContactResponse"
+  "/accounts/{accountId}/db-money-rcvds":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a collection of direct bill money receiveds associated with the given account"
+      description: "Retrieve a collection of direct bill money receiveds associated with the given account"
+      operationId: getDirectBillMoneyRcvds
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: DirectBillMoneyRcvd
+        operationType: get-collection
+        resourceType: DirectBillMoneyRcvds
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DirectBillMoneyRcvdList"
+    post:
+      summary: "Direct bill money received on this account"
+      description: "Direct bill money received on this account"
+      operationId: createDirectBillMoneyRcvd
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: DirectBillMoneyRcvd
+        operationType: post-collection
+        resourceType: DirectBillMoneyRcvds
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DirectBillMoneyRcvdRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/DirectBillMoneyRcvdResponse"
+  "/accounts/{accountId}/db-money-rcvds/{dbMoneyRcvdId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/dbMoneyRcvdId"
+    get:
+      summary: "Retrieve details of a direct bill money received"
+      description: "Retrieve details of a direct bill money received"
+      operationId: getDirectBillMoneyRcvd
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: DirectBillMoneyRcvd
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DirectBillMoneyRcvdResponse"
+  "/accounts/{accountId}/db-money-rcvds/{dbMoneyRcvdId}/reverse":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/dbMoneyRcvdId"
+    post:
+      summary: "Reverse a direct bill money received"
+      description: "Reverses a direct bill money received"
+      operationId: reverseDirectBillMoneyRcvd
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: DirectBillMoneyRcvd
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DBMoneyRcvdReverseRequest"
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DirectBillMoneyRcvdResponse"
+  "/accounts/{accountId}/delinquency-processes":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "The delinquency processes on this account including Collateral and Policy"
+      description: "The delinquency processes on this account including Collateral and Policy"
+      operationId: getAccountDelinquencyProcesses
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: AccountDelinquencyProcess
+        operationType: get-collection
+        resourceType: AccountDelinquencyProcesses
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountDelinquencyProcessList"
+  "/accounts/{accountId}/delinquency-processes/{delinquencyProcessId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/delinquencyProcessId"
+    get:
+      summary: "Retrieve details of a delinquency process"
+      description: "Retrieve details of a delinquency process"
+      operationId: getAccountDelinquencyProcess
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AccountDelinquencyProcess
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountDelinquencyProcessResponse"
+  "/accounts/{accountId}/documents":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a list of documents on an account"
+      description: "Retrieve a list of documents on an account"
+      operationId: getAccountDocuments
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Document
+        operationType: get-collection
+        resourceType: AccountDocuments
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DocumentList"
+    post:
+      summary: "Create a new document on an account"
+      description: "Create a new document on an account"
+      operationId: createAccountDocument
+      consumes:
+      - multipart/form-data
+      - application/json
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Document
+        operationType: post-collection
+        resourceType: AccountDocuments
+      parameters:
+      - name: metadata
+        in: formData
+        required: true
+        type: string
+        x-gw-schema-ref: "#/definitions/DocumentRequest"
+      - name: content
+        in: formData
+        type: file
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DocumentRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/DocumentResponse"
+  "/accounts/{accountId}/invoice-streams":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a collection of invoice streams related to an account"
+      description: "Retrieve a collection of invoice streams related to an account"
+      operationId: getAccountInvoiceStreams
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: AccountInvoiceStream
+        operationType: get-collection
+        resourceType: AccountInvoiceStreams
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountInvoiceStreamList"
+  "/accounts/{accountId}/invoice-streams/{invoiceStreamId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/invoiceStreamId"
+    get:
+      summary: "Retrieve details of an account invoice stream"
+      description: "Retrieve details of an account invoice stream"
+      operationId: getAccountInvoiceStream
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AccountInvoiceStream
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountInvoiceStreamResponse"
+    patch:
+      summary: "Update an account invoice stream"
+      description: "Update an account invoice stream"
+      operationId: updateAccountInvoiceStream
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: AccountInvoiceStream
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountInvoiceStreamRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountInvoiceStreamResponse"
+  "/accounts/{accountId}/invoice-streams/{invoiceStreamId}/update-invoice-days":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/invoiceStreamId"
+    post:
+      summary: "Update account invoice stream invoice days"
+      description: "Update account invoice stream invoice days"
+      operationId: updateAccountInvoiceStreamInvoiceDays
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: AccountInvoiceStream
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountInvoiceStreamInvoiceDaysRequest"
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountInvoiceStreamResponse"
+  "/accounts/{accountId}/invoices":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a collection of invoices"
+      description: "Retrieve a collection of invoices"
+      operationId: getAccountInvoices
+      x-gw-extensions:
+        childResourceType: Invoice
+        operationType: get-collection
+        resourceType: AccountInvoices
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountInvoiceList"
+  "/accounts/{accountId}/issuances":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    post:
+      summary: "Issue a policy period"
+      description: "Issue a policy period"
+      operationId: issuePolicy
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Issuance
+        operationType: post-collection
+        resourceType: Issuances
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/IssuePolicyRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/IssuePolicyResponse"
+  "/accounts/{accountId}/notes":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "The notes associated with a given account"
+      description: "The notes associated with a given account"
+      operationId: getAccountNotes
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: Note
+        operationType: get-collection
+        resourceType: AccountNotes
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/NoteList"
+    post:
+      summary: "Create a new note on the given account"
+      description: "Create a new note on the given account"
+      operationId: createAccountNote
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Note
+        operationType: post-collection
+        resourceType: AccountNotes
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/NoteRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/NoteResponse"
+  "/accounts/{accountId}/payment-instruments":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a collection of payment instruments on the account"
+      description: "Retrieve a collection of payment instruments on the account"
+      operationId: getAccountPaymentInstruments
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: AccountPaymentInstrument
+        operationType: get-collection
+        resourceType: AccountPaymentInstruments
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountPaymentInstrumentList"
+    post:
+      summary: "Create a new payment instrument for the account"
+      description: "Create a new payment instrument for the account"
+      operationId: createAccountPaymentInstrument
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: AccountPaymentInstrument
+        operationType: post-collection
+        resourceType: AccountPaymentInstruments
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AccountPaymentInstrumentRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/AccountPaymentInstrumentResponse"
+  "/accounts/{accountId}/payment-instruments/{paymentInstrumentId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/paymentInstrumentId"
+    get:
+      summary: "Retrieve details of a payment instrument"
+      description: "Retrieve details of a payment instrument"
+      operationId: getAccountPaymentInstrument
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AccountPaymentInstrument
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountPaymentInstrumentResponse"
+  "/accounts/{accountId}/payment-requests":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve a collection of payment requests"
+      description: "Retrieve a collection of payment requests"
+      operationId: getPaymentRequests
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: PaymentRequest
+        operationType: get-collection
+        resourceType: PaymentRequests
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentRequestList"
+    post:
+      summary: "Create a new payment request for the account"
+      description: "Create a new payment request for the account"
+      operationId: createAccountPaymentRequest
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: PaymentRequest
+        operationType: post-collection
+        resourceType: PaymentRequests
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentRequestRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/PaymentRequestResponse"
+  "/accounts/{accountId}/payment-requests/{paymentRequestId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/paymentRequestId"
+    get:
+      summary: "Retrieve details of a payment request"
+      description: "Retrieve details of a payment request"
+      operationId: getPaymentRequest
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PaymentRequest
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentRequestResponse"
+  "/accounts/{accountId}/policies":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "Retrieve the policies associated with a given account"
+      description: "Retrieve the policies associated with a given account"
+      operationId: getPolicies
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: Policy
+        operationType: get-collection
+        resourceType: Policies
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AccountPolicyList"
+  "/accounts/{accountId}/policies/{policyId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    get:
+      summary: "Retrieve a `Policy`"
+      description: "Retrieves a `Policy` by its `id`"
+      operationId: getPolicy
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Policy
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyResponse"
+  "/accounts/{accountId}/policies/{policyId}/documents":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    get:
+      summary: "Retrieve a list of documents on a policy"
+      description: "Retrieve a list of documents on a policy"
+      operationId: getPolicyDocuments
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Document
+        operationType: get-collection
+        resourceType: PolicyDocuments
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DocumentList"
+    post:
+      summary: "Create a new document on a policy"
+      description: "Create a new document on a policy"
+      operationId: createPolicyDocument
+      consumes:
+      - multipart/form-data
+      - application/json
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Document
+        operationType: post-collection
+        resourceType: PolicyDocuments
+      parameters:
+      - name: metadata
+        in: formData
+        required: true
+        type: string
+        x-gw-schema-ref: "#/definitions/DocumentRequest"
+      - name: content
+        in: formData
+        type: file
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DocumentRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/DocumentResponse"
+  "/accounts/{accountId}/policies/{policyId}/notes":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    get:
+      summary: "The notes associated with a given policy"
+      description: "The notes associated with a given policy"
+      operationId: getPolicyNotes
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        childResourceType: Note
+        operationType: get-collection
+        resourceType: PolicyNotes
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/NoteList"
+    post:
+      summary: "Create a new note on the given policy"
+      description: "Create a new note on the given policy"
+      operationId: createPolicyNote
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Note
+        operationType: post-collection
+        resourceType: PolicyNotes
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/NoteRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/NoteResponse"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    get:
+      summary: "Retrieve the policy periods associated with a given policy"
+      description: "Retrieve the policy periods associated with a given policy"
+      operationId: getPolicyPeriods
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: PolicyPeriod
+        operationType: get-collection
+        resourceType: PolicyPeriods
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyPeriodList"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    get:
+      summary: "Retrieve a `PolicyPeriod`"
+      description: "Retrieves a `PolicyPeriod` by its `id`"
+      operationId: getPolicyPeriod
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PolicyPeriod
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyPeriodResponse"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/cancellations":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    post:
+      summary: "Create a new cancellation"
+      description: "Create a new cancellation"
+      operationId: createCancellation
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Cancellation
+        operationType: post-collection
+        resourceType: Cancellations
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CancellationRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created Cancellation"
+          schema:
+            $ref: "#/definitions/CancellationResponse"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/change-payment-plan":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    post:
+      summary: "Change the payment plan on a policy period"
+      description: "Change the payment plan on a policy period"
+      operationId: policyPeriodChangePaymentPlan
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: PolicyPeriod
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PolicyPeriodChangePaymentPlanRequest"
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyPeriodResponse"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/charges":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    get:
+      summary: "Retrieve a collection of charges from a policy period"
+      description: "Retrieve a collection of charges from a policy period"
+      operationId: getPolicyPeriodCharges
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: Charge
+        operationType: get-collection
+        resourceType: PolicyPeriodCharges
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ChargeList"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/contacts":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    get:
+      summary: "The contacts associated with a given policy period"
+      description: "The contacts associated with a given policy period"
+      operationId: getPolicyPeriodContacts
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: PolicyPeriodContact
+        operationType: get-collection
+        resourceType: PolicyPeriodContacts
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/PolicyPeriodContactList"
+    post:
+      summary: "Create a new contact on the given policy period"
+      description: "Create a new contact on the given policy period"
+      operationId: createPolicyPeriodContact
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: PolicyPeriodContact
+        operationType: post-collection
+        resourceType: PolicyPeriodContacts
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PolicyPeriodContactRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/PolicyPeriodContactResponse"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/contacts/{contactId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    - $ref: "#/parameters/contactId"
+    get:
+      summary: "Retrieve details of a policy period contact"
+      description: "Retrieve details of a policy period contact"
+      operationId: getPolicyPeriodContact
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PolicyPeriodContact
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyPeriodContactResponse"
+    patch:
+      summary: "Update a policy period contact"
+      description: "Update a policy period contact"
+      operationId: updatePolicyPeriodContact
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: PolicyPeriodContact
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PolicyPeriodContactRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyPeriodContactResponse"
+    delete:
+      summary: "Delete a policy period contact"
+      description: "Delete a policy period contact"
+      operationId: deletePolicyPeriodContact
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: PolicyPeriodContact
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/contacts/{contactId}/initialize-authorization-id":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    - $ref: "#/parameters/contactId"
+    post:
+      summary: "Initialize authorization ID on a contact"
+      description: "Initialize authorization ID on a contact"
+      operationId: initializeAuthorizationIDForPolicyPeriodContact
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: PolicyPeriodContact
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successfully initialized authorization ID"
+          schema:
+            $ref: "#/definitions/PolicyPeriodContactResponse"
+  "/accounts/{accountId}/policies/{policyId}/policy-periods/{policyPeriodId}/policy-commissions":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/policyId"
+    - $ref: "#/parameters/policyPeriodId"
+    get:
+      summary: "Retrieve a collection of policy commissions associated with a given policy period"
+      description: "Retrieve a collection of policy commissions associated with a given policy period"
+      operationId: getPolicyPeriodPolicyCommissions
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: PolicyCommission
+        operationType: get-collection
+        resourceType: PolicyPeriodPolicyCommissions
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/PolicyCommissionList"
+  "/accounts/{accountId}/unapplied-funds":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    get:
+      summary: "The unapplied funds associated with a given account"
+      description: "The unapplied funds associated with a given account"
+      operationId: getUnappliedFunds
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        childResourceType: UnappliedFund
+        operationType: get-collection
+        resourceType: AccountUnappliedFunds
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/UnappliedFundList"
+  "/accounts/{accountId}/unapplied-funds/{unappliedFundId}":
+    parameters:
+    - $ref: "#/parameters/accountId"
+    - $ref: "#/parameters/unappliedFundId"
+    get:
+      summary: "Retrieve details of an unapplied fund"
+      description: "Retrieve details of an unapplied fund"
+      operationId: getUnappliedFund
+      x-gw-sinceVersion: "1.8.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: UnappliedFund
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/UnappliedFundResponse"
+  "/charges/{chargeId}":
+    parameters:
+    - $ref: "#/parameters/chargeId"
+    get:
+      summary: "Retrieve details of a charge"
+      description: "Retrieve details of a charge"
+      operationId: getCharge
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Charge
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ChargeResponse"
+  "/charges/{chargeId}/invoice-items":
+    parameters:
+    - $ref: "#/parameters/chargeId"
+    get:
+      summary: "Retrieve the invoice items associated with a given charge"
+      description: "Retrieve the invoice items associated with a given charge"
+      operationId: getChargeInvoiceItems
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: InvoiceItem
+        operationType: get-collection
+        resourceType: ChargeInvoiceItems
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/InvoiceItemList"
+  "/charges/{chargeId}/invoice-items/{invoiceItemId}":
+    parameters:
+    - $ref: "#/parameters/chargeId"
+    - $ref: "#/parameters/invoiceItemId"
+    get:
+      summary: "Retrieve an `InvoiceItem`"
+      description: "Retrieves an `InvoiceItem` by its `id`."
+      operationId: getInvoiceItem
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: InvoiceItem
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/InvoiceItemResponse"
+  /disbursements:
+    get:
+      summary: "Retrieve a collection of disbursements"
+      description: "Retrieve a collection of disbursements"
+      operationId: getDisbursements
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        childResourceType: Disbursement
+        operationType: get-collection
+        resourceType: Disbursements
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DisbursementList"
+  "/disbursements/{disbursementId}":
+    parameters:
+    - $ref: "#/parameters/disbursementId"
+    get:
+      summary: "Retrieve details of a disbursement"
+      description: "Retrieve details of a disbursement"
+      operationId: getDisbursement
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Disbursement
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DisbursementResponse"
+  /graph-schema:
+    get:
+      summary: "Return the JSON Schema Draft-7 representation of the billing graph schema"
+      description: "Return the JSON Schema Draft-7 representation of the billing graph schema"
+      operationId: getBillingGraphSchema
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: BillingGraphSchema
+      parameters:
+      - name: prettyPrint
+        in: query
+        description: "Whether to pretty-print the returned schema, making it larger but more human readable. Defaults to false."
+        type: boolean
+        default: false
+        x-gw-sinceVersion: "1.7.0"
+      - name: inlineTypelists
+        in: query
+        description: "Whether to include all referenced typelist values inline on properties. Defaults to false."
+        type: boolean
+        default: false
+        x-gw-sinceVersion: "1.7.0"
+      responses:
+        "200":
+          description: Success
+          schema:
+            type: string
+  "/invoices/{invoiceId}":
+    parameters:
+    - $ref: "#/parameters/invoiceId"
+    get:
+      summary: "Retrieve an `Invoice`"
+      description: "Retrieves an `Invoice` by its `id`."
+      operationId: getInvoice
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Invoice
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/InvoiceResponse"
+    patch:
+      summary: "Update an invoice"
+      description: "Update an invoice"
+      operationId: updateInvoice
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: Invoice
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/InvoiceRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/InvoiceResponse"
+  "/invoices/{invoiceId}/invoice-items":
+    parameters:
+    - $ref: "#/parameters/invoiceId"
+    get:
+      summary: "Retrieve a collection of invoice items on the invoice"
+      description: "Retrieve a collection of invoice items on the invoice"
+      operationId: getInvoiceInvoiceItems
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: InvoiceItem
+        operationType: get-collection
+        resourceType: InvoiceInvoiceItems
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/InvoiceItemList"
+  /openapi.json:
+    get:
+      summary: "Return the Open API 3.0 representation of the schema"
+      description: "Return the Open API 3.0 representation of the schema"
+      operationId: getOpenApiSchema
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: BillingOpenApiSchema
+      x-gw-parameter-sets:
+      - openapi
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            type: string
+  /producers:
+    get:
+      summary: "Retrieve a collection of producers"
+      description: "Retrieve a collection of producers"
+      operationId: getProducers
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Producer
+        operationType: get-collection
+        resourceType: Producers
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerList"
+    post:
+      summary: "Create a new producer"
+      description: "Create a new producer"
+      operationId: createProducer
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Producer
+        operationType: post-collection
+        resourceType: Producers
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ProducerRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/ProducerResponse"
+  "/producers/{producerId}":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    get:
+      summary: "Retrieve details of a producer"
+      description: "Retrieve details of a producer"
+      operationId: getProducer
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Producer
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerResponse"
+    patch:
+      summary: "Update a producer"
+      description: "Update a producer"
+      operationId: updateProducer
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: Producer
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ProducerRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerResponse"
+  "/producers/{producerId}/agency-bill-cycles":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    get:
+      summary: "Retrieve a collection of agency bill cycles"
+      description: "Retrieve a collection of agency bill cycles"
+      operationId: getAgencyBillCycles
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: AgencyBillCycle
+        operationType: get-collection
+        resourceType: AgencyBillCycles
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AgencyBillCycleList"
+  "/producers/{producerId}/agency-bill-cycles/{agencyBillCycleId}":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    - $ref: "#/parameters/agencyBillCycleId"
+    get:
+      summary: "Retrieve details of a agency bill cycle"
+      description: "Retrieve details of a agency bill cycle"
+      operationId: getAgencyBillCycle
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AgencyBillCycle
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AgencyBillCycleResponse"
+  "/producers/{producerId}/contacts":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    get:
+      summary: "The contacts associated with a given producer"
+      description: "The contacts associated with a given producer"
+      operationId: getProducerContacts
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: ProducerContact
+        operationType: get-collection
+        resourceType: ProducerContacts
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/ProducerContactList"
+    post:
+      summary: "Create a new contact on the given producer"
+      description: "Create a new contact on the given producer"
+      operationId: createProducerContact
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: ProducerContact
+        operationType: post-collection
+        resourceType: ProducerContacts
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ProducerContactRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/ProducerContactResponse"
+  "/producers/{producerId}/contacts/{contactId}":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    - $ref: "#/parameters/contactId"
+    get:
+      summary: "Retrieve details of a producer contact"
+      description: "Retrieve details of a producer contact"
+      operationId: getProducerContact
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: ProducerContact
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerContactResponse"
+    patch:
+      summary: "Update a producer contact"
+      description: "Update a producer contact"
+      operationId: updateProducerContact
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: ProducerContact
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ProducerContactRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerContactResponse"
+    delete:
+      summary: "Delete a producer contact"
+      description: "Delete a producer contact"
+      operationId: deleteProducerContact
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: ProducerContact
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/producers/{producerId}/documents":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    get:
+      summary: "Retrieve a list of documents on a producer"
+      description: "Retrieve a list of documents on a producer"
+      operationId: getProducerDocuments
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Document
+        operationType: get-collection
+        resourceType: ProducerDocuments
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DocumentList"
+    post:
+      summary: "Create a new document on a producer"
+      description: "Create a new document on a producer"
+      operationId: createProducerDocument
+      consumes:
+      - multipart/form-data
+      - application/json
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Document
+        operationType: post-collection
+        resourceType: ProducerDocuments
+      parameters:
+      - name: metadata
+        in: formData
+        required: true
+        type: string
+        x-gw-schema-ref: "#/definitions/DocumentRequest"
+      - name: content
+        in: formData
+        type: file
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DocumentRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/DocumentResponse"
+  "/producers/{producerId}/invoices":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    get:
+      summary: "Retrieve a collection of invoices"
+      description: "Retrieve a collection of invoices"
+      operationId: getStatementInvoices
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Invoice
+        operationType: get-collection
+        resourceType: StatementInvoices
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/StatementInvoiceList"
+  "/producers/{producerId}/producer-codes":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    get:
+      summary: "Retrieve the producer codes associated with a given producer"
+      description: "Retrieve the producer codes associated with a given producer"
+      operationId: getProducerCodes
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: ProducerCode
+        operationType: get-collection
+        resourceType: ProducerCodes
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/ProducerCodeList"
+    post:
+      summary: "Create a new code on the given producer"
+      description: "Create a new code on the given producer"
+      operationId: createProducerCode
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: ProducerCode
+        operationType: post-collection
+        resourceType: ProducerCodes
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ProducerCodeRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/ProducerCodeResponse"
+  "/producers/{producerId}/producer-codes/{producerCodeId}":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    - $ref: "#/parameters/producerCodeId"
+    get:
+      summary: "Retrieve details of a producer code"
+      description: "Retrieve details of a producer code"
+      operationId: getProducerCode
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: ProducerCode
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerCodeResponse"
+    patch:
+      summary: "Update a producer code"
+      description: "Update a producer code"
+      operationId: updateProducerCode
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: ProducerCode
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ProducerCodeRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ProducerCodeResponse"
+  "/producers/{producerId}/producer-codes/{producerCodeId}/policy-commissions":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    - $ref: "#/parameters/producerCodeId"
+    get:
+      summary: "Retrieve a collection of policy commissions associated with a given producer code"
+      description: "Retrieve a collection of policy commissions associated with a given producer code"
+      operationId: getProducerCodePolicyCommissions
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: PolicyCommission
+        operationType: get-collection
+        resourceType: ProducerCodePolicyCommissions
+      x-gw-parameter-sets:
+      - get-collection
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/PolicyCommissionList"
+  "/producers/{producerId}/producer-codes/{producerCodeId}/policy-commissions/{policyCommissionId}":
+    parameters:
+    - $ref: "#/parameters/producerId"
+    - $ref: "#/parameters/producerCodeId"
+    - $ref: "#/parameters/policyCommissionId"
+    get:
+      summary: "Retrieve details of a policy commission"
+      description: "Retrieve details of a policy commission"
+      operationId: getPolicyCommission
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PolicyCommission
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PolicyCommissionResponse"
+  /suspense-payments:
+    get:
+      summary: "Retrieve a collection of suspense payments"
+      description: "Retrieve a collection of suspense payments"
+      operationId: getSuspensePayments
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        childResourceType: SuspensePayment
+        operationType: get-collection
+        resourceType: SuspensePayments
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/SuspensePaymentList"
+    post:
+      summary: "Create a new suspense payment"
+      description: "Create a new suspense payment"
+      operationId: createSuspensePayment
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: SuspensePayment
+        operationType: post-collection
+        resourceType: SuspensePayments
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/SuspensePaymentRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "Successfully created"
+          schema:
+            $ref: "#/definitions/SuspensePaymentResponse"
+  "/suspense-payments/{suspensePaymentId}":
+    parameters:
+    - $ref: "#/parameters/suspensePaymentId"
+    get:
+      summary: "Retrieve details of a suspense payment"
+      description: "Retrieve details of a suspense payment"
+      operationId: getSuspensePayment
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: SuspensePayment
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/SuspensePaymentResponse"
+    patch:
+      summary: "Update a suspense payment"
+      description: "Update a suspense payment"
+      operationId: updateSuspensePayment
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: SuspensePayment
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/SuspensePaymentRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/SuspensePaymentResponse"
+  "/suspense-payments/{suspensePaymentId}/apply":
+    parameters:
+    - $ref: "#/parameters/suspensePaymentId"
+    post:
+      summary: "Apply suspense payment to particular target"
+      description: "Apply suspense payment to particular target"
+      operationId: applySuspensePayment
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: SuspensePayment
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/SuspensePaymentApplyRequest"
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/SuspensePaymentResponse"
+  "/suspense-payments/{suspensePaymentId}/disbursements":
+    parameters:
+    - $ref: "#/parameters/suspensePaymentId"
+    get:
+      summary: "Retrieve the collection of disbursements for a suspense payment"
+      description: "Retrieve the collection of disbursements for a suspense payment"
+      operationId: getSuspenseDisbursements
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        childResourceType: Disbursement
+        operationType: get-collection
+        resourceType: SuspenseDisbursements
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DisbursementList"
+    post:
+      summary: "Create a disbursement for a suspense payment"
+      description: "Create a disbursement for a suspense payment"
+      operationId: createDisbursementForSuspensePayment
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: Disbursement
+        operationType: post-collection
+        resourceType: SuspenseDisbursements
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DisbursementRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DisbursementResponse"
+  "/suspense-payments/{suspensePaymentId}/reverse":
+    parameters:
+    - $ref: "#/parameters/suspensePaymentId"
+    post:
+      summary: "Reverse a suspense payment"
+      description: "Reverse a suspense payment"
+      operationId: reverseSuspensePayment
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: SuspensePayment
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/SuspensePaymentResponse"
+  /universal-payment-instruments:
+    get:
+      summary: "Retrieve a collection of universal payment instruments"
+      description: "Retrieve a collection of universal payment instruments"
+      operationId: getUniversalPaymentInstruments
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: UniversalPaymentInstrument
+        operationType: get-collection
+        resourceType: UniversalPaymentInstruments
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/UniversalPaymentInstrumentList"
+  "/universal-payment-instruments/{universalPaymentInstrumentId}":
+    parameters:
+    - $ref: "#/parameters/universalPaymentInstrumentId"
+    get:
+      summary: "Retrieve details of a universal payment instrument"
+      description: "Retrieve details of a universal payment instrument"
+      operationId: getUniversalPaymentInstrument
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: UniversalPaymentInstrument
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/UniversalPaymentInstrumentResponse"
+parameters:
+  accountId:
+    name: accountId
+    in: path
+    description: "The REST identifier for the account"
+    required: true
+    type: string
+  agencyBillCycleId:
+    name: agencyBillCycleId
+    in: path
+    description: "The REST identifier for the agency bill cycle"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  chargeId:
+    name: chargeId
+    in: path
+    description: "The REST identifier for the charge"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.7.0"
+  contactId:
+    name: contactId
+    in: path
+    description: "The REST identifier for the contact"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.8.0"
+  dbMoneyRcvdId:
+    name: dbMoneyRcvdId
+    in: path
+    description: "The REST identifier for the direct bill money received"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.7.0"
+  delinquencyProcessId:
+    name: delinquencyProcessId
+    in: path
+    description: "The REST identifier for the delinquency plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.7.0"
+  disbursementId:
+    name: disbursementId
+    in: path
+    description: "The REST identifier for the disbursement"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.9.0"
+  invoiceId:
+    name: invoiceId
+    in: path
+    description: "The REST identifier for the invoice"
+    required: true
+    type: string
+  invoiceItemId:
+    name: invoiceItemId
+    in: path
+    description: "The REST identifier for the invoice item"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.7.0"
+  invoiceStreamId:
+    name: invoiceStreamId
+    in: path
+    description: "The REST identifier for the invoice stream"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+  paymentInstrumentId:
+    name: paymentInstrumentId
+    in: path
+    description: "The REST identifier for the payment instrument"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+  paymentRequestId:
+    name: paymentRequestId
+    in: path
+    description: "The REST identifier for the payment request"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+  policyCommissionId:
+    name: policyCommissionId
+    in: path
+    description: "The REST identifier for the policy commission"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  policyId:
+    name: policyId
+    in: path
+    description: "The REST identifier for the policy"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+  policyPeriodId:
+    name: policyPeriodId
+    in: path
+    description: "The REST identifier for the policy period"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+  producerCodeId:
+    name: producerCodeId
+    in: path
+    description: "The REST identifier for the producer code"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  producerId:
+    name: producerId
+    in: path
+    description: "The REST identifier for the producer"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  suspensePaymentId:
+    name: suspensePaymentId
+    in: path
+    description: "The REST identifier for the suspense payment"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.9.0"
+  unappliedFundId:
+    name: unappliedFundId
+    in: path
+    description: "The REST identifier for the unapplied fund"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.8.0"
+  universalPaymentInstrumentId:
+    name: universalPaymentInstrumentId
+    in: path
+    description: "The REST identifier for the universal payment instrument"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+x-gw-cors-policy: billing
+x-gw-localizationKeyPrefix: billing.v1
+definitions:
+  AccountContactData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/AccountContact"
+  AccountContactList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/AccountContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountContactRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/AccountContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountContactResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/AccountContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Account"
+  AccountDelinquencyProcessList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DelinquencyProcessData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountDelinquencyProcessResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyProcessData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountInvoiceList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountInvoiceStreamInvoiceDaysRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/AccountInvoiceStreamInvoiceDaysRequestData"
+  AccountInvoiceStreamInvoiceDaysRequestData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/AccountInvoiceStreamInvoiceDays"
+  AccountInvoiceStreamList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceStreamData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountInvoiceStreamRequest:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/InvoiceStreamData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountInvoiceStreamResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/InvoiceStreamData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/AccountData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountPaymentInstrumentList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentInstrumentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountPaymentInstrumentRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/PaymentInstrumentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountPaymentInstrumentResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PaymentInstrumentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountPolicyList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/AccountData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AccountResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/AccountData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AgencyBillCycleData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/AgencyBillCycle"
+  AgencyBillCycleList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/AgencyBillCycleData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  AgencyBillCycleResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/AgencyBillCycleData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  BillingInclusions:
+    type: object
+    properties:
+      AccountContact:
+        type: array
+        items:
+          $ref: "#/definitions/AccountContactData"
+      AccountDelinquencyProcess:
+        type: array
+        items:
+          $ref: "#/definitions/DelinquencyProcessData"
+      AccountInvoiceStream:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceStreamData"
+      AccountPaymentInstrument:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentInstrumentData"
+      AgencyBillCycle:
+        type: array
+        items:
+          $ref: "#/definitions/AgencyBillCycleData"
+      Cancellation:
+        type: array
+        items:
+          $ref: "#/definitions/CancellationData"
+      Charge:
+        type: array
+        items:
+          $ref: "#/definitions/ChargeData"
+      DirectBillMoneyRcvd:
+        type: array
+        items:
+          $ref: "#/definitions/DirectBillMoneyRcvdData"
+      Disbursement:
+        type: array
+        items:
+          $ref: "#/definitions/DisbursementData"
+      Document:
+        type: array
+        items:
+          $ref: "#/definitions/DocumentData"
+      DocumentContent:
+        type: array
+        items:
+          $ref: "#/definitions/DocumentContentData"
+      Invoice:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceData"
+      InvoiceItem:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceItemData"
+      Issuance:
+        type: array
+        items:
+          $ref: "#/definitions/IssuanceData"
+      Note:
+        type: array
+        items:
+          $ref: "#/definitions/NoteData"
+      PaymentRequest:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentRequestData"
+      Policy:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyData"
+      PolicyCommission:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyCommissionData"
+      PolicyPeriod:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyPeriodData"
+      PolicyPeriodContact:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyPeriodContactData"
+      Producer:
+        type: array
+        items:
+          $ref: "#/definitions/ProducerData"
+      ProducerCode:
+        type: array
+        items:
+          $ref: "#/definitions/ProducerCodeData"
+      ProducerContact:
+        type: array
+        items:
+          $ref: "#/definitions/ProducerContactData"
+      SuspensePayment:
+        type: array
+        items:
+          $ref: "#/definitions/SuspensePaymentData"
+      UnappliedFund:
+        type: array
+        items:
+          $ref: "#/definitions/UnappliedFundData"
+  CancellationData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Cancellation"
+  CancellationRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CancellationData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  CancellationResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CancellationData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ChargeData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Charge"
+  ChargeList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/ChargeData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ChargeResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/ChargeData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DBMoneyRcvdReverseRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DBMoneyRcvdReverseRequestData"
+  DBMoneyRcvdReverseRequestData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/DirectBillMoneyRcvdReverse"
+  DelinquencyProcessData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/DelinquencyProcess"
+  DirectBillMoneyRcvdData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/DirectBillMoneyRcvd"
+  DirectBillMoneyRcvdList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DirectBillMoneyRcvdData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DirectBillMoneyRcvdRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DirectBillMoneyRcvdData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DirectBillMoneyRcvdResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DirectBillMoneyRcvdData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DisbursementData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Disbursement"
+  DisbursementList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DisbursementData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DisbursementRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DisbursementData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DisbursementResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DisbursementData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  DocumentContentData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/DocumentContent"
+  DocumentData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Document"
+  DocumentList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DocumentData"
+      included:
+        $ref: "#/definitions/DocumentResponseInclusions"
+  DocumentRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DocumentData"
+  DocumentResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DocumentData"
+      included:
+        $ref: "#/definitions/DocumentResponseInclusions"
+  DocumentResponseInclusions:
+    type: object
+    properties:
+      DocumentContent:
+        type: array
+        items:
+          $ref: "#/definitions/DocumentContentData"
+  InvoiceData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Invoice"
+  InvoiceItemData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/InvoiceItem"
+  InvoiceItemList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceItemData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  InvoiceItemResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/InvoiceItemData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  InvoiceRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/InvoiceData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  InvoiceResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/InvoiceData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  InvoiceStreamData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/InvoiceStream"
+  IssuanceData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Issuance"
+  IssuanceList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/IssuanceData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  IssuePolicyRequest:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/IssuePolicyRequestData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  IssuePolicyRequestData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Issuance"
+  IssuePolicyResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/IssuePolicyResponseData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  IssuePolicyResponseData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Issuance"
+  NoteData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Note"
+  NoteList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/NoteData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  NoteRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/NoteData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  NoteResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/NoteData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PaymentInstrumentData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PaymentInstrument"
+  PaymentRequestData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PaymentRequest"
+  PaymentRequestList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentRequestData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PaymentRequestRequest:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PaymentRequestData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PaymentRequestResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PaymentRequestData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyCommissionData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PolicyCommission"
+  PolicyCommissionList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyCommissionData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyCommissionResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PolicyCommissionData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Policy"
+  PolicyPeriodChangePaymentPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PolicyPeriodPaymentPlanChange"
+  PolicyPeriodChangePaymentPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/PolicyPeriodChangePaymentPlanData"
+  PolicyPeriodContactData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PolicyPeriodContact"
+  PolicyPeriodContactList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyPeriodContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyPeriodContactRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/PolicyPeriodContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyPeriodContactResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PolicyPeriodContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyPeriodData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PolicyPeriod"
+  PolicyPeriodList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PolicyPeriodData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyPeriodResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PolicyPeriodData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  PolicyResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PolicyData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerCodeData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/ProducerCode"
+  ProducerCodeList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/ProducerCodeData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerCodeRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/ProducerCodeData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerCodeResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/ProducerCodeData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerContactData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/ProducerContact"
+  ProducerContactList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/ProducerContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerContactRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/ProducerContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerContactResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/ProducerContactData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/Producer"
+  ProducerList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/ProducerData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/ProducerData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  ProducerResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/ProducerData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  StatementInvoiceList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/InvoiceData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  SuspensePaymentApplyRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/SuspensePaymentApplyRequestData"
+  SuspensePaymentApplyRequestData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/SuspensePaymentApply"
+  SuspensePaymentData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/SuspensePayment"
+  SuspensePaymentList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/SuspensePaymentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  SuspensePaymentRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/SuspensePaymentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  SuspensePaymentResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/SuspensePaymentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  UnappliedFundData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/UnappliedFund"
+  UnappliedFundList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/UnappliedFundData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  UnappliedFundResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/UnappliedFundData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  UniversalPaymentInstrumentData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "billing#/definitions/PaymentInstrument"
+  UniversalPaymentInstrumentList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/UniversalPaymentInstrumentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"
+  UniversalPaymentInstrumentResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/UniversalPaymentInstrumentData"
+      included:
+        $ref: "#/definitions/BillingInclusions"

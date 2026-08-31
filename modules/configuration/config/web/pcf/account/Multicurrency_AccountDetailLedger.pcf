@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.accttabview and perm.System.acctledgerview"
+    id="Multicurrency_AccountDetailLedger"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailLedger.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailLedger(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <ScreenRef
+      def="Multicurrency_LedgerScreen(account, account.findRelatedTAccountOwnersForAllCurrencies())"/>
+  </Page>
+</PCF>

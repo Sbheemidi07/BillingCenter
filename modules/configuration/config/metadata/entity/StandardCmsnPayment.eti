@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="StandardCmsnPayment"
+  supertype="CommissionPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.StandardCmsnPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.StandardCmsnPaymentImpl"/>
+  <typekey
+    desc="The payment option for paying a commission"
+    name="PaymentType"
+    nullok="false"
+    typelist="CommissionPaymentType"/>
+  <!-- NOTE pdalbora 12-Sep-2006: Ideally, this would just be called "ProducerCodeID", but cousin subtypes cannot
+    share the same FK name. -->
+  <foreignkey
+    columnName="StandardProducerCodeID"
+    desc="The producer code against which the payment is to be made."
+    fkentity="ProducerCode"
+    name="StandardProducerCode"
+    nullok="false"/>
+</subtype>

@@ -1,0 +1,12 @@
+swagger: "2.0"
+info:
+  title: "BillingCenter Common API"
+x-gw-combine:
+- gw.core.pl.common.v1.common_pl-1.0
+- gw.core.bc.framework.v1.framework_core-1.0
+x-gw-schema-import:
+  common: gw.core.bc.common.v1.common_core-1.0
+x-gw-apihandlers:
+- gw.rest.core.bc.common.v1.CommonApiCoreHandler
+paths: {}
+x-gw-cors-policy: common

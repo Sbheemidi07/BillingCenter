@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InfoBar
+    id="Multicurrency_PolicyInfoBar">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="policyInfoBarHelper"
+      type="gw.web.policy.PolicyInfoBarHelper"/>
+    <InfoBarElement
+      icon="policyInfoBarHelper.InForceIcon"
+      iconType="svgFileName"
+      id="InForceFlag"
+      tooltip="policyInfoBarHelper.InForceTooltip"/>
+    <InfoBarElement
+      icon="&quot;delinquent&quot; "
+      iconType="svgFileName"
+      id="DelinquencyFlag"
+      tooltip="DisplayKey.get(&quot;Web.PolicyInfoBar.Delinquent&quot;)"
+      visible="policyPeriod.hasActiveDelinquencyProcess()"/>
+    <InfoBarElement
+      icon="&quot;trouble_ticket&quot;"
+      iconType="svgFileName"
+      id="TroubleTicketsFlag"
+      tooltip="DisplayKey.get(&quot;Web.PolicyInfoBar.HasTroubleTickets&quot;)"
+      visible="policyInfoBarHelper.HasActiveTroubleTickets"/>
+    <InfoBarElement
+      icon="policyInfoBarHelper.LineOfBusinessIcon"
+      iconType="svgFileName"
+      id="ProductType"
+      tooltip="policyPeriod.Policy.LOBCode == null ? DisplayKey.get(&quot;Web.PolicyInfoBar.PolicyNullProductType&quot;) : DisplayKey.get(&quot;Web.PolicyInfoBar.PolicyProductType&quot;, policyPeriod.Policy.LOBCode)"/>
+    <InfoBarElement
+      icon="policyInfoBarHelper.PolicyBillingMethodIcon"
+      iconType="svgFileName"
+      id="BillingType"
+      tooltip="policyPeriod.BillingMethod.DisplayName"/>
+    <InfoBarElement
+      action="Multicurrency_PolicyOverview.go(policyPeriod)"
+      id="PolicyNumber"
+      label="DisplayKey.get(&quot;Web.PolicyInfoBar.PolicyNumber&quot;)"
+      value="policyPeriod.DisplayName"/>
+    <InfoBarElement
+      action="Multicurrency_AccountSummary.push(policyPeriod.Account.MainCurrencyAccount)"
+      id="AccountNumber"
+      label="DisplayKey.get(&quot;Web.PolicyInfoBar.AccountNumber&quot;)"
+      value="policyPeriod.Account.MainCurrencyAccount.AccountNumber"/>
+    <InfoBarElement
+      action="Multicurrency_ProducerDetail.go(policyPeriod.PrimaryProducerCode.Producer.MainProducer)"
+      id="ProducerName"
+      label="DisplayKey.get(&quot;Web.PolicyInfoBar.ProducerName&quot;)"
+      tooltip="DisplayKey.get(&quot;Web.PolicyInfoBar.ProducerCode&quot;, policyPeriod.PrimaryProducerCode)"
+      value="policyPeriod.PrimaryProducerCode.Producer.Name"
+      visible="policyPeriod.PrimaryProducerCode != null"/>
+    <InfoBarElement
+      id="CurrentDate"
+      value="java.util.Date.Today"/>
+  </InfoBar>
+</PCF>

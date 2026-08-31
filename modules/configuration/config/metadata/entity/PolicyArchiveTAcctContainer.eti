@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="The TAccount container for an archived PolicyPeriod"
+  entity="PolicyArchiveTAcctContainer"
+  final="true"
+  supertype="TAccountContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.impl.PolicyArchiveTAcctContainerInternalMethods"
+    impl="com.guidewire.bc.domain.archive.impl.PolicyArchiveTAcctContainerImpl"/>
+  <onetoone
+    fkentity="PolicyPeriod"
+    linkField="ArchiveTAccountContainer"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

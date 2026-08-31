@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base type for Collateral related transactions."
+  displayName="Collateral Transaction"
+  entity="CollateralTransaction"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CollateralTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollateralTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollateralTransactionImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="CollateralContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="CollateralContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

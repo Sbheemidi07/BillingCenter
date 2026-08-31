@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  entity="SectionCommissionOverrideSetting"
+  desc="Section type/class commission rate override settings">
+  <foreignkey
+    columnName="SectionID"
+    desc="The section to which the override will apply"
+    fkentity="PolicySection"
+    name="PolicySection"
+    nullok="false"/>
+  <column
+    desc="The percentage to use for the overridden plan. Only valid when OverrideMethod == &quot;percentage&quot;."
+    name="Percentage"
+    nullok="true"
+    type="percentagedec"/>
+  <foreignkey
+    columnName="OverrideCommissionPlanSettingID"
+    desc="The override settings to which this belongs"
+    fkentity="OverrideCommissionPlanSetting"
+    name="OverrideCommissionPlanSetting"
+    nullok="false"/>
+</nonPersistentEntity>

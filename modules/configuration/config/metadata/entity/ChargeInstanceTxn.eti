@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base type for charge-related transactions that are associated with a specific charge."
+  displayName="Charge Instance"
+  entity="ChargeInstanceTxn"
+  supertype="ChargeTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ChargeInstanceTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeInstanceTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargeInstanceTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeInstanceTxnImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="ChargeInstanceCtx"
+    ignoreforevents="true"
+    name="ChargeInstanceCtx"
+    nullok="true"/>
+</subtype>

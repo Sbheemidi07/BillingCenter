@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  MultiPaymentType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Whether a payment in the multi-payment screen is an actual payment or suspense payment"
+  name="MultiPaymentType">
+  <typecode
+    code="payment"
+    desc="Payment to be applied to an account or policy"
+    name="Payment"/>
+  <typecode
+    code="suspense"
+    desc="Suspense payment to be applied later"
+    name="Suspense"/>
+</typelist>

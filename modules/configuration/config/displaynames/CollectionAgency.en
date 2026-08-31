@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Accounts and Policies  ============================================================================================================ -->
+<Entity
+  name="CollectionAgency">
+  <Columns>
+    <Column
+      beanPath="CollectionAgency.Name"
+      name="Name"/>
+  </Columns>
+  <DisplayName><![CDATA[Name]]></DisplayName>
+</Entity>

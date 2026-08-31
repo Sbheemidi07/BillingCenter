@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<plugin
+  name="IBatchPayment">
+  <plugin-gosu
+    gosuclass="gw.plugin.payment.impl.BatchPayment"/>
+</plugin>

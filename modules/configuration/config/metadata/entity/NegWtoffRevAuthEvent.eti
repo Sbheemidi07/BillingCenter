@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains the Negative Writeoff Rev foreign key bean"
+  entity="NegWtoffRevAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="NegativeWriteoffRevID"
+    desc="The associated approvable bean."
+    fkentity="NegativeWriteoffRev"
+    name="NegativeWriteoffRev"
+    nullok="false"/>
+</subtype>

@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="disbursement.voidDisbursement()"
+    canEdit="true"
+    id="Multicurrency_VoidDisbursementPopup"
+    returnType="Disbursement"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.VoidDisbursement.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_VoidDisbursementPopup(disbursement : Disbursement)"/>
+    <Variable
+      name="disbursement"
+      type="Disbursement"/>
+    <Screen
+      id="VoidDisbursementScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel
+        id="VoidDisbursementDV">
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.VoidDisbursement.VoidConfirm&quot;)"/>
+          <TypeKeyInput
+            editable="true"
+            id="VoidReason"
+            label="DisplayKey.get(&quot;Web.VoidDisbursement.VoidReason&quot;)"
+            value="disbursement.VoidReason"
+            valueType="typekey.VoidReason"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="Multicurrency_DisbursementDetailDV(disbursement)"/>
+    </Screen>
+  </Popup>
+</PCF>

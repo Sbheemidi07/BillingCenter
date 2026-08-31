@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="ClearGrossThresholdDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.ClearGrossThresholdDefault")</DisplayName>
+</Entity>

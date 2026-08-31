@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for charge instance transactions."
+  entity="ChargeInstanceCtx"
+  final="false"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="chargeinstancecontext"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargeInstanceCtxPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeInstanceCtxImpl"/>
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="ChargeID"
+    fkentity="Charge"
+    ignoreforevents="true"
+    name="Charge"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to ChargeInstanceTxn"
+    fkentity="ChargeInstanceTxn"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

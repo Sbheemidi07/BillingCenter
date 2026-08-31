@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="CommissionPlans.go()"
+    afterCommit="CommissionPlans.go()"
+    canEdit="true"
+    canVisit="perm.System.admintabview and perm.System.commplancreate"
+    id="NewCommissionPlan"
+    parent="CommissionPlans()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewCommissionPlan.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewCommissionPlan(currency : Currency)"/>
+    <Variable
+      initialValue="initCommissionPlan()"
+      name="commissionPlan"
+      type="CommissionPlan"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <ScreenRef
+      def="CommissionPlanDetailScreen(commissionPlan)"/>
+    <Code><![CDATA[uses gw.api.util.CurrencyUtil
+
+function initCommissionPlan() : CommissionPlan {
+  var newCommissionPlan =  new CommissionPlan(CurrentLocation)
+  if (not isMultiCurrencyMode()) {
+    newCommissionPlan.addToCurrencies(currency)
+  }
+  newCommissionPlan.EffectiveDate = gw.api.util.DateUtil.currentDate();
+  return newCommissionPlan;
+}
+
+function isMultiCurrencyMode(): boolean {
+  return CurrencyUtil.isMultiCurrencyMode() and Currency.getTypeKeys(true).Count > 1
+}]]></Code>
+  </Page>
+</PCF>

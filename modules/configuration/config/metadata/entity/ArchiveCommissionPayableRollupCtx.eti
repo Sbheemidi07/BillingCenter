@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Subtype specific context for an ArchiveCommissionRollupTxn."
+  entity="ArchiveCommissionPayableRollupCtx"
+  setterScriptability="doesNotExist"
+  table="archivecmsnrollupctx"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="The owning transaction for which this context exists."
+    fkentity="ArchiveCommissionPayableRollupTxn"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ProducerCodeID"
+    desc="The ProducerCode for which the transaction is a rollup."
+    fkentity="ProducerCode"
+    name="ProducerCode"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    desc="The policy Role as which the ProducerCode is operating."
+    name="Role"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="PolicyRole"/>
+</entity>

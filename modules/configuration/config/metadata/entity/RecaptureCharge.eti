@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  displayName="Recapture Charge"
+  entity="RecaptureCharge"
+  supertype="ChargePattern">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.config.impl.RecaptureChargeInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.config.impl.RecaptureChargeImpl"/>
+</subtype>

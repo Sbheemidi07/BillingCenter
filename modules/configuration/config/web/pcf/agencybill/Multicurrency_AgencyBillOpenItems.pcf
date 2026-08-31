@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodabopenitemsview"
+    id="Multicurrency_AgencyBillOpenItems"
+    title="DisplayKey.get(&quot;Web.AgencyBillOpenItems.Title&quot;, producer)">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyBillOpenItems(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="InvoiceItemViewOption.TC_BILLED"
+      name="viewOption"
+      type="InvoiceItemViewOption"/>
+    <Variable
+      initialValue="StatementViewOption.TC_BYITEM"
+      name="showByPolicy"
+      type="typekey.StatementViewOption"/>
+    <Variable
+      initialValue="producer.createStatementViewsForOpenItemsForAllCurrencies()"
+      name="agencyBillStatementsViewWithCurrency"
+      type="gw.api.web.invoice.AgencyBillStatementView[]"/>
+    <Screen
+      id="AgencyBillOpenItemsScreen">
+      <Variable
+        initialValue="producer.AllCurrencies"
+        name="currencies"
+        type="typekey.Currency[]"/>
+      <Variable
+        initialValue="currencies.first()"
+        name="selectedCurrency"
+        type="Currency"/>
+      <Variable
+        initialValue="producer.AllAssociatedProducers.firstWhere(\p -&gt; p.Currency == selectedCurrency)"
+        name="producerWithCurrency"
+        recalculateOnRefresh="true"
+        type="Producer"/>
+      <Toolbar>
+        <ToolbarRangeInput
+          editable="true"
+          id="currencyToolbarRangeInput"
+          label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+          noneSelectedLabel="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter.All&quot;)"
+          value="selectedCurrency"
+          valueRange="currencies"
+          valueType="typekey.Currency">
+          <PostOnChange/>
+        </ToolbarRangeInput>
+      </Toolbar>
+      <PanelRef
+        def="Multicurrency_PolicyActivityLV(gw.agencybill.Multicurrency_AgencyBillOpenItemsHelper.extractChargeOwnerWithInvoiceItemViews(agencyBillStatementsViewWithCurrency, producerWithCurrency, viewOption), viewOption)"
+        mode="showByPolicy == StatementViewOption.TC_BYPOLICY ? &quot;policylevel&quot; : &quot;itemlevel&quot;">
+        <Toolbar
+          visible="agencyBillStatementsViewWithCurrency != null">
+          <ToolbarRangeInput
+            editable="true"
+            id="DisplayMode"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.Show&quot;)"
+            required="true"
+            value="viewOption"
+            valueRange="InvoiceItemViewOption.getTypeKeys( false )"
+            valueType="typekey.InvoiceItemViewOption">
+            <PostOnChange/>
+          </ToolbarRangeInput>
+          <ToolbarRangeInput
+            id="ByItemOrPolicy"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.Show&quot;)"
+            required="true"
+            value="showByPolicy"
+            valueRange="StatementViewOption.getTypeKeys( false )"
+            valueType="typekey.StatementViewOption">
+            <PostOnChange/>
+          </ToolbarRangeInput>
+          <ToolbarDivider/>
+          <ToolbarInput
+            editable="true"
+            id="PolicyPeriodFilter"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.PolicyPeriodFilter&quot;)"
+            available="selectedCurrency == null or agencyBillStatementsViewWithCurrency.firstWhere(\elt -&gt; elt.Producer == producerWithCurrency) != null"
+            value="agencyBillStatementsViewWithCurrency.firstWhere(\elt -&gt; elt.Producer == producerWithCurrency).PolicyPeriodFilter"
+            valueType="java.lang.String"/>
+          <ToolbarButton
+            action="null"
+            default="true"
+            id="PolicyFilterGoButton"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.PolicyPeriodFilterGoButton&quot;)"/>
+          <ToolbarButton
+            action="agencyBillStatementsViewWithCurrency.firstWhere(\elt -&gt; elt.Producer == producerWithCurrency).PolicyPeriodFilter = null"
+            id="PolicyFilterClearButton"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.PolicyPeriodFilterClearButton&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

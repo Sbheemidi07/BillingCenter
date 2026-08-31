@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="creditReversal.reverse()"
+    canVisit="perm.Transaction.revtxn"
+    cancelWarning="DisplayKey.get(&quot;Web.CreditReversalWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="AccountNewCreditReversalWizard">
+    <LocationEntryPoint
+      signature="AccountNewCreditReversalWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new CreditReversal()"
+      name="creditReversal"
+      type="CreditReversal"/>
+    <WizardStep
+      allowNext="creditReversal.Credit != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.CreditReversalWizard.CreditSearch.Label&quot;)"
+      onExit="creditReversal.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="CreditReversalCreditSearchScreen(account, creditReversal)"
+      title="DisplayKey.get(&quot;Web.CreditReversalWizard.CreditSearch.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.CreditReversalWizard.Confirmation.Label&quot;)"
+      screen="CreditReversalConfirmationScreen(account, creditReversal)"
+      title="DisplayKey.get(&quot;Web.CreditReversalWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

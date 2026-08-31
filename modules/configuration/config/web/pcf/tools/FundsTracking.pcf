@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../platform/config/web/schema/pcf.xsd">
+  <Page
+    id="FundsTracking"
+    parent="ServerTools()"
+    title="DisplayKey.get(&quot;Web.InternalTools.FundsTracking&quot;)">
+    <Screen
+      id="FundsTrackingScreen">
+      <DetailViewPanel
+        id="FundsTrackingDV">
+        <InputColumn
+          labelWidth="250">
+          <ContentInput
+            label="getInputLabel()">
+            <Link
+              action="gw.api.domain.fundstracking.FundsTrackingSwitchView.toggleFundsTracking()"
+              confirmMessage="getConfirmMessage()"
+              id="FundsTrackingButton"
+              label="getButtonLabel()"
+              styleClass="miniButton"/>
+          </ContentInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[uses gw.api.domain.fundstracking.FundsTrackingSwitchView
+
+function getButtonLabel(): String {
+  if (FundsTrackingSwitchView.Enabled) {
+    return DisplayKey.get("Web.InternalTools.FundsTracking.Button.Disable")
+  } else {
+    return DisplayKey.get("Web.InternalTools.FundsTracking.Button.Enable")
+  }
+}
+
+function getInputLabel(): String {
+  if (FundsTrackingSwitchView.Enabled) {
+    return DisplayKey.get("Web.InternalTools.FundsTracking.Label.Enabled")
+  } else {
+    return DisplayKey.get("Web.InternalTools.FundsTracking.Label.Disabled")
+  }
+}
+
+function getConfirmMessage(): String {
+  if (FundsTrackingSwitchView.Enabled) {
+    return DisplayKey.get("Web.InternalTools.FundsTracking.Confirm.Disable")
+  } else {
+    return DisplayKey.get("Web.InternalTools.FundsTracking.Confirm.Enable")
+  }
+}]]></Code>
+  </Page>
+</PCF>

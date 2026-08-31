@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyBillEventStatus ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the execution status of an Agency Bill Cycle Event."
+  final="true"
+  name="AgencyBillEventStatus">
+  <typecode
+    code="future"
+    desc="This event is scheduled to be executed in the future"
+    name="Future"/>
+  <typecode
+    code="notScheduled"
+    desc="The Agency Bill Plan defines that this event should not be scheduled."
+    name="Not Scheduled"/>
+  <typecode
+    code="executed"
+    desc="This event reached it's scheduled time and was executed."
+    name="Executed"/>
+  <typecode
+    code="skipped"
+    desc="This event reached it's scheduled time, but conditions at that point in time did not require that it be executed."
+    name="Skipped"/>
+</typelist>

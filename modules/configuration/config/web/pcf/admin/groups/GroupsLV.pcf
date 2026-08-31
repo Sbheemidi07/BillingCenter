@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    id="GroupsLV">
+    <Require
+      name="Groups"
+      type="gw.api.database.IQueryBeanResult&lt;Group&gt;"/>
+    <RowIterator
+      editable="false"
+      elementName="Group"
+      value="Groups"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.Group&gt;">
+      <ToolbarFlag
+        name="Group"/>
+      <Row>
+        <TextCell
+          action="GroupDetailPage.push(Group)"
+          align="left"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.Admin.GroupsLV.Name&quot;)"
+          sortBy="Group.Name"
+          value="Group.DisplayName"/>
+        <AltUserCell
+          align="left"
+          enableSort="false"
+          id="Supervisor"
+          label="DisplayKey.get(&quot;Web.Admin.GroupsLV.Supervisor&quot;)"
+          value="Group.Supervisor"/>
+        <GroupCell
+          action="GroupDetailPage.push(Group.Parent)"
+          actionAvailable="Group.Parent != null"
+          align="left"
+          enableSort="false"
+          id="Parent"
+          label="DisplayKey.get(&quot;Web.Admin.GroupsLV.Parent&quot;)"
+          value="Group.Parent"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

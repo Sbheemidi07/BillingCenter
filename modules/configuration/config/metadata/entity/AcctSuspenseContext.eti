@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Account Suspense Item PaymentContext  ============================================================================================================ -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for account suspense item payment-level transactions."
+  entity="AcctSuspenseContext"
+  supertype="NonReceivableItemContext">
+  <foreignkey
+    columnName="AccountWithSuspenseID"
+    fkentity="Account"
+    name="AccountWithSuspense"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

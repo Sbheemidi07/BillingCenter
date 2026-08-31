@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CommissionPlanSearchScreen">
+    <Require
+      name="tier"
+      type="ProducerTier"/>
+    <Require
+      name="isClearBundle"
+      type="boolean"/>
+    <!-- NOTE: Disable result caching, because this search may be parametrized by a "tier" argument. Each time
+    we re-enter this page, it could be with a different "tier", so we need to re-perform the search on enter. -->
+    <SearchPanel
+      criteriaName="searchCriteria"
+      maxSearchResults="gw.api.system.BCConfigParameters.MaxSearchResults.Value"
+      resultCachingEnabled="false"
+      resultsName="commissionPlans"
+      search="searchCriteria.performSearch(tier, isClearBundle) as gw.api.database.IQueryBeanResult&lt;CommissionPlan&gt;"
+      searchCriteria="new CommissionPlanSearchCriteria()"
+      searchCriteriaType="entity.CommissionPlanSearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;CommissionPlan&gt;">
+      <PanelRef
+        def="CommissionPlanSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <Toolbar/>
+        <ListViewPanel
+          id="CommissionPlanSearchResultsLV"
+          width="960px">
+          <RowIterator
+            editable="false"
+            elementName="commissionPlan"
+            pickValue="commissionPlan"
+            value="commissionPlans"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.CommissionPlan&gt;">
+            <Row>
+              <TextCell
+                enableSort="false"
+                id="BasePercentage"
+                label="DisplayKey.get(&quot;Web.Search.CommissionPlan.Results.BasePercentage&quot;)"
+                outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 1)"
+                value="commissionPlan.DefaultSubPlan.getBaseRate(TC_PRIMARY)"
+                valueType="java.math.BigDecimal"/>
+              <BooleanRadioCell
+                enableSort="false"
+                id="IncludesIncentives"
+                label="DisplayKey.get(&quot;Web.Search.CommissionPlan.Results.IncludesIncentives&quot;)"
+                value="commissionPlan.DefaultSubPlan.Incentives.length &gt; 0"/>
+              <DateCell
+                id="EffectiveDate"
+                label="DisplayKey.get(&quot;Web.Search.CommissionPlan.Results.EffectiveDate&quot;)"
+                value="commissionPlan.EffectiveDate"/>
+              <DateCell
+                id="ExpirationDate"
+                label="DisplayKey.get(&quot;Web.Search.CommissionPlan.Results.ExpirationDate&quot;)"
+                value="commissionPlan.ExpirationDate"/>
+              <TextCell
+                action="CommissionPlanDetailPopup.push(commissionPlan)"
+                id="Name"
+                label="DisplayKey.get(&quot;Web.Search.CommissionPlan.Results.Name&quot;)"
+                sortOrder="1"
+                value="commissionPlan.Name"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </SearchPanel>
+  </Screen>
+</PCF>

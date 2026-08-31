@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <LocationGroup
+    canVisit="perm.System.businessadmin"
+    id="BusinessSettings"
+    title="DisplayKey.get(&quot;Web.Admin.BusinessSettings&quot;)">
+    <LocationRef
+      location="ActivityPatterns()"/>
+    <LocationRef
+      location="AgencyBillPlans()"/>
+    <LocationRef
+      location="BillingPlans()"/>
+    <LocationRef
+      location="ChargeBreakdownCategoryTypes()"/>
+    <LocationRef
+      location="ChargePatterns()"/>
+    <LocationRef
+      location="CollectionAgencies()"/>
+    <LocationRef
+      location="CommissionPlans()"/>
+    <LocationRef
+      location="DelinquencyPlans()"/>
+    <LocationRef
+      location="ExchangeRates()"/>
+    <LocationRef
+      location="Holidays()"/>
+    <LocationRef
+      location="PaymentAllocationPlans()"/>
+    <LocationRef
+      location="PaymentPlans()"/>
+    <LocationRef
+      location="ReturnPremiumPlans()"/>
+  </LocationGroup>
+</PCF>

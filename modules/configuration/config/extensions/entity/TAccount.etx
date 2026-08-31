@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="TAccount">
+  <index
+    desc="Speeds up the DBCC check for buildCurrenciesMatchSqlForRegularForeignKey"
+    name="idx_tact_id_cur"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ID"/>
+    <indexcol
+      keyposition="2"
+      name="Currency"/>
+  </index>
+</extension>

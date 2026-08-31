@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Workflow -                                                            ==================================================================== -->
+<internalExtension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="Workflow">
+  <edgeForeignKey-override
+    desc="What workflow called this workflow"
+    extractable="true"
+    name="Caller"
+    overlapTable="true"/>
+</internalExtension>

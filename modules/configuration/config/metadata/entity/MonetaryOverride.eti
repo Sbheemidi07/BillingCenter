@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<delegate
+  extendable="true"
+  xmlns="http://guidewire.com/datamodel"
+  name="MonetaryOverride">
+  <fulldescription>Abstract base delegate for business rule overrides to monetary administrative and plan data elements</fulldescription>
+  <implementsEntity
+    name="BusinessRuleOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.MonetaryOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.MonetaryOverrideImpl"/>
+</delegate>

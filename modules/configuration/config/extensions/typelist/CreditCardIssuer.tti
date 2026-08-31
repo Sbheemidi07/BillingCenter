@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="CreditCardIssuer"
+  name="CreditCardIssuer">
+  <typecode
+    code="mastercard"
+    desc="Mastercard"
+    name="Mastercard"/>
+  <typecode
+    code="visa"
+    desc="Visa"
+    name="Visa"/>
+  <typecode
+    code="amex"
+    desc="American Express"
+    name="American Express"/>
+  <typecode
+    code="dinersclub"
+    desc="Dinners Club"
+    name="Dinners Club"/>
+  <typecode
+    code="discover"
+    desc="Discover"
+    name="Discover"/>
+</typelist>

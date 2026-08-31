@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolicySection"
+  desc="A section within a policy contract that may have overriding commission rates, or may be associated with coinsurance or layering programs"
+  table="policysection"
+  type="retireable">
+  <implementsEntity
+    name="Extractable"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.coinsurance.PolicySectionPublicMethods"
+    impl="com.guidewire.bc.domain.coinsurance.impl.PolicySectionImpl"/>
+  <typekey
+    desc="The section type/class"
+    name="SectionType"
+    nullok="false"
+    typelist="SectionType"/>
+  <foreignkey
+    desc="The policy period with which this section is associated"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="false"/>
+  <foreignkey
+    desc="The coinsurance agreement associated with this policy section, if any"
+    fkentity="PolicyPeriodCIAgreement"
+    name="CoinsuranceAgreement"
+    nullok="true"/>
+  <foreignkey
+    desc="The risk tower associated with this policy section, if any"
+    fkentity="PolicyPeriodTower"
+    name="Tower"
+    nullok="true"/>
+  <column
+    desc="The fixed ID of the policy section, from PolicyCenter"
+    name="FixedID"
+    nullok="true"
+    type="publicid"/>
+  <array
+    desc="The charges associated with this policy section"
+    arrayentity="Charge"
+    arrayfield="PolicySection"
+    name="Charges"/>
+  <array
+    arrayentity="SectionCommissionOverride"
+    cascadeDelete="true"
+    desc="Any commissions overridden"
+    name="SectionCommissionOverrides"
+    owner="true"/>
+  <index
+    desc="Index for entity uniqueness"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="SectionType"/>
+    <indexcol
+      keyposition="2"
+      name="PolicyPeriod"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Segregate money in the collateral requirement"
+  displayName="Collateral Requirement Segregate"
+  entity="CollReqSegregate"
+  supertype="CollReqTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollReqSegregateImpl"/>
+</subtype>

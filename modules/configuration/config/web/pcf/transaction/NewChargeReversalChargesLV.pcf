@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="NewChargeReversalChargesLV">
+    <Require
+      name="reversal"
+      type="ChargeReversal"/>
+    <Require
+      name="charges"
+      type="gw.api.database.IQueryBeanResult&lt;Charge&gt;"/>
+    <RowIterator
+      editable="true"
+      elementName="charge"
+      id="Charges"
+      pageSize="0"
+      value="charges"
+      valueType="gw.api.database.IQueryBeanResult&lt;Charge&gt;">
+      <Row>
+        <LinkCell
+          id="SelectCell"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalChargesLV.Select&quot;)">
+          <Link
+            action="reversal.setChargeAndAddToBundle(charge); (CurrentLocation as pcf.api.Wizard).next();"
+            id="Select"
+            label="DisplayKey.get(&quot;Web.NewChargeReversalChargesLV.Select&quot;)"
+            styleClass="miniButton"
+            visible="charge.canReverse()"/>
+        </LinkCell>
+        <DateCell
+          enableSort="false"
+          id="ChargeDate"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalChargesLV.ChargeDate&quot;)"
+          value="charge.ChargeDate"/>
+        <TextCell
+          enableSort="false"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalChargesLV.Description&quot;)"
+          value="charge"
+          valueType="entity.Charge"/>
+        <TextCell
+          enableSort="false"
+          id="Owner"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalChargesLV.Owner&quot;)"
+          value="DisplayKey.get(&quot;Java.TAccountOwner.TAccountOwnerTypeAndDisplayName&quot;, charge.TAccountOwner.IntrinsicType.DisplayName, charge.TAccountOwner.DisplayName)"/>
+        <MonetaryAmountCell
+          currency="charge.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalChargesLV.Amount&quot;)"
+          value="charge.Amount"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

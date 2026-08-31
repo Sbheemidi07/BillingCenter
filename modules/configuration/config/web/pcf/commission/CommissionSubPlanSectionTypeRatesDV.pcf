@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="CommissionSubPlanSectionTypeRatesDV"
+    editable="subPlanNotInUse or commissionSubPlan.New">
+    <Require
+      name="commissionSubPlan"
+      type="CommissionSubPlan"/>
+    <Variable
+      initialValue="not commissionSubPlan.CommissionPlan.InUse"
+      name="subPlanNotInUse"
+      type="boolean"/>
+    <Variable
+      initialValue="PolicyRole.getTypeKeys(false).orderBy(\pr -&gt; pr.Priority).toTypedArray()"
+      name="roles"
+      type="PolicyRole[]"/>
+    <InputColumn
+      labelWidth="147">
+      <Label
+        label="DisplayKey.get(&quot;Web.CommissionSubPlan.SectionTypes.DefaultRateInfo&quot;)"/>
+      <ListViewInput>
+        <Toolbar>
+          <AddButton
+            hideIfReadOnly="true"
+            id="addButton"
+            label="DisplayKey.get(&quot;Button.Add&quot;)">
+            <AddMenuItemIterator
+              elementName="newSectionType"
+              value="commissionSubPlan.getAllSectionTypesExceptAlreadyInUse()"
+              valueType="SectionType[]">
+              <AddMenuItem
+                id="SectionSelection"
+                iterator="CmsnSubPlanSectionTypesLV"
+                label="(newSectionType as SectionType).DisplayName"
+                toCreateAndAdd="commissionSubPlan.addAllCmsnSubPlanSectionTypesBySectionType(newSectionType as SectionType)"/>
+            </AddMenuItemIterator>
+          </AddButton>
+          <IteratorButtons
+            iterator="CmsnSubPlanSectionTypesLV"/>
+        </Toolbar>
+        <ListViewPanel
+          id="SectionTypeRatesLV">
+          <Row
+            id="headings"
+            renderAsSmartHeader="true">
+            <TextCell
+              id="SectionTypeHeading"
+              value="DisplayKey.get(&quot;Web.CommissionSubPlan.SectionTypes.SectionType&quot;)"/>
+            <CellIterator
+              elementName="role"
+              id="roleHeading"
+              type="PolicyRole"
+              value="roles"
+              valueType="PolicyRole[]">
+              <TextCell
+                id="roleHeader"
+                value="role.DisplayName"/>
+            </CellIterator>
+          </Row>
+          <RowIterator
+            checkBoxVisible="true"
+            editable="true"
+            elementName="sectionType"
+            hasCheckBoxes="true"
+            hideCheckBoxesIfReadOnly="true"
+            id="CmsnSubPlanSectionTypesLV"
+            startChecked="false"
+            toRemove="commissionSubPlan.removeAllCmsnSubPlanSectionTypesBySectionType(sectionType)"
+            type="SectionType"
+            value="commissionSubPlan.getSectionTypesFromCmsnSubPlanSectionTypes()"
+            valueType="SectionType[]">
+            <IteratorSort
+              sortBy="sectionType.Priority"
+              sortOrder="1"/>
+            <IteratorSort
+              sortBy="sectionType.DisplayName"
+              sortOrder="2"/>
+            <Row>
+              <TypeKeyCell
+                id="SectionType"
+                required="true"
+                unique="true"
+                value="sectionType"
+                valueType="SectionType"/>
+              <CellIterator
+                elementName="role"
+                type="PolicyRole"
+                value="roles"
+                valueType="PolicyRole[]">
+                <TextCell
+                  editable="sectionType != null"
+                  id="rate"
+                  value="commissionSubPlan.getCmsnSubPlanSectionTypeBySectionTypeAndRole(sectionType, role).Rate"
+                  valueType="java.math.BigDecimal">
+                </TextCell>
+              </CellIterator>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </ListViewInput>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

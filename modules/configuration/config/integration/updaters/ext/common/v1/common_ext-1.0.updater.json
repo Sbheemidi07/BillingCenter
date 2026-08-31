@@ -1,0 +1,7 @@
+{
+  "schemaName": "ext.common.v1.common_ext-1.0",
+  "combine": [
+    "gw.content.bc.common.v1.common_content-1.0"
+  ],
+  "updaters": { }
+}

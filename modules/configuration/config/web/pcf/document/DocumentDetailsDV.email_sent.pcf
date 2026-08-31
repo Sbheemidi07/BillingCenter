@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="true"
+    id="DocumentDetailsDV"
+    mode="email_sent">
+    <Require
+      name="document"
+      type="Document"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.DocumentDetails.EmailSent&quot;)"/>
+      <TextInput
+        id="Author"
+        label="DisplayKey.get(&quot;Web.DocumentDetails.From&quot;)"
+        value="document.Author"/>
+      <TextInput
+        id="Recipient"
+        label="DisplayKey.get(&quot;Web.DocumentDetails.To&quot;)"
+        value="document.Recipient"/>
+      <TextInput
+        id="Name"
+        label="DisplayKey.get(&quot;Web.DocumentDetails.Subject&quot;)"
+        required="true"
+        value="document.Name"/>
+      <DateInput
+        id="CreateTime"
+        label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.DateCreated&quot;)"
+        value="document.DateCreated"/>
+      <RangeInput
+        id="Language"
+        label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.Language&quot;)"
+        value="document.Language"
+        valueRange="LanguageType.getTypeKeys( false )"
+        valueType="typekey.LanguageType"
+        visible="LanguageType.getTypeKeys( false ).Count &gt; 1"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.DocumentDetails.DocumentInfo&quot;)"/>
+      <TextInput
+        editable="true"
+        id="Description"
+        label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.Description&quot;)"
+        value="document.Description"/>
+      <TypeKeyInput
+        editable="true"
+        id="SecurityType"
+        label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.SecurityType&quot;)"
+        value="document.SecurityType"
+        valueType="typekey.DocumentSecurityType"/>
+      <TypeKeyInput
+        editable="true"
+        id="Section"
+        label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.Section&quot;)"
+        value="document.Section"
+        valueType="typekey.DocumentSection"
+        visible="DocumentSection.getTypeKeys( false ).Count &gt; 1"/>
+      <BooleanRadioInput
+        editable="true"
+        id="Hidden"
+        label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.Obsolete&quot;)"
+        value="document.Obsolete"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

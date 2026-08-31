@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for account-level credit transactions."
+  entity="CreditContext"
+  final="false"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="creditcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="CreditID"
+    fkentity="Credit"
+    ignoreforevents="true"
+    name="Credit"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="AccountID"
+    fkentity="Account"
+    ignoreforevents="true"
+    name="Account"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to credit transaction"
+    fkentity="CreditTransaction"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

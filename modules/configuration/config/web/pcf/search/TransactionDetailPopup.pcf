@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="TransactionDetailPopup"
+    title="DisplayKey.get(&quot;Web.TransactionDetail.Title&quot;, Transaction.LongDisplayName)">
+    <LocationEntryPoint
+      signature="TransactionDetailPopup(Transaction : Transaction)"/>
+    <Variable
+      name="Transaction"
+      type="Transaction"/>
+    <Screen
+      id="TransactionDetailScreen">
+      <Toolbar/>
+      <PanelRef
+        def="TransactionDetailDV(Transaction)"/>
+    </Screen>
+  </Popup>
+</PCF>

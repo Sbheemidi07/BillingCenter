@@ -1,0 +1,2357 @@
+swagger: "2.0"
+info:
+  title: "BillingCenter Admin API"
+consumes:
+- application/json
+produces:
+- application/json
+x-gw-combine:
+- gw.core.pl.admin.v1.admin_pl-1.0
+- gw.core.bc.framework.v1.framework_core-1.0
+x-gw-schema-import:
+  admin: gw.core.bc.admin.v1.admin_core-1.0
+x-gw-apihandlers:
+- gw.rest.core.bc.admin.v1.AdminApiCoreHandler
+paths:
+  /agency-bill-plans:
+    get:
+      summary: "Retrieve a collection of agency bill plans"
+      description: "Retrieve a collection of agency bill plans"
+      operationId: getAgencyBillPlans
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: AgencyBillPlan
+        operationType: get-collection
+        resourceType: AgencyBillPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AgencyBillPlanList"
+    post:
+      summary: "Create a new agency bill plan"
+      description: "Create a new agency bill plan"
+      operationId: createAgencyBillPlan
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: AgencyBillPlan
+        operationType: post-collection
+        resourceType: AgencyBillPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AgencyBillPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created AgencyBillPlan"
+          schema:
+            $ref: "#/definitions/AgencyBillPlanResponse"
+  "/agency-bill-plans/{agencyBillPlanId}":
+    parameters:
+    - $ref: "#/parameters/agencyBillPlanId"
+    get:
+      summary: "Retrieve details of an agency bill plan"
+      description: "Retrieve details of an agency bill plan"
+      operationId: getAgencyBillPlan
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AgencyBillPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AgencyBillPlanResponse"
+    patch:
+      summary: "Update an agency bill plan"
+      description: "Update an agency bill plan"
+      operationId: updateAgencyBillPlan
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: AgencyBillPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/AgencyBillPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AgencyBillPlanResponse"
+    delete:
+      summary: "Delete an agency bill plan"
+      description: "Delete an agency bill plan"
+      operationId: deleteAgencyBillPlan
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: AgencyBillPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  /authority-limit-profiles:
+    get:
+      summary: "Retrieve a collection of authority limit profiles"
+      description: "Retrieve a collection of authority limit profiles"
+      operationId: getAuthorityLimitProfiles
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        childResourceType: AuthorityLimitProfile
+        operationType: get-collection
+        resourceType: AuthorityLimitProfiles
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AuthorityLimitProfileList"
+  "/authority-limit-profiles/{authorityLimitProfileId}":
+    parameters:
+    - $ref: "#/parameters/authorityLimitProfileId"
+    get:
+      summary: "Retrieve details of a authority limit profile"
+      description: "Retrieve details of a authority limit profile"
+      operationId: getAuthorityLimitProfile
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AuthorityLimitProfile
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AuthorityLimitProfileResponse"
+  "/authority-limit-profiles/{authorityLimitProfileId}/authority-limits":
+    parameters:
+    - $ref: "#/parameters/authorityLimitProfileId"
+    get:
+      summary: "Retrieve a collection of authority limits"
+      description: "Retrieve a collection of authority limits"
+      operationId: getAuthorityLimits
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        childResourceType: AuthorityLimit
+        operationType: get-collection
+        resourceType: AuthorityLimits
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AuthorityLimitList"
+  "/authority-limit-profiles/{authorityLimitProfileId}/authority-limits/{authorityLimitId}":
+    parameters:
+    - $ref: "#/parameters/authorityLimitProfileId"
+    - $ref: "#/parameters/authorityLimitId"
+    get:
+      summary: "Retrieve details of a authority limit"
+      description: "Retrieve details of a authority limit"
+      operationId: getAuthorityLimit
+      x-gw-sinceVersion: "1.9.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: AuthorityLimit
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/AuthorityLimitResponse"
+  /billing-plans:
+    get:
+      summary: "Retrieve a collection of billing plans"
+      description: "Retrieve a collection of billing plans"
+      operationId: getBillingPlans
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        childResourceType: BillingPlan
+        operationType: get-collection
+        resourceType: BillingPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/BillingPlanList"
+    post:
+      summary: "Create a new billing plan"
+      description: "Create a new billing plan"
+      operationId: createBillingPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: BillingPlan
+        operationType: post-collection
+        resourceType: BillingPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/BillingPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created BillingPlan"
+          schema:
+            $ref: "#/definitions/BillingPlanResponse"
+  "/billing-plans/{billingPlanId}":
+    parameters:
+    - $ref: "#/parameters/billingPlanId"
+    get:
+      summary: "Retrieve details of a billing plan"
+      description: "Retrieve details of a billing plan"
+      operationId: getBillingPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: BillingPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/BillingPlanResponse"
+    patch:
+      summary: "Update a billing plan"
+      description: "Update a billing plan"
+      operationId: updateBillingPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: BillingPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/BillingPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/BillingPlanResponse"
+    delete:
+      summary: "Delete a billing plan"
+      description: "Delete a billing plan"
+      operationId: deleteBillingPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: BillingPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  /charge-patterns:
+    get:
+      summary: "Retrieve a collection of charge patterns"
+      description: "Retrieve a collection of charge patterns"
+      operationId: getChargePatterns
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        childResourceType: ChargePattern
+        operationType: get-collection
+        resourceType: ChargePatterns
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ChargePatternList"
+    post:
+      summary: "Create a new charge pattern"
+      description: "Create a new charge pattern"
+      operationId: createChargePattern
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: ChargePattern
+        operationType: post-collection
+        resourceType: ChargePatterns
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ChargePatternRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created ChargePattern"
+          schema:
+            $ref: "#/definitions/ChargePatternResponse"
+  "/charge-patterns/{chargePatternId}":
+    parameters:
+    - $ref: "#/parameters/chargePatternId"
+    get:
+      summary: "Retrieve details of a charge pattern"
+      description: "Retrieve details of a charge pattern"
+      operationId: getChargePattern
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: ChargePattern
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ChargePatternResponse"
+  /commission-plans:
+    get:
+      summary: "Retrieve a collection of commission plans"
+      description: "Retrieve a collection of commission plans"
+      operationId: getCommissionPlans
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        childResourceType: CommissionPlan
+        operationType: get-collection
+        resourceType: CommissionPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionPlanList"
+    post:
+      summary: "Create a new commission plan"
+      description: "Create a new commission plan"
+      operationId: createCommissionPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: CommissionPlan
+        operationType: post-collection
+        resourceType: CommissionPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created CommissionPlan"
+          schema:
+            $ref: "#/definitions/CommissionPlanResponse"
+  "/commission-plans/{commissionPlanId}":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    get:
+      summary: "Retrieve details of a commission plan"
+      description: "Retrieve details of a commission plan"
+      operationId: getCommissionPlan
+      x-gw-sinceVersion: "1.7.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: CommissionPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionPlanResponse"
+    patch:
+      summary: "Update a commission plan"
+      description: "Update a commission plan"
+      operationId: updateCommissionPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: CommissionPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionPlanResponse"
+  "/commission-plans/{commissionPlanId}/change-sub-plan-order":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    post:
+      summary: "Change priority order of sub-plans on a commission plan"
+      description: "Change priority order of sub-plans on a commission plan"
+      operationId: changeSubPlanOrderOnCommissionPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: custom-action
+        resourceType: CommissionPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionPlanChangeSubPlanOrderRequest"
+      x-gw-parameter-sets:
+      - custom-action
+      responses:
+        "200":
+          description: "Successfully changed sub-plan order"
+          schema:
+            $ref: "#/definitions/CommissionPlanChangeSubPlanOrderResponse"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    get:
+      summary: "Retrieve a collection of commission sub plans"
+      description: "Retrieve a collection of commission sub plans"
+      operationId: getCommissionSubPlans
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: CommissionSubPlan
+        operationType: get-collection
+        resourceType: CommissionSubPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanList"
+    post:
+      summary: "Create a new commission sub plan"
+      description: "Create a new commission sub plan"
+      operationId: createCommissionSubPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: true
+        childResourceType: CommissionSubPlan
+        operationType: post-collection
+        resourceType: CommissionSubPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created CommissionSubPlan"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanResponse"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    get:
+      summary: "Retrieve details of a commission sub plan"
+      description: "Retrieve details of a commission sub plan"
+      operationId: getCommissionSubPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: CommissionSubPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanResponse"
+    patch:
+      summary: "Update a commission sub plan"
+      description: "Update a commission sub plan"
+      operationId: updateCommissionSubPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: CommissionSubPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanResponse"
+    delete:
+      summary: "Delete a commission sub plan"
+      description: "Delete a commission sub plan"
+      operationId: deleteCommissionSubPlan
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: CommissionSubPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/charge-pattern-rates":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    get:
+      summary: "Retrieve a collection of special charge pattern rates associated with a commission sub plan"
+      description: "Retrieve a collection of special charge pattern rates associated with a commission sub plan"
+      operationId: getCommissionSubPlanChargePatternRates
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: CommissionSubPlanChargePatternRate
+        operationType: get-collection
+        resourceType: CommissionSubPlanChargePatternRates
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanChargePatternRateList"
+    post:
+      summary: "Add a special charge pattern rate on this sub plan"
+      description: "Add a special charge pattern rate on this sub plan"
+      operationId: createCommissionSubPlanChargePatternRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: true
+        childResourceType: CommissionSubPlanChargePatternRate
+        operationType: post-collection
+        resourceType: CommissionSubPlanChargePatternRates
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanChargePatternRateRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created special charge pattern rate"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanChargePatternRateResponse"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/charge-pattern-rates/{chargePatternRateId}":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    - $ref: "#/parameters/chargePatternRateId"
+    get:
+      summary: "Retrieve details of a special charge pattern rate associated with a commission sub plan"
+      description: "Retrieve details of a special charge pattern rate associated with a commission sub plan"
+      operationId: getCommissionSubPlanChargePatternRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: CommissionSubPlanChargePatternRate
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanChargePatternRateResponse"
+    patch:
+      summary: "Update special charge pattern rate on this sub plan"
+      description: "Update special charge pattern rate on this sub plan"
+      operationId: updateCommissionSubPlanChargePatternRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: CommissionSubPlanChargePatternRate
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanChargePatternRateRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanChargePatternRateResponse"
+    delete:
+      summary: "Delete a special charge pattern rate associated with a commission sub plan"
+      description: "Delete a special charge pattern rate associated with a commission sub plan"
+      operationId: deleteCommissionSubPlanChargePatternRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: CommissionSubPlanChargePatternRate
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/commission-sub-plan-rates":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    get:
+      summary: "Retrieve a collection of commission sub plan rates"
+      description: "Retrieve a collection of commission sub plan rates"
+      operationId: getCommissionSubPlanRates
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: CommissionSubPlanRate
+        operationType: get-collection
+        resourceType: CommissionSubPlanRates
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanRateList"
+  ? "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/commission-sub-plan-rates/{commissionSubPlanRateId}"
+  : parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    - $ref: "#/parameters/commissionSubPlanRateId"
+    get:
+      summary: "Retrieve details of a commission sub plan rate"
+      description: "Retrieve details of a commission sub plan rate"
+      operationId: getCommissionSubPlanRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: CommissionSubPlanRate
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanRateResponse"
+    patch:
+      summary: "Update a commission sub plan rate"
+      description: "Update a commission sub plan rate"
+      operationId: updateCommissionSubPlanRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: CommissionSubPlanRate
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanRateRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanRateResponse"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/commissionable-charge-items":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    get:
+      summary: "Retrieve a collection of commissionable charge items associated with a commission sub plan"
+      description: "Retrieve a collection of commissionable charge items associated with a commission sub plan"
+      operationId: getCommissionableChargeItems
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: CommissionableChargeItem
+        operationType: get-collection
+        resourceType: CommissionableChargeItems
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionableChargeItemList"
+    post:
+      summary: "Add a commissionable charge item on this sub plan for which commission will be calculated"
+      description: "Add a commissionable charge item on this sub plan for which commission will be calculated"
+      operationId: createCommissionableChargeItem
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: true
+        childResourceType: CommissionableChargeItem
+        operationType: post-collection
+        resourceType: CommissionableChargeItems
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionableChargeItemRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created CommissionableChargeItem"
+          schema:
+            $ref: "#/definitions/CommissionableChargeItemResponse"
+  ? "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/commissionable-charge-items/{commissionableChargeItemId}"
+  : parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    - $ref: "#/parameters/commissionableChargeItemId"
+    get:
+      summary: "Retrieve details of a commissionable charge item associated with a commission sub plan"
+      description: "Retrieve details of a commissionable charge item associated with a commission sub plan"
+      operationId: getCommissionableChargeItem
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: CommissionableChargeItem
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionableChargeItemResponse"
+    patch:
+      summary: "Update commissionable charge item on this sub plan for which commission will be calculated"
+      description: "Update commissionable charge item on this sub plan for which commission will be calculated"
+      operationId: updateCommissionableChargeItem
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: CommissionableChargeItem
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionableChargeItemRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionableChargeItemResponse"
+    delete:
+      summary: "Delete a commissionable charge item associated with a commission sub plan"
+      description: "Delete a commissionable charge item associated with a commission sub plan"
+      operationId: deleteCommissionableChargeItem
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: CommissionableChargeItem
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/incentives":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    get:
+      summary: "Retrieve incentives for the given commission sub-plan"
+      description: "Retrieve incentives for the given commission sub-plan"
+      operationId: getCommissionSubPlanIncentives
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: Incentive
+        operationType: get-collection
+        resourceType: Incentives
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/IncentiveList"
+    post:
+      summary: "Create an incentive on the commission sub plan"
+      description: "Create an incentive on the commission sub plan"
+      operationId: createCommissionSubPlanIncentive
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: true
+        childResourceType: Incentive
+        operationType: post-collection
+        resourceType: Incentives
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/IncentiveRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created incentive"
+          schema:
+            $ref: "#/definitions/IncentiveResponse"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/incentives/{incentiveId}":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    - $ref: "#/parameters/incentiveId"
+    get:
+      summary: "Retrieve details of a commission sub plan incentive"
+      description: "Retrieve details of a commission sub plan incentive"
+      operationId: getCommissionSubPlanIncentive
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: Incentive
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/IncentiveResponse"
+    patch:
+      summary: "Update commission sub plan incentive"
+      description: "Update commission sub plan incentive"
+      operationId: updateCommissionSubPlanIncentive
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: Incentive
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/IncentiveRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/IncentiveResponse"
+    delete:
+      summary: "Delete commission sub plan incentive"
+      description: "Delete commission sub plan incentive"
+      operationId: deleteCommissionSubPlanIncentive
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: Incentive
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/section-rates":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    get:
+      summary: "Retrieve section types and their corresponding rates for the given commission sub-plan"
+      description: "Retrieve section types and their corresponding rates for the given commission sub-plan"
+      operationId: getCommissionSubPlanSectionRates
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        childResourceType: CommissionSubPlanSectionRate
+        operationType: get-collection
+        resourceType: CommissionSubPlanSectionRates
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanSectionRateList"
+    post:
+      summary: "Create a section type commission override on the commission sub plan"
+      description: "Create a commission override rate for a section type for a particular policy role on the commission sub plan"
+      operationId: createCommissionSubPlanSectionRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: true
+        childResourceType: CommissionSubPlanSectionRate
+        operationType: post-collection
+        resourceType: CommissionSubPlanSectionRates
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanSectionRateRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created section type rate"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanSectionRateResponse"
+  "/commission-plans/{commissionPlanId}/commission-sub-plans/{commissionSubPlanId}/section-rates/{sectionRateId}":
+    parameters:
+    - $ref: "#/parameters/commissionPlanId"
+    - $ref: "#/parameters/commissionSubPlanId"
+    - $ref: "#/parameters/sectionRateId"
+    get:
+      summary: "Retrieve details of a commission sub plan section rate id"
+      description: "Retrieve details of a commission sub plan section rate id"
+      operationId: getCommissionSubPlanSectionRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: CommissionSubPlanSectionRate
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanSectionRateResponse"
+    patch:
+      summary: "Update commission sub plan section type rate override"
+      description: "Update commission sub plan section type rate override"
+      operationId: updateCommissionSubPlanSectionRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: CommissionSubPlanSectionRate
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/CommissionSubPlanSectionRateRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/CommissionSubPlanSectionRateResponse"
+    delete:
+      summary: "Delete commission sub plan section type rate override"
+      description: "Delete commission sub plan section type rate override"
+      operationId: deleteCommissionSubPlanSectionRate
+      x-gw-sinceVersion: "1.10.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: CommissionSubPlanSectionRate
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  /delinquency-plans:
+    get:
+      summary: "Retrieve a collection of delinquency plans"
+      description: "Retrieve a collection of delinquency plans"
+      operationId: getDelinquencyPlans
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        childResourceType: DelinquencyPlan
+        operationType: get-collection
+        resourceType: DelinquencyPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanList"
+    post:
+      summary: "Create a new delinquency plan"
+      description: "Create a new delinquency plan"
+      operationId: createDelinquencyPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: DelinquencyPlan
+        operationType: post-collection
+        resourceType: DelinquencyPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DelinquencyPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created delinquency plan"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanResponse"
+  "/delinquency-plans/{delinquencyPlanId}":
+    parameters:
+    - $ref: "#/parameters/delinquencyPlanId"
+    get:
+      summary: "Retrieve details of a delinquency plan"
+      description: "Retrieve details of a delinquency plan"
+      operationId: getDelinquencyPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: DelinquencyPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanResponse"
+    patch:
+      summary: "Update a delinquency plan"
+      description: "Update a delinquency plan"
+      operationId: updateDelinquencyPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: DelinquencyPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DelinquencyPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanResponse"
+    delete:
+      summary: "Delete a delinquency plan"
+      description: "Delete a delinquency plan"
+      operationId: deleteDelinquencyPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: DelinquencyPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/delinquency-plans/{delinquencyPlanId}/reasons":
+    parameters:
+    - $ref: "#/parameters/delinquencyPlanId"
+    get:
+      summary: "Retrieve the delinquency plan reasons associated with a given delinquency plan"
+      description: "Retrieve the delinquency plan reasons associated with a given delinquency plan"
+      operationId: getDelinquencyPlanReasons
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        childResourceType: DelinquencyPlanReason
+        operationType: get-collection
+        resourceType: DelinquencyPlanReasons
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanReasonList"
+    post:
+      summary: "Create a new delinquency plan reason for the given delinquency plan"
+      description: "Create a new delinquency plan reason for the given delinquency plan"
+      operationId: createDelinquencyPlanReason
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: DelinquencyPlanReason
+        operationType: post-collection
+        resourceType: DelinquencyPlanReasons
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DelinquencyPlanReasonRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created delinquency plan reason"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanReasonResponse"
+  "/delinquency-plans/{delinquencyPlanId}/reasons/{delinquencyPlanReasonId}":
+    parameters:
+    - $ref: "#/parameters/delinquencyPlanId"
+    - $ref: "#/parameters/delinquencyPlanReasonId"
+    get:
+      summary: "Retrieve details of a delinquency plan reason"
+      description: "Retrieve details of a delinquency plan reason"
+      operationId: getDelinquencyPlanReason
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: DelinquencyPlanReason
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanReasonResponse"
+    patch:
+      summary: "Update a delinquency plan reason"
+      description: "Update a delinquency plan reason"
+      operationId: updateDelinquencyPlanReason
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: DelinquencyPlanReason
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DelinquencyPlanReasonRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanReasonResponse"
+    delete:
+      summary: "Delete a delinquency plan reason"
+      description: "Delete a delinquency plan reason"
+      operationId: deleteDelinquencyPlanReason
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: DelinquencyPlanReason
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/delinquency-plans/{delinquencyPlanId}/reasons/{delinquencyPlanReasonId}/events":
+    parameters:
+    - $ref: "#/parameters/delinquencyPlanId"
+    - $ref: "#/parameters/delinquencyPlanReasonId"
+    get:
+      summary: "Retrieve the delinquency plan events associated with a given delinquency plan reason"
+      description: "Retrieve the delinquency plan events associated with a given delinquency plan reason"
+      operationId: getDelinquencyPlanEvents
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        childResourceType: DelinquencyPlanEvent
+        operationType: get-collection
+        resourceType: DelinquencyPlanEvents
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanEventList"
+    post:
+      summary: "Create a new delinquency plan event for the given delinquency plan reason"
+      description: "Create a new delinquency plan event for the given delinquency plan reason"
+      operationId: createDelinquencyPlanEvent
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: DelinquencyPlanEvent
+        operationType: post-collection
+        resourceType: DelinquencyPlanEvents
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DelinquencyPlanEventRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created delinquency plan event"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanEventResponse"
+  "/delinquency-plans/{delinquencyPlanId}/reasons/{delinquencyPlanReasonId}/events/{delinquencyPlanEventId}":
+    parameters:
+    - $ref: "#/parameters/delinquencyPlanEventId"
+    - $ref: "#/parameters/delinquencyPlanId"
+    - $ref: "#/parameters/delinquencyPlanReasonId"
+    get:
+      summary: "Retrieve details of a delinquency plan event"
+      description: "Retrieve details of a delinquency plan event"
+      operationId: getDelinquencyPlanEvent
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: DelinquencyPlanEvent
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanEventResponse"
+    patch:
+      summary: "Update a delinquency plan event"
+      description: "Update a delinquency plan event"
+      operationId: updateDelinquencyPlanEvent
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: DelinquencyPlanEvent
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/DelinquencyPlanEventRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/DelinquencyPlanEventResponse"
+    delete:
+      summary: "Delete a delinquency plan event"
+      description: "Delete a delinquency plan event"
+      operationId: deleteDelinquencyPlanEvent
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: DelinquencyPlanEvent
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  /payment-allocation-plans:
+    get:
+      summary: "Retrieve a collection of payment allocation plans"
+      description: "Retrieve a collection of payment allocation plans"
+      operationId: getPaymentAllocationPlans
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        childResourceType: PaymentAllocationPlan
+        operationType: get-collection
+        resourceType: PaymentAllocationPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentAllocationPlanList"
+    post:
+      summary: "Create a new payment allocation plan"
+      description: "Create a new payment allocation plan"
+      operationId: createPaymentAllocationPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: PaymentAllocationPlan
+        operationType: post-collection
+        resourceType: PaymentAllocationPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentAllocationPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created PaymentAllocationPlan"
+          schema:
+            $ref: "#/definitions/PaymentAllocationPlanResponse"
+  "/payment-allocation-plans/{paymentAllocationPlanId}":
+    parameters:
+    - $ref: "#/parameters/paymentAllocationPlanId"
+    get:
+      summary: "Retrieve details of a payment allocation plan"
+      description: "Retrieve details of a payment allocation plan"
+      operationId: getPaymentAllocationPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PaymentAllocationPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentAllocationPlanResponse"
+    patch:
+      summary: "Update a payment allocation plan"
+      description: "Update a payment allocation plan"
+      operationId: updatePaymentAllocationPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: PaymentAllocationPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentAllocationPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentAllocationPlanResponse"
+    delete:
+      summary: "Delete a payment allocation plan"
+      description: "Delete a payment allocation plan"
+      operationId: deletePaymentAllocationPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: PaymentAllocationPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  /payment-plans:
+    get:
+      summary: "Retrieve a collection of payment plans"
+      description: "Retrieve a collection of payment plans"
+      operationId: getPaymentPlans
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        childResourceType: PaymentPlan
+        operationType: get-collection
+        resourceType: PaymentPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentPlanList"
+    post:
+      summary: "Create a new payment plan"
+      description: "Create a new payment plan"
+      operationId: createPaymentPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: PaymentPlan
+        operationType: post-collection
+        resourceType: PaymentPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created PaymentPlan"
+          schema:
+            $ref: "#/definitions/PaymentPlanResponse"
+  "/payment-plans/{paymentPlanId}":
+    parameters:
+    - $ref: "#/parameters/paymentPlanId"
+    get:
+      summary: "Retrieve details of a payment plan"
+      description: "Retrieve details of a payment plan"
+      operationId: getPaymentPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PaymentPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentPlanResponse"
+    patch:
+      summary: "Update a payment plan"
+      description: "Update a payment plan"
+      operationId: updatePaymentPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: PaymentPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentPlanResponse"
+    delete:
+      summary: "Delete a payment plan"
+      description: "Delete a payment plan"
+      operationId: deletePaymentPlan
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: PaymentPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  "/payment-plans/{paymentPlanId}/overrides":
+    parameters:
+    - $ref: "#/parameters/paymentPlanId"
+    get:
+      summary: "Retrieve the overrides associated with a given payment plan"
+      description: "Retrieve the overrides associated with a given payment plan"
+      operationId: getPaymentPlanOverrides
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        childResourceType: PaymentPlanOverride
+        operationType: get-collection
+        resourceType: PaymentPlanOverrides
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentPlanOverrideList"
+    post:
+      summary: "Create a new override for the given payment plan"
+      description: "Create a new override for the given payment plan"
+      operationId: createPaymentPlanOverride
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: PaymentPlanOverride
+        operationType: post-collection
+        resourceType: PaymentPlanOverrides
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentPlanOverrideRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created payment plan override"
+          schema:
+            $ref: "#/definitions/PaymentPlanOverrideResponse"
+  "/payment-plans/{paymentPlanId}/overrides/{paymentPlanOverrideId}":
+    parameters:
+    - $ref: "#/parameters/paymentPlanId"
+    - $ref: "#/parameters/paymentPlanOverrideId"
+    get:
+      summary: "Retrieve details of a payment plan override"
+      description: "Retrieve details of a payment plan override"
+      operationId: getPaymentPlanOverride
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: PaymentPlanOverride
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentPlanOverrideResponse"
+    patch:
+      summary: "Update a payment plan override"
+      description: "Update a payment plan override"
+      operationId: updatePaymentPlanOverride
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: PaymentPlanOverride
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PaymentPlanOverrideRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/PaymentPlanOverrideResponse"
+    delete:
+      summary: "Delete a payment plan override"
+      description: "Delete a payment plan override"
+      operationId: deletePaymentPLanOverride
+      x-gw-sinceVersion: "1.5.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: PaymentPlanOverride
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+  /return-premium-plans:
+    get:
+      summary: "Retrieve a collection of return premium plans"
+      description: "Retrieve a collection of return premium plans"
+      operationId: getReturnPremiumPlans
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        childResourceType: ReturnPremiumPlan
+        operationType: get-collection
+        resourceType: ReturnPremiumPlans
+      x-gw-parameter-sets: get-collection
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ReturnPremiumPlanList"
+    post:
+      summary: "Create a new return premium plan"
+      description: "Create a new return premium plan"
+      operationId: createReturnPremiumPlan
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        childResourceType: ReturnPremiumPlan
+        operationType: post-collection
+        resourceType: ReturnPremiumPlans
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ReturnPremiumPlanRequest"
+      x-gw-parameter-sets: post-collection
+      responses:
+        "201":
+          description: "The details of the newly-created ReturnPremiumPlan"
+          schema:
+            $ref: "#/definitions/ReturnPremiumPlanResponse"
+  "/return-premium-plans/{returnPremiumPlanId}":
+    parameters:
+    - $ref: "#/parameters/returnPremiumPlanId"
+    get:
+      summary: "Retrieve details of a return premium plan"
+      description: "Retrieve details of a return premium plan"
+      operationId: getReturnPremiumPlan
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: ReturnPremiumPlan
+      x-gw-parameter-sets: get-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ReturnPremiumPlanResponse"
+    patch:
+      summary: "Update a return premium plan"
+      description: "Update a return premium plan"
+      operationId: updateReturnPremiumPlan
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: patch-element
+        resourceType: ReturnPremiumPlan
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ReturnPremiumPlanRequest"
+      x-gw-parameter-sets: patch-element
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/ReturnPremiumPlanResponse"
+    delete:
+      summary: "Delete a return premium plan"
+      description: "Delete a return premium plan"
+      operationId: deleteReturnPremiumPlan
+      x-gw-sinceVersion: "1.6.0"
+      x-gw-extensions:
+        allowForCompositeApi: false
+        operationType: delete-element
+        resourceType: ReturnPremiumPlan
+      x-gw-parameter-sets: delete-element
+      responses:
+        "204":
+          description: "Successful deletion"
+parameters:
+  agencyBillPlanId:
+    name: agencyBillPlanId
+    in: path
+    description: "The REST identifier for the agency bill plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.7.0"
+  authorityLimitId:
+    name: authorityLimitId
+    in: path
+    description: "The REST identifier for the authority limit"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.9.0"
+  authorityLimitProfileId:
+    name: authorityLimitProfileId
+    in: path
+    description: "The REST identifier for the authority limit profile"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.9.0"
+  billingPlanId:
+    name: billingPlanId
+    in: path
+    description: "The REST identifier for the billing plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.4.0"
+  chargePatternId:
+    name: chargePatternId
+    in: path
+    description: "The REST identifier for the charge pattern"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.5.0"
+  chargePatternRateId:
+    name: chargePatternRateId
+    in: path
+    description: "The REST identifier for the charge pattern rate"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  commissionPlanId:
+    name: commissionPlanId
+    in: path
+    description: "The REST identifier for the commission plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.7.0"
+  commissionSubPlanId:
+    name: commissionSubPlanId
+    in: path
+    description: "The REST identifier for the commission sub plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  commissionSubPlanRateId:
+    name: commissionSubPlanRateId
+    in: path
+    description: "The REST identifier for the commission sub plan rate"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  commissionableChargeItemId:
+    name: commissionableChargeItemId
+    in: path
+    description: "The REST identifier for the commissionable charge item"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  delinquencyPlanEventId:
+    name: delinquencyPlanEventId
+    in: path
+    description: "The REST identifier for the delinquency plan event"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.5.0"
+  delinquencyPlanId:
+    name: delinquencyPlanId
+    in: path
+    description: "The REST identifier for the delinquency plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.4.0"
+  delinquencyPlanReasonId:
+    name: delinquencyPlanReasonId
+    in: path
+    description: "The REST identifier for the delinquency plan reason"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.5.0"
+  incentiveId:
+    name: incentiveId
+    in: path
+    description: "The REST identifier for the commission sub plan incentive"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+  paymentAllocationPlanId:
+    name: paymentAllocationPlanId
+    in: path
+    description: "The REST identifier for the payment allocation plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.5.0"
+  paymentPlanId:
+    name: paymentPlanId
+    in: path
+    description: "The REST identifier for the payment plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.5.0"
+  paymentPlanOverrideId:
+    name: paymentPlanOverrideId
+    in: path
+    description: "The REST identifier for the payment plan override"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.5.0"
+  returnPremiumPlanId:
+    name: returnPremiumPlanId
+    in: path
+    description: "The REST identifier for the return premium plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.6.0"
+  sectionRateId:
+    name: sectionRateId
+    in: path
+    description: "The REST identifier for the commission sub plan section rate"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.10.0"
+x-gw-cors-policy: admin
+definitions:
+  AdminInclusions:
+    type: object
+    properties:
+      AuthorityLimit:
+        type: array
+        items:
+          $ref: "#/definitions/AuthorityLimitData"
+      CommissionSubPlan:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanData"
+      CommissionSubPlanChargePatternRate:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanChargePatternRateData"
+      CommissionSubPlanRate:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanRateData"
+      CommissionSubPlanSectionRate:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanSectionRateData"
+      CommissionableChargeItem:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionableChargeItemData"
+      Incentive:
+        type: array
+        items:
+          $ref: "#/definitions/IncentiveData"
+  AgencyBillPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/AgencyBillPlan"
+  AgencyBillPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/AgencyBillPlanData"
+  AgencyBillPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/AgencyBillPlanData"
+  AgencyBillPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/AgencyBillPlanData"
+  AuthorityLimitData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/AuthorityLimit"
+  AuthorityLimitList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/AuthorityLimitData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  AuthorityLimitProfileData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/AuthorityLimitProfile"
+  AuthorityLimitProfileList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/AuthorityLimitProfileData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  AuthorityLimitProfileResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/AuthorityLimitProfileData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  AuthorityLimitResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/AuthorityLimitData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  BillingPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/BillingPlan"
+  BillingPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/BillingPlanData"
+  BillingPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/BillingPlanData"
+  BillingPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/BillingPlanData"
+  ChargePatternData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/ChargePattern"
+  ChargePatternList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/ChargePatternData"
+  ChargePatternRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/ChargePatternData"
+  ChargePatternResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/ChargePatternData"
+  CommissionPlanChangeSubPlanOrderRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionPlanChangeSubPlanOrderRequestData"
+  CommissionPlanChangeSubPlanOrderRequestData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionPlanChangeSubPlanOrder"
+  CommissionPlanChangeSubPlanOrderResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionPlanChangeSubPlanOrderResponseData"
+  CommissionPlanChangeSubPlanOrderResponseData:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionPlanChangeSubPlanOrderResponse"
+  CommissionPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionPlan"
+  CommissionPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionPlanData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionPlanData"
+      included:
+        $ref: "#/definitions/CommissionPlanRequestInclusions"
+  CommissionPlanRequestInclusions:
+    type: object
+    properties:
+      CommissionSubPlanRate:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanRateData"
+  CommissionPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionPlanData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanChargePatternRateData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionSubPlanChargePatternRate"
+  CommissionSubPlanChargePatternRateList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanChargePatternRateData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanChargePatternRateRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanChargePatternRateData"
+  CommissionSubPlanChargePatternRateResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanChargePatternRateData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionSubPlan"
+  CommissionSubPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanRateData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionSubPlanRate"
+  CommissionSubPlanRateList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanRateData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanRateRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanRateData"
+      included:
+        $ref: "#/definitions/CommissionPlanRequestInclusions"
+  CommissionSubPlanRateResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanRateData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanData"
+  CommissionSubPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanSectionRateData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionSubPlanSectionRate"
+  CommissionSubPlanSectionRateList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionSubPlanSectionRateData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionSubPlanSectionRateRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanSectionRateData"
+  CommissionSubPlanSectionRateResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionSubPlanSectionRateData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionableChargeItemData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/CommissionableChargeItem"
+  CommissionableChargeItemList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/CommissionableChargeItemData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  CommissionableChargeItemRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/CommissionableChargeItemData"
+  CommissionableChargeItemResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/CommissionableChargeItemData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  DelinquencyPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/DelinquencyPlan"
+  DelinquencyPlanEventData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/DelinquencyPlanEvent"
+  DelinquencyPlanEventList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DelinquencyPlanEventData"
+  DelinquencyPlanEventRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyPlanEventData"
+  DelinquencyPlanEventResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyPlanEventData"
+  DelinquencyPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DelinquencyPlanData"
+  DelinquencyPlanReasonData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/DelinquencyPlanReason"
+  DelinquencyPlanReasonList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/DelinquencyPlanReasonData"
+  DelinquencyPlanReasonRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyPlanReasonData"
+  DelinquencyPlanReasonResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyPlanReasonData"
+  DelinquencyPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyPlanData"
+  DelinquencyPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/DelinquencyPlanData"
+  IncentiveData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/Incentive"
+  IncentiveList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/IncentiveData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  IncentiveRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/IncentiveData"
+  IncentiveResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/IncentiveData"
+      included:
+        $ref: "#/definitions/AdminInclusions"
+  PaymentAllocationPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/PaymentAllocationPlan"
+  PaymentAllocationPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentAllocationPlanData"
+  PaymentAllocationPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/PaymentAllocationPlanData"
+  PaymentAllocationPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PaymentAllocationPlanData"
+  PaymentPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/PaymentPlan"
+  PaymentPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentPlanData"
+  PaymentPlanOverrideData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/PaymentPlanOverride"
+  PaymentPlanOverrideList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/PaymentPlanOverrideData"
+  PaymentPlanOverrideRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/PaymentPlanOverrideData"
+  PaymentPlanOverrideResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PaymentPlanOverrideData"
+  PaymentPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/PaymentPlanData"
+  PaymentPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/PaymentPlanData"
+  ReturnPremiumPlanData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    required:
+    - attributes
+    properties:
+      attributes:
+        $ref: "admin#/definitions/ReturnPremiumPlan"
+  ReturnPremiumPlanList:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataListEnvelope"
+    properties:
+      data:
+        type: array
+        items:
+          $ref: "#/definitions/ReturnPremiumPlanData"
+  ReturnPremiumPlanRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/ReturnPremiumPlanData"
+  ReturnPremiumPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/ReturnPremiumPlanData"

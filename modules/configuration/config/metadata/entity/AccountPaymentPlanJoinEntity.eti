@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A relationship (join entity) between an Account and a PaymentPlan."
+  entity="AccountPaymentPlanJoinEntity"
+  exportable="false"
+  loadable="true"
+  platform="false"
+  table="accountpaymentplan"
+  type="retireable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account with related payment plans"
+    fkentity="Account"
+    importableagainstexistingobject="false"
+    name="Account"
+    nullok="false"/>
+  <foreignkey
+    columnName="PaymentPlanID"
+    desc="The payment plan supported by this account"
+    exportasid="true"
+    fkentity="PaymentPlan"
+    name="PaymentPlan"
+    nullok="false"/>
+  <index
+    desc="Legacy"
+    name="AccountPaymentPlan"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="AccountID"/>
+    <indexcol
+      keyposition="2"
+      name="PaymentPlanID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

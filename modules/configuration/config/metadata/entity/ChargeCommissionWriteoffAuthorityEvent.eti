@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains the foreign key to the charge commission writeoff bean"
+  entity="ChargeCommissionWriteoffAuthorityEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="CommissionWriteoffID"
+    desc="The associated approvable bean."
+    fkentity="CommissionWriteoff"
+    name="CommissionWriteoff"
+    nullok="false"/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

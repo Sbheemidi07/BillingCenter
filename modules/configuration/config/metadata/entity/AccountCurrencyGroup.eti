@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A hidden join entity owned by Account that associates it with a {@link MixedCurrencyAccountGroup} (implements an explicit edge foreign key for currency denormalization)."
+  entity="AccountCurrencyGroup"
+  platform="false"
+  setterScriptability="doesNotExist"
+  table="acctcurrencygrp"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="OwnerID"
+    desc="The owning account."
+    exportable="false"
+    fkentity="Account"
+    ignoreforevents="true"
+    loadable="false"
+    name="Owner"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ForeignEntityID"
+    desc="The mixed currency account group (if any) to which the owning account belongs."
+    exportable="false"
+    fkentity="MixedCurrencyAccountGroup"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    loadable="false"
+    name="ForeignEntity"
+    nullok="true"/>
+  <typekey
+    desc="The de-normalized currency of the edge owner account, which is the unique currency in the group defined by the linked (foreign entity) MixedCurrencyAccountGroup."
+    getterScriptability="doesNotExist"
+    name="CurrencyInGroup"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="Currency"/>
+  <index
+    desc="Implements the currency uniqueness constraint for mixed currency splinter account groups."
+    name="AcctGrpCurRestrict"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ForeignEntityID"/>
+    <indexcol
+      keyposition="2"
+      name="CurrencyInGroup"/>
+  </index>
+</entity>

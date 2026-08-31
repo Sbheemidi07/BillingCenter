@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="PolicySummaryFinancialsDV"
+    mode="Policy">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="summaryHelper"
+      type="gw.web.policy.PolicySummaryHelper"/>
+    <InputColumn
+      labelWidth="180">
+      <MonetaryAmountInput
+        action="PolicyDetailPayments.go(policyPeriod, true)"
+        available="summaryHelper.Financials.ExpectedPayment != null and summaryHelper.Financials.ExpectedPayment.IsNotZero"
+        id="ExpectedPayment"
+        label="DisplayKey.get(&quot;Web.PolicySummary.Financials.CurrentPaymentExpected&quot;)"
+        value="summaryHelper.Financials.ExpectedPayment"/>
+      <ContentInput
+        label="DisplayKey.get(&quot;Web.PolicySummary.Financials.PastDue&quot;)">
+        <Link
+          icon="&quot;past_due&quot;"
+          iconColor="gw.api.web.color.GWColor.THEME_PROGRESS_OVERDUE"
+          iconType="svgFileName"
+          id="PastDueFlag"
+          tooltip="DisplayKey.get(&quot;Web.PolicySummary.Financials.PastDue.Info&quot;)"
+          visible="policyPeriod.DelinquentAmount.IsPositive"/>
+        <Link
+          id="PastDue"
+          label="policyPeriod.DelinquentAmount.renderWithZeroDash()"/>
+      </ContentInput>
+      <MonetaryAmountInput
+        hideChildrenIfReadOnly="false"
+        id="LateFee"
+        label="DisplayKey.get(&quot;Web.PolicySummary.Financials.LateFee&quot;)"
+        value="summaryHelper.Financials.UnsettledLateFeesAmount">
+        <MenuItem
+          action="PolicyLateFeeReversalWizard.go(policyPeriod)"
+          available="summaryHelper.Financials.UnsettledLateFeesAmount.IsNotZero"
+          hideIfDisabled="true"
+          id="ReverseLateFeeAction"
+          label="DisplayKey.get(&quot;Web.PolicySummary.Financials.ReverseLateFee&quot;)"></MenuItem>
+        <MenuItem
+          hideIfDisabled="true"
+          id="WriteoffLateFeeAction"
+          label="DisplayKey.get(&quot;Web.PolicySummary.Financials.WriteoffLateFee&quot;)"/>
+      </MonetaryAmountInput>
+      <MonetaryAmountInput
+        action="PolicyDetailPayments.go(policyPeriod, true)"
+        id="NextPaymentDue"
+        label="summaryHelper.Financials.NextInvoiceDueLabel"
+        value="summaryHelper.Financials.NextDueInvoices.IsEmpty ? null : summaryHelper.Financials.NextDueInvoices*.AmountDue.sum(policyPeriod.Currency)"/>
+      <MonetaryAmountInput
+        action="PolicyDetailPayments.go(policyPeriod, false)"
+        available="summaryHelper.Financials.LastPayment != null"
+        id="LastPayment"
+        label="summaryHelper.Financials.LastPaymentReceivedLabel"
+        value="summaryHelper.Financials.LastPayment != null ? summaryHelper.Financials.LastPayment.Amount : new gw.pl.currency.MonetaryAmount(0, policyPeriod.Currency)"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

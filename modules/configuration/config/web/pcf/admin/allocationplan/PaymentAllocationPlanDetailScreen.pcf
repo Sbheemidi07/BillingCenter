@@ -1,0 +1,213 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <Screen
+    id="PaymentAllocationPlanDetailScreen">
+    <Require
+      name="paymentAllocationPlan"
+      type="PaymentAllocationPlan"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <Toolbar>
+      <EditButtons/>
+      <ToolbarButton
+        action="ClonePaymentAllocationPlan.go(paymentAllocationPlan)"
+        hideIfEditable="true"
+        id="Clone"
+        label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.Clone&quot;)"
+        visible="perm.System.payallocplancreate"/>
+    </Toolbar>
+    <DetailViewPanel
+      editable="true"
+      id="PaymentAllocationPlanDetailDV">
+      <InputColumn>
+        <Label
+          id="PaymentAllocationPlanLabel"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.PaymentAllocationPlan&quot;)"/>
+        <TextInput
+          editable="true"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.Name&quot;)"
+          required="true"
+          value="paymentAllocationPlan.Name">
+          <PostOnChange/>
+        </TextInput>
+        <TextInput
+          editable="true"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.Description&quot;)"
+          value="paymentAllocationPlan.Description">
+          <PostOnChange/>
+        </TextInput>
+        <DateInput
+          editable="true"
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.EffectiveDate&quot;)"
+          required="true"
+          value="paymentAllocationPlan.EffectiveDate"/>
+        <DateInput
+          editable="true"
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.ExpirationDate&quot;)"
+          validationExpression="paymentAllocationPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+          value="paymentAllocationPlan.ExpirationDate"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.Filters&quot;)"/>
+      <Toolbar
+        visible="true">
+        <ToolbarButton
+          action="AddDistributionFilterPopup.push(paymentAllocationPlan)"
+          available="!areAllAvailableFiltersAdded()"
+          hideIfReadOnly="true"
+          id="AddDistributionFilter"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.AddFilter&quot;)"/>
+        <RemoveButton
+          hideIfReadOnly="true"
+          id="RemoveDistributionFilter"
+          iterator="DistributionFilterLV"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.RemoveFilter&quot;)"/>
+      </Toolbar>
+      <ListViewPanel
+        id="DistributionFilterLV"
+        stretch="true">
+        <RowIterator
+          checkBoxVisible="CurrentLocation.InEditMode"
+          editable="true"
+          elementName="distributionFilter"
+          hasCheckBoxes="true"
+          id="DistributionFilterIterator"
+          toRemove="paymentAllocationPlan.removeDistributionCriteriaFilter(distributionFilter)"
+          value="paymentAllocationPlan.DistributionFilters.toList()"
+          valueType="java.util.List&lt;typekey.DistributionFilterType&gt;">
+          <Row>
+            <TextCell
+              id="DistributionFilterName"
+              label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.DistributionFilterLV.Name&quot;)"
+              value="distributionFilter.DisplayName"
+              wrap="false"/>
+            <TextCell
+              grow="true"
+              id="DistributionFilterDescription"
+              label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.DistributionFilterLV.Description&quot;)"
+              value="distributionFilter.Description"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </PanelRef>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.Orderings&quot;)"/>
+      <Toolbar
+        visible="true">
+        <ToolbarButton
+          action="AddInvoiceItemOrderingPopup.push(paymentAllocationPlan)"
+          available="!areAllAvailableOrderingsAdded()"
+          hideIfReadOnly="true"
+          id="AddInvoiceItemOrdering"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.AddOrdering&quot;)"/>
+        <RemoveButton
+          hideIfReadOnly="true"
+          id="RemoveInvoiceItemOrdering"
+          iterator="InvoiceItemOrderingLV"
+          label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailScreen.RemoveOrdering&quot;)"/>
+      </Toolbar>
+      <ListViewPanel
+        id="InvoiceItemOrderingLV"
+        stretch="true">
+        <RowIterator
+          checkBoxVisible="CurrentLocation.InEditMode"
+          editable="true"
+          elementName="invoiceItemOrdering"
+          hasCheckBoxes="true"
+          id="InvoiceItemOrderingIterator"
+          toRemove="paymentAllocationPlan.removeInvoiceItemOrderingFor(invoiceItemOrdering)"
+          value="paymentAllocationPlan.InvoiceItemOrderings.toList()"
+          valueType="java.util.List&lt;typekey.InvoiceItemOrderingType&gt;">
+          <Row>
+            <TextCell
+              id="Priority"
+              label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.InvoiceItemOrderingLV.Priority&quot;)"
+              sortOrder="1"
+              value="paymentAllocationPlan.getInvoiceItemOrderingFor(invoiceItemOrdering).Priority"
+              valueType="java.lang.Integer"/>
+            <TextCell
+              id="InvoiceItemOrderingName"
+              label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.InvoiceItemOrderingLV.Name&quot;)"
+              value="invoiceItemOrdering.DisplayName"
+              wrap="false"/>
+            <TextCell
+              grow="true"
+              id="InvoiceItemOrderingDescription"
+              label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.InvoiceItemOrderingLV.Description&quot;)"
+              value="invoiceItemOrdering.Description"/>
+            <LinkCell
+              id="MovePriority"
+              label="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.InvoiceItemOrderingLV.MovePriority&quot;)">
+              <Link
+                action="moveUp(invoiceItemOrdering)"
+                available="perm.System.payallocplanedit &amp;&amp; CurrentLocation.InEditMode"
+                icon="&quot;arrow_up&quot;"
+                iconType="svgFileName"
+                id="MoveUp"
+                tooltip="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.InvoiceItemOrderingLV.PriorityOrder.MoveUp&quot;)"
+                visible="paymentAllocationPlan.getInvoiceItemOrderingFor(invoiceItemOrdering).Priority &gt; 1"/>
+              <Link
+                action="moveDown(invoiceItemOrdering)"
+                available="perm.System.payallocplanedit &amp;&amp; CurrentLocation.InEditMode"
+                icon="&quot;arrow_down&quot;"
+                iconType="svgFileName"
+                id="MoveDown"
+                tooltip="DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.InvoiceItemOrderingLV.PriorityOrder.MoveDown&quot;)"
+                visible="canMoveDown(invoiceItemOrdering)"/>
+            </LinkCell>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </PanelRef>
+    <PanelRef
+      def="LocalizedValuesDV(paymentAllocationPlan, { &quot;Name&quot;, &quot;Description&quot; }, { DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.Name&quot;), DisplayKey.get(&quot;Web.PaymentAllocationPlanDetailDV.Description&quot;) })"/>
+    <Code><![CDATA[function moveUp(invoiceItemOrdering : InvoiceItemOrderingType) {
+  paymentAllocationPlan.increaseInvoiceItemOrderingPriority(invoiceItemOrdering)
+}
+
+function moveDown(invoiceItemOrdering : InvoiceItemOrderingType) {
+  paymentAllocationPlan.decreaseInvoiceItemOrderingPriority(invoiceItemOrdering)
+}
+
+function canMoveDown(invoiceItemOrdering : InvoiceItemOrderingType) : boolean {
+  final var orderings = paymentAllocationPlan.InvoiceItemOrderings
+  
+  var sortedOrderings = orderings.toList().sortBy(\ ordering -> paymentAllocationPlan.getInvoiceItemOrderingFor(ordering).Priority)
+  
+  return !(sortedOrderings.last() == invoiceItemOrdering)
+}
+
+function areAllAvailableOrderingsAdded() : boolean {
+  var orderingsOnPlan = paymentAllocationPlan.InvoiceItemOrderings
+  var availableOrderings = InvoiceItemOrderingType.getTypeKeys(false)
+  
+  foreach (orderingType in availableOrderings) {
+    if (!orderingsOnPlan.contains(orderingType)) return false
+  }
+  
+  return true
+}
+
+function areAllAvailableFiltersAdded() : boolean {
+  var filtersOnPlan = paymentAllocationPlan.DistributionFilters
+  var availableFilters = DistributionFilterType.getTypeKeys(false)
+
+  foreach (filterType in availableFilters) {
+    if (!filtersOnPlan.contains(filterType)) return false
+  }
+
+  return true
+}]]></Code>
+  </Screen>
+</PCF>

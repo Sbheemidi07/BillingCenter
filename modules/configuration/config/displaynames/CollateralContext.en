@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="CollateralContext">
+  <Columns>
+    <Column
+      beanPath="CollateralContext.Subtype"
+      name="Subtype"/>
+    <Column
+      beanPath="CollateralContext.Collateral"
+      displayName="true"
+      name="Collateral"/>
+  </Columns>
+  <DisplayName><![CDATA[
+     if(CollReqTransferContext.Type.isAssignableFrom(Type.forName("entity." + Subtype))){
+        return ""
+     }
+     return Collateral      
+  ]]></DisplayName>
+</Entity>

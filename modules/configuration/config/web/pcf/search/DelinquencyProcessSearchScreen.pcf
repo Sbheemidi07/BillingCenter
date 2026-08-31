@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="DelinquencyProcessSearchScreen">
+    <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls the search mode of all associated contact fields. -->
+    <SearchPanel
+      criteriaName="searchCriteria"
+      maxSearchResults="gw.api.system.BCConfigParameters.MaxSearchResults.Value"
+      resultsName="delinquencySearchViews"
+      search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+      searchCriteria="new gw.search.DelinquencySearchCriteria()"
+      searchCriteriaType="gw.search.DelinquencySearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;DelinquencySearchView&gt;">
+      <PanelRef
+        def="DelinquencyProcessSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <Toolbar/>
+        <ListViewPanel
+          id="DelinquencyProcessSearchResultsLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="delinquencySearchView"
+            value="delinquencySearchViews"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.DelinquencySearchView&gt;">
+            <Row>
+              <DateCell
+                id="StartDate"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.StartDate&quot;)"
+                value="delinquencySearchView.StartDate"/>
+              <TextCell
+                grow="true"
+                id="DelinquencyPlan"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.DelinquencyPlan&quot;)"
+                value="delinquencySearchView.DelinquencyPlan"
+                valueType="entity.DelinquencyPlan"/>
+              <TextCell
+                action="AccountOverview.go(delinquencySearchView.Account)"
+                available="delinquencySearchView.Account.ViewableByCurrentUser"
+                id="AccountNumber"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.AccountNumber&quot;)"
+                value="delinquencySearchView.AccountNumber"
+                wrap="false"/>
+              <TextCell
+                action="DelinquencyTargetDetailsForward.go( delinquencySearchView.Target )"
+                enableSort="false"
+                grow="true"
+                id="PolicyNumber"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.DelinquencyTarget&quot;)"
+                value="delinquencySearchView.Target"
+                valueType="gw.api.domain.delinquency.DelinquencyTarget"
+                wrap="false"/>
+              <TypeKeyCell
+                action="pcf.DelinquencyProcess.go(delinquencySearchView.Account, delinquencySearchView.DelinquencyProcess)"
+                id="Status"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.Status&quot;)"
+                value="delinquencySearchView.Status"
+                valueType="typekey.DelinquencyProcessStatus"/>
+              <TypeKeyCell
+                enableSort="false"
+                id="CurrentEvent"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.CurrentEvent&quot;)"
+                value="delinquencySearchView.CurrentEvent"
+                valueType="typekey.DelinquencyEventName"
+                wrap="false"/>
+              <TextCell
+                enableSort="false"
+                grow="true"
+                id="Insured"
+                label="DisplayKey.get(&quot;Web.DelinquencyProcessSearchResultsLV.Insured&quot;)"
+                value="generateContactDisplayName(delinquencySearchView)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </SearchPanel>
+    <Code><![CDATA[function generateContactDisplayName(dsv : DelinquencySearchView) : String {
+  return dsv.InsuredName;
+}]]></Code>
+  </Screen>
+</PCF>

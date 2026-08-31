@@ -1,0 +1,25 @@
+package rules.Preupdate.PlanPreupdate_dir
+
+uses gw.api.locale.DisplayKey
+uses java.util.Date
+
+@gw.rules.RuleName("Plan Created History Event")
+internal class PlanCreatedHistoryEvent {
+  static function doCondition(plan : entity.Plan) : boolean {
+    
+/*start00rule*/
+return plan.New
+/*end00rule*/
+
+  }
+
+  static function doAction(plan : entity.Plan, actions : gw.rules.Action) {
+
+/*start00rule*/
+plan.addHistoryFromGosu(Date.CurrentDate,
+                              HistoryEventType.TC_PLANCREATED,
+                              DisplayKey.get("Java.PlanHistory.PlanCreated"), null, null, true);
+/*end00rule*/
+
+  }
+}

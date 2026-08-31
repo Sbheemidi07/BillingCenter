@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="CoinsuranceModel" desc="Different types of coinsurance models">
+  <typecode
+    code="administer"
+    desc="Leader Administers (collect and distribute premiums, fund claims and recover from followers)"
+    name="Leader Administers"
+    priority="10"/>
+  <typecode
+    code="administerNoClaim"
+    desc="Leader collects and distribute premiums, but only pay own share of claims"
+    name="Leader Administer, Own Claim Share"
+    priority="20"/>
+  <typecode
+    code="brokerClaim"
+    desc="Leader funds claims (recovering from followers) but with broker collection and distribution of premiums and fees"
+    name="Broker Collection, Lead  Funds Claims"
+    priority="30"/>
+  <typecode
+    code="brokerNoClaim"
+    desc="A Lead but with broker collection and distribution of premiums and fees and only pay own share of claims"
+    name="Broker Collection, Own Claim Share"
+    priority="40"/>
+  <typefilter
+    desc="Broker administers where the leaders fee is applicable to the leader as well"
+    name="brokerAdministers">
+    <include
+      code="brokerClaim"/>
+    <include
+      code="brokerNoClaim"/>
+  </typefilter>
+  <typefilter
+    desc="Leader administers where the leaders fee is not applicable to the leader"
+    name="leaderAdministers">
+    <include
+      code="administer"/>
+    <include
+      code="administerNoClaim"/>
+  </typefilter>
+</typelist>

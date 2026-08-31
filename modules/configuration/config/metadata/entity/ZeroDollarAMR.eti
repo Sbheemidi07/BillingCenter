@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ZeroDollarAMR  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="An AgencyMoneyReceived used for Credit Distributions, always has $0 amount"
+  entity="ZeroDollarAMR"
+  supertype="AgencyBillMoneyRcvd">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.AgencyBillMoneyRcvdInternalMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.ZeroDollarAMRImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.AgencyBillMoneyRcvdPublicMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.ZeroDollarAMRImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.ZeroDollarAMRImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.ZeroDollarAMRImpl"/>
+  <checkconstraint
+    desc="The amount of a ZeroDollarAMR must be 0"
+    predicate="Amount = 0"/>
+</subtype>

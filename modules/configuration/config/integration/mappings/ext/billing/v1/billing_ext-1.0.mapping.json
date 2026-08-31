@@ -1,0 +1,8 @@
+{
+  "schemaName": "ext.billing.v1.billing_ext-1.0",
+  "combine": [
+    "ext.common.v1.common_ext-1.0",
+    "gw.content.bc.billing.v1.billing_content-1.0"
+  ],
+  "mappers": { }
+}

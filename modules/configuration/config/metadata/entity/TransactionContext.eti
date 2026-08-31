@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ================================  TransactionContext  ========================================================= -->
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="TransactionContext">
+</delegate>

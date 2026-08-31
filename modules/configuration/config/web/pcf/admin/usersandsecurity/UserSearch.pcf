@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.admintabview and perm.System.useradmin and perm.System.usersearch"
+    id="UserSearch"
+    title="DisplayKey.get(&quot;Web.Admin.UserSearch&quot;)">
+    <LocationEntryPoint
+      signature="UserSearch()"/>
+    <ScreenRef
+      def="UserSearchScreen()"/>
+  </Page>
+</PCF>

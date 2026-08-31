@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="ChrgePaidFromProdCtx">
+  <Columns>
+    <Column
+      beanPath="ChrgePaidFromProdCtx.FromProducer"
+      displayName="true"
+      name="Producer"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    Producer
+  ]]></DisplayName>
+</Entity>

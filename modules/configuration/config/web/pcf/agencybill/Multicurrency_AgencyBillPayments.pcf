@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <LocationGroup
+    id="Multicurrency_AgencyBillPayments"
+    title="&quot;title&quot;">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyBillPayments(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <LocationRef
+      location="Multicurrency_AgencyBillExecutedPayments(producer)"/>
+    <LocationRef
+      location="Multicurrency_AgencyBillSavedPayments(producer)"/>
+    <LocationRef
+      location="Multicurrency_AgencyBillExecutedCreditDistributions(producer)"/>
+  </LocationGroup>
+</PCF>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Entity
+  name="AcctNegativeWriteoff">
+  <Columns>
+    <Column
+      beanPath="AcctNegativeWriteoff.Account"
+      name="Account"/>
+    <Column
+      beanPath="AcctNegativeWriteoff.Amount"
+      name="Amount"/>
+    <Column
+      beanPath="AcctNegativeWriteoff.ReversedLink.DisplayName"
+      name="Reversed"/>
+  </Columns>
+  <DisplayName><![CDATA[
+gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.AcctNegativeWriteoff",  Account, Amount?.render() ), Reversed)
+  ]]></DisplayName>
+</Entity>

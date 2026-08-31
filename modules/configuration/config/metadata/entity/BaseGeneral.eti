@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  BaseGeneral Billing Instruction                                          =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Common superclass for internal general purpose billing instructions that target an existing policy"
+  displayName="BaseGeneral"
+  entity="BaseGeneral"
+  supertype="PlcyBillingInstruction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.PlcyBillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.BaseGeneralImpl"/>
+  <column
+    desc="The effective date of the billing instruction"
+    name="BillingInstructionDate"
+    nullok="false"
+    type="datetime"/>
+  <foreignkey
+    columnName="PolicyID"
+    desc="The policy period affected"
+    exportasid="true"
+    fkentity="PolicyPeriod"
+    name="Policy"
+    nullok="false"/>
+</subtype>

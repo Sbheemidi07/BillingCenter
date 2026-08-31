@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="ProducerStatementPopup"
+    title="DisplayKey.get(&quot;Web.ProducerStatement.PolicyActivity.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerStatementPopup(policyNumber: String, producerStatement: ProducerStatement)"/>
+    <Variable
+      name="producerStatement"
+      type="ProducerStatement"/>
+    <Variable
+      name="policyNumber"
+      type="String"/>
+    <Variable
+      initialValue="PolicyActivityAggType.TC_NONE"
+      name="aggregation"
+      type="PolicyActivityAggType"/>
+    <Screen>
+      <PanelRef
+        visible="producerStatement.Type == ProducerStatementType.TC_PRODUCTION">
+        <Toolbar>
+          <ToolbarRangeInput
+            id="AggregationTypeSelector"
+            label="DisplayKey.get(&quot;Web.InvoiceItemsLV.AggregationType&quot;)"
+            required="true"
+            value="aggregation"
+            valueRange="typekey.PolicyActivityAggType.getTypeKeys(false)"
+            valueType="typekey.PolicyActivityAggType">
+            <PostOnChange/>
+          </ToolbarRangeInput>
+        </Toolbar>
+        <ListViewPanel
+          id="ItemEventLV">
+          <RowIterator
+            editable="false"
+            elementName="eventDisplayMap"
+            value="producerStatement.getItemEventsWithAggregation(aggregation, policyNumber).toList()"
+            valueType="java.util.List&lt;java.util.Map&lt;java.lang.String, java.lang.Object&gt;&gt;">
+            <Row>
+              <TextCell
+                enableSort="false"
+                footerLabel="DisplayKey.get(&quot;Web.ItemEventLV.Total&quot;)"
+                id="Event"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.DisplayName&quot;)"
+                value="eventDisplayMap.get(&quot;EarningType&quot;) //itemEvent.EarningType;"
+                valueType="java.lang.Object"
+                visible="aggregation == PolicyActivityAggType.TC_NONE"/>
+              <TextCell
+                id="eventDate"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.Date&quot;)"
+                value="(gw.api.upgrade.Coercions.makeDateFrom(eventDisplayMap.get(&quot;EventDate&quot;))).AsUIStyle"/>
+              <TextCell
+                enableSort="false"
+                id="accountName"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.AccountName&quot;)"
+                value="eventDisplayMap.get(&quot;RelatedAccount&quot;)"
+                valueType="java.lang.Object"/>
+              <TextCell
+                enableSort="false"
+                id="policyNumber"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.PolicyNumber&quot;)"
+                value="eventDisplayMap.get(&quot;RelatedPolicyPeriod&quot;)"
+                valueType="java.lang.Object"/>
+              <TextCell
+                enableSort="false"
+                id="chargeType"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.ChargeType&quot;)"
+                value="eventDisplayMap.get(&quot;ChargeName&quot;)"
+                valueType="java.lang.Object"/>
+              <TextCell
+                enableSort="false"
+                id="itemType"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.InvoiceItemDisplayName&quot;)"
+                value="eventDisplayMap.get(&quot;ItemType&quot;)"
+                valueType="java.lang.Object"
+                visible="aggregation == PolicyActivityAggType.TC_NONE"/>
+              <TextCell
+                enableSort="false"
+                formatType="currency"
+                id="basis"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.Basis&quot;)"
+                value="eventDisplayMap.get(&quot;Basis&quot;)"
+                valueType="java.lang.Object"/>
+              <TextCell
+                enableSort="false"
+                id="commissionPercentage"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.CommissionPercent&quot;)"
+                value="gw.api.util.StringUtil.formatPercentagePoints(gw.api.upgrade.Coercions.makeDoubleFrom(eventDisplayMap.get(&quot;CommissionPercentage&quot;)), 2)"/>
+              <MonetaryAmountCell
+                enableSort="false"
+                footerSumValue="eventDisplayMap.get(&quot;CommissionAmount&quot;) as gw.pl.currency.MonetaryAmount"
+                formatType="currency"
+                id="commissionAmount"
+                label="DisplayKey.get(&quot;Web.ItemEventLV.Event.CommissionAmount&quot;)"
+                value="eventDisplayMap.get(&quot;CommissionAmount&quot;) as gw.pl.currency.MonetaryAmount"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Popup>
+</PCF>

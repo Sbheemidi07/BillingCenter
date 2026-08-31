@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.plcytabview and perm.System.plcyttktview and not plcyPeriod.Archived"
+    id="Multicurrency_PolicyDetailTroubleTickets"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyDetailTroubleTickets(plcyPeriod : PolicyPeriod, relatedToPolicy : Boolean, relatedToPolicyPeriod : Boolean)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new gw.api.web.policy.Multicurrency_PolicyDetailTroubleTicketsHelper(plcyPeriod)"
+      name="policyDetailTroubleTicketsHelper"
+      type="gw.api.web.policy.Multicurrency_PolicyDetailTroubleTicketsHelper"/>
+    <Variable
+      initialValue="true"
+      name="relatedToPolicy"
+      type="Boolean"/>
+    <Variable
+      initialValue="true"
+      name="relatedToPolicyPeriod"
+      type="Boolean"/>
+    <Variable
+      initialValue="policyDetailTroubleTicketsHelper.getAllTroubleTickets(relatedToPolicy, relatedToPolicyPeriod)"
+      name="troubleTickets"
+      recalculateOnRefresh="true"
+      type="java.util.List&lt;entity.TroubleTicket&gt;"/>
+    <Screen
+      id="PolicyDetailTroubleTicketsScreen">
+      <PanelRef
+        def="Multicurrency_TroubleTicketsLV(troubleTickets?.toTypedArray())">
+        <Toolbar>
+          <ToolbarButton
+            action="Multicurrency_CreateTroubleTicketWizard.push(plcyPeriod)"
+            id="NewTroubleTicket"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.NewButton&quot;)"
+            visible="perm.TroubleTicket.create"/>
+          <ToolbarDivider/>
+          <ToolbarButton
+            action="relatedToPolicy = true; relatedToPolicyPeriod = false;"
+            id="RelatedToPolicyOnly"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.RelatedToPolicyOnly&quot;)"/>
+          <ToolbarButton
+            action="relatedToPolicy = false; relatedToPolicyPeriod = true;"
+            id="RelatedToPeriodOnly"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.RelatedToPeriodOnly&quot;)"/>
+          <ToolbarButton
+            action="relatedToPolicy = true; relatedToPolicyPeriod = true;"
+            id="All"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.All&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

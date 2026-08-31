@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A writeoff against a specific invoice item."
+  entity="ItemGrossWriteoff"
+  supertype="GrossWriteoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.GrossWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ItemGrossWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ItemGrossWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ItemGrossWriteoffImpl"/>
+  <foreignkey
+    columnName="InvoiceItemID"
+    fkentity="InvoiceItem"
+    ignoreforevents="true"
+    name="InvoiceItem"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="GrossAgencyPmntItemID"
+    desc="This writeoff may be associated with an agency payment item, and if it is, it will be reversed along with the payment item"
+    fkentity="AgencyPaymentItem"
+    getterScriptability="hidden"
+    ignoreforevents="true"
+    name="GrossAgencyPmntItem"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.agencybill.ItemGrossWriteoffAmountDBCheckBuilder"/>
+</subtype>

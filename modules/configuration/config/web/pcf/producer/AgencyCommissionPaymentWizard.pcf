@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="incomingProducerPayment.recordPayment()"
+    id="AgencyCommissionPaymentWizard">
+    <LocationEntryPoint
+      signature="AgencyCommissionPaymentWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="newIncomingProducerPayment()"
+      name="incomingProducerPayment"
+      type="entity.IncomingProducerPayment"/>
+    <WizardStep
+      id="SelectProducer"
+      label="DisplayKey.get(&quot;Web.AgencyCommissionPaymentWizard.SelectProducer.Label&quot;)"
+      screen="AgencyCommissionPaymentWizard_SelectProducerScreen(incomingProducerPayment)"
+      title="DisplayKey.get(&quot;Web.AgencyCommissionPaymentWizard.SelectProducer.Title&quot;)"/>
+    <WizardStep
+      id="Confirmation"
+      label="DisplayKey.get(&quot;Web.AgencyCommissionPaymentWizard.Confirmation.Label&quot;)"
+      screen="AgencyCommissionPaymentWizard_ConfirmationScreen(incomingProducerPayment)"
+      title="DisplayKey.get(&quot;Web.AgencyCommissionPaymentWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function newIncomingProducerPayment() : IncomingProducerPayment {
+  var ipp = new entity.IncomingProducerPayment(producer.Currency)
+  ipp.Producer = producer
+  return ipp
+}]]></Code>
+  </Wizard>
+</PCF>

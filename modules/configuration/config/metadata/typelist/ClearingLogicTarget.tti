@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ClearingLogicTarget  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Valid targets for application of clearing logic."
+  final="true"
+  name="ClearingLogicTarget">
+  <typecode
+    code="promises"
+    desc="Promises"
+    name="Promises"
+    priority="1"/>
+  <typecode
+    code="payments"
+    desc="Payments"
+    name="Payments"
+    priority="2"/>
+  <typecode
+    code="both"
+    desc="Both"
+    name="Both"
+    priority="3"/>
+</typelist>

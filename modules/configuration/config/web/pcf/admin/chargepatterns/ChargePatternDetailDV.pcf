@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="true"
+    id="ChargePatternDetailDV">
+    <Require
+      name="chargePattern"
+      type="ChargePattern"/>
+    <InputColumn>
+      <TextInput
+        editable="!chargePattern.InternalCharge"
+        id="ChargeCode"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.ChargeCode&quot;)"
+        required="true"
+        value="chargePattern.ChargeCode"/>
+      <TextInput
+        editable="true"
+        id="ChargeName"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.ChargeName&quot;)"
+        required="true"
+        value="chargePattern.ChargeName"/>
+      <TypeKeyInput
+        id="Subtype"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.Subtype&quot;)"
+        value="chargePattern.Subtype"
+        valueType="typekey.ChargePattern"/>
+      <TypeKeyInput
+        available="chargePattern.Subtype != TC_RECAPTURECHARGE"
+        editable="!chargePattern.InternalCharge"
+        filter="filterChargeCategories( VALUES )"
+        id="Category"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.Category&quot;)"
+        value="chargePattern.Category"
+        valueType="typekey.ChargeCategory"/>
+      <RangeInput
+        available="chargePattern.Subtype != TC_PRORATACHARGE &amp;&amp; chargePattern.Subtype != TC_RECAPTURECHARGE"
+        editable="!chargePattern.InternalCharge"
+        id="TAccountOwner"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.TAccountOwner&quot;)"
+        value="chargePattern.TAccountOwnerPattern"
+        valueRange="chargePattern.getValidTAccountOwners()"
+        valueType="entity.TAccountOwnerPattern">
+        <PostOnChange/>
+      </RangeInput>
+      <RangeInput
+        editable="true"
+        id="InvoiceTreatment"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.InvoiceTreatment&quot;)"
+        required="true"
+        value="chargePattern.InvoiceTreatment"
+        valueRange="gw.api.web.accounting.ChargePatternHelper.getAvailableInvoiceTreatments(chargePattern)"
+        valueType="typekey.InvoiceTreatment"/>
+      <TypeKeyInput
+        editable="true"
+        id="Periodicity"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.ProRataChargeTransactionPeriodicity&quot;)"
+        required="chargePattern.Subtype ==TC_PRORATACHARGE"
+        value="(chargePattern as ProRataCharge).Periodicity"
+        valueType="typekey.Periodicity"
+        visible="chargePattern.Subtype ==TC_PRORATACHARGE"/>
+      <TypeKeyInput
+        editable="true"
+        id="Priority"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.Priority&quot;)"
+        value="chargePattern.Priority"
+        valueType="typekey.ChargePriority"/>
+      <BooleanRadioInput
+        editable="true"
+        id="IncludedInEquityDating"
+        label="DisplayKey.get(&quot;Web.ChargePatternDetailDV.IncludedInEquityDating&quot;)"
+        value="chargePattern.IncludedInEquityDating"/>
+    </InputColumn>
+    <Code><![CDATA[
+function filterChargeCategories(categories : ChargeCategory[]) : java.util.List<ChargeCategory> {
+  if (chargePattern.Subtype == TC_RECAPTURECHARGE) {
+    return categories.where( \ c -> c == ChargeCategory.TC_RECAPTURE).toList()
+  } else {
+    return categories.where( \ c -> c != ChargeCategory.TC_RECAPTURE).toList()
+  }
+}
+      
+    ]]></Code>
+  </DetailViewPanel>
+</PCF>

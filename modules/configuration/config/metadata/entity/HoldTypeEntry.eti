@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents an entry in a Hold's HoldTypes array."
+  entity="HoldTypeEntry"
+  loadable="false"
+  platform="false"
+  table="holdtypeentry"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="HoldID"
+    desc="FK to container"
+    fkentity="Hold"
+    name="Hold"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    name="HoldType"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="HoldType"/>
+  <column
+    desc="Date after which this hold type entry should be released."
+    name="ReleaseDate"
+    nullok="true"
+    type="datetime"/>
+</entity>

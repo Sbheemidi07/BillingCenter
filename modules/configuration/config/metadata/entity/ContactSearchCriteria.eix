@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ContactSearchCriteria  ==================================================================== -->
+<internalExtension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="ContactSearchCriteria">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.contact.impl.ContactSearchCriteriaCoreExtMethods"
+    impl="com.guidewire.bc.domain.contact.impl.ContactSearchCriteriaCoreExtMethodsImpl"/>
+  <implementsEntity
+           name="NotInCurrencySilo"/>
+  </internalExtension>

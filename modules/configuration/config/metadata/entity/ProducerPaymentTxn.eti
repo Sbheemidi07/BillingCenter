@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base class for transactions involving money transfers between a producer and the carrier."
+  displayName="Producer Payment Transaction"
+  entity="ProducerPaymentTxn"
+  supertype="ProducerTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerPaymentTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentTxnImpl"/>
+</subtype>

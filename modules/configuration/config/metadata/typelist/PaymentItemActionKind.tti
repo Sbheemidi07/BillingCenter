@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PaymentReversalReason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines actions for a payment items joining payment item groups"
+  name="PaymentItemActionKind">
+  <typecode
+    code="execute"
+    desc="Execute"
+    name="Execute"/>
+  <typecode
+    code="reverse"
+    desc="Reverse"
+    name="Reverse"/>
+</typelist>

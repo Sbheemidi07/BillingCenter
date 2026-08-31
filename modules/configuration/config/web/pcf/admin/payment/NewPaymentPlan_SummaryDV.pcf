@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <DetailViewPanel
+    border="true"
+    editable="false"
+    highlighted="true"
+    id="NewPaymentPlan_SummaryDV">
+    <Require
+      name="paymentPlanHelper"
+      type="gw.admin.paymentplan.PaymentPlanViewHelper"/>
+    <Variable
+      name="installmentFee"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.Summary&quot;)"/>
+      <TextInput
+        id="Name"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.Name&quot;)"
+        value="paymentPlanHelper.PaymentPlan.Name">
+        <PostOnChange/>
+      </TextInput>
+      <TypeKeyInput
+        editable="true"
+        id="PaymentInterval"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.PaymentInterval&quot;)"
+        value="paymentPlanHelper.PaymentPlan.Periodicity"
+        valueType="typekey.Periodicity"/>
+      <MonetaryAmountInput
+        currency="paymentPlanHelper.PaymentPlan.getCurrencies()[0]"
+        editable="true"
+        id="FeeAmount"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.InvoicingFee&quot;)"
+        value="installmentFee"
+        visible="installmentFee != null">
+        <PostOnChange
+          onChange="paymentPlanHelper.PaymentPlan.setInstallmentFeeForCurrency(installmentFee.Currency, installmentFee)"/>
+      </MonetaryAmountInput>
+      <InputGroup
+        allowToggle="false"
+        childrenVisible="true"
+        id="PolicyLevelBillingInputGroup"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.PolicyLevelBilling&quot;)">
+        <TypeKeyInput
+          editable="true"
+          id="BillDateOrDueDateBilling"
+          label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.BillDateOrDueDateBilling&quot;)"
+          required="true"
+          value="paymentPlanHelper.PaymentPlan.PolicyLevelBillingBillDateOrDueDateBilling"
+          valueType="typekey.BillDateOrDueDateBilling"/>
+      </InputGroup>
+      <InputGroup
+        allowToggle="false"
+        childrenVisible="true"
+        id="AccountAgencyBillingInputGroup"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.AccountAgencyBilling&quot;)">
+        <TypeKeyInput
+          editable="true"
+          id="InvoiceItemPlacementCutoffType"
+          label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.ItemPlacementCutoffDate&quot;)"
+          required="true"
+          value="paymentPlanHelper.PaymentPlan.AccountLevelBillingInvoiceItemPlacementCutoffType"
+          valueType="typekey.InvoiceItemPlacementCutoffType"/>
+        <TextInput
+          id="FixBillDatedueDateSetting"
+          label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.FixBillDateDueDate&quot;)"
+          value="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.SetAtAccountLevel&quot;)"/>
+      </InputGroup>
+      <Label
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.FinalInstallment&quot;)"/>
+      <TypeKeyInput
+        editable="true"
+        id="InvoicingBlackoutType"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.InvoicingBlackoutType&quot;)"
+        value="paymentPlanHelper.PaymentPlan.InvoicingBlackoutType"
+        valueType="typekey.InvoicingBlackoutType"/>
+      <TextInput
+        editable="true"
+        id="LastInvoiceByDaysBeforePolicyExpiration"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.LastInvoiceByDaysBeforePolicyExpiration&quot;)"
+        value="paymentPlanHelper.PaymentPlan.DaysBeforePolicyExpirationForInvoicingBlackout"
+        valueType="java.lang.Integer"/>
+      <Label/>
+      <InputDivider/>
+      <ListViewInput
+        boldLabel="true"
+        label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.OverriddenBillingInstructions&quot;)"
+        labelAbove="true">
+        <Toolbar
+          visible="false"/>
+        <ListViewPanel
+          id="OverriddenBillingInstructionsLV">
+          <RowIterator
+            editable="false"
+            elementName="billingInstructionType"
+            value="paymentPlanHelper.PaymentPlan.getTypesThatCanHaveOverrides().where(\ instructionType -&gt; paymentPlanHelper.PaymentPlan.getOverridesFor(instructionType) != null)"
+            valueType="java.util.List&lt;typekey.BillingInstruction&gt;">
+            <Row>
+              <TextCell
+                id="Override"
+                label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.Type&quot;)"
+                value="billingInstructionType.DisplayName"/>
+              <TextCell
+                id="HasDownPayment"
+                label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.SummaryDV.HasDownPayment&quot;)"
+                value="getOverridesHasDownPaymentDisplayString(paymentPlanHelper.PaymentPlan.getOverridesFor(billingInstructionType).HasDownPayment)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </ListViewInput>
+    </InputColumn>
+    <Code><![CDATA[function getOverridesHasDownPaymentDisplayString(b: Boolean): String {
+  var result: String
+  if (b == null) {
+    result = DisplayKey.get("Web.PaymentPlanDetailScreen.SummaryDV.NotOverridden")
+  } else if (b == true) {
+    result = DisplayKey.get("Web.InstallmentViewHelper.DownPaymentFrequency.Yes")
+  } else if (b == false) {
+    result = DisplayKey.get("Web.InstallmentViewHelper.DownPaymentFrequency.No")
+  }
+  return result
+}
+
+]]></Code>
+  </DetailViewPanel>
+</PCF>

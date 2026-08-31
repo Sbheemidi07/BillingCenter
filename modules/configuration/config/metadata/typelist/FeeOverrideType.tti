@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="FeeOverrideType" desc="Fee Override Type">
+  <typecode
+    code="InvoiceFee"
+    desc="Invoice Fee"
+    name="Invoice Fee"/>
+  <typecode
+    code="NSFFee"
+    desc="Payment Reversal Fee"
+    name="Payment Reversal Fee"/>
+  <typecode
+    code="InstallmentFee"
+    desc="Installment Fee"
+    name="Installment Fee"/>
+  <typecode
+    code="ReinstatementFee"
+    desc="Reinstatement Fee"
+    name="Reinstatement Fee"/>
+  <typecode
+    code="LateFee"
+    desc="Late Fee"
+    name="Late Fee"/>
+</typelist>

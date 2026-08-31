@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="DesktopGroup.go()"
+    afterFinish="DesktopGroup.go()"
+    canVisit="perm.Transaction.cashtx"
+    cancelWarning="DisplayKey.get(&quot;Web.NewTransferWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="NewTransferWizard">
+    <LocationEntryPoint
+      signature="NewTransferWizard()"/>
+    <Variable
+      initialValue="createNewFundsTransferUtil()"
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.TAccountOwnerReference()"
+      name="tAccountOwnerReference"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <WizardStep
+      allowNext="fundsTransferUtil.SourceOwner != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.AccountPolicySearch.Label&quot;)"
+      onExit="fundsTransferUtil.SourceOwner = tAccountOwnerReference.TAccountOwner"
+      screen="WizardsStep1AccountPolicySearchScreen(tAccountOwnerReference, null, true, false)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.AccountPolicySearch.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Label&quot;)"
+      onExit="fundsTransferUtil.setSources();validateTransferAmount(); fundsTransferUtil.createTransfers();"
+      onFirstEnter="createInitialTransferRow()"
+      screen="TransferDetailsScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="Step3"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Label&quot;)"
+      screen="TransferConfirmationScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Title&quot;)"/>
+    <Code><![CDATA[function createInitialTransferRow() { 
+  fundsTransferUtil.addToTransfers(new FundsTransfer(CurrentLocation, fundsTransferUtil.SourceOwner.Currency))
+}
+
+function createNewFundsTransferUtil() : gw.api.web.transaction.FundsTransferUtil {
+  fundsTransferUtil = new gw.api.web.transaction.FundsTransferUtil();
+  fundsTransferUtil.TargetType = TAccountOwnerType.TC_ACCOUNT
+  return fundsTransferUtil;
+}
+
+function validateTransferAmount() {
+  if (!fundsTransferUtil.validateAmounts()) {
+    throw new gw.api.util.DisplayableException(DisplayKey.get("Web.NewTransferWizard.InsufficientUnappliedFundsForTransfer"))
+  }
+}]]></Code>
+  </Wizard>
+</PCF>

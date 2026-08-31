@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="AgencyDistributionWizard_AddStatementsPopup"
+    returnType="StatementInvoice[]"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyDistributionWizard_AddStatementsPopup(wizardState : gw.agencybill.AgencyDistributionWizardHelper)"/>
+    <Variable
+      name="wizardState"
+      type="gw.agencybill.AgencyDistributionWizardHelper"/>
+    <Variable
+      initialValue="wizardState.MoneySetup.Producer"
+      name="producer"
+      type="entity.Producer"/>
+    <Screen>
+      <Toolbar>
+        <CheckedValuesToolbarButton
+          flags="any Row"
+          id="SelectStatements"
+          iterator="StatementsIterator"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.Title&quot;)"
+          pickValue="CheckedValues"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="cancel"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls the search mode of all associated contact fields. -->
+      <SearchPanel
+        criteriaName="searchCriteria"
+        id="SpecificStatementsPanelSet"
+        resultsName="foundStatements"
+        search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+        searchCriteria="createSearchCriteria()"
+        searchCriteriaType="gw.search.StatementInvoiceSearchCriteria"
+        searchResultsType="gw.api.database.IQueryBeanResult&lt;StatementInvoice&gt;">
+        <DetailViewPanel>
+          <InputColumn>
+            <TextInput
+              id="Producer"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.Producer&quot;)"
+              value="searchCriteria.Producer"
+              valueType="entity.Producer"/>
+            <TextInput
+              editable="true"
+              id="StatementNumber"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.StatementNumber&quot;)"
+              value="searchCriteria.StatementNumber"/>
+            <RangeInput
+              editable="true"
+              id="Status"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.Status&quot;)"
+              value="searchCriteria.Status"
+              valueRange="gw.agencybill.AgencyDistributionWizardHelper.StatusEnum.values()"
+              valueType="gw.agencybill.AgencyDistributionWizardHelper.StatusEnum"/>
+          </InputColumn>
+        </DetailViewPanel>
+        <DetailViewPanel>
+          <InputColumn>
+            <!-- DON NOT reference this file directly, but use SearchAndResetInputSet or SearchOnlyInputSet instead -->
+            <InputSet
+              id="SearchLinksInputSet">
+              <ContentInput
+                id="searchBtns"
+                labelAbove="true">
+                <Link
+                  action="gw.api.util.SearchUtil.search()"
+                  default="true"
+                  id="Search"
+                  label="DisplayKey.get(&quot;Button.Search&quot;)"
+                  shortcut="S"
+                  styleClass="bigButton"/>
+                <Link
+                  action="gw.api.util.SearchUtil.reset()"
+                  id="Reset"
+                  label="DisplayKey.get(&quot;Button.Reset&quot;)"
+                  shortcut="R"
+                  styleClass="bigButton"/>
+              </ContentInput>
+            </InputSet>
+          </InputColumn>
+        </DetailViewPanel>
+        <PanelRef>
+          <Toolbar/>
+          <ListViewPanel>
+            <RowIterator
+              editable="false"
+              elementName="statement"
+              hasCheckBoxes="true"
+              id="StatementsIterator"
+              value="foundStatements"
+              valueType="gw.api.database.IQueryBeanResult&lt;entity.StatementInvoice&gt;">
+              <ToolbarFlag
+                name="Row"/>
+              <Row>
+                <TextCell
+                  action="AgencyBillStatementDetailPopup.push(statement)"
+                  id="StatementNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.StatementsLV.StatementNumber&quot;)"
+                  value="statement.InvoiceNumber"/>
+                <TextCell
+                  enableSort="false"
+                  id="Status"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.StatementsLV.Status&quot;)"
+                  value="statement.DisplayStatus"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="NetOwed"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.StatementsLV.NetOwed&quot;)"
+                  value="statement.NetAmountDue"/>
+                <DateCell
+                  id="BillDate"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.StatementsLV.BillDate&quot;)"
+                  sortOrder="1"
+                  value="statement.EventDate"/>
+                <DateCell
+                  enableSort="false"
+                  id="DueDate"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddAgencyBillStatementsPopup.StatementsLV.DueDate&quot;)"
+                  value="statement.DueDate"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </PanelRef>
+      </SearchPanel>
+    </Screen>
+    <Code><![CDATA[uses gw.search.StatementInvoiceSearchCriteria
+uses gw.search.InvoiceItemQueryHelper.DistributionTypeEnum
+
+function createSearchCriteria() : StatementInvoiceSearchCriteria {
+  var distributionType = wizardState.IsPromise ? 
+    DistributionTypeEnum.Promise : 
+    DistributionTypeEnum.Payment
+  var searchCriteria = new StatementInvoiceSearchCriteria(distributionType)
+  searchCriteria.Producer = producer
+  return searchCriteria
+}]]></Code>
+  </Popup>
+</PCF>

@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="troubleTicket.Hold.checkForHoldReleases(); troubleTicket.Hold.checkForHoldAdditions(); state.onExitUpdateTroubleTicketEntitiesScreen()"
+    canEdit="true"
+    id="TroubleTicketRelatedEntitiesPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.TroubleTicketTabbedDetailDV.RelatedEntities&quot;)">
+    <LocationEntryPoint
+      signature="TroubleTicketRelatedEntitiesPopup(troubleTicket : TroubleTicket, createTroubleTicketHelper : CreateTroubleTicketHelper)"/>
+    <Variable
+      name="troubleTicket"
+      type="TroubleTicket"/>
+    <Variable
+      name="createTroubleTicketHelper"
+      type="CreateTroubleTicketHelper"/>
+    <Variable
+      initialValue="new gw.troubleticket.TroubleTicketHelper(troubleTicket)"
+      name="state"
+      type="gw.troubleticket.TroubleTicketHelper"/>
+    <Screen
+      id="TroubleTicketsRelatedEntitiesScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="TroubleTicketRelatedEntitiesDV(troubleTicket, createTroubleTicketHelper)"/>
+    </Screen>
+  </Popup>
+</PCF>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Group  ==================================================================== -->
+<internalExtension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="Group">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.community.impl.GroupCoreExtInternalMethods"
+    impl="com.guidewire.bc.domain.community.impl.GroupCoreExtMethodsImpl"/>
+  <events/>
+  <implementsEntity
+     name="NotInCurrencySilo"/>
+</internalExtension>

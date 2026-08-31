@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- LocationGroup for the "Accounts and Policies" tab pages -->
+  <LocationGroup
+    id="Multicurrency_AccountsGroup"
+    infoBar="CurrentDateInfoBar()"
+    menuActions="Multicurrency_AccountsMenuActions()"
+    parent="AccountForward()"
+    title="&quot;&quot;">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountsGroup()"/>
+    <LocationRef
+      location="Multicurrency_Accounts()"/>
+  </LocationGroup>
+</PCF>

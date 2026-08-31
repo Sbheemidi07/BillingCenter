@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CreditDetailsScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="credit"
+      type="Credit"/>
+    <Variable
+      initialValue="(credit.UnappliedFund != null and credit.UnappliedFund != account.DefaultUnappliedFund) ? credit.UnappliedFund : null"
+      name="targetUnapplied"
+      type="UnappliedFund"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <TextInput
+          id="Account"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.Account&quot;)"
+          value="account"
+          valueType="entity.Account"/>
+        <RangeInput
+          editable="true"
+          id="DesignatedUnapplieds"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.UnappliedFund&quot;)"
+          required="true"
+          value="targetUnapplied"
+          valueRange="account.UnappliedFundsSortedByDisplayName"
+          valueType="entity.UnappliedFund"
+          visible="account.HasDesignatedUnappliedFund">
+          <PostOnChange
+            onChange="credit.UnappliedFund = targetUnapplied"/>
+        </RangeInput>
+        <RangeInput
+          editable="true"
+          id="creditType"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.Type&quot;)"
+          required="true"
+          value="credit.CreditType"
+          valueRange="CreditType.getTypeKeys(false)"
+          valueType="typekey.CreditType"/>
+        <MonetaryAmountInput
+          currency="credit.Currency"
+          editable="true"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.Amount&quot;)"
+          validationExpression="validateCreditAmount()"
+          value="credit.Amount"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[function validateCreditAmount(): String {
+                    if (!credit.Amount.IsPositive) {
+                        return DisplayKey.get("Web.NewCreditWizard.NonPositiveCreditAmount")
+                    }
+                    return null;
+                }
+
+                function updateUnapplied() {
+                  if (targetUnapplied == null) {
+                    targetUnapplied = account.DefaultUnappliedFund
+                  }
+                  credit.UnappliedFund = targetUnapplied
+                }]]></Code>
+  </Screen>
+</PCF>

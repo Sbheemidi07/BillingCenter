@@ -1,0 +1,196 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="perm.System.prodpromedit"
+    canVisit="perm.System.prodtabview and perm.System.prodpromview"
+    id="AgencyBillSavedPromises"
+    title="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyBillSavedPromises(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Screen>
+      <ListDetailPanel
+        selectionName="selectedPromise"
+        selectionType="AgencyCyclePromise">
+        <PanelRef>
+          <Toolbar>
+            <ToolbarFilter
+              iterator="PromisesIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.PromiseReceivedFilter.Label&quot;)"
+              name="PromiseReceivedFilter">
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseDistReceivedDateFilter(30)"
+                label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.PromiseReceivedFilter.Last30Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseDistReceivedDateFilter(60)"
+                label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.PromiseReceivedFilter.Last60Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseDistReceivedDateFilter(90)"
+                label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.PromiseReceivedFilter.Last90Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;All&quot;, \ qf -&gt; {})"
+                label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.PromiseReceivedFilter.All&quot;)"/>
+            </ToolbarFilter>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="AgencyDistributionWizard.go(producer, CheckedValue.BaseMoneyReceived)"
+              flags="one Promise, no HasFrozenDistItem, no Frozen"
+              id="EditSaved"
+              iterator="PromisesIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.EditSaved&quot;)"/>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="AgencySuspenseItemsPopup.push(CheckedValue, false)"
+              flags="one Promise, all HaveSuspItems"
+              id="ViewSuspenseItems"
+              iterator="PromisesIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.ViewSuspenseItems&quot;)"
+              shortcut="U"/>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="discardPromises(CheckedValues)"
+              flags="any Promise, no HasFrozenDistItem, no Frozen"
+              id="Discard"
+              iterator="PromisesIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.Discard&quot;)"
+              visible="perm.System.prodpromedit"/>
+          </Toolbar>
+          <ListViewPanel
+            id="PromisesLV"
+            stretch="true">
+            <RowIterator
+              checkBoxVisible="true"
+              editable="false"
+              elementName="promise"
+              hasCheckBoxes="true"
+              id="PromisesIterator"
+              value="producer.SavedPromises"
+              valueType="gw.api.database.IQueryBeanResult&lt;entity.AgencyCyclePromise&gt;">
+              <Variable
+                initialValue="promise.BaseMoneyReceived"
+                name="money"
+                type="entity.BaseMoneyReceived"/>
+              <ToolbarFlag
+                name="Promise"/>
+              <ToolbarFlag
+                name="HasFrozenDistItem"
+                condition="promise.hasFrozenDistItem()"/>
+              <ToolbarFlag  
+		        condition="promise.Frozen"
+                name="Frozen"/>
+              <ToolbarFlag
+                condition="promise.SuspDistItemsThatHaveNotBeenReleased.HasElements"
+                name="HaveSuspItems"/>
+              <Row>
+                <DateCell
+                  id="PromiseReceived"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.ReceivedDate&quot;)"
+                  sortBy="promise.BaseMoneyReceived.ReceivedDate"
+                  sortOrder="1"
+                  value="money.ReceivedDate"/>
+                <DateCell
+                  id="SavedDate"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.SavedDate&quot;)"
+                  sortDirection="descending"
+                  sortOrder="1"
+                  value="money.UpdateTime"/>
+                <AltUserCell
+                  enableSort="false"
+                  grow="true"
+                  id="SavedBy"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.SavedBy&quot;)"
+                  value="promise.UpdateUser"/>
+                <TextCell
+                  grow="true"
+                  id="Name"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.Name&quot;)"
+                  sortBy="promise.BaseMoneyReceived.Name"
+                  value="money.Name"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="Amount"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.Amount&quot;)"
+                  value="money.Amount"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="Distributed"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.Distributed&quot;)"
+                  value="promise.DistributedAmountForUnexecutedDist"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="InSuspense"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.InSuspense&quot;)"
+                  value="promise.SuspenseAmountForUnexecutedDist"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="Remaining"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromisesLV.Remaining&quot;)"
+                  value="promise.RemainingAmount"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </PanelRef>
+        <CardViewPanel>
+          <Card
+            id="PromiseDetail"
+            title="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromiseDetail&quot;, selectedPromise.BaseMoneyReceived.ReceivedDate.format(&quot;short&quot;))">
+            <PanelRef
+              def="AgencyBillDistArchiveWarningPanelSet(selectedPromise)"/>
+            <DetailViewPanel>
+              <InputColumn>
+                <Label
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromiseDetails.Header&quot;)"/>
+                <DateInput
+                  id="PromiseReceived"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromiseDetails.PromiseReceived&quot;)"
+                  value="selectedPromise.BaseMoneyReceived.ReceivedDate"/>
+                <AltUserInput
+                  id="SavedBy"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromiseDetails.SavedBy&quot;)"
+                  value="selectedPromise.UpdateUser"/>
+                <TextInput
+                  id="Name"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.PromiseDetails.Name&quot;)"
+                  value="selectedPromise.BaseMoneyReceived.Name"/>
+              </InputColumn>
+              <InputColumn>
+                <InputSetRef
+                  def="AgencyBillPromises_PromiseApplicationInputSet(selectedPromise)"/>
+              </InputColumn>
+            </DetailViewPanel>
+            <PanelRef
+              def="AgencyDistItemsReadOnlyCV(selectedPromise)">
+              <TitleBar
+                id="DistributionHeader"
+                title="DisplayKey.get(&quot;Web.AgencyBillPromises.Saved.AgencyDistItemsLV&quot;)"/>
+              <Toolbar/>
+            </PanelRef>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+    <Code><![CDATA[function discardPromises(promises : AgencyCyclePromise[]) {
+  gw.transaction.Transaction.runWithNewBundle(\ bundle -> {
+    promises.each( \ promise -> {
+      if (promise.Executed) {
+        throw new gw.api.util.DisplayableException(DisplayKey.get("Web.BaseDistEnhancement.Error.CalledOnExecutedDist.Discard"))
+      }
+      promise = bundle.add(promise)
+      promise.remove()
+    })
+  })
+}]]></Code>
+  </Page>
+</PCF>

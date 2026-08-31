@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodledgerview"
+    id="ProducerDetailLedger"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.ProducerDetailLedger.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerDetailLedger(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <ScreenRef
+      def="LedgerScreen(producer, producer.ProducerCodes)"/>
+  </Page>
+</PCF>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Summary info about the distribution items that belonged to the linked collateral on the linked distribution. The linked distribution is frozen and has had some of its distribution items archived, and therefore this summary info should be consulted instead."
+  entity="DistArchiveReferenceForCollateral"
+  final="true"
+  supertype="DistArchiveReferenceByChargeOwner">
+  <foreignkey
+    columnName="CollateralID"
+    desc="The collateral that everything under this archive reference belonged to"
+    fkentity="Collateral"
+    name="Collateral"
+    nullok="false"/>
+  <implementsInterface
+    iface="gw.archiving.ArchiveReferenceByChargeOwner"
+    impl="gw.archiving.DistArchiveReferenceForCollateralImpl"/>
+</subtype>

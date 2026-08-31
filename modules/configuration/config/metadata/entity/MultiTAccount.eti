@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A subtype of TAccount indicating that the t-account that can appear multiple times per t-account owner"
+  entity="MultiTAccount"
+  supertype="TAccount">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.MultiTAccountPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.MultiTAccountImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.MultiTAccountImpl"/>
+  <column
+    desc="The the description that was given to this multi t-account at creation time."
+    name="Description"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="shorttext"/>
+  <column
+    default="1"
+    desc="The sort order of multi t-accounts."
+    name="CreationOrder"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="integer"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.MultiTAccountDBCheckBuilder"/>
+</subtype>

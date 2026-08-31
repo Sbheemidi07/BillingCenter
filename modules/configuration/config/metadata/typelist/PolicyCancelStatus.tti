@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyCancelStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The cancellation status of a policy"
+  final="true"
+  name="PolicyCancelStatus">
+  <typecode
+    code="open"
+    desc="The policy is open"
+    name="Open"/>
+  <typecode
+    code="pendingcancellation"
+    desc="The policy is pending cancellation"
+    name="Pending Cancellation"/>
+  <typecode
+    code="canceled"
+    desc="The policy is canceled"
+    name="Canceled"/>
+  <typecode
+    code="pendingrescindcancel"
+    desc="Recission of a pending cancellation has been requested"
+    name="Pending Rescind Cancellation"/>
+  <typecode
+    code="pendingreinstatement"
+    desc="Reinstatement of the canceled policy has been requested"
+    name="Pending Reinstatement"/>
+</typelist>

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<Entity
+  name="PolEntDlnqThresholdDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.PolEntDlnqThresholdDefault")
+
+    </DisplayName>
+</Entity>

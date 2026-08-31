@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A full pay discount work item"
+  entity="FullPayDscWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="fullpaydscworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.account.impl.FullPayDscWorkItemImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <column
+    desc="The ids of the Policy Periods to be discounted"
+    exportable="false"
+    getterScriptability="doesNotExist"
+    name="PolicyPeriodIDs"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="mediumtext"/>
+</entity>

@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <MenuActions
+    id="PolicyDetailMenuActions">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="gw.api.system.BCConfigParameters.BillingAPIWizardsEnabled.Value"
+      name="isBillingAPIWizardEnabled"
+      type="Boolean"/>
+    <MenuItem
+      action="RequestRetrievePopup.push(policyPeriod)"
+      available="policyPeriod.Archived"
+      id="RequestRetrieve"
+      label="DisplayKey.get(&quot;Web.PoliciesMenuActions.RequestRetrieve&quot;)"
+      visible="perm.PolicyPeriod.archiveretrieve"/>
+    <MenuItem
+      action="PolicyChangeWizard.push(policyPeriod)"
+      available="not policyPeriod.Closed and perm.PolicyPeriod.plcychange and not isBillingAPIWizardEnabled"
+      id="PolicyDetailMenuActions_ChangePolicy"
+      label="DisplayKey.get(&quot;Web.PolicyDetailMenuActions.ChangePolicy&quot;)"/>
+    <MenuItem
+      action="PolicyChangeBillingAPIWizard.push(policyPeriod)"
+      available="not policyPeriod.Closed and perm.PolicyPeriod.plcychange and isBillingAPIWizardEnabled"
+      id="PolicyDetailMenuActions_ChangePolicyMulticurrency"
+      label="DisplayKey.get(&quot;Web.PolicyDetailMenuActions.ChangePolicy&quot;)"/>
+    <MenuItem
+      action="PolicyNewNoteWorksheet.goInWorkspace( policyPeriod )"
+      available="!policyPeriod.Archived"
+      id="PolicyDetailMenuActions_NewNote"
+      label="DisplayKey.get(&quot;Web.PoliciesMenuActions.Note&quot;)"
+      shortcut="N"
+      visible="perm.Note.create"/>
+    <MenuItem
+      action="RenewPolicyWizard.go(policyPeriod)"
+      available="!policyPeriod.Archived"
+      id="PolicyDetailMenuActions_Renew"
+      label="DisplayKey.get(&quot;Web.PoliciesMenuActions.RenewPolicy&quot;)"
+      visible="policyPeriod.canRenew() and not isBillingAPIWizardEnabled"/>
+    <MenuItem
+      action="RenewPolicyBillingAPIWizard.go(policyPeriod)"
+      available="!policyPeriod.Archived"
+      id="PolicyDetailMenuActions_RenewMulticurrency"
+      label="DisplayKey.get(&quot;Web.PoliciesMenuActions.RenewPolicy&quot;)"
+      visible="policyPeriod.canRenew() and isBillingAPIWizardEnabled"/>
+    <MenuItem
+      available="!policyPeriod.Archived &amp;&amp; gw.plugin.Plugins.isEnabled(gw.plugin.document.IDocumentContentSource)"
+      id="NewDocument"
+      label="DisplayKey.get(&quot;Web.AccountDetailMenuActions.NewDocument&quot;)"
+      visible="perm.Document.create">
+      <MenuItemSetRef
+        def="NewDocumentMenuItemSet(policyPeriod.Policy)"/>
+    </MenuItem>
+    <MenuItem
+      available="!policyPeriod.Archived"
+      id="NewEmail"
+      label="DisplayKey.get(&quot;Web.AccountDetailMenuActions.NewEmail&quot;)">
+      <MenuItem
+        action="SampleEmailWorksheet.goInWorkspace(policyPeriod, policyPeriod.Policy)"
+        id="NewEmail"
+        label="DisplayKey.get(&quot;Web.AccountDetailMenuActions.NewEmail&quot;)"/>
+      <MenuItem
+        action="SampleEmailWorksheet.goInWorkspace(policyPeriod, policyPeriod.Policy, &quot;EmailReceived.gosu&quot;)"
+        id="NewEmailWithTemplate"
+        label="DisplayKey.get(&quot;Web.AccountDetailMenuActions.NewEmailWithTemplate&quot;)"/>
+    </MenuItem>
+    <MenuItemDivider/>
+    <MenuItem
+      id="Archiving"
+      label="DisplayKey.get(&quot;Web.PolicyDetailMenuActions.Archive.Title&quot;)"
+      visible="gw.api.system.PLConfigParameters.ArchiveEnabled.Value">
+      <MenuItem
+        action="ArchiveSuspendResumePopup.push(policyPeriod.Policy)"
+        id="SuspendResumeArchiving"
+        label="DisplayKey.get(&quot;Web.PolicyDetailMenuActions.Archive.EnableDisable&quot;)"
+        visible="(policyPeriod.Policy.DoNotArchive and perm.Policy.archiveenable) or (not policyPeriod.Policy.DoNotArchive and perm.Policy.archivedisable)"/>
+    </MenuItem>
+  </MenuActions>
+</PCF>

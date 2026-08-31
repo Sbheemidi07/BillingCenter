@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.core.pl.systemtools.v1.systemtools_pl-1.0",
+    "gw.core.bc.framework.v1.framework_core-1.0"
+  ],
+  "definitions": {
+    "BatchProcessArguments": {
+      "title": "Batch process arguments",
+      "description": "The arguments with which a batch process can be started",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "syncAdminAppEvents": {
+          "title": "SyncAdminAppEvents",
+          "description": "Arguments for the SyncAdminAppEvents batch process",
+          "$ref": "#/definitions/SyncAdminAppEventsArguments",
+          "x-gw-sinceVersion": "1.8.0"
+        }
+      }
+    }
+  }
+}

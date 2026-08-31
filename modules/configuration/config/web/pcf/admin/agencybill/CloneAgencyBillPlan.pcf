@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="AgencyBillPlanDetail.go(agencyBillPlan)"
+    afterCommit="AgencyBillPlanDetail.go(clonedAgencyBillPlan)"
+    canEdit="true"
+    id="CloneAgencyBillPlan"
+    parent="AgencyBillPlans()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.CloneAgencyBillPlan.Title&quot;, agencyBillPlan)">
+    <LocationEntryPoint
+      signature="CloneAgencyBillPlan(agencyBillPlan : AgencyBillPlan)"/>
+    <Variable
+      name="agencyBillPlan"
+      type="AgencyBillPlan"/>
+    <Variable
+      initialValue="agencyBillPlan.makeClone() as AgencyBillPlan"
+      name="clonedAgencyBillPlan"
+      type="entity.AgencyBillPlan"/>
+    <ScreenRef
+      def="AgencyBillPlanDetailScreen(clonedAgencyBillPlan)"/>
+  </Page>
+</PCF>

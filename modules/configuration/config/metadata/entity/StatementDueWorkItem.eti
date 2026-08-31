@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A statement due work item"
+  entity="StatementDueWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="statementdueworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.invoice.impl.StatementDueWorkItemImpl"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The Producer with StatementInvoices to make due."
+    exportable="false"
+    fkentity="Producer"
+    getterScriptability="doesNotExist"
+    name="Producer"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

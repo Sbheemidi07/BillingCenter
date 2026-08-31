@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    alwaysInEditMode="true"
+    canEdit="true"
+    id="EditIncentivesPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.EditIncentivesPopup.Title&quot;, commissionSubPlan.CommissionPlan.Name, commissionSubPlan.Name, incentiveType.DisplayName)">
+    <LocationEntryPoint
+      signature="EditIncentivesPopup(commissionSubPlan : CommissionSubPlan, incentiveType : typekey.Incentive)"/>
+    <Variable
+      name="commissionSubPlan"
+      type="CommissionSubPlan"/>
+    <Variable
+      name="incentiveType"
+      type="typekey.Incentive"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          id="EditButtons"/>
+      </Toolbar>
+      <PanelRef
+        def="IncentivesLV(commissionSubPlan)"
+        mode="incentiveType">
+        <Toolbar>
+          <AddButton
+            id="AddButtonUnderSingleCurrencyMode"
+            iterator="IncentivesLV.Incentives"
+            label="DisplayKey.get(&quot;Button.Add&quot;)"
+            toCreateAndAdd="addToIncentives(getDefaultCurrency())"
+            visible="!isMultiCurrencyMode()"/>
+          <AddButton
+            hideIfReadOnly="true"
+            id="AddButtonUnderMultiCurrencyMode"
+            label="DisplayKey.get(&quot;Button.Add&quot;)"
+            visible="isMultiCurrencyMode()">
+            <AddMenuItemIterator
+              elementName="newCurrency"
+              value="commissionSubPlan.CommissionPlan.Currencies"
+              valueType="Currency[]">
+              <AddMenuItem
+                id="currencySelection"
+                iterator="IncentivesLV.Incentives"
+                label="newCurrency.DisplayName"
+                toCreateAndAdd="addToIncentives(newCurrency)"/>
+            </AddMenuItemIterator>
+          </AddButton>
+          <RemoveButton
+            hideIfReadOnly="true"
+            id="RemoveButton"
+            iterator="IncentivesLV.Incentives"
+            label="DisplayKey.get(&quot;Button.Remove&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[uses gw.api.util.CurrencyUtil
+
+function addToIncentives(currency : Currency) : PremiumIncentive {
+  var newIncentive = new PremiumIncentive(currency)
+  commissionSubPlan.addToIncentives(newIncentive)
+  return newIncentive
+}
+
+function getDefaultCurrency() : Currency{
+  if(!CurrencyUtil.isMultiCurrencyMode()){
+    return CurrencyUtil.getDefaultCurrency()
+  } else{
+    return Currency.getTypeKeys(true).get(0)
+  }
+}
+
+function isMultiCurrencyMode(): boolean {
+  return CurrencyUtil.isMultiCurrencyMode() and Currency.getTypeKeys(true).Count > 1
+}]]></Code>
+  </Popup>
+</PCF>

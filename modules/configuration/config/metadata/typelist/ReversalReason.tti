@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ReversalReason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the reasons why a transaction can be reversed"
+  name="ReversalReason"/>

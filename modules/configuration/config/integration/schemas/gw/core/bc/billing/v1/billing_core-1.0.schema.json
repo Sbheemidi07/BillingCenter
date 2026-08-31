@@ -1,0 +1,4291 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.core.bc.common.v1.common_core-1.0"
+  ],
+  "x-gw-localizationKeyPrefix": "billing.v1",
+  "definitions": {
+    "Account": {
+      "title": "Account",
+      "description": "Account",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "accountName": {
+          "title": "Account name",
+          "description": "The name of this account",
+          "type": "string",
+          "x-gw-nullable": true,
+          "maxLength": 30,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "accountNumber": {
+          "title": "Account number",
+          "description": "The unique identifier of this account",
+          "type": "string",
+          "maxLength": 30,
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "accountType": {
+          "title": "Account type",
+          "description": "Type of this account",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "typelist": "AccountType"
+          }
+        },
+        "billDateOrDueDateBilling": {
+          "title": "Bill date or due date billing",
+          "description": "Whether the account's invoice days (`InvoiceDayOfMonth`, `InvoiceDayOfWeek`, etc.) are the days invoices are sent or due. If `BillDateBilling`, the invoice days are the days invoices are sent (`Invoice.EventDate`). If `DueDateBilling` the invoice days are the days invoices are due (`Invoice.PaymentDueDate`).",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "BillDateOrDueDateBilling"
+          }
+        },
+        "billedUnsettledAmount": {
+          "title": "Billed unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on billed invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "billingLevel": {
+          "title": "Billing level",
+          "description": "Billing level of this account",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "BillingLevel"
+          }
+        },
+        "billingPlan": {
+          "title": "Billing plan",
+          "description": "A reference to the `Billing plan` on this account",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "resourceType": "BillingPlan"
+          }
+        },
+        "chargeHeld": {
+          "title": "Charge held",
+          "description": "Denormalized field. True if at least one charge owned by this account or any of its children policies is currently held.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "closeDate": {
+          "title": "Close date",
+          "description": "Date when the account was closed; null if the account is not closed",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "collecting": {
+          "title": "Collecting",
+          "description": "Flag used to determine whether or not this account is being collected",
+          "type": "boolean",
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "createTime": {
+          "title": "Create time",
+          "description": "The date and time when this account was created",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency of this account",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "typelist": "Currency"
+          }
+        },
+        "dba": {
+          "title": "DBA",
+          "description": "Doing business as",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "defaultPaymentInstrument": {
+          "title": "Default payment instrument",
+          "description": "The default payment instrument to be used when no specific payment instrument is specified. If not set, defaults to the system's responsive payment instrument.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "filterable": true,
+            "resourceType": "PaymentInstrument",
+            "sortable": true
+          }
+        },
+        "defaultUnappliedFund": {
+          "title": "Default unapplied fund",
+          "description": "Denormalization of the account's default unappliedfund",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "resourceType": "UnappliedFund"
+          }
+        },
+        "delinquencyPlan": {
+          "title": "Delinquency plan",
+          "description": "A reference to the `Delinquency plan` on this account",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "DelinquencyPlan"
+          }
+        },
+        "delinquencyStatus": {
+          "title": "Delinquency status",
+          "description": "Delinquency status of this account",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0",
+          "x-gw-extensions": {
+            "typelist": "DelinquencyStatus"
+          }
+        },
+        "delinquentAmount": {
+          "title": "Delinquent amount",
+          "description": "The total of invoice items on due invoices, unless an override is specified in the IEventHandler plugin",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "dueUnsettledAmount": {
+          "title": "Due unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on due invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "everyOtherWeekInvoiceAnchorDate": {
+          "title": "Every other week invoice anchor date",
+          "description": "The base date that defines when the Every Other Week invoices occur",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "fein": {
+          "title": "FEIN",
+          "description": "The FEIN number of the company",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "firstTwicePerMonthInvoiceDayOfMonth": {
+          "title": "First twice per month invoice day of month",
+          "description": "First day (of two) of the month for twice-per-month invoicing",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "heldForInvoiceSending": {
+          "title": "Held for invoice sending",
+          "description": "Denormalized flag that tracks whether there exists a trouble ticket on this account with a hold with type InvoiceSending",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "invoiceDayOfMonth": {
+          "title": "Invoice day of month",
+          "description": "For monthly payment plans, this is the day of the month that the invoice should fall on",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "invoiceDayOfWeek": {
+          "title": "Invoice day of week",
+          "description": "For `Every Week` payment plans, this is the day of the week that the invoice should fall on",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "DayOfWeek"
+          }
+        },
+        "invoiceDeliveryType": {
+          "title": "Invoice delivery type",
+          "description": "Method by which the invoice is delivered",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0",
+          "x-gw-extensions": {
+            "typelist": "InvoiceDeliveryMethod"
+          }
+        },
+        "lateFees": {
+          "title": "Late fees",
+          "description": "The total of gross unsettled amount of invoice items on late account and policy period charges for the account",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.9.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "negativeWriteoff": {
+          "title": "Negative writeoff",
+          "description": "Negative writeoff on this account",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "newPolicyPaymentDistributable": {
+          "title": "New policy payment distributable",
+          "description": "True if new policy periods added to this account should be Payment Distributable by default",
+          "type": "boolean",
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "organizationType": {
+          "title": "Organization type",
+          "description": "The company's organization type",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0"
+        },
+        "outstandingUnsettledAmount": {
+          "title": "Outstanding unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on billed and due invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "paidAmount": {
+          "title": "Paid amount",
+          "description": "Gets the total amount paid. This is equal to the total value of the t-account owner minus remaining balance and minus writeoff expense.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "paymentAllocationPlan": {
+          "title": "Payment allocation plan",
+          "description": "A reference to the `Payment allocation plan` on this account",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "resourceType": "PaymentAllocationPlan"
+          }
+        },
+        "remainingUnsettledBalance": {
+          "title": "Remaining unsettled balance",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on planned, billed, and due invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "secondTwicePerMonthInvoiceDayOfMonth": {
+          "title": "Second twice per month invoice day of month",
+          "description": "Second day (of two) of the month for twice-per-month invoicing",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "securityZone": {
+          "title": "Security zone",
+          "description": "A reference to the `SecurityZone` that this account belongs to",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "SecurityZone",
+            "securityLevel": "internal"
+          }
+        },
+        "segment": {
+          "title": "Segment",
+          "description": "The account's segment",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0",
+          "x-gw-extensions": {
+            "typelist": "AccountSegment"
+          }
+        },
+        "serviceTier": {
+          "title": "Service tier",
+          "description": "Customer service tier for this account",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0",
+          "x-gw-extensions": {
+            "securityLevel": "internal",
+            "typelist": "CustomerServiceTier"
+          }
+        },
+        "unappliedAmount": {
+          "title": "Unapplied amount",
+          "description": "The amount held in suspension as of the given date. This is money that has been distributed to the t-account owner (e.g. after a payment or funds transfer) but has not yet been allocated to pay a specific charge.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "unbilledUnsettledAmount": {
+          "title": "Unbilled unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on planned invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "writeoffExpense": {
+          "title": "WriteOff expense",
+          "description": "Writeoff expense on this account",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        }
+      }
+    },
+    "AccountContact": {
+      "title": "Account contact",
+      "description": "A contact on an account",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/ContactBase"
+      ],
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "primaryPayer": {
+          "title": "Primary payer",
+          "description": "True if this contact is the primary payer on the account",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "roles": {
+          "title": "Roles",
+          "description": "The roles for this `AccountContact`",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "AccountRole"
+            }
+          }
+        }
+      }
+    },
+    "AccountInvoiceStreamInvoiceDays": {
+      "title": "AccountInvoiceStreamInvoiceDays",
+      "description": "Account Invoice Stream Invoice Days",
+      "type": "object",
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "overridingAnchorDate": {
+          "title": "Overriding anchor date",
+          "description": "Overriding anchor date for every other week periodicity",
+          "type": "string",
+          "format": "date",
+          "x-gw-nullable": true
+        },
+        "overridingDayOfWeek": {
+          "title": "Overriding day of week",
+          "description": "Overriding day of week for every week periodicity",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "DayOfWeek"
+          }
+        },
+        "overridingFirstInvoiceDayOfMonth": {
+          "title": "Overriding first invoice day of month",
+          "description": "Overriding first invoice day of month for monthly and twice per month periodicities",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "minimum": 1,
+          "maximum": 31
+        },
+        "overridingSecondInvoiceDayOfMonth": {
+          "title": "Overriding second invoice day of month",
+          "description": "Overriding second invoice day of month for twice per month periodicity",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "minimum": 1,
+          "maximum": 31
+        }
+      }
+    },
+    "AgencyBillCycle": {
+      "title": "Agency bill cycle",
+      "description": "Agency bill cycle",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "agencyCycleProcess": {
+          "title": "Agency cycle process",
+          "description": "The workflow that handles agency bill plan processing for this cycle",
+          "$ref": "#/definitions/AgencyCycleProcess",
+          "readOnly": true
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency used by this entity's silo",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "Currency"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "statementInvoice": {
+          "title": "Statement invoice",
+          "description": "The statement invoice that defines this cycle",
+          "$ref": "#/definitions/Invoice",
+          "readOnly": true
+        }
+      }
+    },
+    "AgencyCycleProcess": {
+      "title": "Agency cycle process",
+      "description": "Agency cycle process",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "currency": {
+          "title": "Currency",
+          "description": "The currency used by this entity's silo",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "Currency"
+          }
+        },
+        "dunning1Sent": {
+          "title": "Dunning 1 sent",
+          "description": "Defines whether or not a first dunning letter has been sent for this cycle",
+          "type": "boolean"
+        },
+        "dunning2Sent": {
+          "title": "Dunning 2 sent",
+          "description": "Defines whether or not a second dunning letter has been sent for this cycle",
+          "type": "boolean"
+        },
+        "genPastDueExceptionDate": {
+          "title": "Gen past due exception date",
+          "description": "The date in this cycle to generate a past due exception. Calculated from StatementInvoice.EventDate and AgencyBillPlan.PaymentTermsInDays. Null if no past due exception should be generated.",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-nullable": true
+        },
+        "genPromiseExceptionDate": {
+          "title": "Gen promise exception date",
+          "description": "The date in this cycle to generate a promise exception if no promise has been received for this cycle. Calculated from StatementInvoice.EventDate and AgencyBillPlan.DaysUntilPromiseExceptionGen. Null if no promise reminder should be sent.",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-nullable": true
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "pastDueExceptionDismissed": {
+          "title": "Past due exception dismissed",
+          "description": "True when a payment past due exception has been dismissed for this cycle",
+          "type": "boolean"
+        },
+        "pastDueExceptionGenerated": {
+          "title": "Past due exception generated",
+          "description": "Defines whether or not a past due exception has been generated for this cycle",
+          "type": "boolean"
+        },
+        "paymentPastDueComments": {
+          "title": "Payment past due comments",
+          "description": "User-inputted comments about past due exception",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "promiseExceptionDismissed": {
+          "title": "Promise exception dismissed",
+          "description": "True when a promise exception has been dismissed for this cycle",
+          "type": "boolean"
+        },
+        "promiseExceptionGenerated": {
+          "title": "Promise exception generated",
+          "description": "Defines whether or not a promise exception has been generated for this cycle",
+          "type": "boolean"
+        },
+        "promisePastDueComments": {
+          "title": "Promise past due comments",
+          "description": "User-inputted comments about the missing promise exception",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "promiseReminderSent": {
+          "title": "Promise reminder sent",
+          "description": "Defines whether or not a promise reminder has been sent for this cycle",
+          "type": "boolean"
+        },
+        "sendDunning1Date": {
+          "title": "Send dunning 1 date",
+          "description": "The date in this cycle to send a dunning1 letter if the statement was not paid. Calculated from StatementInvoice.EventDate and AgencyBillPlan.DaysUntilFirstDunningSent. Null if no dunning1 letter should be sent.",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-nullable": true
+        },
+        "sendDunning2Date": {
+          "title": "Send dunning 2 date",
+          "description": "The date in this cycle to send a dunning2 letter if the statement was not paid. Calculated from StatementInvoice.EventDate and AgencyBillPlan.DaysUntilSecondDunningSent. Null if no dunning2 letter should be sent.",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-nullable": true
+        },
+        "sendPromiseReminderDate": {
+          "title": "Send promise reminder date",
+          "description": "The date in this cycle to send a promise reminder if no promise has been received for this cycle. Calculated from StatementInvoice.EventDate and AgencyBillPlan.PromiseDueInDays. Null if no promise reminder should be sent.",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-nullable": true
+        },
+        "sendStatementDate": {
+          "title": "Send statement date",
+          "description": "The date in this cycle to send out a statement. Calculated from StatementInvoice.EventDate and AgencyBillPlan.DaysAfterCycleCloseToSendStmt. Null if no statement should be sent.",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-nullable": true
+        },
+        "statementSent": {
+          "title": "Statement sent",
+          "description": "Defines whether or not a statement has been sent for this cycle",
+          "type": "boolean"
+        }
+      }
+    },
+    "BaseMoneyReceived": {
+      "title": "Base money received",
+      "description": "Base schema for all the schemas representing money received from an external source",
+      "type": "object",
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "description": "The total monetary amount of the money received",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "appliedDate": {
+          "title": "Applied date",
+          "description": "The date that this Money was executed that is when a transaction was issued",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "Currency",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "Currency"
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "Description",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "modified": {
+          "title": "Modified",
+          "description": "Whether this money is modified by another BaseMoneyReceived",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.9.0",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "moneyBeingModified": {
+          "title": "Money being modified",
+          "description": "This is for modifications. If not NULL, this points to the BaseMoneyReceived that this BaseMoneyReceived modifies.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "resourceType": "BaseMoneyReceived"
+          }
+        },
+        "paymentInstrument": {
+          "title": "PaymentInstrument",
+          "description": "The PaymentInstrument associated with this payment",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "PaymentInstrument"
+          }
+        },
+        "receivedDate": {
+          "title": "Received date",
+          "description": "Customer supplied date about when they want to consider the money received",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "referenceNumber": {
+          "title": "Reference number",
+          "description": "The reference number for this payment",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "reversalDate": {
+          "title": "Reversal date",
+          "description": "The date on which the payment was reversed, if any. Null if the payment has not been reversed.",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "reversalReason": {
+          "title": "Reversal reason",
+          "description": "Reason why the received money has been reversed, if any. NULL indicates that it has not been reversed.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "typelist": "PaymentReversalReason"
+          }
+        },
+        "subtype": {
+          "title": "Subtype",
+          "description": "The specific type of payment that this `BaseMoneyReceived` represents",
+          "type": "string",
+          "x-gw-type": "typekey.BaseMoneyReceived",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        }
+      }
+    },
+    "BillingInstruction": {
+      "title": "Billing instruction",
+      "description": "Billing instruction",
+      "type": "object",
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "charges": {
+          "title": "Charges",
+          "description": "Charges on the billing instruction",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Charge"
+          },
+          "x-gw-extensions": {
+            "createOnly": true
+          }
+        },
+        "createTime": {
+          "title": "Create time",
+          "description": "The date and time when this billing instruction was created",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "A description of the billing instruction",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "executed": {
+          "title": "Executed",
+          "description": "Whether or not the billing instruction has been executed",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        }
+      }
+    },
+    "Cancellation": {
+      "title": "Cancellation",
+      "description": "Cancellation",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/ExistingPolicyBillingInstruction"
+      ],
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "cancellationReason": {
+          "title": "Cancellation reason",
+          "description": "The reason a policy was canceled",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "cancellationType": {
+          "title": "Cancellation type",
+          "description": "The type of a policy cancellation",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "typelist": "CancellationType"
+          }
+        },
+        "holdUnbilledPremiumCharges": {
+          "title": "Hold unbilled premium charges",
+          "description": "If true, all unbilled premium charges on the target policy will be held at end of cancellation",
+          "type": "boolean"
+        }
+      }
+    },
+    "Charge": {
+      "title": "Charge",
+      "description": "Charge",
+      "type": "object",
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "description": "Amount of the charge",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "chargeDate": {
+          "title": "Charge date",
+          "description": "The date the charge was created",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "chargeGroup": {
+          "title": "Charge group",
+          "description": "A String that logically groups this charge, e.g., `collision`, `comprehensive`; this is unrelated to the charge's ChargePattern.",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "chargePattern": {
+          "title": "Charge pattern",
+          "description": "A reference to the `Charge pattern` which created this charge",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "resourceType": "ChargePattern"
+          }
+        },
+        "earlyItemHandling": {
+          "title": "Early item handling",
+          "description": "Custom setting for how to bill the first invoice items on this charge",
+          "type": "string",
+          "enum": [
+            "billfirstitemtoday",
+            "billduefirstitemtoday",
+            "reinstatementbilldueearlyitemstoday"
+          ],
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "createOnly": true
+          }
+        },
+        "holdReleaseDate": {
+          "title": "Hold release date",
+          "description": "Release date for the hold",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "holdStatus": {
+          "title": "Hold status",
+          "description": "The hold status of this charge",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "typelist": "ChargeHoldStatus"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "overridingCommissionableAmount": {
+          "title": "Amount",
+          "description": "Amount of the charge",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true
+        },
+        "overridingInvoiceStream": {
+          "title": "Overriding invoice stream",
+          "description": "The overriding invoice stream for this charge",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "InvoiceStream"
+          }
+        },
+        "overridingPayerAccount": {
+          "title": "Overriding payer account",
+          "description": "The overriding payer account for this charge",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "Account"
+          }
+        },
+        "reversed": {
+          "title": "Reversed",
+          "description": "Indicates whether or not this object has been reversed. An object that has been reversed may not be reversed again.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "reversedCharge": {
+          "title": "Reversed charge",
+          "description": "If non-null, refers to the charge which this charge reversed",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "Charge"
+          }
+        },
+        "skipInvoiceItemCreation": {
+          "title": "Skip invoice item creation",
+          "description": "If true, no invoice items will be created by the internal code for this charge, assumes that items will be created in Payment Plan plugin or passed in with the Billing Instruction. If false, invoice items are created by the internal code.",
+          "type": "boolean",
+          "readOnly": true
+        },
+        "totalInstallments": {
+          "title": "Total installments",
+          "description": "The total number of Installment Items that have been numbered with InvoiceItem.InstallmentNumber.",
+          "type": "integer",
+          "readOnly": true
+        },
+        "writtenDate": {
+          "title": "Written date",
+          "description": "The date the charge was sent by PAS",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "ContactBase": {
+      "title": "ContactBase",
+      "description": "Common fields for BC Contact join entities",
+      "type": "object",
+      "properties": {
+        "addressBookUID": {
+          "title": "Address book UID",
+          "description": "The unique ID of this `Contact` within the contact management system. Only applicable if the `Contact` has been linked to a contact management system.",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "authorizationID": {
+          "title": "AuthorizationID",
+          "description": "The ID of this `Contact` used for external authorization. This value will be set automatically for newly-created contacts. Contacts already created that do not have this field set can be assigned a unique value using the 'initialize-authorization-id' action.",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0"
+        },
+        "cellPhone": {
+          "title": "Cell phone",
+          "description": "The person's mobile phone number. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/PhoneNumber",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "companyName": {
+          "title": "Company name",
+          "description": "The name of the company represented by this `Contact`. Only applicable for a `Contact` that represents a company.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "entitySubtype": "Company"
+          }
+        },
+        "contactSubtype": {
+          "title": "Contact subtype",
+          "description": "The specific type of contact that this contact represents. Allowed values are `Person` and `Company`. The set of fields that can be set on an contact depend on its `contactSubtype`.",
+          "type": "string",
+          "x-gw-type": "typekey.Contact",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true
+          }
+        },
+        "correspondenceTypes": {
+          "title": "Correspondence types",
+          "description": "Types of correspondence that this account contact should receive",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "AcctCorrespondenceType"
+            }
+          }
+        },
+        "dateOfBirth": {
+          "title": "Date of birth",
+          "description": "The person's date of birth. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "format": "date",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "before": "now",
+            "entitySubtype": "Person"
+          }
+        },
+        "displayName": {
+          "title": "Display name",
+          "description": "A formatted representation of the full name for this `Contact', including all applicable fields such as `firstName` or `lastName`",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-nullable": true
+        },
+        "emailAddress1": {
+          "title": "E-mail address 1",
+          "description": "The contact's primary e-mail address",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "emailAddress2": {
+          "title": "E-mail address 2",
+          "description": "The contact's secondary e-mail address",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "firstName": {
+          "title": "First name",
+          "description": "The persons's first name. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "gender": {
+          "title": "Gender type",
+          "description": "The type of the contact's gender, such as `female` or `male`. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person",
+            "typelist": "GenderType"
+          }
+        },
+        "homePhone": {
+          "title": "Home phone",
+          "description": "The person's home phone number. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/PhoneNumber",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this `Contact`",
+          "type": "string",
+          "readOnly": true
+        },
+        "lastName": {
+          "title": "Last name",
+          "description": "The person's last name. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "middleName": {
+          "title": "Middle name",
+          "description": "The person's middle name. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "prefix": {
+          "title": "Contact prefix",
+          "description": "The persons's prefix. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person",
+            "typelist": "NamePrefix"
+          }
+        },
+        "primaryAddress": {
+          "title": "Primary address",
+          "description": "The contact's primary address",
+          "$ref": "#/definitions/Address",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ]
+          }
+        },
+        "primaryLanguage": {
+          "title": "Primary language",
+          "description": "The contact's primary language",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "typelist": "LanguageType"
+          }
+        },
+        "primaryLocale": {
+          "title": "Primary locale",
+          "description": "The contact's primary locale",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "typelist": "LocaleType"
+          }
+        },
+        "primaryPhone": {
+          "title": "Primary phone",
+          "description": "The contact's primary phone number, as determined by the type of phone number selected in the `primaryPhoneType` field",
+          "type": "string",
+          "readOnly": true
+        },
+        "primaryPhoneType": {
+          "title": "Primary phone type",
+          "description": "The type of the contact's primary phone, such as `home` or `mobile`. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "entitySubtype": "Person",
+            "typelist": "PrimaryPhoneType"
+          }
+        },
+        "pronounAggregate": {
+          "title": "Pronoun aggregate type",
+          "description": "The type of the contact's aggregate pronoun, such as `she/her/hers` or `self-identify`. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person",
+            "typelist": "PronounAggregateType"
+          }
+        },
+        "pronounAggregateDisplay": {
+          "title": "Pronoun aggregate display",
+          "description": "A formatted representation of the pronoun aggregate for this `Person`",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0"
+        },
+        "pronounObjective": {
+          "title": "Pronoun objective",
+          "description": "The contact's objective pronoun. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "pronounPossessive": {
+          "title": "Pronoun possessive",
+          "description": "The contact's possessive pronoun. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "pronounSubjective": {
+          "title": "Pronoun subjective",
+          "description": "The contact's subjective pronoun. Only applicable for a `Contact` that represents a person.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person"
+          }
+        },
+        "sexAssignedAtBirth": {
+          "title": "Sex assigned at birth type",
+          "description": "The type of the contact's sex assigned at birth, such as `female` or `male`. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person",
+            "typelist": "SexAssignedAtBirthType"
+          }
+        },
+        "suffix": {
+          "title": "Contact suffix",
+          "description": "The persons's suffix. Only applicable for a `Contact` that represents a person.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "Person",
+            "typelist": "NameSuffix"
+          }
+        },
+        "taxId": {
+          "title": "Tax ID",
+          "description": "The contact's tax ID",
+          "type": "string"
+        },
+        "workPhone": {
+          "title": "Work phone",
+          "description": "The contact's work phone number, if this `Contact` represents a person, or the business's phone number, if this `Contact` represents a company",
+          "$ref": "#/definitions/PhoneNumber",
+          "x-gw-nullable": true
+        }
+      }
+    },
+    "DelinquencyProcess": {
+      "title": "Delinquency process",
+      "description": "Delinquency process for a DelinquencyTarget entity, which represents a delinquency",
+      "type": "object",
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "description": "The delinquent amount on the account that has become delinquent at the point when the delinquency process was started",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "delinquencyPlan": {
+          "title": "Delinquency plan",
+          "description": "A reference to the `DelinquencyPlan` for this delinquency process",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "DelinquencyPlan"
+          }
+        },
+        "exitDate": {
+          "title": "Exit date",
+          "description": "The date on which the policy exited delinquency. This is set in the workflow.",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "inceptionDate": {
+          "title": "Inception date",
+          "description": "The day on which the delinquency process hit the inception step; generally, the start date plus a grace period",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "phase": {
+          "title": "Phase",
+          "description": "The current phase of delinquency processing, either `Delinquency` or `ExitDelinquency`",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "DelinquencyProcessPhase"
+          }
+        },
+        "policyPeriod": {
+          "title": "PolicyPeriod",
+          "description": "The associated policy period, if any",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "resourceType": "PolicyPeriod"
+          }
+        },
+        "reason": {
+          "title": "DelinquencyReason",
+          "description": "Reason for why the delinquency process was started",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "DelinquencyReason"
+          }
+        },
+        "startDate": {
+          "title": "Start date",
+          "description": "The date on which the delinquency process started",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "status": {
+          "title": "Status",
+          "description": "The current status of the delinquency process",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "DelinquencyProcessStatus"
+          }
+        }
+      }
+    },
+    "DirectBillMoneyRcvd": {
+      "title": "DirectBillMoneyRcvd",
+      "description": "Direct bill money received",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/BaseMoneyReceived"
+      ],
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "invoice": {
+          "title": "Invoice",
+          "description": "The invoice that this direct bill money received targets. If Invoice and PolicyPeriod are null, the direct bill money received targets the account.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "Invoice"
+          }
+        },
+        "policyPeriod": {
+          "title": "PolicyPeriod",
+          "description": "The policy period that this direct bill money received targets. If Invoice and PolicyPeriod are null, the direct bill money received targets the account.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "PolicyPeriod"
+          }
+        },
+        "unappliedFund": {
+          "title": "UnappliedFund",
+          "description": "UnappliedFund",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "UnappliedFund"
+          }
+        }
+      }
+    },
+    "DirectBillMoneyRcvdReverse": {
+      "title": "DirectBillMoneyRcvdReverse",
+      "description": "Direct bill money received reverse",
+      "type": "object",
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "reversalReason": {
+          "title": "Reversal reason",
+          "description": "Reversal reason",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "PaymentReversalReason"
+          }
+        }
+      }
+    },
+    "Disbursement": {
+      "title": "Disbursement",
+      "description": "Base schema for all the disbursements",
+      "type": "object",
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "account": {
+          "title": "Account",
+          "description": "Account associated with the disbursement. Only applicable if the disbursement subtype is AccountDisbursement.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "Account"
+          }
+        },
+        "address": {
+          "title": "Address",
+          "description": "The address of the recipient",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "amount": {
+          "title": "Amount",
+          "description": "The amount of the disbursement",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "assignedUser": {
+          "title": "Assigned user",
+          "description": "A reference to the `User` that an open disbursement approval activity is currently assigned to",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "User"
+          }
+        },
+        "closeDate": {
+          "title": "Close date",
+          "description": "The date this was sent, rejected, or reapplied",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "disbursementNumber": {
+          "title": "Disbursement number",
+          "description": "The human-readable number for this disbursement",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "dueDate": {
+          "title": "Due date",
+          "description": "Date an outgoing payment is due to be created from this disbursement, also called Effective Date",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "internalComment": {
+          "title": "Internal comment",
+          "description": "internal view only",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "securityLevel": "internal"
+          }
+        },
+        "mailTo": {
+          "title": "Mail to",
+          "description": "The name of the recipient; this can be different from PayTo",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "memo": {
+          "title": "Memo",
+          "description": "memo appearing on the check",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "openActivityCreatedByAppr": {
+          "title": "Open activity created by approval",
+          "description": "An open approval activity created if the user creating the disbursement lacks sufficient authority",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "Activity"
+          }
+        },
+        "payTo": {
+          "title": "Pay to",
+          "description": "The name of the payee",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "paymentInstrument": {
+          "title": "Payment instrument",
+          "description": "The payment instrument associated with this disbursement",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "resourceType": "PaymentInstrument"
+          }
+        },
+        "reason": {
+          "title": "Reason",
+          "description": "Reason why this disbursement was created",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Reason"
+          }
+        },
+        "refNumber": {
+          "title": "Ref number",
+          "description": "The reference number for this payment",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "reportingGroup": {
+          "title": "Reporting group",
+          "description": "The reporting group assigned, if any",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "ReportingGroup"
+          }
+        },
+        "status": {
+          "title": "Status",
+          "description": "The status of the disbursement",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "DisbursementStatus"
+          }
+        },
+        "suspensePayment": {
+          "title": "Suspense payment",
+          "description": "Suspense payment associated with the disbursement. Populated if the disbursement subtype is SuspenseDisbursement.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "SuspensePayment"
+          }
+        },
+        "unappliedFund": {
+          "title": "Unapplied fund",
+          "description": "Unapplied fund associated with the disbursement. Populated if the disbursement subtype is AccountDisbursement.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "UnappliedFund"
+          }
+        },
+        "voidReason": {
+          "title": "Void reason",
+          "description": "The reason for voiding the disbursement",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "VoidReason"
+          }
+        }
+      }
+    },
+    "ExistingPolicyBillingInstruction": {
+      "title": "Existing policy billing instruction",
+      "description": "Billing instruction that operates on an existing policy period",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PolicyBillingInstruction"
+      ],
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "effectiveDate": {
+          "title": "Effective date",
+          "description": "Date to update the associated policy period's effective date to",
+          "type": "string",
+          "format": "date-time"
+        },
+        "expirationDate": {
+          "title": "Expiration date",
+          "description": "Date to update the associated policy period's expiration date to",
+          "type": "string",
+          "format": "date-time"
+        },
+        "modificationDate": {
+          "title": "Modification date",
+          "description": "Date associated with the billing instruction",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "policyPeriod": {
+          "title": "Policy period",
+          "description": "The associated policy period",
+          "$ref": "#/definitions/PolicyPeriod",
+          "readOnly": true
+        },
+        "specialHandling": {
+          "title": "Special handling",
+          "description": "Special Handling for this billing instruction",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "typelist": "SpecialHandling"
+          }
+        }
+      }
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Invoice",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "x-gw-extensions": {
+        "discriminatorProperty": "subtype"
+      },
+      "properties": {
+        "adHoc": {
+          "title": "Ad hoc",
+          "description": "Whether or not the invoice is an ad-hoc invoice, such as invoices created for catch-up invoicing",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true
+          }
+        },
+        "allInvoiceItemsExactlyPaid": {
+          "title": "All invoice items exactly paid",
+          "description": "True if gross and commissions is settled on every invoice item. This is a denormalized field.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "entitySubtype": "StatementInvoice",
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "amount": {
+          "title": "Amount",
+          "description": "The amount of the invoice",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "amountDue": {
+          "title": "Amount due",
+          "description": "The amount due on the invoice",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "colOutstandingAmount": {
+          "title": "Collateral outstanding amount",
+          "description": "The outstanding amount on the invoice's account's collateral at the moment the invoice is billed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "entitySubtype": "AccountInvoice"
+          }
+        },
+        "colRemainingBalance": {
+          "title": "Collateral remaining balance",
+          "description": "The remaining balance on the invoice's account's collateral at the moment the invoice is billed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "entitySubtype": "AccountInvoice"
+          }
+        },
+        "colUnappliedAmount": {
+          "title": "Collateral unapplied amount",
+          "description": "The unapplied amount on the invoice's account's collateral at the moment the invoice is billed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "entitySubtype": "AccountInvoice"
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "A description of this invoice",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "eventDate": {
+          "title": "Event date",
+          "description": "The date of the invoicing event",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "invoiceNumber": {
+          "title": "Invoice number",
+          "description": "The human-readable number for this invoice",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "netAmount": {
+          "title": "Net amount",
+          "description": "Total Primary Net Amount against invoice items on this statement invoice. This is a denormalized field.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "StatementInvoice",
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "netAmountPaid": {
+          "title": "Net amount paid",
+          "description": "Total Primary Net Amount paid against invoice items on this statement invoice. This is a denormalized field.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "entitySubtype": "StatementInvoice",
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "outstandingAmount": {
+          "title": "Outstanding amount",
+          "description": "The outstanding amount on the invoice's account at the moment the invoice is billed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "entitySubtype": "AccountInvoice"
+          }
+        },
+        "paymentDueDate": {
+          "title": "Payment due date",
+          "description": "The date that the invoice is due",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "primaryDirectBillEarned": {
+          "title": "Primary direct bill earned",
+          "description": "Total primary active commission that has been earned by the producer via direct bill on invoice items on this statement. This is a denormalized field.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "entitySubtype": "StatementInvoice",
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "remainingBalance": {
+          "title": "Remaining balance",
+          "description": "The remaining balance on the invoice's account at the moment the invoice is billed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "entitySubtype": "AccountInvoice"
+          }
+        },
+        "status": {
+          "title": "Status",
+          "description": "The status of this invoice",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "typelist": "InvoiceStatus"
+          }
+        },
+        "subtype": {
+          "title": "Subtype",
+          "description": "The specific type of invoice that this `Invoice` represents",
+          "type": "string",
+          "x-gw-type": "typekey.Invoice",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "unappliedAmount": {
+          "title": "Unapplied amount",
+          "description": "The unapplied amount on the invoice's account (does not include unapplied for the account's policies) at the moment the invoice is billed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "entitySubtype": "AccountInvoice"
+          }
+        }
+      }
+    },
+    "InvoiceItem": {
+      "title": "InvoiceItem",
+      "description": "Invoice Item",
+      "type": "object",
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "description": "The amount of the invoice item",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "canBePaidMoreByAgencyBill": {
+          "title": "Can be paid more by agency bill",
+          "description": "True if this invoice item can approach being more settled by an agency bill payment. This means the item's primary active commission or gross is not at this point exactly or oversettled.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "canBePromisedMoreByAgencyBill": {
+          "title": "Can be promised more by agency bill",
+          "description": "True if this invoice item can approach being more settled by an agency bill payment. This means the item's primary active commission or gross is not at this point exactly or oversettled including promised amounts.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "charge": {
+          "title": "Charge",
+          "description": "Charge that owns this invoice item",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "resourceType": "Charge"
+          }
+        },
+        "comments": {
+          "title": "Comments",
+          "description": "Comments for invoice item",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "customPaymentGroup": {
+          "title": "Custom payment group",
+          "description": "Field for custom grouping of invoice items for payment",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "The description of the invoice item",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "eventDate": {
+          "title": "Event date",
+          "description": "The date of the invoice item",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "exceptionComments": {
+          "title": "Exception comments",
+          "description": "User-inputted comments about an agency payment exception associated with this invoice item",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "grossAmountWrittenOff": {
+          "title": "Gross amount written off",
+          "description": "Denormalization of the total amount of all ChargeWrittenOffTxns applied for this invoice item",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "grossSettled": {
+          "title": "Gross amount written off",
+          "description": "Denormalized field, true if and only if Amount is equal to PaidAmount + GrossAmountWrittenOff",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "hasBeenPaymentException": {
+          "title": "Has been payment exception",
+          "description": "True if invoice item has ever been associated with an agency payment exception (ie: a commission or gross mismatch in a payment to the item)",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "hasChargeBilledTransaction": {
+          "title": "Has charge billed transaction",
+          "description": "True if invoice item has a non-reversed ChargeBilled transaction",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "hasChargeDueTransaction": {
+          "title": "Has charge due transaction",
+          "description": "True if invoice item has a non-reversed ChargeDue transaction",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "installmentNumber": {
+          "title": "Installment number",
+          "description": "The number of this installment on the payment schedule",
+          "type": "integer",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "invoice": {
+          "title": "Invoice",
+          "description": "Invoice on which this invoice item is placed",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "resourceType": "Invoice"
+          }
+        },
+        "invoiceDateOverride": {
+          "title": "Invoice date override",
+          "description": "Overrides the invoice bill date (event date) or due date for the invoice item. If the InvoiceDateOverride is not NONE, then the invoice item will be placed on an invoice that has the bill or due date specified by the InvoiceDateOverride.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "typelist": "InvoiceDateOverride"
+          }
+        },
+        "lineItemNumber": {
+          "title": "Line item number",
+          "description": "The number describing where the associated invoice item falls on the invoice. This should be a unique and unchanging number.",
+          "type": "integer",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "overridingCommissionableAmount": {
+          "title": "Overriding commission amount",
+          "description": "An override of the commissionable amount of the invoice item. If null the commissionable amount of the invoice item is the invoice item amount.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-nullable": true
+        },
+        "paidAmount": {
+          "title": "Paid amount",
+          "description": "Denormalization of the total amount of all ChargePaidFromUnapplieds applied for this invoice item",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "paymentExceptionDate": {
+          "title": "Payment exception date",
+          "description": "The date of the current payment exception against this Invoice Item. Null if the item is not currently in exception.",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-nullable": true
+        },
+        "primaryAgencyBillRetained": {
+          "title": "Primary agency bill retained",
+          "description": "The amount of this InvoiceItem's primary active commission that the producer has retained from agency bill payments",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "primaryCommissionAmount": {
+          "title": "Primary commission amount",
+          "description": "Denormalization of the commission amount for the invoice item for the active primary producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "primaryDirectBillEarned": {
+          "title": "Primary direct bill earned",
+          "description": "The amount of this InvoiceItems's primary active commission that has been earned by the producer via direct bill. It includes the amount that has been earned and not yet sent to the producer as well as the amount that has been earned and already sent.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "primaryWrittenOffCommission": {
+          "title": "Primary written off commission",
+          "description": "Denormalization of the amount of invoice item's commission for the active primary producer that was written off",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "promiseExceptionDate": {
+          "title": "Promise exception date",
+          "description": "The date of the current promise exception against this Invoice Item. Null if the item is not currently in exception.",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-nullable": true
+        },
+        "promisedAndPaidAmount": {
+          "title": "Promised and paid amount",
+          "description": "Denormalization of the total gross amount promised and paid on this invoice item",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "promisedCommission": {
+          "title": "Promised commission",
+          "description": "Denormalization of the total primary commission promised on this invoice item",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "filterable": true
+          }
+        },
+        "reversed": {
+          "title": "Reversed",
+          "description": "Indicates whether or not this object has been reversed. An object that has been reversed may not be reversed again.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "type": {
+          "title": "Type",
+          "description": "The type of invoice item",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "typelist": "InvoiceItemType"
+          }
+        }
+      }
+    },
+    "InvoiceStream": {
+      "title": "InvoiceStream",
+      "description": "Invoice Stream",
+      "type": "object",
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "creationOrder": {
+          "title": "Creation order",
+          "description": "The order of creation among streams having the same payer, periodicity, and policy",
+          "type": "integer",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency of this invoice stream",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "typelist": "Currency"
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "A description of this invoice stream",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "displayName": {
+          "title": "Display name",
+          "description": "The formatted name of this invoice stream",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0"
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "overridingBillDateOrDueDateBilling": {
+          "title": "Overriding bill date or due date billing",
+          "description": "An override of the payer's setting for whether the anchor dates are the dates invoices are sent or due",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "BillDateOrDueDateBilling"
+          }
+        },
+        "overridingFirstAnchorDate": {
+          "title": "Overriding first anchor date",
+          "description": "An override of the payer's first invoicing anchor date for the stream's periodicity",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "overridingLeadTimeDayCount": {
+          "title": "OverridingLeadTimeDayCount",
+          "description": "An override of the payer's settings for the invoicing lead time",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "overridingPaymentInstrument": {
+          "title": "Overriding payment instrument",
+          "description": "An override of the payer's default payment instrument",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "PaymentInstrument"
+          }
+        },
+        "overridingSecondAnchorDate": {
+          "title": "Overriding second anchor date",
+          "description": "An override of the payer's second invoicing anchor date for the stream's periodicity",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "periodicity": {
+          "title": "Periodicity",
+          "description": "Determines the period of time between invoices in the stream",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Periodicity"
+          }
+        },
+        "policy": {
+          "title": "Policy",
+          "description": "The policy for this stream if the payer is an Account that uses policy-level billing. Creating policy-level invoice streams using only REST API operations is currently unsupported.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "Policy"
+          }
+        },
+        "unappliedFund": {
+          "title": "Unapplied fund",
+          "description": "The unapplied fund for this invoice stream",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "UnappliedFund"
+          }
+        }
+      }
+    },
+    "Issuance": {
+      "title": "Issuance",
+      "description": "Issuance billing instruction",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/NewPolicyBillingInstruction"
+      ],
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "producerCodesAndRoles": {
+          "title": "Producer codes and roles",
+          "description": "Array of pairs of producer codes and roles, specifying commission earners on the policy",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ProducerCodeAndRole"
+          },
+          "x-gw-sinceVersion": "1.10.0"
+        }
+      }
+    },
+    "NewPolicyBillingInstruction": {
+      "title": "New policy billing instruction",
+      "description": "Billing instruction that creates a new policy on an account",
+      "x-gw-extend": [
+        "#/definitions/NewPolicyPeriodBillingInstruction"
+      ],
+      "properties": {
+        "policy": {
+          "title": "Policy",
+          "description": "The newly created policy",
+          "$ref": "#/definitions/Policy",
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        }
+      }
+    },
+    "NewPolicyPeriodBillingInstruction": {
+      "title": "New policy billing instruction",
+      "description": "Billing instruction that creates a new policy period",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PolicyBillingInstruction"
+      ],
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "paymentPlan": {
+          "title": "Payment plan",
+          "description": "A reference to the `PaymentPlan` in use on this policy period",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "resourceType": "PaymentPlan"
+          }
+        },
+        "policyPeriod": {
+          "title": "Policy period",
+          "description": "The newly created policy period",
+          "$ref": "#/definitions/PolicyPeriod",
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        }
+      }
+    },
+    "PaymentInstrument": {
+      "title": "PaymentInstrument",
+      "description": "Payment Instrument",
+      "type": "object",
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "description": "A text field to contain display information",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "displayName": {
+          "title": "Display name",
+          "description": "The formatted name of this payment instrument",
+          "type": "string",
+          "readOnly": true
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "immutable": {
+          "title": "Immutable",
+          "description": "Once set, this flag indicates that the PaymentInstrument can no longer be modified or removed. It is used for singleton PaymentMethods like Cash.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "paymentMethod": {
+          "title": "Payment method",
+          "description": "The method of payment used by this instrument (credit card, EFT, etc)",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PaymentMethod"
+          }
+        },
+        "token": {
+          "title": "Token",
+          "description": "The identifier of the PaymentInstrument in the external payment system",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        }
+      }
+    },
+    "PaymentRequest": {
+      "title": "Payment request",
+      "description": "Payment request",
+      "type": "object",
+      "properties": {
+        "amount": {
+          "title": "Amount",
+          "description": "The amount of the payment request",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "draftDate": {
+          "title": "Draft date",
+          "description": "The date a payment request is drafted",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "dueDate": {
+          "title": "Due date",
+          "description": "Null when an invoice is associated with the payment request, otherwise the due date of the payment request",
+          "type": "string",
+          "format": "date",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "invoice": {
+          "title": "Invoice",
+          "description": "The invoice associated with this payment request",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "Invoice"
+          }
+        },
+        "paymentInstrument": {
+          "title": "Payment instrument",
+          "description": "The PaymentInstrument associated with this payment request",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "PaymentInstrument"
+          }
+        },
+        "requestDate": {
+          "title": "Request date",
+          "description": "The date a payment request is created",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "status": {
+          "title": "Status",
+          "description": "Status of the payment request",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentRequestStatus"
+          }
+        },
+        "statusDate": {
+          "title": "Status date",
+          "description": "The next date at which the payment request should be picked up by the batch process to have its status updated to the next state",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "Policy": {
+      "title": "Policy",
+      "description": "A container for policy periods",
+      "type": "object",
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "createTime": {
+          "title": "Create time",
+          "description": "The date and time when this policy was created",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency of this policy",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "typelist": "Currency"
+          }
+        },
+        "displayName": {
+          "title": "Display name",
+          "description": "The formatted name of this policy",
+          "type": "string",
+          "readOnly": true
+        },
+        "doNotArchive": {
+          "title": "Do not archive",
+          "description": "Do not archive any of the `PolicyPeriod`s for this policy. `PolicyPeriod`s that are already archived will not be automatically retrieved.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "lobCode": {
+          "title": "LOB code",
+          "description": "The line of business to which this policy belongs",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "LOBCode"
+          }
+        },
+        "pcPublicID": {
+          "title": "PC public id",
+          "description": "PolicyCenter's public ID of this policy",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "PolicyBillingInstruction": {
+      "title": "Policy billing instruction",
+      "description": "Billing instruction associated with a policy period",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/BillingInstruction"
+      ],
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "depositRequirement": {
+          "title": "Deposit requirement",
+          "description": "Amount of segregated collateral requirements that should exist after the BI is executed",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true
+          }
+        },
+        "offerNumber": {
+          "title": "Offer number",
+          "description": "The offer number used to create this PolicyPeriod in the Policy Administration System (PAS)",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true
+          }
+        },
+        "primaryNamedInsuredContact": {
+          "title": "Primary named insured contact",
+          "description": "Details for the contact to be primary named insured on policy period",
+          "$ref": "#/definitions/PolicyPeriodContact",
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "createOnly": true
+          }
+        }
+      }
+    },
+    "PolicyCommission": {
+      "title": "Policy commission",
+      "description": "A policy commission",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "cmsnPlanOverridePercentage": {
+          "title": "Commission plan override percentage",
+          "description": "If non-null, overrides the base percentage on the commission plan when new charges are created and associated with this policy commission",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        },
+        "commissionEarnedRetained": {
+          "title": "Commission earned retained",
+          "description": "The current amount of commission earned by the producer code for this policy after commission adjustments",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "commissionExpenseBalance": {
+          "title": "Commission expense balance",
+          "description": "The current balance of the commissions expense t-account on this policy commission, as well as the balance of the commissions expense t-accounts of all the charge commissions under this policy commission",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "commissionReserveBalance": {
+          "title": "Commission reserve balance",
+          "description": "The total commission in reserve for this policy producer code. This is equal to the sum of the commission reserves on the policy producer code itself, and all of its commissionable charge commissions.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "commissionSettled": {
+          "title": "Commission settled",
+          "description": "The current amount of commission settled for this policy",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "commissionSubPlan": {
+          "title": "Commission subplan",
+          "description": "The commission sub-plan used to calculate commission for this producer code on this policy. Typically, this will be set to a sub-plan on the producer code's commission plan, but this foreign key allows the commission plan to be overridden on a per-policy basis.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "resourceType": "CommissionSubPlan"
+          }
+        },
+        "commissionWrittenOff": {
+          "title": "Commission written off",
+          "description": "The net commission written off",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency of this policy commission",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "Currency"
+          }
+        },
+        "defaultForPolicy": {
+          "title": "Default for policy",
+          "description": "Whether or not this producer code is the default one for the role for this policy period. At most one policy commission may be the default for a particular Role for a policy period.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "endDate": {
+          "title": "End date",
+          "description": "The date on which the policy period was transferred from this producer code. Null if this producer code is the latest producer code associated with the policy period in this role.",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "negativeCmsnAdjustmentBalance": {
+          "title": "Negative cmsn adjustment balance",
+          "description": "The balance of the negative cmsn adjustment income t-account - represents the income received by adjusting the amount of commission paid to a producer downwards",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "paidCommission": {
+          "title": "Paid commission",
+          "description": "The amount of commission paid to the producer for this policy",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "policyPeriod": {
+          "title": "Policy period",
+          "description": "The related policy period",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "PolicyPeriod"
+          }
+        },
+        "positiveCmsnAdjustmentBalance": {
+          "title": "Positive cmsn adjustment balance",
+          "description": "The balance of the positive cmsn adjustment expense t-account - represents the expense incurred by adjusting the amount of commission paid to a producer upwards",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "producerCode": {
+          "title": "Producer code",
+          "description": "The related producer code",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "ProducerCode"
+          }
+        },
+        "role": {
+          "title": "Role",
+          "description": "The role the producer code plays on the policy",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PolicyRole"
+          }
+        },
+        "startDate": {
+          "title": "Start date",
+          "description": "The date on which the policy period was transferred to this producer code. Null if this producer code was originally associated with the policy period.",
+          "type": "string",
+          "format": "date-time",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "PolicyPeriod": {
+      "title": "Policy period",
+      "description": "A single policy period",
+      "type": "object",
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "archived": {
+          "title": "Archived",
+          "description": "True if this policy period has been archived",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "assignedRisk": {
+          "title": "Assigned risk",
+          "description": "Indicates whether this policy period is written as part of a mandatory program for covering the worst risks",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "billedUnsettledAmount": {
+          "title": "Billed unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on billed invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "billingMethod": {
+          "title": "Billing method",
+          "description": "How to determine the default payer for this PolicyPeriod",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PolicyPeriodBillingMethod"
+          }
+        },
+        "boundDate": {
+          "title": "Event date",
+          "description": "The date this policy period was bound",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "cancelReason": {
+          "title": "Cancel reason",
+          "description": "The reason a policy was canceled",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "patchOnly": true
+          }
+        },
+        "cancelStatus": {
+          "title": "Cancel status",
+          "description": "Whether or not this policy period is open, pending cancellation, or canceled",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "patchOnly": true,
+            "sortable": true,
+            "typelist": "PolicyCancelStatus"
+          }
+        },
+        "cancellationDate": {
+          "title": "Cancellation date",
+          "description": "Date when policy period has been cancelled",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "cancellationType": {
+          "title": "Cancellation type",
+          "description": "The type of a policy cancellation",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "patchOnly": true,
+            "sortable": true,
+            "typelist": "CancellationType"
+          }
+        },
+        "chargeHeld": {
+          "title": "Charge held",
+          "description": "Denormalized field. True if at least one charge on this policy period is currently held.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "closeDate": {
+          "title": "Close date",
+          "description": "The time at which this policy period was closed",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "closureStatus": {
+          "title": "Closure status",
+          "description": "Whether or not this policy period is open, closed, or open but locked",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PolicyClosureStatus"
+          }
+        },
+        "confirmationNotificationState": {
+          "title": "Confirmation notification state",
+          "description": "The state of confirmation notification. If the state is NotifyUponSufficientPayment, the policy period will notify the policy administration system (PAS) when sufficient payment is received to confirm the policy period. If the state is Notified, the policy period has already notified the PAS that the policy period was confirmed. If the state is DoNotNotify, the policy period won't notify the PAS regardless of payments.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "patchOnly": true,
+            "sortable": true,
+            "typelist": "PolicyClosureStatus"
+          }
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency of this policy",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "typelist": "Currency"
+          }
+        },
+        "dba": {
+          "title": "DBA",
+          "description": "Doing business as",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "delinquencyPlan": {
+          "title": "Delinquency plan",
+          "description": "The delinquency plan for this policy period",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "DelinquencyPlan"
+          }
+        },
+        "delinquentAmount": {
+          "title": "Delinquent amount",
+          "description": "The delinquent amount for the policy period",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "discountedPaymentThreshold": {
+          "title": "Discounted payment threshold",
+          "description": "Amount after the policy is after a full pay discount",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "dueUnsettledAmount": {
+          "title": "Due unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on due invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "effectiveDate": {
+          "title": "Effective date",
+          "description": "Date when policy period takes effect",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "eligibleForFullPayDiscount": {
+          "title": "Eligible for full pay discount",
+          "description": "Whether the policy is eligible for a full pay discount",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "equityBuffer": {
+          "title": "Equity buffer",
+          "description": "The number of days within which the PolicyPeriod must remain in equity at any given point during its term in order to not trigger a warning",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "patchOnly": true,
+            "sortable": true
+          }
+        },
+        "equityWarningsEnabled": {
+          "title": "Equity warnings enabled",
+          "description": "Whether or not to enable equity dating warnings on this PolicyPeriod",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "patchOnly": true
+          }
+        },
+        "expirationDate": {
+          "title": "Expiration date",
+          "description": "Date when policy period expires",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "flatCanceled": {
+          "title": "Flat canceled",
+          "description": "Whether the policy has been flat canceled or not",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ],
+            "filterable": true
+          }
+        },
+        "fullPayDiscountEvaluated": {
+          "title": "Full pay discount evaluated",
+          "description": "Whether the batch process has evaluated the eligible policies",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "fullPayDiscountUntil": {
+          "title": "Full pay discount until",
+          "description": "Date until the policy is eligible for a full pay discount",
+          "type": "string",
+          "format": "date",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "heldForInvoiceSending": {
+          "title": "Held for invoice sending",
+          "description": "Denormalized flag that tracks whether a trouble ticket exists on this policy period with a hold with type InvoiceSending",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "holdInvoicingWhenDelinquent": {
+          "title": "Hold invoicing when delinquent",
+          "description": "Whether to hold invoicing during delinquency. By default same as field on DelinquencyPlan, but can be used to override field on DelinquencyPlan. Do not give default value. That is set in before insert.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "lastPaymentAmount": {
+          "title": "Last payment amount",
+          "description": "The last payment amount received for the particular policy period",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "negativeWriteoff": {
+          "title": "Negative writeoff",
+          "description": "Negative writeoff on this policy period",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "nextArchiveCheckDate": {
+          "title": "Next archive check date",
+          "description": "The date to next evaluate this policy for archiving; if null, never check",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "nextDueInvoice": {
+          "title": "Next due invoice amount",
+          "description": "The amount (or sum of amounts) that are due on next invoice due date",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "offerNumber": {
+          "title": "Offer number",
+          "description": "The offer number used to create this PolicyPeriod in the Policy Administration System (PAS)",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "outstandingUnsettledAmount": {
+          "title": "Outstanding unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on billed and due invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "overridingInvoiceStream": {
+          "title": "Overriding invoice stream",
+          "description": "Invoice stream to use for invoicing charges on this policy period. Must be on this policy period's payer.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "InvoiceStream"
+          }
+        },
+        "overridingPayerAccount": {
+          "title": "Overriding payer account",
+          "description": "Account to use as the payer for new charges and items on this PolicyPeriod",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "Account"
+          }
+        },
+        "paidAmount": {
+          "title": "Paid amount",
+          "description": "Gets the total amount paid. This is equal to the total value of the t-account owner minus remaining balance and minus writeoff expense.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "paidThroughDate": {
+          "title": "Paid through date",
+          "description": "The date through which this policy is paid, calculated as the date on which Paid Amount intersects the Earned Amount curve (usually the same as the Earned Premium curve but depends on Charge.IncludedInEquityDating).",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "paymentDistributionEnabled": {
+          "title": "Payment distribution enabled",
+          "description": "True if the policy period should participate in Payment Distribution of payments against its parent account",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "paymentPlan": {
+          "title": "Payment plan",
+          "description": "A reference to the `PaymentPlan` in use on this policy period",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "PaymentPlan"
+          }
+        },
+        "pendingRemainingBalanceFix": {
+          "title": "Pending remaining balance fix",
+          "description": "Set by policy closure batch process when cannot close due to remaining balance and cleared by resolving the remaining balance",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "policyEquity": {
+          "title": "Policy equity",
+          "description": "Calculated as the paid amount of relevant charges minus the earned amount. Relevant charges are defined by Charge.IncludedInEquityDating.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "policyNumber": {
+          "title": "Policy number",
+          "description": "The policy number for this policy period",
+          "type": "string",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "policyNumberLong": {
+          "title": "Policy number long",
+          "description": "A denormalized field for use by searches that is equal to this policy period's DisplayName",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "policyPeriodArchiveSummary": {
+          "title": "Policy period archive summary",
+          "description": "Archive summary of the given policy period",
+          "$ref": "#/definitions/PolicyPeriodArchiveSummary",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "priorPolicyNumber": {
+          "title": "Prior policy number",
+          "description": "The legacy policy number for this policy period",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "reinstatementDate": {
+          "title": "Reinstatement date",
+          "description": "Date when policy period has been reinstated",
+          "type": "string",
+          "format": "date",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "retrieved": {
+          "title": "Retrieved",
+          "description": "True if this policy period has been retrieved from the archive",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "returnPremiumPlan": {
+          "title": "Return premium plan",
+          "description": "A reference to the `ReturnPremiumPlan` in use on this policy period",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "resourceType": "ReturnPremiumPlan"
+          }
+        },
+        "riskJurisdiction": {
+          "title": "Risk jurisdiction",
+          "description": "The jurisdiction to which this policy period applies",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "Jurisdiction"
+          }
+        },
+        "securityZone": {
+          "title": "Security zone",
+          "description": "A reference to the `SecurityZone` assigned to this policy period, if any",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "SecurityZone",
+            "securityLevel": "internal"
+          }
+        },
+        "termConfirmed": {
+          "title": "Term confirmed",
+          "description": "True if this policy period term is confirmed by the PAS (default true)",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "termNumber": {
+          "title": "Term number",
+          "description": "The number indicates the term of this policy period, starts with 1 and then incremented by 1 for every renewal or rewrite",
+          "type": "integer",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "totalValue": {
+          "title": "Total value",
+          "description": "The total value of all charges on this policy period. This is the amount expected over the lifetime of this t-account owner.",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "unbilledUnsettledAmount": {
+          "title": "Unbilled unsettled amount",
+          "description": "Total unsettled amount for invoice items owned by this t-account owner, and placed on Planned invoices",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "underAudit": {
+          "title": "Under audit",
+          "description": "Whether or not this policy period is under audit",
+          "type": "boolean",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "underwriter": {
+          "title": "Underwriter",
+          "description": "The name of the underwriter",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "uwCompany": {
+          "title": "UW company",
+          "description": "The UW company writing this policy period",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "UWCompany"
+          }
+        },
+        "westernMethod": {
+          "title": "Western method",
+          "description": "Whether western method accounting is used for earned premium calculations, otherwise standard method accounting is used. Value should not change after PolicyPeriod has been created.",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "writeoffExpense": {
+          "title": "Writeoff expense",
+          "description": "Writeoff expense on this policy period",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        }
+      }
+    },
+    "PolicyPeriodArchiveSummary": {
+      "title": "Policy period archive summary",
+      "description": "Archive summary for the policy period",
+      "type": "object",
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "delinquencyCount": {
+          "title": "Delinquency count",
+          "description": "Delinquency count on policy period archive summary",
+          "type": "integer",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "otherCharges": {
+          "title": "Archive summary other charges amount",
+          "description": "Other charges amount calculated when a policy period has been archived",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "paid": {
+          "title": "Archive summary paid amount",
+          "description": "Paid charges amount calculated when a policy period has been archived",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "premiumCharges": {
+          "title": "Archive summary premium charges amount",
+          "description": "Premium charges amount calculated when a policy period has been archived",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "writtenOff": {
+          "title": "Archive summary written off amount",
+          "description": "Written off charges amount calculated when a policy period has been archived",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "PolicyPeriodContact": {
+      "title": "Policy period contact",
+      "description": "A contact on a policy period",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/ContactBase"
+      ],
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "primaryPolicyPeriod": {
+          "title": "Primary policy period",
+          "description": "The policy period for which this is the primary insured",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "PolicyPeriod",
+            "sortable": true
+          }
+        },
+        "roles": {
+          "title": "Roles",
+          "description": "The roles for this `PolicyPeriodContact`",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "PolicyPeriodRole"
+            }
+          }
+        }
+      }
+    },
+    "PolicyPeriodPaymentPlanChange": {
+      "title": "PolicyPeriodPaymentPlanChange",
+      "description": "Policy period payment plan change",
+      "type": "object",
+      "required": [
+        "invoiceItemsToInclude",
+        "paymentPlan",
+        "redistributePayments"
+      ],
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "includeDownPaymentItems": {
+          "title": "Invoice down payment items",
+          "description": "Whether to remove or reverse down payment items before building new invoice items, regardless of the invoiceItemsToInclude value. Default value is false. Has no effect when invoiceItemsToInclude is AllItems.",
+          "type": "boolean"
+        },
+        "invoiceItemsToInclude": {
+          "title": "Invoice items to include",
+          "description": "Filter to select what current items on the policy period to reverse or remove before building new invoice items",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "typelist": "InvoiceItemFilterType"
+          }
+        },
+        "paymentPlan": {
+          "title": "Payment plan",
+          "description": "The `PaymentPlan` to change to on this policy period",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "resourceType": "PaymentPlan"
+          }
+        },
+        "redistributePayments": {
+          "title": "Redistribute payments",
+          "description": "Whether to redistribute payment items after all payment items are reversed",
+          "type": "boolean"
+        }
+      }
+    },
+    "Producer": {
+      "title": "Producer",
+      "description": "A producer",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "accountRep": {
+          "title": "Account rep",
+          "description": "The internal billing center user who manages all billing and payment related issues associated with this particular producer",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "User"
+          }
+        },
+        "advanceBalance": {
+          "title": "Advance balance",
+          "description": "The advance balance for the producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true
+        },
+        "agencyBillPlan": {
+          "title": "Agency bill plan",
+          "description": "Plan that governs how agency billing occurs. If null, this is a direct bill.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "AgencyBillPlan"
+          }
+        },
+        "commissionPaidYearToDateForAllCurrencies": {
+          "title": "Commission paid year to date for all currencies",
+          "description": "The commission paid year to date for all currencies for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true
+        },
+        "currency": {
+          "title": "Currency",
+          "description": "The currency for this producer",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Currency"
+          }
+        },
+        "defaultPaymentInstrument": {
+          "title": "Default payment instrument",
+          "description": "The default payment instrument to be used when no specific payment instrument is specified. If not set, defaults to the system's responsive payment instrument.",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "resourceType": "PaymentInstrument"
+          }
+        },
+        "holdStatement": {
+          "title": "Hold statement",
+          "description": "Whether or not to hold sending a statement. If false, statement is always sent.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "name": {
+          "title": "Name",
+          "description": "The name for this producer",
+          "type": "string",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "recurDayOfMonth": {
+          "title": "Recure day of the month",
+          "description": "The day of the month to recur for this producer",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "recurPeriodicity": {
+          "title": "Recur periodicity",
+          "description": "The periodicity of the producer's date sequence -- Weekly, Monthly, Quarterly, etc",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Periodicity"
+          }
+        },
+        "securityZone": {
+          "title": "Security zone",
+          "description": "A reference to the `SecurityZone` that this producer belongs to",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "SecurityZone",
+            "securityLevel": "internal"
+          }
+        },
+        "statementHoldNegativeLimit": {
+          "title": "Statement hold negative limit",
+          "description": "The amount (zero or negative) below which statement balances will not hold the statement from being sent",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "statementHoldPositiveLimit": {
+          "title": "Statement hold positive limit",
+          "description": "The amount (zero or positive) above which statement balances will not hold the statement from being sent",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "suspenseAmount": {
+          "title": "Suspense amount",
+          "description": "The suspense amount for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "tier": {
+          "title": "Tier",
+          "description": "Tier for this producer",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "securityLevel": "internal",
+            "sortable": true,
+            "typelist": "ProducerTier"
+          }
+        },
+        "totalCommissionExpense": {
+          "title": "Total commission expense",
+          "description": "The total commission expense for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "totalCommissionPayable": {
+          "title": "Total commission payable",
+          "description": "The total commission payable for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "totalCommissionReserve": {
+          "title": "Total commission reserve",
+          "description": "The total commission reserve for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "unappliedAmount": {
+          "title": "Unapplied amount",
+          "description": "The unapplied amount for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "writeoffExpense": {
+          "title": "Writeoff expense",
+          "description": "The writeoff expense for this producer",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "ProducerCode": {
+      "title": "Producer code",
+      "description": "A producer code",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "active": {
+          "title": "Active",
+          "description": "Whether or not this producer code is active for the producer",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "code": {
+          "title": "Code",
+          "description": "The code for this producer code",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "commissionPlan": {
+          "title": "Commission plan",
+          "description": "The commission plan to use for calculating commission for this producer code",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "CommissionPlan"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "planRate": {
+          "title": "Plan rate",
+          "description": "The commission plan's rate to use for calculating commission for this producer code",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        }
+      }
+    },
+    "ProducerCodeAndRole": {
+      "title": "Producer code and role",
+      "description": "Combination of producer code reference and role, used for issuance billing instructions",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "commissionPlanOverridePercentage": {
+          "title": "Commission plan override percentage",
+          "description": "If non-null, overrides the base percentage on the commission plan when new Charges are created and associated with the PolicyCommission for this producer code and role",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-nullable": true,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "producerCode": {
+          "title": "Producer code",
+          "description": "Producer code reference",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "ProducerCode"
+          }
+        },
+        "role": {
+          "title": "Role",
+          "description": "Policy role for producer code",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "PolicyRole"
+          }
+        }
+      }
+    },
+    "ProducerContact": {
+      "title": "Producer contact",
+      "description": "A contact on a producer",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/ContactBase"
+      ],
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "primaryProducer": {
+          "title": "Primary producer",
+          "description": "The producer for which this is the primary",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "Producer",
+            "sortable": true
+          }
+        },
+        "roles": {
+          "title": "Roles",
+          "description": "The roles for this `ProducerContact`",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "ProducerRole"
+            }
+          }
+        }
+      }
+    },
+    "SuspensePayment": {
+      "title": "Suspense payment",
+      "description": "A payment associated with an account, policy or producer that is not yet known to BillingCenter",
+      "type": "object",
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "accountAppliedTo": {
+          "title": "Account applied to",
+          "description": "The account that the user intends the payment to later be applied to",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "Account"
+          }
+        },
+        "accountNumber": {
+          "title": "Account number",
+          "description": "The account number of account that the user intends the payment to later be applied to",
+          "type": "string",
+          "x-gw-nullable": true,
+          "maxLength": 30,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "amount": {
+          "title": "Amount",
+          "description": "The amount of the suspense payment",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "appliedByUser": {
+          "title": "Applied by user",
+          "description": "User who applied the payment. Null until payment is applied.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "User"
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "Description for the suspense payment (notes)",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "invoiceNumber": {
+          "title": "Invoice number",
+          "description": "The related invoice",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "offerNumber": {
+          "title": "Offer number",
+          "description": "Index for new renewals with offer number from policy system",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "offerOption": {
+          "title": "Offer option",
+          "description": "Offer option",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "paymentDate": {
+          "title": "Payment date",
+          "description": "The date of the payment",
+          "type": "string",
+          "format": "date-time",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "paymentInstrument": {
+          "title": "Payment instrument",
+          "description": "The payment instrument associated with this payment",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "resourceType": "PaymentInstrument"
+          }
+        },
+        "paymentMoneyReceived": {
+          "title": "Payment money received",
+          "description": "Reference to the PaymentMoneyReceived that is applied. This will be null until the suspense payment is actually applied.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "PaymentMoneyReceived"
+          }
+        },
+        "policyNumber": {
+          "title": "Policy number",
+          "description": "The policy that the user intends the payment to later be applied to",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "policyPeriodAppliedTo": {
+          "title": "Policy period applied to",
+          "description": "The policy period that the user intends the payment to later be applied to",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "PolicyPeriod"
+          }
+        },
+        "producerName": {
+          "title": "Producer name",
+          "description": "The produer that the user intends the payment to later be applied to",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "refNumber": {
+          "title": "Ref number",
+          "description": "The check number for the payment",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "reportingGroup": {
+          "title": "Reporting group",
+          "description": "The reporting group assigned, if any",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "resourceType": "ReportingGroup"
+          }
+        },
+        "reversedByUser": {
+          "title": "Reversed by user",
+          "description": "User who reversed the suspense payment. Null unless and until payment is reversed.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "User"
+          }
+        },
+        "status": {
+          "title": "Suspense payment status",
+          "description": "Suspense payment status",
+          "$ref": "#/definitions/TypeKeyReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "SuspensePaymentStatus"
+          }
+        }
+      }
+    },
+    "SuspensePaymentApply": {
+      "title": "SuspensePaymentApply",
+      "description": "Suspense payment apply request",
+      "type": "object",
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "account": {
+          "title": "Account",
+          "description": "The account to which suspense payment needs to be applied to",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "Account"
+          }
+        },
+        "policyPeriod": {
+          "title": "Policy period",
+          "description": "The policy period to which suspense payment needs to be applied to",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "PolicyPeriod"
+          }
+        },
+        "producer": {
+          "title": "Producer",
+          "description": "The producer to which suspense payment needs to be applied to",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "resourceType": "Producer"
+          }
+        }
+      }
+    },
+    "UnappliedFund": {
+      "title": "Unapplied fund",
+      "description": "A default unapplied or designated unapplied for the purposes of being able to separate cash buckets",
+      "type": "object",
+      "x-gw-sinceVersion": "1.8.0",
+      "properties": {
+        "balance": {
+          "title": "Balance",
+          "description": "The balance of the unapplied t-account that this UnappliedFund is holding",
+          "$ref": "#/definitions/MonetaryAmount",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "defaultViews": [
+              "none"
+            ]
+          }
+        },
+        "description": {
+          "title": "Description",
+          "description": "Denorm of the TAccount description, also used for staging TAccounts",
+          "type": "string",
+          "readOnly": true
+        },
+        "displayName": {
+          "title": "Display name",
+          "description": "The formatted name of this unapplied fund",
+          "type": "string",
+          "readOnly": true
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "policy": {
+          "title": "Policy",
+          "description": "The optional policy for which this unappliedfund was created using policy level billing/designated unapplied",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "Policy"
+          }
+        },
+        "tAccount": {
+          "title": "TAccount",
+          "description": "The default unapplied or designated unapplied t-account that is wrapped by this unappliedfund object. There should be one and only one unapplied t-account per unappliedfund and vice versa.",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "resourceType": "TAccount",
+            "sortable": true
+          }
+        }
+      }
+    }
+  }
+}

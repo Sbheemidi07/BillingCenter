@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodsuspitemsview"
+    id="Multicurrency_AgencyBillSuspenseItems"
+    title="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyBillSuspenseItems(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Screen
+      id="AgencyBillSuspenseItemsScreen">
+      <CardViewPanel>
+        <Card
+          id="AgencyBillSuspensePaymentItemsCard"
+          title="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.PaymentItemsCard&quot;)">
+          <PanelRef
+            def="Multicurrency_AgencyBillSuspenseItemPanelSet(producer.findAssociatedSuspensePaymentItemsFilteringCurrency(null), Payment, producer)"
+            id="PaymentItemsPanel"/>
+        </Card>
+        <Card
+          id="AgencyBillSuspensePromiseItemsCard"
+          title="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.PromiseItemsCard&quot;)">
+          <PanelRef
+            def="Multicurrency_AgencyBillSuspenseItemPanelSet(producer.findAssociatedSuspensePromiseItemsFilteringCurrency(null), Promise, producer)"
+            id="PromiseItemsPanel"/>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+  </Page>
+</PCF>

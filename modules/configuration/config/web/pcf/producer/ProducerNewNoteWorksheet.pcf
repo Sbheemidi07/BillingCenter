@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Worksheet
+    beforeCommit="producer.addNote(newNote)"
+    canEdit="true"
+    canVisit="perm.Note.create"
+    id="ProducerNewNoteWorksheet"
+    parent="ProducerDetailGroup(producer)"
+    startInEditMode="true"
+    tabLabel="DisplayKey.get(&quot;Web.ProducerNewNote.Title&quot;)"
+    title="DisplayKey.get(&quot;Web.ProducerNewNote.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerNewNoteWorksheet(producer : Producer)"/>
+    <Scope
+      location="*"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="gw.pcf.note.NoteHelper.createNoteWithCurrentUsersLanguage()"
+      name="newNote"
+      type="Note"/>
+    <Variable
+      initialValue="gw.api.util.SymbolTableUtil.populateBeans( producer )"
+      name="symbolTable"
+      type="java.util.Map&lt;java.lang.String, java.lang.Object&gt;"/>
+    <Screen
+      id="ProducerNewNoteScreen">
+      <Toolbar>
+        <EditButtons/>
+        <PickerToolbarButton
+          action="PickNoteTemplatePopup.push(createSearchCriteria())"
+          id="NewNoteWorksheet_UseTemplateButton"
+          label="DisplayKey.get(&quot;Web.Note.UseTemplate&quot;)"
+          onPick="newNote.useTemplate( PickedValue, symbolTable )"/>
+      </Toolbar>
+      <PanelRef
+        def="NewNoteDV(newNote)"/>
+    </Screen>
+    <Code><![CDATA[function createSearchCriteria() : NoteTemplateSearchCriteria {
+  var rtn = new NoteTemplateSearchCriteria()
+  // rtn.Language = Account.AccountHolder.Language 
+  rtn.AvailableSymbols = symbolTable.Keys.join( "," )
+  return rtn  
+}]]></Code>
+  </Worksheet>
+</PCF>

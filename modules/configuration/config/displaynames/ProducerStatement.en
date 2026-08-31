@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Statements  ============================================================================================================ -->
+<Entity
+  name="ProducerStatement">
+  <Columns>
+    <Column
+      beanPath="ProducerStatement.StatementNumber"
+      name="StatementNumber"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[StatementNumber]]></DisplayName>
+</Entity>

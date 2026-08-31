@@ -1,0 +1,136 @@
+swagger: "2.0"
+info:
+  title: "BillingCenter Test Util API"
+  description: "APIs for controlling aspects of BillingCenter as necessary for testing purposes. Not intended for production use."
+  version: "1.10.0"
+basePath: /test-util/v1
+consumes:
+- application/json
+produces:
+- application/json
+x-gw-combine:
+- gw.core.bc.framework.v1.framework_core-1.0
+x-gw-schema-import:
+  testutil: gw.core.bc.testutil.v1.testutil_core-1.0
+x-gw-apihandlers:
+- gw.rest.core.bc.testutil.v1.TestUtilApiCoreHandler
+paths:
+  /openapi.json:
+    get:
+      summary: "Return the Open API 3.0 representation of the schema"
+      description: "Return the Open API 3.0 representation of the schema"
+      operationId: getOpenApiSchema
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: TestUtilOpenApiSchema
+      x-gw-parameter-sets:
+      - openapi
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            type: string
+  "/plans/{planId}":
+    parameters:
+    - $ref: "#/parameters/planId"
+    get:
+      summary: "Retrieve a plan for test actions"
+      description: "Retrieve a plan for test actions"
+      operationId: getPlan
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        operationType: get-element
+        resourceType: TestUtilPlan
+      responses:
+        "200":
+          description: "Successful response"
+          schema:
+            $ref: "#/definitions/TestUtilPlanResponse"
+  "/plans/{planId}/mark-in-use":
+    parameters:
+    - $ref: "#/parameters/planId"
+    post:
+      summary: "Mark a plan as in use"
+      description: "Mark a plan as in use"
+      operationId: markInUse
+      x-gw-sinceVersion: "1.4.0"
+      x-gw-extensions:
+        operationType: custom-action
+        resourceType: TestUtilPlan
+      responses:
+        "200":
+          description: Success
+          schema:
+            $ref: "#/definitions/TestUtilPlanResponse"
+  /roles:
+    post:
+      summary: "Create a new role for tests"
+      description: "Create a new role for tests"
+      operationId: createRole
+      x-gw-extensions:
+        childResourceType: TestUtilRole
+        operationType: post-collection
+        resourceType: TestUtilRoles
+      parameters:
+      - name: body
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/TestUtilRoleRequest"
+      x-gw-parameter-sets:
+      - post-collection
+      responses:
+        "201":
+          description: "Successful creation"
+          schema:
+            $ref: "#/definitions/TestUtilRoleResponse"
+parameters:
+  planId:
+    name: planId
+    in: path
+    description: "The identifier for the plan"
+    required: true
+    type: string
+    x-gw-sinceVersion: "1.4.0"
+x-gw-cors-policy: testutil
+x-gw-cors-policies:
+  testutil:
+    enabled: "${cors.testutil.enabled:true}"
+    allowOrigins: "${cors.testutil.allowOrigins:any}"
+    allowCredentials: "${cors.testutil.allowCredentials:true}"
+    allowHeaders: "${cors.testutil.allowHeaders:null}"
+    exposeHeaders: "${cors.testutil.exposeHeaders:null}"
+    maxAge: "${cors.testutil.maxAge:1200}"
+    allowMethods: "${cors.testutil.allowMethods:null}"
+x-gw-localizationKeyPrefix: testutil.v1
+definitions:
+  TestUtilPlanData:
+    type: object
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    properties:
+      attributes:
+        $ref: "testutil#/definitions/TestUtilPlan"
+  TestUtilPlanResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TestUtilPlanData"
+  TestUtilRoleData:
+    x-gw-extend:
+    - "#/definitions/DataEnvelope"
+    properties:
+      attributes:
+        $ref: "testutil#/definitions/TestUtilRole"
+  TestUtilRoleRequest:
+    type: object
+    required:
+    - data
+    properties:
+      data:
+        $ref: "#/definitions/TestUtilRoleData"
+  TestUtilRoleResponse:
+    type: object
+    properties:
+      data:
+        $ref: "#/definitions/TestUtilRoleData"

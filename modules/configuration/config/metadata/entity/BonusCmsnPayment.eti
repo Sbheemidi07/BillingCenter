@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="BonusCmsnPayment"
+  supertype="ManualCmsnPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.BonusCmsnPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.BonusCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.impl.BonusCmsnPaymentInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.BonusCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.commission.impl.BonusCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.BonusCmsnPaymentImpl"/>
+  <array
+    arrayentity="BonusCmsnApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.commission.BonusCmsnPaymentDBCheckBuilder"/>
+</subtype>

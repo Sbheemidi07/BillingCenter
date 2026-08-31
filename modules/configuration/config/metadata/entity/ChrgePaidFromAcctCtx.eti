@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for ChargePaidFromAccount"
+  entity="ChrgePaidFromAcctCtx"
+  supertype="ChargeInvoicingCtx">
+  <foreignkey
+    columnName="FromAccountID"
+    desc="The Account that is paying this Charge"
+    fkentity="Account"
+    ignoreforevents="true"
+    name="FromAccount"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="DirectBillPaymentItemID"
+    desc="Reference back to the DirectBill Payment Item "
+    fkentity="DirectBillPaymentItem"
+    ignoreforevents="true"
+    name="DirectBillPaymentItem"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

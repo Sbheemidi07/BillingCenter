@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An automatic disbursement work item"
+  entity="AutoDisbWorkItem"
+  final="false"
+  loadable="false"
+  table="autodisbworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The Account to automatically disburse"
+    exportable="false"
+    fkentity="Account"
+    getterScriptability="doesNotExist"
+    name="Account"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

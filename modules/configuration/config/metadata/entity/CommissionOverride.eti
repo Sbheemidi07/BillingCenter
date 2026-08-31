@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Override of commission for a particular PolicyRole"
+  entity="CommissionOverride"
+  final="false"
+  table="commissionoverride"
+  type="retireable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <typekey
+    desc="The producer code's role on the policy period associated with the charge"
+    name="Role"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PolicyRole"/>
+  <column
+    desc="The commission rate to use for this individual charge and PolicyRole instead of commission plan defaults"
+    name="Rate"
+    nullok="true"
+    setterScriptability="hidden"
+    type="percentagedec"/>
+  <checkconstraint
+    stagingtablepredicate="Rate IS NOT NULL"
+    desc="Because flat amount override isn't loadable, Rate column is required." />
+  <checkconstraint
+    desc="Negative commission rate override is not allowed."
+    predicate="Rate &gt;= 0"
+    stagingtablepredicate="Rate &gt;= 0"/>
+</entity>

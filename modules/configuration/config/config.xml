@@ -1,0 +1,1034 @@
+<?xml version="1.0"?>
+
+<config xmlns="http://guidewire.com/config">
+  
+  <registry roles="batch, workqueue, scheduler, messaging, startable, ui"/>
+  
+  <!-- Velocity parameters; can be overridden -->
+  <!-- NOTE velocimacro.library.autoreload MUST be set false in production -->
+  <!-- NOTE file.resource.loader.modificationCheckInterval SHOULD be set to -1 in production (disables reloading the files) -->
+  <!-- NOTE resource.manager.defaultcache.size SHOULD be a prime number larger than total number of templates -->
+  <velocityParam name="file.resource.loader.cache" value="true"/>
+  <velocityParam name="file.resource.loader.modificationCheckInterval" value="-1"/>
+  <velocityParam name="velocimacro.library" value="cc_VelocityMacros.vm"/>
+  <velocityParam name="velocimacro.permissions.allow.inline" value="true"/>
+  <velocityParam name="velocimacro.library.autoreload" value="false"/>
+  <velocityParam name="velocimacro.permissions.allow.inline.to.replace.global" value="true"/>
+  <velocityParam name="resource.manager.defaultcache.size" value="127"/>
+  
+  <!--The tenant identifier the server should run with-->
+  <param name="TenantId" value="NoTenant"/>
+  
+  <!-- PAS integration parameters -->
+  <!--
+      BillingCenter as of this release uses Date to store policy period effective date, expiration
+      date, and modification date. On the other hand, PAS including PolicyCenter stores these dates as
+      DateTime. As the result, when BillingCenter refers to a policy period in PAS as of some date,
+      it has to add this effective time to that date to match with that of PAS.
+    -->
+  <param name="PASEffectiveTime" value="12:01 am"/>
+  
+  <!--Parameters that work around optimizer issues in databases-->
+  
+  <!--
+         BillingCenter works around hash join related query plan problems when executing certain
+         Policy searches on Oracle. This parameter controls part of the work around and is true by default.
+         The parameter has no effect on databases other than Oracle
+    -->
+  <param name="DisableHashJoinForPolicySearch" value="true"/>
+  
+  <!--
+         BillingCenter works around sort merge join query plan problems when executing certain
+         Policy searches on Oracle. This parameter controls part of the workaround when DisableHashJoinForPolicySearch
+         is set to true and is true by default. The parameter has no effect on databases other than Oracle
+    -->
+  <param name="DisableSortMergeJoinForPolicySearch" value="true"/>
+  
+  <!--
+         BillingCenter works around hash join related query plan problems when executing agency cycle exception
+         queries for the My Agency Items page on Oracle. This parameter controls part of the work around and is true by default.
+         The parameter has no effect on databases other than Oracle
+    -->
+  <param name="DisableIndexFastFullScanForAgencyCycleException" value="true"/>
+  
+  <!--
+         BillingCenter works around hash join related query plan problems when executing agency cycle exception
+         queries for the My Agency Items page on Oracle. This parameter controls part of the work around and is true by default.
+         The parameter has no effect on databases other than Oracle
+    -->
+  <param name="DisableHashJoinForAgencyCycleException" value="true"/>
+  
+  <!--
+        BillingCenter works around sort merge join query plan problems when executing agency cycle exception
+        queries for the My Agency Items page on Oracle. This parameter controls part of the workaround when
+        set to true. The parameter is true by default. The parameter has no effect on databases other than Oracle
+    -->
+  <param name="DisableSortMergeJoinForAgencyCycleException" value="true"/>
+  
+  <!--
+      Parameters that control clustering
+    -->
+  
+  <!-- Is clustering enabled? -->
+  <param name="ClusteringEnabled" value="true"/>
+  
+  <!--
+      Cluster member database record update interval (in seconds). The same interval is used to reload list of cluster
+      members from the database.
+    -->
+  <param name="ClusterMemberRecordUpdateIntervalSecs" value="60"/>
+  
+  <!--
+      Number of minutes between each cluster statistics monitor logging (0 means disable statistics logging).
+    -->
+  <param name="ClusterStatisticsMonitorIntervalMins" value="60"/>
+  
+  <!--
+    ==============================================================================
+     Read-Only Parameters
+    ==============================================================================
+    -->
+  <!-- Poll interval for checking Primary ClusterID value in Read-Only mode (when doing Blue/Green upgrade). -->
+  <param name="PrimaryClusterIdPollIntervalSecs" value="10"/>
+  
+  <!-- Whether to reset global cache when switching from Read-Only to Normal mode. -->
+  <param name="ResetGlobalCacheOnSwitchFromReadOnlyToNormal" value="false"/>
+  
+  <!-- denotes the username of the unrestricted user.  If not specified, defaults to "su" -->
+  <param name="UnrestrictedUserName" value="su"/>
+  
+  <!-- Indicates if resources are mutable on this server. Studio uses this to
+         determine whether or not to enable modification of resources. -->
+  <param name="ResourcesMutable" value="true"/>
+  
+  <!-- Indicates whether beans can be put in a FrozenSet for inter-cluster transfer. -->
+  <param name="FrozenSetsEnabled" value="false"/>
+  
+  <!--
+      Cached range size key generator uses when generating individual keys. This
+      cannot be a normal parameter in the database because we need it before the
+      database has been initialized (and possibly upgraded)
+    -->
+  <param name="KeyGeneratorRangeSize" value="1000"/>
+  
+  <!-- The default application locale if locale can't be determined from user or browser -->
+  <param name="DefaultApplicationLocale" value="en_US"/>
+  
+  <!-- The default application language if language can't be determined from user or browser -->
+  <param name="DefaultApplicationLanguage" value="en_US"/>
+  
+  <!-- the default country code for the application -->
+  <param name="DefaultCountryCode" value="US"/>
+  
+  <!-- Determines whether or not the phone widget will always show the region code or only shows it on demand. -->
+  <param name="AlwaysShowPhoneWidgetRegionCode" value="false"/>
+  
+  <!-- The default server-wide phone country setting. Can be overridden per user -->
+  <param name="DefaultPhoneCountryCode" value="US"/>
+  
+  <!-- The default country code inside NANPA region 1-->
+  <param name="DefaultNANPACountryCode" value="US"/>
+  
+  <!-- Currency Display mode for billing: SINGLE currency used-->
+  <param name="MulticurrencyDisplayMode" value="SINGLE"/>
+  
+  <!-- Default/Base currency for all financials. (a.k.a. Reporting currency)
+      Financials values are tracked in this currency. -->
+  <param name="DefaultApplicationCurrency" value="usd"/>
+  
+  <!-- A comma-delimited list representing base currencies used by the application in the context of foreign exchange rates. -->
+  <param name="DefaultApplicationBaseCurrencies" value="usd"/>
+  
+  <!-- This marks the beginning of a business day, inclusive -->
+  <param name="BusinessDayDemarcation" value="12:00 AM"/>
+  
+  <!-- At what time the invoice period is cut off -->
+  <param name="InvoicePeriodCutoff" value="12:00 AM"/>
+  
+  <!-- At what time the invoice period due is cut off -->
+  <param name="InvoicePeriodDueCutoff" value="12:00 AM"/>
+  
+  <!-- Whether future invoices should be collapsed into a single invoice when a cancellation billing instruction is received -->
+  <param name="CollapseFutureInvoicesUponCancellation" value="true"/>
+  
+  <!-- How to distribute the remainder amount for commission in agency bill in pro-rata calculations.
+         Choices: overweightFromFront, overweightFromBack, overweightFirst, overweightLast, writeoff -->
+  <param name="CommissionRemainderTreatment" value="writeoff"/>
+  
+  <!-- Whether equity dating calculations should consider policy write-offs when calculating policy equity and paid through date -->
+  <param name="EquityDatingIncludeWriteoffs" value="false"/>
+  
+  <!-- Whether or not to warn the user if a PolicyPeriod will at some point during its term not meet a specified minimum number of equity days -->
+  <param name="EnableEquityWarnings" value="true"/>
+  
+  <!-- The minimum number of days for which a PolicyPeriod should maintain positive equity at any given point during its term -->
+  <param name="DefaultEquityBuffer" value="30"/>
+  
+  <!-- Whether to include closed policies in the totals returned by an Account's balance methods -->
+  <param name="IncludeClosedPoliciesInAccountAggregateBalances" value="false"/>
+  
+  <!-- How to distribute the remainder amount in pro-rata calculations.
+         Choices: overweightFromFront, overweightFromBack, overweightFirst, overweightLast -->
+  <param name="ProRataCalculationRemainderTreatment" value="overweightFromFront"/>
+  
+  <!-- Whether to create snapshot items for planned items upon a cancellation to be used in a subsequent reinstatement -->
+  <param name="CreateInvoiceItemCancellationSnapshots" value="true"/>
+  
+  <!-- What time the business day starts at. -->
+  <param name="BusinessDayStart" value="8:00 AM"/>
+  
+  <!-- What time the business day ends at. -->
+  <param name="BusinessDayEnd" value="5:00 PM"/>
+  
+  <!-- The day of the week considered the end of the business week. -->
+  <param name="BusinessWeekEnd" value="Friday"/>
+  
+  <!-- Whether Sunday is considered a business day. -->
+  <param name="IsSundayBusinessDay" value="false"/>
+  
+  <!-- Whether Monday is considered a business day. -->
+  <param name="IsMondayBusinessDay" value="true"/>
+  
+  <!-- Whether Tuesday is considered a business day. -->
+  <param name="IsTuesdayBusinessDay" value="true"/>
+  
+  <!-- Whether Wednesday is considered a business day. -->
+  <param name="IsWednesdayBusinessDay" value="true"/>
+  
+  <!-- Whether Thursday is considered a business day. -->
+  <param name="IsThursdayBusinessDay" value="true"/>
+  
+  <!-- Whether Friday is considered a business day. -->
+  <param name="IsFridayBusinessDay" value="true"/>
+  
+  <!-- Whether Saturday is considered a business day. -->
+  <param name="IsSaturdayBusinessDay" value="false"/>
+  
+  <!-- Value used by AccountInactivityBatchProcess to determine whether an account is inactive. -->
+  <param name="DaysBeforeAccountIsConsideredInactive" value="60"/>
+  
+  <!-- A comma-delimited list of dates that should be considered holidays. -->
+  <!-- This parameter is obsolete, as holidays are now queried from the database.
+         There is an Admin UI screen which can configure these holidays.
+         However, it remains present here so that the values can be imported once
+         into the database upon upgrade to the Bedrock release. -->
+  <param name="HolidayList" value="1/1/2007, 12/25/2007"/>
+  
+  <!-- Session expiration timeout, in seconds. -->
+  <param name="SessionTimeoutSecs" value="2700"/>
+  
+  <!-- Whether the application should enforce an absolute maximum session 
+        length. If an active, authenticated session passes the AbsoluteMaxSessionLength
+        number of minutes, the session will be invalidated immediately, and all
+        in-progress work will be lost. -->
+  <param name="EnableAbsoluteMaxSessionLength" value="false"/>
+  
+  <!-- The amount of time, in minutes, an active session can be maintained. A request 
+        with a session that was created more than AbsoluteMaxSessionLength's number of minutes
+        ago will be immediately invalidated, and all in-progress work will be lost. -->
+  <param name="AbsoluteMaxSessionLength" value="600"/>
+  
+  <!-- The minimum length of a user's password. -->
+  <param name="MinPasswordLength" value="2"/>
+  
+  <!-- The maximum length of a user's password. -->
+  <param name="MaxPasswordLength" value="16"/>
+  
+  <!-- Number of failed attempts that are allowed before a user is locked out, or -1 to disable the account lockout feature
+  For example, setting this to 3 means that the fourth unsuccessful try will lock the user's account -->
+  <param name="FailedAttemptsBeforeLockout" value="3"/>
+  
+  <!-- Time in milliseconds before a user can retry after an unsuccessful login attempt -->
+  <param name="LoginRetryDelay" value="0"/>
+  
+  <!-- Time in seconds that a user's account will stay locked for, or -1 if it must be manually unlocked.
+         Please note that at this point, BillingCenter does not support manual unlocking from the UI. -->
+  <param name="LockoutPeriod" value="180"/>
+  
+  <!-- Whether or not verbose ping information should be displayed. -->
+  <param name="EnableVerbosePingServlet" value="false"/>
+  
+  <!-- Whether the internal scheduler is enabled. -->
+  <param name="SchedulerEnabled" value="true"/>
+  
+  <!-- Number of minutes between each memory usage monitor logging. -->
+  <param name="MemoryUsageMonitorIntervalMins" value="15"/>
+  
+  <!-- The number of entries to display per page in a ListView, where not explicitly specified. -->
+  <param name="ListViewPageSizeDefault" value="15"/>
+  
+  <!-- The character used as a placeholder in masked input fields -->
+  <param name="InputMaskPlaceholderCharacter" value="."/>
+  
+  <!-- The maximum number of browser history items to keep.  Set this to 0 to disable to back button functionality entirely. -->
+  <param name="MaxBrowserHistoryItems" value="5"/>
+  
+  <!-- A prefix for PublicID values generated by the application. This parameter
+         may be used to eliminate the risk of duplicate PublicID values when data from
+         multiple systems are merged. The maximum length of the value is nine characters.
+    -->
+  <param name="PublicIDPrefix" value="bc"/>
+  
+  <!-- Enable internal debug tools page http://localhost:8080/app/InternalTools.do -->
+  <param name="EnableInternalDebugTools" value="true"/>
+  
+  <!-- generate sample data using QA sample data method -->
+  <param name="GosuSampleDataMethod" value="createBillingCenterQASampleData"/>
+  <!-- generate sample data using Perf datagen method -->
+  <!--<param name="GosuSampleDataMethod" value="createBillingCenterPerfSampleData"/>-->
+  <!-- generate sample data using Upgrade sample data method -->
+  <!--<param name="GosuSampleDataMethod" value="createBillingCenterUpgradeSampleData"/>-->
+  
+  <!-- The number of times to retry sending a BillingInstruction into the system.  Only used when there are multiple
+         threads sending in BillingInstruction requests at the same time, and related to the same account -->
+  <param name="IBillingCenterAPICDCENumRetries" value="50"/>
+  
+  <!-- The rounding mode used by BillingCenter.  The options available are identical to those supported by
+         java.math.RoundingMode: UP, DOWN, CEILING, FLOOR, HALF_UP, HALF_DOWN, HALF_EVEN, and UNNECESSARY-->
+  <param name="DefaultRoundingMode" value="HALF_EVEN"/>
+  
+  <!-- Maximum number of results when searching for contacts. Specified because of performance impact associated with
+         searches of external contact systems. -->
+  <param name="MaxContactSearchResults" value="100"/>
+  
+  <!-- Whether to signal the database to discard existing query plans during a database stats batch process.-->
+  <param name="DiscardQueryPlansDuringStatsUpdateBatch" value="false"/>
+  
+  <!--
+      This parameter enables splitting of charges into earning installments. This parameter defaults to false and
+      the ChargeProRataTx work queue is also disabled (and removed from the scheduler configuration) out of box.
+      Once the system has been run in this state this parameter cannot be set to true. Customers who want to
+      enable splitting of charges into earning installments (or are upgrading from a previous version and want
+      to keep using splitting of charges) must set this parameter to true before deploying BillingCenter. They
+      must also mark ChargeProRataTx as Schedulable and UIRunnable in BatchProcessType.ttx, enable the work queue
+      by setting the number of workers in work-queue.xml and add ChargeProRataTx to scheduler-config.xml.
+    -->
+  <param name="EnableChargeProRataTxCreation" value="false"/>
+  
+  <!--
+      Limits the number of results on the search pages; if a search would return more results than this
+      number the user will see a message asking them to refine their search. This can substantially
+      reduce the load on the database for searches that would otherwise return many pages of results.
+      A zero or negative value for this parameter means no limit (not recommended). Alternatively the
+      limit for a particular page can be configured by editing the PCF for that page.
+    -->
+  <param name="MaxSearchResults" value="300"/>
+  
+  <!--
+      When redistributing an unapplied fund, BillingCenter checks to see if the unapplied fund amount is positive before
+      processing any payments. If the amount is not positive, no redistribution occurs. When this parameter is set to false,
+      this is the only time the unapplied fund amount is checked. When this is set to true, the unapplied fund amount is
+      checked before processing any payments, and it is checked again after each payment is processed. If the unapplied
+      amount is not positive after the processing of any given payment, BillingCenter stops the redistribution of that
+      unapplied fund.
+    -->
+  <param name="CheckUnappliedAmountAfterEveryPayment" value="false"/>
+  
+  <!-- This indicates whether authentication is done through external single sign-on (SSO) or not. -->
+  <param name="SingleSignOnAuthenticationEnabled" value="false"/>
+  
+  <!--
+  ==============================================================================
+    PDF and CSV Print Setting Parameters
+
+    NOTES:
+     - By default, output will be to standard 8.5 x 11" paper in landscape mode.
+       To switch to portrait mode printing, simply swap the PrintPageHeight and
+       PrintPageWidth values.
+  ==============================================================================
+  -->
+  <!-- Total height of a printed page -->
+  <param name="PrintPageHeight" value="8.5in"/>
+  
+  <!-- Total width of a printed page -->
+  <param name="PrintPageWidth" value="11in"/>
+  
+  <!-- Height of the top margin of a printed page -->
+  <param name="PrintMarginTop" value="0.5in"/>
+  
+  <!-- Height of the bottom margin of a printed page -->
+  <param name="PrintMarginBottom" value="0.5in"/>
+  
+  <!-- Width of the left margin of a printed page -->
+  <param name="PrintMarginLeft" value="1in"/>
+  
+  <!-- Width of the right margin of a printed page -->
+  <param name="PrintMarginRight" value="1in"/>
+  
+  <!-- Normal print text height -->
+  <param name="PrintFontSize" value="10pt"/>
+  
+  <!-- Font size of text within a list view -->
+  <param name="PrintListViewFontSize" value="10pt"/>
+  
+  <!-- Print text height of section headers -->
+  <param name="PrintHeaderFontSize" value="16pt"/>
+  
+  <!-- Total height of a line in print -->
+  <param name="PrintLineHeight" value="14pt"/>
+  
+  <!-- Name of font family to use for output. -->
+  <param name="PrintFontFamilyName" value="sans-serif"/>
+  
+  <!-- Optional fully qualified path to a valid FOP user configuration file. Use this to
+       specify or override the default FOP configuration. -->
+  <param name="PrintFOPUserConfigFile" value=""/>
+  
+  <!-- Default base output filename for output generation. The default is "Print". -->
+  <param name="PrintDefaultBaseFileName" value="Print"/>
+  
+  <!-- Default base output file extension for PDF documents.  The default is "pdf". -->
+  <param name="PrintPdfDefaultBaseFileExtension" value="pdf"/>
+  
+  <!-- MIME type used for generated PDF output files. Defaults to "application/pdf". -->
+  <param name="PrintPdfMimeType" value="application/pdf"/>
+  
+  <!-- Default base output file extension for CSV documents.  The default is "csv". -->
+  <param name="PrintCsvDefaultBaseFileExtension" value="csv"/>
+  
+  <!-- MIME type used for generated CSV output files. Defaults to "application/excel". -->
+  <param name="PrintCsvMimeType" value="application/excel"/>
+  
+  <!-- When printing to PDF, the application will first create an intermediate XML file as input to a PDF generator.
+       If the input is very large the PDF generator may run out of memory. Setting this parameter to a non negative
+       value caps the size of the XML input file; if a user attempts to print something that violates this cap they
+       will get an error. The cap value is in MB. -->
+  <param name="PrintMaxPDFInputFileSize" value="-1"/>
+  
+  <!-- When printing a list with elements, the list will be split into blocks of this size,
+       with a title page introducing each block of elements. Large block sizes consume more memory
+       during printing - for example a block size of several thousand could cause an out of memory error. -->
+  <param name="PrintListViewBlockSize" value="20"/>
+  
+  <!-- When printing a list nested inside a detail view, the list will be truncated to this size.
+       Nested lists cause the PDF generator to consume a lot of memory so this parameter is used to
+       prevent long nested lists from causing memory problems -->
+  <param name="PrintMaxNestedListViewSize" value="100"/>
+  
+  <!--
+    ==============================================================================
+      Document Creation and Document Management Parameters
+    ==============================================================================
+    -->
+  
+  <!--Whether the Documents list should display Edit/Upload buttons.
+           Set this to false if the IDocumentContentSource integration mechanism doesn't support them. -->
+  <param name="DisplayDocumentEditUploadButtons" value="true"/>
+  
+  <!-- The Content-Disposition setting to use when document content is returned
+         directly to the browser (Must be either 'inline' (the default) or
+         'attachment' -->
+  <param name="DocumentContentDispositionMode" value="inline"/>
+  
+  <!-- Location of the XSD file to be used to validate Doc Template Descriptor xml files -->
+  <param name="DocumentTemplateDescriptorXSDLocation" value="document-template.xsd"/>
+  
+  <!-- This flag indicates that if a Document has been rolled back, that on commit both the isDocument and addDocument should be called again -->
+  <param name="ReCallDocumentContentSourceAfterRollback" value="true"/>
+  
+  <!-- Controls whether BillingCenter uses the pre-BillingCenter 3.0 behavior for configuring data types, through the
+         use of the fieldvalidators.xml file.
+         Set this value to false to preserve the existing behavior. This is useful for existing installations that are
+         upgrading but want to preserve the existing functionality.
+         Set this value to true to implement the new behavior. This is useful for new BillingCenter installations that ]
+         want to implement the new behavior. -->
+  <param name="StrictDataTypes" value="true"/>
+  
+  <!--
+    ==============================================================================
+      Integration Parameters
+    ==============================================================================
+    -->
+  
+  <!--
+      Issue pl-9001 dealt with a performance penalty for locking during message send processing.   This lock also occurs
+      when the message is acted upon in the UI or in a message reply plugin.  Normally this should not be an issue and
+      the locking of claim first prevents deadlocks.  However, some sites consider this not worth the penalty
+      and have agree to insure that deadlocks don't occur (i.e., by either not locking message, or locking all message
+      on the claim before locking the claim).  If the message has no primary entity then this has no effect.
+      -->
+  <param name="LockPrimaryEntityDuringMessageHandling" value="true"/>
+  
+  <!-- Issue PL-28921 was attempting to optimize oracle for message queries.  But with a full time DBA there
+    maybe other means of accomplishing this -->
+  <param name="UseOracleHintsOnMessageQueries" value="true"/>
+  
+  <!-- Lock messages during distributed message request processing -->
+  <param name="LockDuringDistributedMessageRequestHandling" value="false"/>
+  
+  <!--
+    ==============================================================================
+      Work Queues
+    ==============================================================================
+    -->
+  
+  <!--
+      The number of policy period ids to store per work item for the Full Pay Discount work queue. The optimal number of
+      ids per work item depends on the cost of the IPolicyPeriod.applyFullPayDiscount plugin method, the total number of
+      policy periods to be processed and the number of worker threads used. Smaller numbers of policy periods per work
+      item allow greater parallelism but can increase the costs of administering the queue (more queue items, more
+      locking). Larger numbers of policy periods reduce work queue administration costs, but reduce parallelism.
+    -->
+  <param name="FullPayDiscountPolicyPeriodsPerWorkItem" value="10"/>
+  
+  <!--
+      The number of payment request ids to store per work item for the Payment Request work queue. The optimal number of
+      ids per work item depends on the cost of processing one work item, the total number of payment requests to be
+      processed and the number of worker threads used. Smaller numbers of payment requests per work item allow greater
+      parallelism but can increase the costs of administering the queue (more queue items, more locking). Larger numbers
+      of payment requests reduce work queue administration costs, but reduce parallelism. Typically, if there are a
+      large number of cheap work items then putting multiple ids per work item will improve performance. The Payment
+      Request work item cost is small in the out of box configuration. However, messaging costs may make it much higher
+      at customer sites, so customers may need to reduce the value of this parameter.
+    -->
+  <param name="PaymentRequestsPerWorkItem" value="50"/>
+  
+  <!--
+      The number of account ids to store per work item for the Funds Allotment work queue. The optimal number of
+      ids per work item depends on the cost of the IFundsTracking.allotFunds plugin method, the total number of
+      accounts to be processed and the number of worker threads used. Smaller numbers of accounts per work
+      item allow greater parallelism but can increase the costs of administering the queue (more queue items, more
+      locking). Larger numbers of accounts reduce work queue administration costs, but reduce parallelism.
+    -->
+  <param name="FundsAllotmentAccountsPerWorkItem" value="10"/>
+  
+  <!--
+      The BillingCenter specific work queues turn off validation rules by default. This improves performance and should
+      not affect functionality as neither the core product nor most customers use validation rules. This parameter can
+      be used to enable validation for these work queues, at some performance cost (even if there are no validation rules
+      there is some per commit overhead associated with validation). Guidewire recommends leaving this parameter false
+      unless validation is needed for backwards compatibility. This parameter only affects validation for BC specific
+      work queues and does not affect generic work queues such as Activity Escalation, User/Group Exception and Contact
+      Auto Sync, which continue to run the validation rules (if any) on every commit.
+    -->
+  <param name="EnableWorkQueueValidation" value="false"/>
+  
+  <!--
+      The Policy Closure batch process will automatically close policy periods that meet certain conditions. One of
+      those conditions is that the policy period be past its expiration date by a certain number of days, or in the
+      event of a flat cancel, past the effective date by the same number of days. This parameter specifies the number
+      of days ("buffer days") between a policy period's expiration date and when it may be closed by the policy closure
+      batch process. It does not affect manual closure.
+    -->
+  <param name="PolicyClosureBufferDays" value="60"/>
+  
+  <!--
+      This parameter drops the indexes on producerContext and the line item table before running MakeEarningsPayableAtProducer.
+      This can sometimes improve batch performance, and sometimes not, depending on the shape of your data.
+    -->
+  <param name="DropIndexesBeforeMakeEarningsPayable" value="false"/>
+  
+  <!--
+    ==============================================================================
+    Mime Type Information
+
+    This section tells the system how to map between mime types, file extensions, and icons in the UI.
+
+    Descriptions of these mimetypes can be found in the displaykey files.
+    The displaykey has a prefix of "Mimetype." followed by the mimetype with "_" replacing "/" and "-" characters.
+
+    For example, the "application/octet-stream" mimetype uses the "Mimetype.application_octet_stream" displaykey.
+    ==============================================================================
+    -->
+  <mimetypemapping>
+    <mimetype alternatives="text/csv" extensions=".csv" icon="xls_mime" name="application/csv"/>
+    <mimetype extensions=".doc" icon="word_mime" name="application/msword"/>
+    <mimetype extensions="" icon="document" name="application/octet-stream" restrictUploads="true"/>
+    <mimetype extensions=".pdf" icon="pdf_mime" name="application/pdf"/>
+    <mimetype extensions=".ps" icon="pdf_mime" name="application/postscript"/>
+    <mimetype extensions=".rtf" icon="text_mime" name="application/rtf"/>
+    <mimetype extensions=".xls" icon="xls_mime" name="application/vnd.ms-excel"/>
+    <mimetype extensions=".ppt|.pps" icon="ppt_mime" name="application/vnd.ms-powerpoint"/>
+    <mimetype extensions=".pptx" icon="ppt_mime" name="application/vnd.openxmlformats-officedocument.presentationml.presentation"/>
+    <mimetype extensions=".xlsx" icon="xls_mime" name="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"/>
+    <mimetype extensions=".docx" icon="word_mime" name="application/vnd.openxmlformats-officedocument.wordprocessingml.document"/>
+    <mimetype extensions=".xls" icon="xls_mime" name="application/x-msexcel"/>
+    <mimetype extensions=".wav" icon="sound_mime" name="audio/wav"/>
+    <mimetype extensions=".wma" icon="sound_mime" name="audio/x-ms-wma"/>
+    <mimetype extensions=".bmp" icon="image_mime" name="image/bmp"/>
+    <mimetype extensions=".gif" icon="image_mime" name="image/gif"/>
+    <mimetype extensions=".jpg" icon="image_mime" name="image/jpeg"/>
+    <mimetype extensions=".jpg" icon="image_mime" name="image/pjpeg"/>
+    <mimetype extensions=".png" icon="image_mime" name="image/png"/>
+    <mimetype extensions=".tiff|.tif" icon="image_mime" name="image/tiff"/>
+    <mimetype extensions=".mdi" icon="document" name="image/vnd.ms-modi"/>
+    <mimetype extensions=".png" icon="image_mime" name="image/x-png"/>
+    <mimetype alternatives="text/plain" extensions=".html|.htm" icon="html_mime" name="text/html" restrictUploads="true"/>
+    <mimetype alternatives="text/html text/csv text/xml" extensions=".txt" icon="text_mime" name="text/plain"/>
+    <mimetype extensions=".rtx" icon="text_mime" name="text/richtext"/>
+    <mimetype alternatives="text/plain" extensions=".xml" icon="html_mime" name="text/xml"/>
+    <mimetype extensions=".mpg|.mpeg" icon="video_mime" name="video/mpeg"/>
+    <mimetype extensions=".mov" icon="video_mime" name="video/quicktime"/>
+    <mimetype extensions=".avi" icon="video_mime" name="video/x-msvideo"/>
+    <mimetype extensions=".gwprof" icon="document" name="application/vnd.guidewire.insurancesuite.profiler.snapshot" restrictUploads="true"/>
+    <mimetype alternatives="application/zip" extensions=".zip" icon="document" name="application/x-zip-compressed"/>
+    <mimetype alternatives="application/x-zip-compressed" extensions=".zip" icon="document" name="application/zip"/>
+    <mimetype alternatives="text/plain application/csv" extensions=".csv" icon="xls_mime" name="text/csv"/>
+    <mimetype extensions=".rtf" icon="text_mime" name="text/rtf"/>
+    <mimetype alternatives="application/zip application/x-zip-compressed" extensions=".gwrules" icon="document" name="application/vnd.guidewire.insurancesuite.rules" restrictUploads="true"/>
+  </mimetypemapping>
+  
+  <!-- the default pdf merging is handled by a product that has a license.  This license can be server specific so
+    this line may have to be repeated for each server.  -->
+  <param name="PDFMergeHandlerLicenseKey" value=""/>
+  
+  <!-- In previous versions on SQL Server, tuning queries was difficult because DBAs could not determine what part of
+       the application generated the queries. Now, you can enable the IdentifyQueryBuilderViaComments parameter in
+       config.xml (or just use the default true value) to provide comments with contextual information in certain SQL Select statements sent to the
+       relational database.  The SQL comments are in the format:
+             ApplicationName:ActionName
+           ApplicationName is ClaimCenter, PolicyCenter, or BillingCenter.
+           ActionName is the name of the page configuration file that submitted the SQL Select statement. -->
+  <param name="IdentifyQueryBuilderViaComments" value="true"/>
+  <!-- Enabling IdentifyORMLayerViaComments will add comments to low level system usage like BROOT, QROOT, AROOT calls. -->
+  <param name="IdentifyORMLayerViaComments" value="false"/>
+  
+  <!--
+    =================================================================================
+      Personal data removal parameters
+    =================================================================================
+  -->
+  
+  <!-- If false, the destruction of personal data will be disabled. -->
+  <param name="PersonalDataDestructionEnabled" value="false"/>
+  
+  <!-- Minimum number of days that must pass after ContactPurgeRequest has been purged when the request is eligible for purging. -->
+  <param name="ContactDestructionRequestAgeForPurgingResults" value="10"/>
+  
+  <!--
+    =================================================================================
+      Archive Parameters
+    =================================================================================
+    -->
+  
+  <!-- Whether or not the archive feature is enabled in the system
+         If ArchiveEnabled was ever true, it must remain true -->
+  <param name="ArchiveEnabled" value="false"/>
+  
+  <!-- In production mode, BillingCenter requires a domain graph with no errors, even if archiving is disabled.
+         During an implementation or upgrade, customers may want to work on other functional areas before fixing
+         errors related to the domain graph. Customers can do so by setting this parameter to true, which lets
+         BillingCenter start in development mode, even with domain graph errors. This parameter has no effect on
+         production mode. Domain graph errors must be corrected before BillingCenter can be started in production mode. -->
+  <param name="AllowStartupInDevelopmentModeWithDomainGraphErrors" value="false"/>
+  
+  <!-- Minimum number of days that must pass after a policy period has been closed before
+          it can be eligible for archiving.
+          Warning: Guidewire can't guarantee stability nor reliability if ArchivePolicyPeriodDays is drastically
+          reduced from its default of 731 days because this parameter is also used to determine financial eligibility
+          date to freeze Invoices and Distributions.-->
+  <param name="ArchivePolicyPeriodDays" value="731"/>
+  
+  <!-- Minimum number of days that must pass after failing a generic archiving check before
+          a policy period is reconsidered for archiving. -->
+  <param name="ArchiveDefaultRecheckDays" value="30"/>
+  
+  <!-- Minimum number of days that must pass after a policy period is retrieved before it can be archived again. -->
+  <param name="ArchiveDaysRetrievedBeforeArchive" value="90"/>
+  
+  <!-- The default encryption id to use for all exports (including archiving) -->
+  <param name="DefaultXmlExportIEncryptionId" value=""/>
+  
+  <!--
+     Maximum number of entities can be entered per each restore request. This parameter is strictly to limit the number of
+     Policies that can be entered to restore at a single time. 
+  -->
+  <param name="MaxNumberOfArchivedEntitiesToRestore" value="2000"/>
+  
+  <!--
+  =============================================================================
+    REST and JSON Parameters
+  =============================================================================
+  -->
+  <!--
+   Forces JSON Schema warnings of all categories to defer to the "x-gw-suppress-warnings"
+   properties of the individual JSON schemas ("default"), disabled ("off") or enabled ("on").
+  -->
+  <param name="OverrideJSONSchemaWarnings" value="default"/>
+  
+  <!--
+   Forces JSON Mapping warnings of all categories to defer to the "suppress-warnings"
+   properties of the individual JSON mappings ("default"), disabled ("off") or enabled ("on").
+  -->
+  <param name="OverrideJSONMappingWarnings" value="default"/>
+  
+  <!--
+   Forces REST (Swagger) Schema warnings of all categories to defer to the "x-gw-suppress-warnings"
+   properties of the individual REST schemas ("default"), disabled ("off") or enabled ("on").
+  -->
+  <param name="OverrideRESTSchemaWarnings" value="default"/>
+  
+  <!--
+  If set to true, this config parameter will cause the REST servlet to preload its configuration when the servlet
+  is initialized.  Otherwise, the REST configuration will be lazily loaded on the first request to the servlet.
+  -->
+  <param name="PreloadRestServletConfig" value="false"/>
+  
+  <!--
+  ==============================================================================
+    WS-I Webservices
+  ==============================================================================
+  -->
+  
+  <!-- the path to a list of WS-I webservices that are available to the WS-I webservices servlet.  This is
+   first checked against config, then against Gosu type system, then against class loader, and finally
+   as a file path (or fully qualified).
+
+   If empty then it will search the typesystem for any @WsiWebService
+  -->
+  <param name="WebservicesAvailableServices" value=""/>
+  
+  <!-- "false" if this page is to be displayed, true otherwise. 
+  -->
+  <param name="WebservicesHideListPage" value="true"/>
+  
+  <!-- an example of a server specific setting this true so that the metadata is retrievable
+  by other apps  
+  -->
+  <param name="WebservicesHideListPage" server="wsdlhost" value="false"/>
+  
+  <!-- "false" if details are to be displayed, true otherwise. 
+  -->
+  <param name="WebservicesHideDetails" value="true"/>
+  
+  <!-- an example of a server specific setting this true so that the metadata is retrievable
+  by other apps  
+  -->
+  <param name="WebservicesHideDetails" server="wsdlhost" value="false"/>
+  
+  <!--  Whether the RequestVar objects are available from @WsiWebservice and gosu @Servlet originating threads.
+  -->
+  <param name="ScopedVariableSupportedForAllCapturedRequests" value="false"/>
+  
+  <!--
+  ==============================================================================
+    RPCE Webservices (deprecated)
+  ==============================================================================
+  -->
+  
+  <!-- The keyboard shortcut for the Actions button -->
+  <param name="ActionsShortcut" value="A"/>
+  
+  <!--  Shortcut for Uplink button -->
+  <param name="UplinkShortcut" value="Up"/>
+  
+  <!-- Upper bound on how long caches of activity pattern entities are allowed to exist without refresh, measured in seconds-->
+  <param name="ActivityPatternCacheMaxDuration" value="86400"/>
+  
+  <!-- Set to true to have Address Verification failures as errors instead of warnings.  Meaningless if 'EnableAddressVerification' is set to false -->
+  <param name="AddressVerificationFailureAsError" value="false"/>
+  
+  <!-- Whether or not to display the UI portions of the assignment queue mechanism. Once turned on it can not be turned off again -->
+  <param name="AssignmentQueuesEnabled" value="false"/>
+  
+  <!-- The maximum number of autocomplete suggestions to show. -->
+  <param name="AutocompleteLimit" value="10"/>
+  
+  <!-- The number of days to keep batch process history before they can be deleted -->
+  <param name="BatchProcessHistoryPurgeDaysOld" value="45"/>
+  
+  <!-- Setting to enable or disable parallelism (oracle only) in the populate search columns batch process. -->
+  <param name="BatchProcessPopulateSearchColumnsParallelDML" value="true"/>
+  
+  <!-- The number of days to keep cluster member records before they can be deleted. -->
+  <param name="ClusterMemberPurgeDaysOld" value="30"/>
+  
+  <!-- If clustering is enabled, whether to check this server's configuration against the other
+          servers in the cluster. -->
+  
+  <!-- Whether a class name must be listed in the serialization allow list to allow deserialization
+       of its respective instances. -->
+  <param name="SerializationAllowListEnabled" value="false"/>
+  
+  <!-- The number of threads to use when running the consistency checker -->
+  <param name="ConsistencyCheckerThreads" value="1"/>
+  
+  <!-- The maximum number of contacts to be processed per ContactAutoSyncWorkItem -->
+  <param name="ContactAutoSyncWorkItemChunkSize" value="400"/>
+  
+  <!-- The name of the current encryption plugin. -->
+  <param name="CurrentEncryptionPlugin" value=""/>
+  
+  <!-- The Content-Disposition setting to use when generated content (exports, printing, etc, but _not_ documents) is returned directly to the browser. Must be either 'inline' or 'attachment' (the default) -->
+  <param name="DefaultContentDispositionMode" value="attachment"/>
+  
+  <!-- This is list of links with known issues, they are formatted as "<relativeName>.<linkAttributeName>" -->
+  <param name="DomainGraphSafeLinks" value="AccountInvoicePolicyPeriodSnapshot.PolicyPeriod,BaseSuspDistItem.MatchingPolicy,CollateralRequirement.PolicyPeriod,DirectBillMoneyRcvd.PolicyPeriod,DistArchiveReferenceForPolicyPeriod.PolicyPeriod,InvoiceArchiveReferenceForPolicyPeriod.PolicyPeriod,PaymentItemGroup.PolicyPeriod,PolicyCommissionArchiveSummary.PrimaryPolicyPeriod,PolicyPeriodArchiveSummary.PolicyPeriod,PolicyPeriodContact.PolicyPeriod,PolicyPeriodContact.PrimaryPolicyPeriod,PolicyPeriodRetrieveRequest.PolicyPeriod,SuspensePayment.PolicyPeriodAppliedTo,TroubleTicketJoinEntity.PolicyPeriod,Message.PolicyPeriod,MessageHistory.PolicyPeriod,BatchPaymentEntry.PolicyPeriod"/>
+  
+  <!-- This is list of known unreachable tables -->
+  <param name="DomainGraphKnownUnreachableTables" value=""/>
+  
+  <!-- Enable to provide address verification warnings -->
+  <param name="EnableAddressVerification" value="false"/>
+  
+  <!-- If UseACLPermissions is true, setting this parameter to true means that supervisors will inherit permissions on
+        a policy that have been added for a supervised user or group.-->
+  <param name="EnableDownlinePermissions" value="true"/>
+  
+  <!-- Enables/Disables support for Solr Search based capabilities, including both UI support
+     and the searching and indexing plugins. -->
+  <param name="FreeTextSearchEnabled" value="false"/>
+  
+  <!-- Time period (in minutes) when cached items are considered "active", i.e. the cache should give higher priority to preserve these items. -->
+  <!-- This can be thought of as the period when items are being heavily used, e.g. how long a user stays on a page. It should be less than the reaping time. -->
+  <param name="GlobalCacheActiveTimeMinutes" value="5"/>
+  
+  <!-- This parameter determines whether or not detailed statistics should be collected. -->
+  <param name="GlobalCacheDetailedStats" value="false"/>
+  
+  <!-- Time (in minutes) since last use before cached items are considered eligible for reaping. This can be thought of as the period during which an entity is most likely to be re-used. -->
+  <param name="GlobalCacheReapingTimeMinutes" value="15"/>
+  
+  <!-- The percentage of the heap to allocate to the global cache. -->
+  <param name="GlobalCacheSizePercent" value="25"/>
+  
+  <!-- Time (in minutes) since last write before cached items are considered stale and eligible for reaping. -->
+  <param name="GlobalCacheStaleTimeMinutes" value="60"/>
+  
+  <!-- This parameter denotes the period of time (in days), in addition to today,
+     for how long statistics are preserved for historical comparison. -->
+  <param name="GlobalCacheStatsRetentionPeriodDays" value="7"/>
+  
+  <!-- Period of time (in minutes) to preserve statistics for global cache -->
+  <param name="GlobalCacheStatsWindowMinutes" value="30"/>
+  
+  <!-- The time between refreshes of the group cache, in seconds -->
+  <param name="GroupCacheRefreshIntervalSecs" value="600"/>
+  
+  <!-- If true, the help text for an input will be displayed when the user moves mouse over the input -->
+  <param name="InputHelpTextOnMouseOver" value="true"/>
+  
+  <!-- Whether or not to process contact auto sync at the time of receiving the notification -->
+  <param name="InstantaneousContactAutoSync" value="false"/>
+  
+  <!-- The number of days to keep instrumentation information for a distributed worker instance before they can be deleted -->
+  <param name="InstrumentedWorkerInfoPurgeDaysOld" value="45"/>
+  
+  <!-- Number of days a message will sit on the MessageHistory table before being purged by the PurgeMessageHistory batch process -->
+  <param name="KeepCompletedMessagesForDays" value="90"/>
+  
+  <!-- Date validation parameters: Max allowed date -->
+  <param name="MaxAllowedDate" value="2200-12-31"/>
+  <!-- Min allowed date -->
+  <param name="MinAllowedDate" value="1800-01-01"/>
+  
+  <!-- The maximum allowable file size (in megabytes) which may be uploaded. Any attempt to upload a file larger than this will fail. Since the uploaded document must be handled on the server, this parameter protects the server from possible memory consumption problems. -->
+  <param name="MaximumFileUploadSize" value="20"/>
+  
+  <!--The maximum allowable total size (in megabytes) per session for documents which may be uploaded before committing to the DMS. Any attempt to upload one or more files consuming more space than this on a server within a session will fail. Since the uploaded document(s) must be handled on the server, this parameter protects the server from possible memory consumption problems.-->
+  <param name="MaximumTotalUploadSize" value="20"/>
+  
+  <!-- The maximum number of files which may be uploaded at a time before a commit.
+         Any attempt to upload more files than this will fail. 0 implies no limit. -->
+  <param name="MaximumFileUploadCount" value="200"/>
+  
+  <!-- OSGi plugins startup timeout -->
+  <param name="PluginStartupTimeout" value="60"/>
+  
+  <!-- The number of days to keep profiler data before they can be deleted -->
+  <param name="ProfilerDataPurgeDaysOld" value="30"/>
+  
+  <!-- The maximum number of results to be returned by a proximity search when           -->
+  <!--     using a fixed radius (n miles/km).  This is ignored for Ordinal (nearest-n)    -->
+  <!--     searches.                                                                     -->
+  <!-- This can be overridden in the UI or APIs by setting                                -->
+  <!--     ProximitySearchParameters.RadiusSearchMaxResults                              -->
+  <param name="ProximityRadiusSearchDefaultMaxResultCount" value="1000"/>
+  
+  <!-- The maximum distance allowed when performing a proximity search for the nearest-n contacts/users.      -->
+  <!--     This value is treated as miles by default, but will be treated as kilometers if the system default -->
+  <!--     unit of distance (as controlled by UseMetricDistancesByDefault) is set to true.                    -->
+  <!-- NOTE THAT IF THIS PARAMETER DIFFERS BETWEEN ContactManager AND PolicyCenter, SOME -->
+  <!--      DISTANCES-RELATED MESSAGES MAY BE DISPLAYED INCORRECTLY.                    -->
+  <!-- NOTE THAT THIS PARAMETER HAS NO EFFECT ON EITHER RADIUS ("n miles") SEARCHES OR  -->
+  <!--      "WALKING THE GROUP TREE" BASED PROXIMITY ASSIGNMENT                         -->
+  <param name="ProximitySearchOrdinalMaxDistance" value="1000"/>
+  
+  <!-- By default, applications will use miles/US distances for driving distance/directions;  -->
+  <!--     if set to true, applications will use kilometers/metric distances.                 -->
+  <!-- NOTE THAT IF THIS PARAMETER DIFFERS BETWEEN ContactManager AND PolicyCenter, SOME       -->
+  <!-- DISTANCES-RELATED MESSAGES MAY BE DISPLAYED INCORRECTLY.                               -->
+  <param name="UseMetricDistancesByDefault" value="false"/>
+  
+  <!-- The keyboard shortcut to activate the QuickJump box -->
+  <param name="QuickJumpShortcut" value="/"/>
+  
+  <!-- Whether or not contact potential match screens should restrict match results to items that the user
+     has permission to view. -->
+  <param name="RestrictContactPotentialMatchToPermittedItems" value="true"/>
+  
+  <!-- Whether or not search screens should restrict search results to items that the user has permission to view. -->
+  <param name="RestrictSearchesToPermittedItems" value="true"/>
+  
+  <!-- Whether debug info is retained in a production server to enable debugging. Otherwise no debug info is available and,
+    since a production server does not recompile types, debug info cannot be regenerated. -->
+  <param name="RetainDebugInfo" value="false"/>
+  
+  <!-- The time between refreshes of the script parameter info cache, in seconds -->
+  <param name="ScriptParametersRefreshIntervalSecs" value="600"/>
+  
+  <!-- Old external TransactionIds are purged when then have been there for this number of days -->
+  <param name="TransactionIdPurgeDaysOld" value="30"/>
+  
+  <!-- Time in seconds that a treeview state will be cached. -->
+  <param name="TreeViewRefresh" value="120"/>
+  
+  <!-- The threshold year value for determining whether to resolve a two-digit year to the earlier or later century -->
+  <param name="TwoDigitYearThreshold" value="50"/>
+  
+  <!-- Name of the UI skin to use -->
+  <param name="UISkin" value="theme-9"/>
+  
+  <!-- Whether or not the Gosu compiler generates errors if it detects unreachable code or missing return statements. -->
+  <param name="UnreachableCodeDetection" value="true"/>
+  
+  <!-- Enable Geocoding UI on Address Book Pages. -->
+  <param name="UseGeocodingInAddressBook" value="false"/>
+  
+  <!-- Enable Geocoding UI on local BC Pages. -->
+  <param name="UseGeocodingInPrimaryApp" value="false"/>
+  
+  <!-- Whether to use the old-style pre-update framework or only to use the new Gosu class framework.
+    If true, the  PreUpdate plugin class will be called and then the validation graph will be used to determine what beans should have their pre-update rules run.
+    If false, only the PreUpdate plugin class will be invoked.
+
+    Setting this parameter to true is deprecated in PolicyCenter.-->
+  <param name="UseOldStylePreUpdate" value="true"/>
+  
+  <!-- Whether or not the Gosu compiler generates warnings if an implicit coercion is occurring in a program. -->
+  <param name="WarnOnImplicitCoercion" value="true"/>
+  
+  <!-- The location of the web resources directory under the root of the tomcat config directory -->
+  <param name="WebResourcesDir" value="resources"/>
+  
+  <!-- The maximum number of threads in the work queue thread pool.
+       Must be greater or equal to WorkQueueThreadPoolMinSize. All threads which are not core threads
+       are additional on-demand threads which and are terminated if idle after the timeout.  Default is 50. -->
+  <param name="WorkQueueThreadPoolMaxSize" value="50"/>
+  
+  <!-- The minimum number of threads in the work queue thread pool (i.e. core threads). Default is 0. -->
+  <param name="WorkQueueThreadPoolMinSize" value="0"/>
+  
+  <!-- Keep alive timeout (in seconds) for additional on-demand threads in the work queue thread pool.
+       An additional on-demand thread is terminated if it is idle for more than this time. -->
+  <param name="WorkQueueThreadsKeepAliveTime" value="60"/>
+  
+  <!-- The maximum number of workitems a workqueue writer should create per transaction -->
+  <param name="WorkItemCreationBatchSize" value="100"/>
+  
+  <!-- The maximum number of times a workitem will be retried before being marked as failed -->
+  <param name="WorkItemRetryLimit" value="3"/>
+  
+  <!-- The number of seconds a work item gets advantage for each priority unit -->
+  <param name="WorkItemPriorityMultiplierSecs" value="600"/>
+  
+  <!-- The number of rows to purge in each delete transaction, a value of 0 means delete all at once -->
+  <param name="WorkflowLogPurgeRowLimit" value="250000"/>
+  
+  <!-- The number of days to keep workflow logs before they can be deleted -->
+  <param name="WorkflowLogPurgeDaysOld" value="30"/>
+  
+  <!-- The number of days to keep workflow information before they can be deleted -->
+  <param name="WorkflowPurgeDaysOld" value="60"/>
+  
+  <!-- The maximum number of ProcessHistory entries to consider when producing the the Work Queue History download  -->
+  <param name="WorkQueueHistoryMaxDownload" value="10000"/>
+  
+  <!-- Whether debugging messages should be turned on for workflow logging . -->
+  <param name="WorkflowLogDebug" value="false"/>
+  
+  <!-- Aggregation interval in minutes for workflow timing statistics.  Mean, std dev., etc statistics for time spent executing workflow steps will be reported at this interval.  Use 0 to disable stat recording. -->
+  <param name="WorkflowStatsIntervalMins" value="60"/>
+  
+  <!-- The time between refreshes of the zone cache, in seconds -->
+  <param name="ZoneCacheRefreshIntervalSecs" value="86400"/>
+  
+  <!-- Default timeout in seconds for Web UI AJAX requests -->
+  <param name="WebUIAJAXTimeout" value="600"/>
+  
+  <!--
+    Enable/Disable an external Configuration Service as a source for some of application configuration.
+    If enabled the application will load and manage configuration through a Configuration Service.
+    When disabled existing local configuration is used.
+  -->
+  <param name="ConfigurationServiceEnabled" value="false"/>
+  
+  <!-- Controls whether the application will import user data. -->
+  <param name="ImportUserDataEnabled" value="true"/>
+  
+  <!-- Controls whether the application will export user data. -->
+  <param name="ExportUserDataEnabled" value="false"/>
+  
+  <!--
+  The maximum allowable XML export size (in megabytes) which may be loaded into memory.
+  Any attempt to export via admin API larger amount of data than this will fail.
+  This parameter protects the server from possible memory consumption problems.
+  -->
+  <param name="MaximumXmlExportSize" value="300"/>
+  
+  <!-- Enable/Disable batch payments -->
+  <param name="EnableBatchPayments" value="false"/>
+  
+  <!--
+    Controls how stringent the phone number validator is. With strict validation turned
+    off (false, the default), very little validation is performed.
+    With strict validation turned on (true) phone numbers are validated for syntax and
+    correctness. So, for example, numbers with unregistered prefixes are rejected.
+  -->
+  <param name="PhoneNumberStrictValidation" value="false"/>
+  
+  <!--* Flag for enabling the Inbound Payment Integration feature-->
+  <param name="InboundPaymentIntegrationEnabled" value="false"/>
+  
+  <!-- The maximum number of sub-requests allowed in a batch api request. -->
+  <param name="MaximumAllowedNumberOfBatchSubRequests" value="100"/>
+  
+  <!-- The maximum number of sub-requests allowed in a composite api request. -->
+  <param name="MaximumAllowedNumberOfCompositeSubRequests" value="100"/>
+  
+  <!--  
+    A comma-separated list of tags that will be allowed as the requestTag value of a Composite API request. Values not
+    present in this list will be ignored and will not be sent as metric tags. Tag names must start with a letter,
+    consist of alphanumeric characters or underscores, and are limited to at most 150 characters.
+    The list of allowed tags is limited to 100 unique values.
+  -->
+  <param name="AllowedCompositeRequestTags" value="$${AllowedCompositeRequestTags:}"/>
+  
+  <!--
+  This parameter determines whether light-logging or standard logging is enabled for the Structured Logger
+  By default, standard logging is enabled
+  Light logging reduces the number of parameters set in the LogData object for output to JSON
+  -->
+  <param name="StructuredLoggerLightLoggingEnabled" value="$${StructuredLoggerLightLogging:false}"/>
+  
+  <!--
+  This parameter determines whether carriage return characters should be removed from the log message
+  By default, this is disabled
+  This is useful to be enabled for local development environments
+  and generally should remain disabled for GWCP-deployed environments
+  -->
+  <param name="StructuredLoggerRemoveCRLFEnabled" value="$${StructuredLoggerRemoveCRLF:false}"/>
+  
+  <!-- This flag enables pre-loading classes, types, etc. through the preload.txt file -->
+  <param name="EnablePreLoader" value="true"/>
+  
+  <!-- Flag for enabling calls to the INumberGenerator plugin implementation to set an account number when minting a new account-->
+  <param name="AccountNumberSequenceGeneratorOnInitEnabled" value="false"/>
+  
+  <!-- Flag to control whether to display new billing instruction wizards backed by the BillingAPI -->
+  <param name="BillingAPIWizardsEnabled" value="true"/>
+  
+  <!--Flag for enabling new dedicated multicurrency UI. When disabled ootb UI will be used.-->
+  <param name="MulticurrencyDedicatedUIEnabled" value="true"/>
+  <param name="ConfigVerificationEnabled" value="true"/>
+
+  <!--Flag for enabling DateBasedCmsnPayableWorkQueue. When disabled, the old CommissionPayableWorkQueue will be used.-->
+  <param name="NewCustomCommissionPayableCalculatorEnabled" value="false"/>
+
+  <!-- Enables/Disables support for Solr Search based capabilities, including both UI support
+       and the searching and indexing plugins for cloud environment.
+  -->
+  <param name="FreeTextSearchEnabled" value="${CONFIG_FREE_TEXT_SEARCH_ENABLED:false}" env="cloud-dev"/>
+  <!--Flag for enabling new Business Rule Overrides. When disabled overrides will not be enabled to use.-->
+  <param name="BusinessRuleOverridesEnabled" value="false"/>
+</config>

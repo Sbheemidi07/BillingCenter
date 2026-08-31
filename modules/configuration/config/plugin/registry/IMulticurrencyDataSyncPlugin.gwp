@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<plugin
+  name="IMulticurrencyDataSyncPlugin">
+  <plugin-java
+    javaclass="gw.plugin.multicurrency.impl.DefaultMulticurrencyDataSyncPlugin"/>
+</plugin>

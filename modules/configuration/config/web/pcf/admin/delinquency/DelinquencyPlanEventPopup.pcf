@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="DelinquencyPlanEventPopup"
+    returnType="DelinquencyPlanEvent"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.DelinquencyPlan.Title&quot;,  dlnqPlanReason.DelinquencyPlan )">
+    <LocationEntryPoint
+      signature="DelinquencyPlanEventPopup( dlnqPlanReason : DelinquencyPlanReason )"/>
+    <Variable
+      name="dlnqPlanReason"
+      type="DelinquencyPlanReason"/>
+    <Variable
+      initialValue="newDelinquencyPlanEvent(dlnqPlanReason)"
+      name="delinquencyPlanEvent"
+      type="DelinquencyPlanEvent"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          pickValue="delinquencyPlanEvent"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.Basics&quot;)"/>
+          <TypeKeyInput
+            editable="true"
+            id="Name"
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.Name&quot;)"
+            validationExpression="gw.api.web.delinquency.DelinquencyPlanUtil.validateDelinquencyPlanEventUnique( delinquencyPlanEvent )"
+            value="delinquencyPlanEvent.EventName"
+            valueType="typekey.DelinquencyEventName"/>
+          <TextInput
+            id="Description"
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.Description&quot;)"
+            value="delinquencyPlanEvent.EventName.Description"/>
+          <BooleanRadioInput
+            editable="true"
+            id="Automatic"
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.Automatic&quot;)"
+            value="delinquencyPlanEvent.Automatic"/>
+          <TextInput
+            editable="true"
+            id="OffsetDays"
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.OffsetDays&quot;)"
+            value="delinquencyPlanEvent.OffsetDays"
+            valueType="java.lang.Integer"/>
+          <RangeInput
+            editable="true"
+            id="TriggerBasis"
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.TriggerBasis&quot;)"
+            value="delinquencyPlanEvent.TriggerBasis"
+            valueRange="DelinquencyTriggerBasis.getTypeKeys(false)"
+            valueType="typekey.DelinquencyTriggerBasis"/>
+          <TextInput
+            editable="true"
+            id="RelativeOrder"
+            label="DisplayKey.get(&quot;Web.DelinquencyPlanEvent.RelativeOrder&quot;)"
+            value="delinquencyPlanEvent.RelativeOrder"
+            valueType="java.lang.Integer"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[
+/**
+ */
+      function newDelinquencyPlanEvent(planReason : DelinquencyPlanReason) : DelinquencyPlanEvent {
+        var newPlanEvent = new DelinquencyPlanEvent()
+        newPlanEvent.DelinquencyPlanReason = planReason
+        return newPlanEvent
+      }
+    ]]></Code>
+  </Popup>
+</PCF>

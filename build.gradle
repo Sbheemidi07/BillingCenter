@@ -1,0 +1,24 @@
+buildscript {
+  repositories {
+    maven { url project.file('repository') }
+  }
+
+  dependencies {
+
+    classpath 'com.guidewire.restclient:codegen:11.0.6'
+    classpath 'com.guidewire.restclient:plugin:11.0.6'
+    classpath 'com.guidewire.btr.build:gradle-plugins:7.2.1'
+    classpath 'com.guidewire.btr.build:ci-gradle-plugins:4.1.0'
+    classpath 'com.guidewire.studio:ij-studio-gradle-plugins:8.1.0'
+    classpath 'com.guidewire.web:plweb-gradle-plugin:1.1.1'
+    classpath 'com.guidewire.btr.build:solr-gradle-plugins:14.1.0'
+    classpath 'org.slf4j:slf4j-api:1.7.36'
+  }
+}
+
+apply from: 'modules/script/gw-build.gradle'
+
+// Remove this plugin application to disable deprecated tasks
+apply plugin: 'com.guidewire.cust-dist-deprecated-tasks'
+
+// Additional tasks can be added here if required

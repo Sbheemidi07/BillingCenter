@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="AcctSuspenseContext">
+  <Columns>
+    <Column
+      beanPath="AcctSuspenseContext.AccountWithSuspense"
+      displayName="true"
+      name="Account"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    Account
+  ]]></DisplayName>
+</Entity>

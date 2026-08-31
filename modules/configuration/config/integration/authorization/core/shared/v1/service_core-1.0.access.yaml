@@ -1,0 +1,518 @@
+combine:
+- gw.core.pl.common.v1.common_pl-1.0
+resources:
+  Account:
+    permissions:
+      view: true
+      edit: true
+  AccountCharges:
+    permissions:
+      view: true
+    filter: __noFilter
+  AccountContact:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+      initialize-authorization-id: true
+  AccountContacts:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  AccountDelinquencyProcess:
+    permissions:
+      view: true
+  AccountDelinquencyProcesses:
+    permissions:
+      view: true
+    filter: __noFilter
+  AccountDocuments:
+    permissions:
+      view: true
+      create: false
+    filter: __noFilter
+  AccountInvoiceStream:
+    permissions:
+      view: true
+      edit: true
+      update-invoice-days: true
+  AccountInvoiceStreams:
+    permissions:
+      view: true
+    filter: __noFilter
+  AccountInvoices:
+    permissions:
+      view: true
+    filter: __noFilter
+  AccountNotes:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  AccountPaymentInstrument:
+    permissions:
+      view: true
+  AccountPaymentInstruments:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  AccountUnappliedFunds:
+    permissions:
+      view: true
+    filter: __noFilter
+  Accounts:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  AdminOpenApiSchema:
+    permissions:
+      view: true
+  AgencyBillCycle:
+    permissions:
+      view: true
+  AgencyBillCycles:
+    permissions:
+      view: true
+    filter: __noFilter
+  AgencyBillPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  AgencyBillPlans:
+    permissions:
+      view: true
+      create: true
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AssignableQueue:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  AssignableQueues:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AuthorityLimit:
+    permissions:
+      view: true
+  AuthorityLimitProfile:
+    permissions:
+      view: true
+  AuthorityLimitProfiles:
+    permissions:
+      view: true
+    filter: __noFilter
+  AuthorityLimits:
+    permissions:
+      view: true
+    filter: __noFilter
+  BillingGraphSchema:
+    permissions:
+      view: true
+  BillingOpenApiSchema:
+    permissions:
+      view: true
+  BillingPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  BillingPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Cancellations:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Charge:
+    permissions:
+      view: true
+  ChargeInvoiceItems:
+    permissions:
+      view: true
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ChargePattern:
+    permissions:
+      view: true
+  ChargePatterns:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  CommissionPlan:
+    permissions:
+      view: true
+      edit: true
+      change-sub-plan-order: true
+  CommissionPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  CommissionSubPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  CommissionSubPlanChargePatternRate:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  CommissionSubPlanChargePatternRates:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  CommissionSubPlanRate:
+    permissions:
+      view: true
+      edit: true
+  CommissionSubPlanRates:
+    permissions:
+      view: true
+  CommissionSubPlanSectionRate:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  CommissionSubPlanSectionRates:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  CommissionSubPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  CommissionableChargeItem:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  CommissionableChargeItems:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  DelinquencyPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  DelinquencyPlanEvent:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  DelinquencyPlanEvents:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  DelinquencyPlanReason:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  DelinquencyPlanReasons:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  DelinquencyPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  DirectBillMoneyRcvd:
+    permissions:
+      view: true
+      edit: true
+      reverse: true
+  DirectBillMoneyRcvds:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Disbursement:
+    permissions:
+      view: true
+  Disbursements:
+    permissions:
+      view: true
+    filter: __noFilter
+  EntitySchema:
+    permissions:
+      view: true
+  EntitySchemas:
+    permissions:
+      view: true
+  GeographicZone:
+    permissions:
+      view: true
+  GeographicZones:
+    permissions:
+      view: true
+    filter: __noFilter
+  Group:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  GroupUser:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  GroupUsers:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Groups:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  HistoryEvent:
+    permissions:
+      view: true
+  Incentive:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  Incentives:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Invoice:
+    permissions:
+      view: true
+      edit: true
+  InvoiceInvoiceItems:
+    permissions:
+      view: true
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  InvoiceItem:
+    permissions:
+      view: true
+  Issuances:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  PaymentAllocationPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  PaymentAllocationPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  PaymentPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  PaymentPlanOverride:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  PaymentPlanOverrides:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  PaymentPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  PaymentRequest:
+    permissions:
+      view: true
+  PaymentRequests:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Policies:
+    permissions:
+      view: true
+    filter: __noFilter
+  Policy:
+    permissions:
+      view: true
+  PolicyCommission:
+    permissions:
+      view: true
+  PolicyDocuments:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PolicyNotes:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  PolicyPeriod:
+    permissions:
+      view: true
+      edit: true
+      change-payment-plan: true
+  PolicyPeriodCharges:
+    permissions:
+      view: true
+    filter: __noFilter
+  PolicyPeriodContact:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+      initialize-authorization-id: true
+  PolicyPeriodContacts:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  PolicyPeriodPolicyCommissions:
+    permissions:
+      view: true
+    filter: __noFilter
+  PolicyPeriods:
+    permissions:
+      view: true
+    filter: __noFilter
+  Producer:
+    permissions:
+      view: true
+      edit: true
+  ProducerCode:
+    permissions:
+      view: true
+      edit: true
+  ProducerCodePolicyCommissions:
+    permissions:
+      view: true
+    filter: __noFilter
+  ProducerCodes:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  ProducerContact:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  ProducerContacts:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  ProducerDocuments:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Producers:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  ReturnPremiumPlan:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  ReturnPremiumPlans:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Role:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  RolePermission:
+    permissions:
+      view: true
+      edit: false
+      delete: true
+  RolePermissions:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  Roles:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  SecurityZone:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  SecurityZones:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  StatementInvoices:
+    permissions:
+      view: true
+    filter: __noFilter
+  SuspenseDisbursements:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  SuspensePayment:
+    permissions:
+      view: true
+      edit: true
+      apply: true
+      reverse: true
+  SuspensePayments:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter
+  UnappliedFund:
+    permissions:
+      view: true
+  UniversalPaymentInstrument:
+    permissions:
+      view: true
+  UniversalPaymentInstruments:
+    permissions:
+      view: true
+    filter: __noFilter
+  User:
+    permissions:
+      view: true
+      edit: true
+      delete: true
+  Users:
+    permissions:
+      view: true
+      create: true
+    filter: __noFilter

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="paymentView.execute( CurrentLocation )"
+    canEdit="true"
+    canVisit="perm.DirectBillMoneyRcvd.pmntmanproc"
+    id="ModifyDirectBillPaymentPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.ModifyDirectBillPayment.Title&quot;)">
+    <LocationEntryPoint
+      signature="ModifyDirectBillPaymentPopup( account : Account, originalMoney : DirectBillMoneyRcvd, whenModifyingDirectBillMoney : gw.api.web.payment.WhenModifyingDirectBillMoney)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="originalMoney"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      name="whenModifyingDirectBillMoney"
+      type="gw.api.web.payment.WhenModifyingDirectBillMoney"/>
+    <Variable
+      initialValue="createPaymentView()"
+      name="paymentView"
+      type="gw.api.web.payment.ModifyingDirectBillPaymentView"/>
+    <ScreenRef
+      def="EditDBPaymentScreen(paymentView) "/>
+    <Code><![CDATA[uses gw.api.web.payment.ModifyingDirectBillPaymentView
+
+function createPaymentView() : ModifyingDirectBillPaymentView{
+  var view = new ModifyingDirectBillPaymentView(originalMoney, DBPmntGroupingCriteria.TC_INVOICE, DBPmntAggregateCriteria.TC_ITEM, whenModifyingDirectBillMoney)
+  if (account.ListBill) {
+    view.IncludeOnlyCriteria = DistributionLimitType.TC_OUTSTANDING
+  } else {
+    view.IncludeOnlyCriteria = account.DistributionLimitTypeFromPlan;
+  }
+  return view
+}
+]]></Code>
+  </Popup>
+</PCF>

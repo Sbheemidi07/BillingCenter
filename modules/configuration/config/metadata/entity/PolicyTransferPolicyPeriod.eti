@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An entry in the set of policy periods to transfer."
+  entity="PolicyTransferPolicyPeriod"
+  table="poltransferpolicyperiod"
+  type="versionable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    fkentity="PolicyPeriod"
+    getterScriptability="doesNotExist"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="PolicyTransferID"
+    fkentity="PolTransferByProdCode"
+    getterScriptability="doesNotExist"
+    name="PolicyTransfer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Legacy"
+    name="transferpolicycode"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="PolicyTransferID"/>
+    <indexcol
+      keyposition="2"
+      name="PolicyPeriodID"/>
+  </index>
+</entity>

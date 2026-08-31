@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="User-specific history events"
+  entity="UserHistory"
+  supertype="History">
+  <foreignkey
+    columnName="HistoryUserID"
+    desc="The related user."
+    fkentity="User"
+    name="HistoryUser"
+    nullok="false"/>
+</subtype>

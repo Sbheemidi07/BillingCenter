@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewFundsTransferReversalConfirmationScreen">
+    <Require
+      name="transferFundsContext"
+      type="gw.transaction.TransferFundsReversalWizardContext"/>
+    <Variable
+      name="reversalReason"
+      type="ReversalReason"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="approvalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.AuthorityLimitAlertBarText&quot;)"
+      visible="transferFundsContext.FundsTraversalReversal.OpenApprovalActivity != null"/>
+    <DetailViewPanel>
+      <InputColumn>
+        <TextInput
+          id="transactionNumber"
+          label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.TransactionNumber&quot;)"
+          value="transferFundsContext.TransferFundTransaction.TransactionNumber"/>
+        <DateInput
+          id="transactionDate"
+          label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Date&quot;)"
+          value="transferFundsContext.TransferFundTransaction.TransactionDate"/>
+        <TextInput
+          id="source"
+          label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Source&quot;)"
+          value="transferFundsContext.getSourceName()"/>
+        <TextInput
+          id="destination"
+          label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Destination&quot;)"
+          value="transferFundsContext.getDestinationName()"/>
+        <MonetaryAmountInput
+          currency="transferFundsContext.TransferFundTransaction.Currency"
+          id="amount"
+          label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Amount&quot;)"
+          value="transferFundsContext.TransferFundTransaction.Amount"/>
+        <TypeKeyInput
+          editable="true"
+          id="reason"
+          label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Reason&quot;)"
+          required="true"
+          value="reversalReason"
+          valueType="typekey.ReversalReason">
+          <PostOnChange
+            onChange="transferFundsContext.setReversalReason( reversalReason )"/>
+        </TypeKeyInput>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

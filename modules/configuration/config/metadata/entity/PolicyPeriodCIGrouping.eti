@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A set of coinsurance agreements for a single policy period in PolicyCenter. Each record associated with this grouping represents a separate coinsurance agreement"
+  entity="PolicyPeriodCIGrouping"
+  supertype="PolicyPeriodProgram">
+  <array
+    arrayentity="PolicyPeriodCIAgreement"
+    desc="All of the policy period coinsurance agreements associated to this grouping"
+    name="PolicyPeriodCIAgreements"/>
+</subtype>

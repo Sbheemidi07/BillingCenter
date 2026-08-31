@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of Invoice lists in BillingCenter's views."
+  entity="InvoiceSearchView"
+  exportable="false"
+  primaryEntity="AccountInvoice">
+  <viewEntityLink
+    name="Invoice"
+    path="ID"/>
+  <viewEntityLink
+    name="Account"
+    path="Account"/>
+  <viewEntityColumn
+    name="EventDate"
+    path="EventDate"/>
+  <viewEntityColumn
+    name="PaymentDueDate"
+    path="PaymentDueDate"/>
+  <viewEntityColumn
+    name="InvoiceNumber"
+    path="InvoiceNumber"/>
+  <viewEntityColumn
+    name="AccountNumber"
+    path="Account.AccountNumber"/>
+  <viewEntityColumn
+    name="AccountName"
+    path="Account.AccountName"/>
+  <viewEntityTypekey
+    name="Status"
+    path="Status"/>
+  <viewEntityColumn
+    name="Amount"
+    path="Amount_amt"/>
+  <viewEntityColumn
+    name="AmountDue"
+    path="AmountDue_amt"/>
+  <viewEntityTypekey
+    name="Currency"
+    path="Account.Currency"/>
+</viewEntity>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="DisbursementSearchDV"
+    mode="AccountDisbursement">
+    <Require
+      name="searchCriteria"
+      type="gw.search.DisbSearchCriteria"/>
+    <Require
+      name="disbursementSubtypeHolder"
+      type="typekey.Disbursement[]"/>
+    <InputColumn>
+      <InputSetRef
+        def="DisbursementSearchCriteriaInputSet(searchCriteria, disbursementSubtypeHolder)"/>
+      <PickerInput
+        conversionExpression="PickedValue.DisplayName"
+        editable="true"
+        id="AccountNumberCriterion"
+        label="DisplayKey.get(&quot;Web.DisbursementSearchDV.AccountNumber&quot;)"
+        pickLocation="AccountSearchPopup.push()"
+        value="(searchCriteria as gw.search.AcctDisbSearchCriteria).AccountNumber"
+        valueType="java.lang.String"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

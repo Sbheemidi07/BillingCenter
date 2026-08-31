@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This screen is one of the steps in the New Fee wizard.  It is where the user will search for the account or
+  policy which will be assessed the fee -->
+  <Screen
+    id="Multicurrency_NewTransactionAccountPoliciesScreen">
+    <Require
+      name="helper"
+      type="gw.accounting.Multicurrency_NewGeneralSingleChargeHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+      <ToolbarButton
+        action="helper.TAccountOwner = helper.ChargeInitializer.ChargeAccount"
+        id="AccountTAccountOwner"
+        label="DisplayKey.get(&quot;Web.NewTransactionAccountPoliciesScreen.NewChargeAccount.Button&quot;)"/>
+    </Toolbar>
+    <DetailViewPanel
+      id="NewChargeTargetDV">
+      <InputColumn>
+        <TextInput
+          boldLabel="true"
+          id="NewChargeTarget"
+          label="DisplayKey.get(&quot;Web.NewChargeTargetDV.NewChargeTarget&quot;)"
+          value="helper.getDisplayName()"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <CardViewPanel
+      id="AccountPolicySearchCV">
+      <Card
+        id="SearchPoliciesCard"
+        title="DisplayKey.get(&quot;Web.NewTransactionAccountPoliciesScreen.SearchPolicies&quot;)">
+        <ListViewPanel
+          id="PolicySearchResultsLV">
+          <RowIterator
+            editable="false"
+            elementName="policyPeriod"
+            value="helper.ChargeInitializer.ChargeAccount.OpenPolicyPeriods"
+            valueType="entity.PolicyPeriod[]">
+            <Row>
+              <LinkCell
+                id="SelectCell"
+                label="DisplayKey.get(&quot;Web.AccountPolicyPeriodsLV.Select&quot;)">
+                <Link
+                  action="helper.TAccountOwner = policyPeriod"
+                  id="Select"
+                  label="DisplayKey.get(&quot;Web.AccountPolicyPeriodsLV.Select&quot;)"
+                  styleClass="miniButton"/>
+              </LinkCell>
+              <TextCell
+                id="Number"
+                label="DisplayKey.get(&quot;Web.AccountPolicyPeriodsLV.PolicyNumber&quot;)"
+                sortBy="policyPeriod.PolicyNumber, policyPeriod.TermNumber"
+                sortOrder="1"
+                value="policyPeriod.MainPolicyPeriodForCurrencyGroup.DisplayName"/>
+              <DateCell
+                id="PolicyPerEffDate"
+                label="DisplayKey.get(&quot;Web.AccountPolicyPeriodsLV.PolicyPerEffDate&quot;)"
+                value="policyPeriod.PolicyPerEffDate"/>
+              <DateCell
+                id="PolicyPerExpirDate"
+                label="DisplayKey.get(&quot;Web.AccountPolicyPeriodsLV.PolicyPerExpirDate&quot;)"
+                value="policyPeriod.PolicyPerExpirDate"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

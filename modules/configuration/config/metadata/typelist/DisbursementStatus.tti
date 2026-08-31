@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DisbursementStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The Status of the disbursement"
+  final="true"
+  name="DisbursementStatus">
+  <typecode
+    code="Approved"
+    desc="Approved"
+    name="Approved"/>
+  <typecode
+    code="AwaitingApproval"
+    desc="Awaiting Approval"
+    name="Awaiting Approval"/>
+  <typecode
+    code="Sent"
+    desc="Sent"
+    name="Sent"/>
+  <typecode
+    code="Rejected"
+    desc="Rejected"
+    name="Rejected"/>
+  <typecode
+    code="Reapplied"
+    desc="Reapplied"
+    name="Reapplied"/>
+  <typecode
+    code="Voided"
+    desc="Voided"
+    name="Voided"/>
+</typelist>

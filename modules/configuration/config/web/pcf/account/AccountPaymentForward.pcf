@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Forward
+    id="AccountPaymentForward">
+    <LocationEntryPoint
+      signature="AccountPaymentForward(moneyReceivedID: String)"/>
+    <Variable
+      name="moneyReceivedID"
+      type="String"/>
+    <Variable
+      initialValue="gw.api.database.Query.make(DirectBillMoneyRcvd).compare(DirectBillMoneyRcvd#PublicID, Equals, moneyReceivedID).select().AtMostOneRow"
+      name="moneyReceived"
+      type="DirectBillMoneyRcvd"/>
+    <ForwardCondition
+      action="AccountPayments.go(moneyReceived.Account, moneyReceived)"
+      condition="moneyReceived != null"/>
+    <ForwardCondition
+      action="PaymentSearch.go()"
+      condition="moneyReceived == null"/>
+  </Forward>
+</PCF>

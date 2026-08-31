@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An account inactivity work item"
+  entity="AccountInactivityWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="accountinactivityworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account that inactivity processing is to be triggered on"
+    exportable="false"
+    fkentity="Account"
+    getterScriptability="doesNotExist"
+    name="Account"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

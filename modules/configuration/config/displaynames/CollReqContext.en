@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="CollReqContext">
+  <Columns>
+    <Column
+      beanPath="CollReqContext.CollateralRequirement"
+      displayName="true"
+      name="CollateralRequirement"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    CollateralRequirement
+  ]]></DisplayName>
+</Entity>

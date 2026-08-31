@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="gw.api.web.producer.ProducerUtil.schedule(advancePayment)"
+    canEdit="true"
+    cancelWarning="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceWizard.CancelConfirmation&quot;)"
+    id="NewCommissionPaymentAdvanceWizard">
+    <LocationEntryPoint
+      signature="NewCommissionPaymentAdvanceWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="newAdvancePayment()"
+      name="advancePayment"
+      type="entity.AdvanceCmsnPayment"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceWizard.Details.Label&quot;)"
+      onExit="advancePayment.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewCommissionPaymentAdvanceDetailsScreen(advancePayment)"
+      title="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceWizard.Confirmation.Label&quot;)"
+      screen="NewCommissionPaymentAdvanceConfirmationScreen(advancePayment)"
+      title="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function newAdvancePayment() : AdvanceCmsnPayment {
+        var acp = new AdvanceCmsnPayment(producer.Currency)
+        acp.Producer = producer;
+        acp.PaymentTime = TC_IMMEDIATELY;
+        return acp;
+      }]]></Code>
+  </Wizard>
+</PCF>

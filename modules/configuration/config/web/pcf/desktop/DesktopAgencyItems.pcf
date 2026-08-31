@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.viewdesktop and perm.System.myagencyitemsview"
+    id="DesktopAgencyItems"
+    title="DisplayKey.get(&quot;Web.DesktopAgencyItems&quot;)">
+    <Variable
+      initialValue="(User.util.CurrentUser as User).ReceivedAndUndistributedMoney.getCount()"
+      name="numUnappliedPayments"
+      type="int"/>
+    <Variable
+      initialValue="(User.util.CurrentUser as User).AgencyCyclesWithPaymentPastDue.getCount()"
+      name="numLatePayments"
+      type="int"/>
+    <Variable
+      initialValue="(User.util.CurrentUser as User).AgencyCyclesWithPromisePastDue.getCount()"
+      name="numLatePromises"
+      type="int"/>
+    <Variable
+      initialValue="(User.util.CurrentUser as User).findAgencySuspensePaymentItemsThatNeedRelease().Count"
+      name="numSuspensePaymentItems"
+      type="int"/>
+    <Variable
+      initialValue="(User.util.CurrentUser as User).findAgencySuspensePromiseItemsThatNeedRelease().Count"
+      name="numSuspensePromiseItems"
+      type="int"/>
+    <Variable
+      initialValue="(User.util.CurrentUser as User).findProducersWithPaymentExceptions()"
+      name="producersWithPaymentExceptions"
+      type="gw.api.web.invoice.ProducerWithExceptionsView[]"/>
+    <Variable
+      initialValue="(User.util.CurrentUser as User).findProducersWithPromiseExceptions()"
+      name="producersWithPromiseExceptions"
+      type="gw.api.web.invoice.ProducerWithExceptionsView[]"/>
+    <Variable
+      initialValue="numUnappliedPayments &gt; 0 ? (User.util.CurrentUser as User).ReceivedAndUndistributedMoney : null"
+      name="unappliedPayments"
+      type="gw.api.database.IQueryBeanResult&lt;PaymentMoneyReceived&gt;"/>
+    <Variable
+      initialValue="numLatePayments &gt; 0 ? (User.util.CurrentUser as User).AgencyCyclesWithPaymentPastDue : null"
+      name="latePayments"
+      type="gw.api.database.IQueryBeanResult&lt;AgencyCycleProcess&gt;"/>
+    <Variable
+      initialValue="numLatePromises &gt; 0 ? (User.util.CurrentUser as User).AgencyCyclesWithPromisePastDue : null"
+      name="latePromises"
+      type="gw.api.database.IQueryBeanResult&lt;AgencyCycleProcess&gt;"/>
+    <Variable
+      initialValue="numSuspensePaymentItems &gt; 0 ? (User.util.CurrentUser as User).findAgencySuspensePaymentItemsThatNeedRelease() : null"
+      name="suspensePaymentItems"
+      type="gw.api.database.IQueryBeanResult&lt;AgencySuspPmntItem&gt;"/>
+    <Variable
+      initialValue="numSuspensePromiseItems &gt; 0 ? (User.util.CurrentUser as User).findAgencySuspensePromiseItemsThatNeedRelease() : null"
+      name="suspensePromiseItems"
+      type="gw.api.database.IQueryBeanResult&lt;AgencySuspPromiseItem&gt;"/>
+    <Screen
+      id="DesktopAgencyItemsScreen">
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.DesktopAgencyItems&quot;)"/>
+      <CardViewPanel>
+        <Card
+          id="ProducersWithMismatchExceptionsCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.Exceptions&quot;, producersWithPaymentExceptions.length)">
+          <PanelRef
+            def="ProducersWithExceptionsLV(producersWithPaymentExceptions)">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                available="true"
+                checkedRowAction="AgencyBillExceptions.push(CheckedValue.Producer)"
+                flags="one Row"
+                id="ViewExceptions"
+                iterator="ProducersWithExceptionsLV.ProducersWithExceptionsLV"
+                label="DisplayKey.get(&quot;Web.ProducersWithMismatchExceptions.ViewExceptions&quot;)"
+                showConfirmMessage="false"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="ProducersWithPromiseExceptionsCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.PromiseExceptions&quot;, producersWithPromiseExceptions.length)">
+          <PanelRef
+            def="ProducersWithExceptionsLV(producersWithPromiseExceptions)"
+            id="ProducerWithPromiseException">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                available="true"
+                checkedRowAction="AgencyBillExceptions.push(CheckedValue.Producer, 1)"
+                flags="one Row"
+                id="ViewExceptions"
+                iterator="ProducerWithPromiseException.ProducersWithExceptionsLV"
+                label="DisplayKey.get(&quot;Web.ProducersWithMismatchExceptions.ViewExceptions&quot;)"
+                showConfirmMessage="false"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="ReceivedAndUnappliedMoneyCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.UnappliedPayments&quot;, numUnappliedPayments)">
+          <PanelRef
+            def="ReceivedAndUnappliedMoneyLV(unappliedPayments)">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                available="true"
+                checkedRowAction="AgencyDistributionWizard.go(CheckedValue.Producer, CheckedValue)"
+                flags="one Row"
+                id="DistributePayment"
+                iterator="ReceivedAndUnappliedMoneyLV.ReceivedAndUnappliedMoneyLV"
+                label="DisplayKey.get(&quot;Web.UnappliedPayments.DistributePayment&quot;)"
+                showConfirmMessage="false"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="PaymentPastDueExceptionsCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.PaymentPastDueExceptions&quot;, numLatePayments)">
+          <PanelRef
+            def="LateDistributionExceptionsLV(latePayments)">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="dismissPaymentPastDueExceptions(CheckedValues); numLatePayments = latePayments.getCount()"
+                flags="all Row"
+                id="Dismiss"
+                iterator="LateDistributionExceptionsLV.LateDistributionExceptionsLV"
+                label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.Dismiss&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="LatePromiseExceptionsCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.LatePromiseExceptions&quot;,  numLatePromises )">
+          <PanelRef
+            def="LateDistributionExceptionsLV(latePromises)"
+            id="LatePromiseExceptionsLV">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="dismissPromisePastDueExceptions(CheckedValues); numLatePromises = latePromises.getCount()"
+                flags="all Row"
+                id="Dismiss"
+                iterator="LatePromiseExceptionsLV.LateDistributionExceptionsLV"
+                label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.Dismiss&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="AgencySuspensePaymentItemsCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.AgencySuspensePaymentItems&quot;, numSuspensePaymentItems)">
+          <PanelRef
+            def="AgencySuspDistItemsLV(suspensePaymentItems)"
+            id="AgencySuspPaymentItemsLV">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                checkedRowAction="CheckedValue.goToSuspenseItemPopup()"
+                flags="one Row"
+                id="Release"
+                iterator="AgencySuspPaymentItemsLV.AgencySuspDistItemsLV"
+                label="DisplayKey.get(&quot;Web.DesktopAgencyItems.ReleaseAndApply&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="AgencySuspensePromiseItemsCard"
+          title="DisplayKey.get(&quot;Web.DesktopAgencyItems.AgencySuspensePromiseItems&quot;, numSuspensePromiseItems)">
+          <PanelRef
+            def="AgencySuspDistItemsLV(suspensePromiseItems)"
+            id="AgencySuspPromiseItemsLV">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                checkedRowAction="CheckedValue.goToSuspenseItemPopup()"
+                flags="one Row"
+                id="ReleaseAndApply"
+                iterator="AgencySuspPromiseItemsLV.AgencySuspDistItemsLV"
+                label="DisplayKey.get(&quot;Web.DesktopAgencyItems.ReleaseAndApply&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+    <Code><![CDATA[
+            /**
+             * This function dismisses AgencyCycleExceptions.  It was moved here from Java code due to usage of Bundle.commit.
+             * It should not be used as a model for other Gosu function implementation.
+             */
+                    function dismissPaymentPastDueExceptions(agencyCycleProcessWithExceptions: AgencyCycleProcess[]) {
+                        for (cycleException in agencyCycleProcessWithExceptions) {
+                            cycleException.PastDueExceptionDismissed = true
+                        }
+                        if (agencyCycleProcessWithExceptions.length > 0) {
+                            agencyCycleProcessWithExceptions[0].Bundle.commit()
+                        }
+                    }
+
+                    function dismissPromisePastDueExceptions(agencyCycleProcessWithExceptions: AgencyCycleProcess[]) {
+                        for (cycleException in agencyCycleProcessWithExceptions) {
+                            cycleException.PromiseExceptionDismissed = true
+                        }
+                        if (agencyCycleProcessWithExceptions.length > 0) {
+                            agencyCycleProcessWithExceptions[0].Bundle.commit()
+                        }
+                    }
+            ]]></Code>
+  </Page>
+</PCF>

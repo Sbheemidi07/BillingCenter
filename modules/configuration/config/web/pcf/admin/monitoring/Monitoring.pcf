@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <LocationGroup
+    canVisit="perm.System.monitoradmin"
+    id="Monitoring"
+    title="DisplayKey.get(&quot;Web.Admin.Monitoring&quot;)">
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.Admin.MessageQueues&quot;)"
+      location="MessagingDestinationControlList()"/>
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.Admin.Workflows&quot;)"
+      location="WorkflowSearch()"/>
+    <LocationRef
+      location="WorkflowStats()"/>
+  </LocationGroup>
+</PCF>

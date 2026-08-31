@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when a new charge is added to a policy or account. For immediate charges, adds the charge amount to the charge type's &quot;Revenue&quot; and &quot;Unbilled&quot; T-Accounts. For pass-through charges, additionally adds the charge amount to the charge type's &quot;Expense&quot; and &quot;Reserve&quot; T-Accounts. For pro-rata charges, adds the charge amount to the charge type's &quot;Unearned&quot; and &quot;Unbilled&quot; T-Accounts."
+  displayName="Initial Charge"
+  entity="InitialChargeTxn"
+  supertype="ChargeInstanceTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargeInstanceTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.InitialChargeTxnImpl"/>
+  <monetaryamount
+    amountColumnName="CommissionAmount"
+    desc="The total commission percentage of this transaction."
+    name="CommissionAmount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+</subtype>

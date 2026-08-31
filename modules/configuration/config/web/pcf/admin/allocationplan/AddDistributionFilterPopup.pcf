@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="AddDistributionFilterPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AddDistributionFilterPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AddDistributionFilterPopup(paymentAllocationPlan : PaymentAllocationPlan)"/>
+    <Variable
+      name="paymentAllocationPlan"
+      type="PaymentAllocationPlan"/>
+    <Screen>
+      <Toolbar>
+        <CheckedValuesToolbarButton
+          allCheckedRowsAction="CheckedValues.each(\ filter -&gt; paymentAllocationPlan.addDistributionCriteriaFilter(filter)); CurrentLocation.commit()"
+          id="AddSelectedDistributionFilters"
+          iterator="DistributionFilterLV"
+          label="DisplayKey.get(&quot;Web.AddDistributionFilterPopup.Add&quot;)"/>
+      </Toolbar>
+      <ListViewPanel
+        id="DistributionFilterLV">
+        <RowIterator
+          editable="true"
+          elementName="distributionFilter"
+          hasCheckBoxes="true"
+          id="DistributionFilters"
+          value="FiltersNotOnPlan"
+          valueType="java.util.List&lt;typekey.DistributionFilterType&gt;">
+          <Row>
+            <TextCell
+              id="DistributionFilterName"
+              label="DisplayKey.get(&quot;Web.AddDistributionFilterPopup.Name&quot;)"
+              value="distributionFilter.DisplayName"/>
+            <TextCell
+              id="DistributionFilterDescription"
+              label="DisplayKey.get(&quot;Web.AddDistributionFilterPopup.Description&quot;)"
+              value="distributionFilter.Description"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+    <Code><![CDATA[property get FiltersNotOnPlan() : java.util.List<DistributionFilterType> {
+  return DistributionFilterType.getTypeKeys(false).where( \ filter -> paymentAllocationPlan.getDistributionCriterionByFilter(filter) == null)
+}]]></Code>
+  </Popup>
+</PCF>

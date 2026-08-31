@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    beforeCommit="gw.api.web.policy.PolicyPeriodUtil.validateInvoiceItems(plcyPeriod)"
+    canEdit="perm.System.plcytabview and perm.System.plcychargesview"
+    canVisit="perm.System.plcytabview and perm.System.plcychargesview and not plcyPeriod.Archived"
+    id="Multicurrency_PolicyDetailCharges"
+    title="DisplayKey.get(&quot;Web.PolicyDetailCharges.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyDetailCharges(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="plcyPeriod.Archived ? new java.util.ArrayList&lt;entity.Charge&gt;(0) : plcyPeriod.Charges"
+      name="charges"
+      type="java.util.List&lt;entity.Charge&gt;"/>
+    <Variable
+      name="targetInvoice"
+      type="Invoice"/>
+    <Screen
+      id="PolicyDetailChargesScreen">
+      <ListDetailPanel
+        id="PolicyDetailChargesListDetailPanel"
+        selectionName="charge"
+        selectionType="Charge">
+        <Variable
+          initialValue="plcyPeriod.AllChargesForAllCurrencies"
+          name="allCharges"
+          type="Charge[]"/>
+        <PanelRef
+          def="Multicurrency_ChargesLV(plcyPeriod.Archived ? new Charge[0] : (allCharges), true, 0, false, true, true)">
+          <Toolbar>
+            <CheckedValuesToolbarButton
+              checkedRowAction="NewChargeReversalConfirmationPopup.push(CheckedValue)"
+              flags="one IsReversible"
+              id="ReverseButton"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.ChargesLV.ReverseAction&quot;)"/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="Multicurrency_ChargeHoldsPopup.push(CheckedValues)"
+              id="EditHolds"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.AccountDetailCharges.EditHoldsButton&quot;)"
+              visible="perm.Transaction.chargeholdcreate and perm.Transaction.chargeholdrelease"/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="Multicurrency_CommissionRatesPopup.push(CheckedValues)"
+              flags="all isCommissionEditable"
+              id="EditCommissionRates"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.AccountDetailCharges.OverrideCommissionButton&quot;)"/>
+            <ToolbarFilter
+              id="selectedCurrencyFilter"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+              name="selectedCurrency">
+              <ToolbarFilterOptionGroup
+                filterType="gw.api.filters.IBeanFilter"
+                filters="gw.pcf.currencyfilters.PolicyCurrencyFilters.getPolicyPeriodChargeFilters(plcyPeriod)"/>
+            </ToolbarFilter>
+          </Toolbar>
+        </PanelRef>
+        <CardViewPanel>
+          <Card
+            id="InvoiceItems"
+            title="DisplayKey.get(&quot;Web.AccountDetailCharges.InvoiceItems&quot;)">
+            <PanelRef
+              def="Multicurrency_InvoiceItemsLV(charge.AllInvoiceItems, charge, true)">
+              <Toolbar>
+                <ToolbarButton
+                  action="EditInvoiceItemsPopup.push(charge)"
+                  id="EditInvoiceItems"
+                  label="DisplayKey.get(&quot;Web.AccountDetailCharges.ModifyInvoiceItems&quot;)"/>
+                <CheckedValuesToolbarButton
+                  allCheckedRowsAction="gw.api.web.invoice.InvoiceUtil.validateItemsForMove(CheckedValues); MoveInvoiceItemsPopup.push(CheckedValues, CheckedValues[0].Payer)"
+                  flags="all notFrozen"
+                  id="MoveInvoiceItems"
+                  iterator="Multicurrency_InvoiceItemsLV.Multicurrency_InvoiceItemsLV"
+                  label="DisplayKey.get(&quot;Web.AccountDetailCharges.MoveInvoiceItems&quot;)"/>
+              </Toolbar>
+            </PanelRef>
+          </Card>
+          <Card
+            id="ChargeBreakdownCard"
+            title="DisplayKey.get(&quot;Web.ChargeBreakdown.Title&quot;)"
+            visible="charge.BreakdownItems.HasElements">
+            <PanelRef
+              def="ChargeBreakdownItemsDisplayLV(charge)"/>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+  </Page>
+</PCF>

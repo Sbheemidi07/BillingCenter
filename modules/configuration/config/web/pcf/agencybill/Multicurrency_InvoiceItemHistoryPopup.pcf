@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="false"
+    desc="show information about an invoice item      "
+    id="Multicurrency_InvoiceItemHistoryPopup"
+    title="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_InvoiceItemHistoryPopup(invoiceItem : InvoiceItem)"/>
+    <Variable
+      name="invoiceItem"
+      type="InvoiceItem"/>
+    <Variable
+      initialValue="false"
+      name="changed"
+      type="boolean"/>
+    <Screen>
+      <AlertBar
+        id="CarriedForwardHistory"
+        label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.HasBeenCarriedForward&quot;, invoiceItem.PaymentExceptionLockDate.AsUIStyle)"
+        visible="invoiceItem.PaymentExceptionLockDate != null"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.ItemInfo&quot;)"/>
+          <InputSetRef
+            def="ChargeInputSet( invoiceItem )"/>
+        </InputColumn>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.ItemDetails&quot;)"/>
+          <InputSetRef
+            def="AgencyItemInputSet( invoiceItem )"/>
+        </InputColumn>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Credits&quot;)"/>
+          <InputSetRef
+            def="AgencyItemCreditsInputSet( invoiceItem )"/>
+        </InputColumn>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Balance&quot;)"/>
+          <InputSetRef
+            def="AgencyItemBalanceInputSet(invoiceItem)"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelSet>
+        <PanelRef>
+          <DetailViewPanel>
+            <InputColumn
+              border="true">
+              <TextAreaInput
+                id="ExceptionComments"
+                label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.ExceptionComments&quot;)"
+                labelAbove="true"
+                numRows="8"
+                value="invoiceItem.ExceptionComments"
+                visible="org.apache.commons.lang3.StringUtils.isEmpty(invoiceItem.ExceptionComments)"/>
+            </InputColumn>
+          </DetailViewPanel>
+        </PanelRef>
+      </PanelSet>
+      <PanelRef
+        def="InvoiceItemBreakdownPanelSet(invoiceItem)"/>
+      <PanelRef
+        def="Multicurrency_ItemEventPanelSet(invoiceItem)"
+        id="itemEvents"/>
+    </Screen>
+  </Popup>
+</PCF>

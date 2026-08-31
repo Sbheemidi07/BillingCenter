@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Reversible  Indicates that an object can be reversed. The new object created by   a reverse is called a "reversal." A reversal has a referenece back    to the original object it reversed.                                   ==================================================================== -->
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="Reversible">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.ReversiblePublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ReversibleImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ReversibleInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ReversibleImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ReversibleImplCallback"/>
+  <column
+    createhistogram="true"
+    default="false"
+    desc="Indicates whether or not this object has been reversed. An object that has been reversed may not be reversed again."
+    exportable="false"
+    name="Reversed"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+</delegate>

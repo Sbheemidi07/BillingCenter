@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="ProducerHoldStatementInputSet">
+    <Require
+      name="producer"
+      type="Producer"/>
+    <BooleanRadioInput
+      editable="true"
+      id="HoldStatement"
+      label="DisplayKey.get(&quot;Web.ProducerDetail.DirectBill.HoldStatement&quot;)"
+      value="producer.HoldStatement">
+      <PostOnChange/>
+    </BooleanRadioInput>
+    <MonetaryAmountInput
+      align="right"
+      currency="producer.Currency"
+      editable="true"
+      formatType="currency"
+      id="StatementHoldNegativeLimit"
+      label="DisplayKey.get(&quot;Web.ProducerDetail.DirectBill.HoldStatementNegativeLimit&quot;)"
+      value="producer.StatementHoldNegativeLimit"
+      visible="producer.HoldStatement"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="producer.Currency"
+      editable="true"
+      formatType="currency"
+      id="StatementHoldPositiveLimit"
+      label="DisplayKey.get(&quot;Web.ProducerDetail.DirectBill.HoldStatementPositiveLimit&quot;)"
+      value="producer.StatementHoldPositiveLimit"
+      visible="producer.HoldStatement"/>
+  </InputSet>
+</PCF>

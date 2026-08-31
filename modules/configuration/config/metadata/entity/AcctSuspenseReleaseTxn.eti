@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when we release money from an account's suspense t-account back to the unapplied t-account"
+  displayName="Account Suspense To Unapplied"
+  entity="AcctSuspenseReleaseTxn"
+  supertype="BaseAcctSuspenseTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AcctSuspenseReleaseTxnImpl"/>
+</subtype>

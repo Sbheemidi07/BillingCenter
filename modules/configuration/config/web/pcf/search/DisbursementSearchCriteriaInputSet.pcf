@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="DisbursementSearchCriteriaInputSet">
+    <Require
+      name="searchCriteria"
+      type="gw.search.DisbSearchCriteria"/>
+    <Require
+      name="disbursementSubtypeHolder"
+      type="typekey.Disbursement[]"/>
+    <Label
+      id="SearchCriteria"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.SearchCriteria&quot;)"/>
+    <TypeKeyInput
+      editable="true"
+      filter="return gw.api.web.disbursement.DisbursementUtil.isDisbursementSubtypeAbstract(VALUE);"
+      id="disbursementSubtype"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.DisbursementSubtype&quot;)"
+      required="true"
+      value="disbursementSubtypeHolder[0]"
+      valueType="typekey.Disbursement">
+      <PostOnChange/>
+    </TypeKeyInput>
+    <TypeKeyInput
+      editable="true"
+      id="StatusCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.Status&quot;)"
+      value="searchCriteria.Status"
+      valueType="typekey.DisbursementStatus">
+      <PostOnChange
+        deferUpdate="false"/>
+    </TypeKeyInput>
+    <DateInput
+      available="searchCriteria.Status == TC_SENT"
+      editable="true"
+      id="EarliestIssueDateCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.EarliestIssueDate&quot;)"
+      value="searchCriteria.EarliestIssueDate"/>
+    <DateInput
+      available="searchCriteria.Status == TC_SENT"
+      editable="true"
+      id="LatestIssueDateCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.LatestIssueDate&quot;)"
+      value="searchCriteria.LatestIssueDate"/>
+    <RangeInput
+      editable="true"
+      id="MethodCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.Method&quot;)"
+      value="searchCriteria.Method"
+      valueRange="PaymentMethodRange"
+      valueType="typekey.PaymentMethod"/>
+    <TextInput
+      editable="true"
+      id="TokenCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.PaymentInstrumentToken&quot;)"
+      value="searchCriteria.Token"/>
+    <TextInput
+      editable="true"
+      id="CheckNumberCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.CheckNumber&quot;)"
+      value="searchCriteria.CheckNumber"/>
+    <TypeKeyInput
+      editable="true"
+      id="CurrencyCriterion"
+      label="DisplayKey.get(&quot;Web.ProducerSearchDV.Currency&quot;)"
+      value="searchCriteria.Currency"
+      valueType="typekey.Currency"
+      visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+      <PostOnChange
+        onChange="blankMinimumAndMaximumFields()"/>
+    </TypeKeyInput>
+    <MonetaryAmountInput
+      available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+      currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+      editable="true"
+      id="MinAmountCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.MinAmount&quot;)"
+      value="searchCriteria.MinAmount"/>
+    <MonetaryAmountInput
+      available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+      currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+      editable="true"
+      id="MaxAmountCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.MaxAmount&quot;)"
+      value="searchCriteria.MaxAmount"/>
+    <TextInput
+      editable="true"
+      id="PayeeCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.Payee&quot;)"
+      value="searchCriteria.Payee"/>
+    <TypeKeyInput
+      editable="true"
+      id="ReasonCriterion"
+      label="DisplayKey.get(&quot;Web.DisbursementSearchDV.Reason&quot;)"
+      value="searchCriteria.Reason"
+      valueType="typekey.Reason"/>
+    <Code><![CDATA[property get PaymentMethodRange() : java.util.List<PaymentMethod> {
+  return {TC_RESPONSIVE, TC_ACH, TC_CHECK}
+}
+
+function blankMinimumAndMaximumFields() {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}]]></Code>
+  </InputSet>
+</PCF>

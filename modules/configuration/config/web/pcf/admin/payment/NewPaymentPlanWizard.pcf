@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <Wizard
+    afterCancel="PaymentPlans.go()"
+    afterFinish="PaymentPlanDetail.go(paymentPlanHelper.PaymentPlan)"
+    canEdit="true"
+    canVisit="perm.System.admintabview and perm.System.pmntplancreate"
+    id="NewPaymentPlanWizard"
+    title="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewPaymentPlanWizard(currency : Currency)"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <Variable
+      initialValue="new gw.admin.paymentplan.PaymentPlanViewHelper(initPaymentPlan())"
+      name="paymentPlanHelper"
+      type="gw.admin.paymentplan.PaymentPlanViewHelper"/>
+    <WizardStep
+      id="FirstStep"
+      label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.NewPaymentPlan&quot;)"
+      screen="NewPaymentPlan_FirstStepScreen(paymentPlanHelper.PaymentPlan)"
+      title="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.NewPaymentPlan.Title&quot;)"/>
+    <WizardStep
+      id="SecondStep"
+      label="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.InstallmentTreatment&quot;)"
+      screen="NewPaymentPlan_SecondStepScreen(paymentPlanHelper)"
+      title="DisplayKey.get(&quot;Web.NewPaymentPlanWizard.InstallmentTreatment.Title&quot;)"/>
+    <Code><![CDATA[uses gw.api.util.CurrencyUtil
+
+function initPaymentPlan() : PaymentPlan {
+  var newPaymentPlan = new PaymentPlan(CurrentLocation);
+  if (not isMultiCurrencyMode()) {
+    newPaymentPlan.addToCurrencies(currency)
+  }
+  newPaymentPlan.EffectiveDate = gw.api.util.DateUtil.currentDate();
+  return newPaymentPlan;
+}
+
+function isMultiCurrencyMode(): boolean {
+  return CurrencyUtil.isMultiCurrencyMode() and Currency.getTypeKeys(true).Count > 1
+}]]></Code>
+  </Wizard>
+</PCF>

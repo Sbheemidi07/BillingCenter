@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ChargePriority  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines priorities for charges"
+  name="ChargePriority">
+  <typecode
+    code="medium"
+    desc="Medium"
+    name="Medium"
+    priority="2"/>
+</typelist>

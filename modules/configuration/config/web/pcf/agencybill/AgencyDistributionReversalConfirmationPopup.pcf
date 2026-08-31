@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="reverse()"
+    canEdit="true"
+    id="AgencyDistributionReversalConfirmationPopup"
+    startInEditMode="true"
+    title="agencyCycleDist typeis AgencyCyclePromise ? DisplayKey.get(&quot;Web.AgencyDistributionReversalConfirmationPopup.Promise.Title&quot;) : DisplayKey.get(&quot;Web.AgencyDistributionReversalConfirmationPopup.Payment.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyDistributionReversalConfirmationPopup(agencyCycleDist : AgencyCycleDist)"/>
+    <LocationEntryPoint
+      signature="AgencyDistributionReversalConfirmationPopup(money : AgencyBillMoneyRcvd)"/>
+    <Variable
+      initialValue="money.AgencyCyclePayment"
+      name="agencyCycleDist"
+      type="AgencyCycleDist"/>
+    <Variable
+      name="money"
+      type="AgencyBillMoneyRcvd"/>
+    <Variable
+      name="reversalReason"
+      type="PaymentReversalReason"/>
+    <Variable
+      initialValue="new gw.agencybill.AgencyDistributionHelper()"
+      name="helper"
+      type="gw.agencybill.AgencyDistributionHelper"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          id="ConfirmationButtons"
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"
+          updateShortcut="O"/>
+      </Toolbar>
+      <AlertBar
+        id="LargePaymentWarning"
+        label="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.LargePaymentWarning&quot;)"
+        visible="DistItemCount &gt; 10000"/>
+      <AlertBar
+        id="negativeWarning"
+        label="helper.processWarningMessage()"
+        visible="helper.isNegative(agencyCycleDist, money)"/>
+      <DetailViewPanel
+        id="ConfirmationDV">
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.AgencyDistributionReversalPopup.ConfirmationMessage&quot;)"/>
+          <TypeKeyInput
+            editable="true"
+            id="ReversalReason"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionReversalPopup.ReversalReason&quot;)"
+            required="true"
+            value="reversalReason"
+            valueType="typekey.PaymentReversalReason"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function reverse() {
+   if (agencyCycleDist != null) {
+     agencyCycleDist.reverse(reversalReason)
+   } else {
+     money.reverse(reversalReason)
+   }
+}
+
+// Query is faster than loading all the dist items in agencyCycleDist.DistItems.Count
+property get DistItemCount() : int {
+  return gw.api.database.Query.make(BaseDistItem)
+      .compare(BaseDistItem#ActiveDist, Equals, agencyCycleDist)
+      .compare(BaseDistItem#ReversedDate, Equals, null)
+      .select().Count 
+}]]></Code>
+  </Popup>
+</PCF>

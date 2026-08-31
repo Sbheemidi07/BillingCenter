@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="PaymentSearchScreen">
+    <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls the search mode of all associated contact fields. -->
+    <SearchPanel
+      criteriaName="searchCriteria"
+      resultsName="paymentSearchViews"
+      search="validateAndSearch(searchCriteria)"
+      searchCriteria="new gw.search.PaymentSearchCriteria()"
+      searchCriteriaType="gw.search.PaymentSearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;DirectBillMoneyReceivedSearchView&gt;">
+      <PanelRef
+        def="PaymentSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <CardViewPanel>
+          <Card
+            id="PaymentSearchResults"
+            title="DisplayKey.get(&quot;Web.Search.Payments.PaymentResults&quot;, searchCriteria.DirectBillMoneyRcvdSearchResultsCount)"
+            visible="(searchCriteria.ResultsTabsVisibleInUI == gw.search.PaymentSearchType.DIRECTBILL_AND_SUSPENSE) || (searchCriteria.ResultsTabsVisibleInUI == gw.search.PaymentSearchType.ALL)">
+            <PanelRef>
+              <Toolbar/>
+              <ListViewPanel
+                editable="false"
+                id="PaymentSearchResultsLV"
+                stretch="true">
+                <RowIterator
+                  canPick="false"
+                  editable="false"
+                  elementName="paymentSearchView"
+                  value="searchCriteria.DirectBillMoneyRcvdSearchResults"
+                  valueType="gw.api.database.IQueryBeanResult&lt;entity.DirectBillMoneyReceivedSearchView&gt;">
+                  <!-- IMPORTANT: Do not call paymentSearchView.Payment unless as an argument in a go() or push() call.
+                        Instead, simply access the field off the viewEntity. To access a field not already on the viewEntity,
+                        configure or extend dm_bc_search_view.xml to add the appropriate viewEntityLink/Name/Column/Typekey, etc.
+                        Accessing large entities via FK from viewEntities leads to serious performance issues. -->
+                  <Row>
+                    <DateCell
+                      action="AccountPayments.go(paymentSearchView.Account, paymentSearchView.DirectBillMoneyRcvd)"
+                      id="PaymentDate"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.PaymentDate&quot;)"
+                      sortOrder="1"
+                      value="paymentSearchView.ReceivedDate"/>
+                    <MonetaryAmountCell
+                      action="AccountPayments.go(paymentSearchView.Account, paymentSearchView.DirectBillMoneyRcvd)"
+                      currency="paymentSearchView.Currency"
+                      id="Amount"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.Amount&quot;)"
+                      sortBy="paymentSearchView.Currency, paymentSearchView.Amount"
+                      value="paymentSearchView.Amount.ofCurrency(paymentSearchView.Currency)"/>
+                    <TextCell
+                      grow="true"
+                      id="AccountNumber"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.AccountNumber&quot;)"
+                      value="paymentSearchView.Account.AccountNumber"
+                      wrap="false"/>
+                    <TextCell
+                      id="UnappliedFund"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.UnappliedFund&quot;)"
+                      value="paymentSearchView.UnappliedFund"
+                      valueType="entity.UnappliedFund"/>
+                    <TextCell
+                      enableSort="false"
+                      grow="true"
+                      id="Description"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.Description&quot;)"
+                      value="paymentSearchView.DirectBillMoneyRcvd.Description"/>
+                    <BooleanRadioCell
+                      enableSort="false"
+                      id="Distributed"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.Distributed&quot;)"
+                      value="paymentSearchView.DirectBillMoneyRcvd.DistributedDenorm"/>
+                    <TypeKeyCell
+                      id="Method"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.Method&quot;)"
+                      value="paymentSearchView.PaymentMethod"
+                      valueType="typekey.PaymentMethod"
+                      wrap="false"/>
+                    <TextCell
+                      id="CheckRefNumber"
+                      label="DisplayKey.get(&quot;Web.PaymentSearchResultsLV.CheckRefNumber&quot;)"
+                      value="paymentSearchView.RefNumber"
+                      wrap="false"/>
+                  </Row>
+                </RowIterator>
+              </ListViewPanel>
+            </PanelRef>
+          </Card>
+          <Card
+            id="AgencyMoneyReceivedSearchResults"
+            title="DisplayKey.get(&quot;Web.Search.Payments.AgencyMoneyReceivedResults&quot;, searchCriteria.AgencyBillMoneyRcvdSearchResultsCount)"
+            visible="(searchCriteria.ResultsTabsVisibleInUI == gw.search.PaymentSearchType.AGENCYBILL) || (searchCriteria.ResultsTabsVisibleInUI == gw.search.PaymentSearchType.ALL)">
+            <PanelRef>
+              <Toolbar/>
+              <ListViewPanel
+                editable="false"
+                id="AgencyMoneyReceivedSearchResultsLV"
+                stretch="true">
+                <RowIterator
+                  canPick="false"
+                  editable="false"
+                  elementName="agencyMoneyReceived"
+                  value="searchCriteria.AgencyBillMoneyRcvdSearchResults as gw.api.database.IQueryBeanResult&lt;AgencyMoneyReceivedSearchView&gt;"
+                  valueType="gw.api.database.IQueryBeanResult&lt;entity.AgencyMoneyReceivedSearchView&gt;">
+                  <Row>
+                    <TextCell
+                      grow="true"
+                      id="ProducerName"
+                      label="DisplayKey.get(&quot;Web.AgencyMoneyReceivedSearchResultsLV.ProducerName&quot;)"
+                      sortBy="agencyMoneyReceived.ProducerName"
+                      sortOrder="1"
+                      value="agencyMoneyReceived.ProducerNameKanji.HasContent ? agencyMoneyReceived.ProducerNameKanji : agencyMoneyReceived.ProducerName"/>
+                    <DateCell
+                      id="AppliedDate"
+                      label="DisplayKey.get(&quot;Web.AgencyMoneyReceivedSearchResultsLV.AppliedDate&quot;)"
+                      value="agencyMoneyReceived.ReceivedDate"/>
+                    <MonetaryAmountCell
+                      currency="agencyMoneyReceived.Currency"
+                      id="Amount"
+                      label="DisplayKey.get(&quot;Web.AgencyMoneyReceivedSearchResultsLV.Amount&quot;)"
+                      sortBy="agencyMoneyReceived.Currency, agencyMoneyReceived.Amount"
+                      value="agencyMoneyReceived.Amount.ofCurrency(agencyMoneyReceived.Currency)"/>
+                    <TypeKeyCell
+                      id="Method"
+                      label="DisplayKey.get(&quot;Web.AgencyMoneyReceivedSearchResultsLV.Method&quot;)"
+                      value="agencyMoneyReceived.PaymentMethod"
+                      valueType="typekey.PaymentMethod"/>
+                    <TextCell
+                      grow="true"
+                      id="CheckRefNumber"
+                      label="DisplayKey.get(&quot;Web.AgencyMoneyReceivedSearchResultsLV.CheckRefNumber&quot;)"
+                      value="agencyMoneyReceived.RefNumber"
+                      wrap="false"/>
+                  </Row>
+                </RowIterator>
+              </ListViewPanel>
+            </PanelRef>
+          </Card>
+          <Card
+            id="SuspensePaymentSearchResults"
+            title="DisplayKey.get(&quot;Web.Search.Payments.SuspensePaymentResults&quot;, searchCriteria.SuspensePaymentSearchResultsCount)"
+            visible="(searchCriteria.ResultsTabsVisibleInUI == gw.search.PaymentSearchType.DIRECTBILL_AND_SUSPENSE) || (searchCriteria.ResultsTabsVisibleInUI == gw.search.PaymentSearchType.ALL)">
+            <PanelRef>
+              <Toolbar/>
+              <ListViewPanel
+                editable="false"
+                id="SuspensePaymentSearchResultsLV"
+                stretch="true">
+                <RowIterator
+                  canPick="false"
+                  editable="false"
+                  elementName="suspensePayment"
+                  value="searchCriteria.SuspensePaymentSearchResults as gw.api.database.IQueryBeanResult&lt;SuspensePayment&gt;"
+                  valueType="gw.api.database.IQueryBeanResult&lt;entity.SuspensePayment&gt;">
+                  <Row>
+                    <DateCell
+                      action="DesktopSuspensePayments.go()"
+                      id="SuspensePaymentDate"
+                      label="DisplayKey.get(&quot;Web.SuspensePaymentSearchResultsLV.PaymentDate&quot;)"
+                      sortOrder="1"
+                      value="suspensePayment.PaymentDate"/>
+                    <MonetaryAmountCell
+                      currency="suspensePayment.Currency"
+                      id="SuspenseAmount"
+                      label="DisplayKey.get(&quot;Web.SuspensePaymentSearchResultsLV.Amount&quot;)"
+                      sortBy="suspensePayment.Amount"
+                      value="suspensePayment.Amount"/>
+                    <TextCell
+                      grow="true"
+                      id="SuspenseAccountNumber"
+                      label="DisplayKey.get(&quot;Web.SuspensePaymentSearchResultsLV.AccountNumber&quot;)"
+                      value="suspensePayment.AccountNumber"
+                      wrap="false"/>
+                    <TextCell
+                      grow="true"
+                      id="SuspensePolicyNumber"
+                      label="DisplayKey.get(&quot;Web.SuspensePaymentSearchResultsLV.PolicyNumber&quot;)"
+                      value="suspensePayment.PolicyNumber"
+                      wrap="false"/>
+                    <TypeKeyCell
+                      id="SuspenseMethod"
+                      label="DisplayKey.get(&quot;Web.SuspensePaymentSearchResultsLV.Method&quot;)"
+                      value="suspensePayment.PaymentInstrument.PaymentMethod"
+                      valueType="typekey.PaymentMethod"
+                      wrap="false"/>
+                    <TextCell
+                      grow="true"
+                      id="SuspenseCheckRefNumber"
+                      label="DisplayKey.get(&quot;Web.SuspensePaymentSearchResultsLV.CheckRefNumber&quot;)"
+                      value="suspensePayment.RefNumber"
+                      wrap="false"/>
+                  </Row>
+                </RowIterator>
+              </ListViewPanel>
+            </PanelRef>
+          </Card>
+        </CardViewPanel>
+      </PanelRef>
+    </SearchPanel>
+    <Code><![CDATA[uses gw.search.PaymentSearchCriteria
+uses gw.api.database.IQueryBeanResult
+uses gw.search.SearchMethods
+uses com.google.common.collect.Sets
+uses gw.search.PaymentSearchType
+
+    function validateAndSearch(searchCriteria: PaymentSearchCriteria): IQueryBeanResult<DirectBillMoneyReceivedSearchView> {
+      nullOutHiddenSearchCriterionFields(searchCriteria)
+      return SearchMethods.validateAndSearch(searchCriteria)
+    }
+
+    //any hidden search criteria input fields that are non-null will fail validation and throw an exception in PaymentSearchCriteria.gs
+    function nullOutHiddenSearchCriterionFields(searchCriteria: PaymentSearchCriteria) {
+      if ({PaymentSearchType.AGENCYBILL, PaymentSearchType.ALL}.contains(searchCriteria.PaymentType)) {
+        searchCriteria.AccountNumber = null
+        searchCriteria.PolicyNumber = null
+      }
+      if ({PaymentSearchType.DIRECTBILL_AND_SUSPENSE, PaymentSearchType.ALL}.contains(searchCriteria.PaymentType)) {
+        searchCriteria.ProducerName = null
+        searchCriteria.ProducerNameKanji = null
+        searchCriteria.ProducerCode = null
+      }
+    }]]></Code>
+  </Screen>
+</PCF>

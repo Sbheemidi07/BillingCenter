@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The context in which a credit is distributed or a payment is redistributed. This is a Type List and not         an Enum because it's only exposed to plug-ins (i.e., we don't reference this within BC) and it could be extended         to add more context types during configuration."
+  name="DBPmntDistributionContext">
+  <typecode
+    code="creditAllocation"
+    desc="Payment distribution for credit allocation"
+    name="Credit Allocation"/>
+  <typecode
+    code="invoiceBilled"
+    desc="Invoice Billed"
+    name="Invoice Billed"/>
+  <typecode
+    code="invoiceDue"
+    desc="Invoice Due"
+    name="Invoice Due"/>
+  <typecode
+    code="autoDisbursement"
+    desc="Automatic Disbursement"
+    name="Automatic Disbursement"/>
+  <typecode
+    code="cancellation"
+    desc="Cancellation"
+    name="Policy Cancellation"/>
+  <typecode
+    code="paymentplanchange"
+    desc="Payment Plan changed"
+    name="Payment Plan Change"/>
+  <typecode
+    code="invoiceitemamountchange"
+    desc="Invoice Item Amount changed"
+    name="Invoice Item Amount Change"/>
+  <typecode
+    code="ui"
+    desc="UI"
+    name="UI"/>
+</typelist>

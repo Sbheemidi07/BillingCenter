@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="DelinquencyEvent">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.impl.DelinquencyEventInternalMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.DelinquencyEventImpl"/>
+  <typekey
+    name="EventName"
+    nullok="false"
+    typelist="DelinquencyEventName"/>
+  <column
+    name="Automatic"
+    nullok="false"
+    type="bit"/>
+  <column
+    desc="The target date of the event, in terms of the number of days before or after the trigger basis' date"
+    name="OffsetDays"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    default="Inception"
+    desc="Date to use as the basis for event trigger target dates"
+    name="TriggerBasis"
+    nullok="false"
+    typelist="DelinquencyTriggerBasis"/>
+  <column
+    desc="Used for sorting events with same number of days before or after the same trigger basis"
+    name="RelativeOrder"
+    nullok="true"
+    type="integer"/>
+</delegate>

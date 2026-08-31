@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="PaymentRequestSearchScreen">
+    <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls whether to clear the bundle before querying. -->
+    <SearchPanel
+      criteriaName="searchCriteria"
+      maxSearchResults="gw.api.system.BCConfigParameters.MaxSearchResults.Value"
+      resultsName="paymentRequestSearchViews"
+      search="gw.search.SearchMethods.validateAndSearch(searchCriteria) as gw.api.database.IQueryBeanResult&lt;PaymentRequestSearchView&gt;"
+      searchCriteria="new gw.search.PaymentRequestSearchCriteria()"
+      searchCriteriaType="gw.search.PaymentRequestSearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;PaymentRequestSearchView&gt;">
+      <PanelRef
+        def="PaymentRequestSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <Toolbar/>
+        <ListViewPanel
+          editable="false"
+          id="PaymentRequestSearchResultsLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="paymentRequestSearchView"
+            value="paymentRequestSearchViews"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.PaymentRequestSearchView&gt;">
+            <Row>
+              <DateCell
+                id="CreateTime"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.CreateTime&quot;)"
+                value="paymentRequestSearchView.CreateTime"/>
+              <TextCell
+                grow="true"
+                id="AccountNumber"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.AccountNumber&quot;)"
+                value="paymentRequestSearchView.AccountNumber"
+                wrap="false"/>
+              <TextCell
+                grow="true"
+                id="AccountName"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.AccountName&quot;)"
+                value="paymentRequestSearchView.AccountName"
+                wrap="false"/>
+              <MonetaryAmountCell
+                currency="paymentRequestSearchView.Currency"
+                id="Amount"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.Amount&quot;)"
+                sortBy="paymentRequestSearchView.Currency, paymentRequestSearchView.Amount"
+                value="paymentRequestSearchView.Amount.ofCurrency(paymentRequestSearchView.Currency)"/>
+              <TypeKeyCell
+                id="PaymentMethod"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.PaymentMethod&quot;)"
+                value="paymentRequestSearchView.PaymentMethod"
+                valueType="typekey.PaymentMethod"/>
+              <TypeKeyCell
+                action="PaymentRequestDetailPage.push(paymentRequestSearchView.PaymentRequest, false)"
+                id="Status"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.Status&quot;)"
+                value="paymentRequestSearchView.Status"
+                valueType="typekey.PaymentRequestStatus"/>
+              <DateCell
+                id="DraftDate"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.DraftDate&quot;)"
+                value="paymentRequestSearchView.DraftDate"/>
+              <DateCell
+                id="RequestDate"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.RequestDate&quot;)"
+                value="paymentRequestSearchView.RequestDate"/>
+              <DateCell
+                id="StatusDate"
+                label="DisplayKey.get(&quot;Web.PaymentRequestSearchResultsLV.StatusDate&quot;)"
+                value="paymentRequestSearchView.StatusDate"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </SearchPanel>
+  </Screen>
+</PCF>

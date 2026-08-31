@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <LocationGroup
+    canVisit="plcyPeriod.ViewableByCurrentUser"
+    id="PolicyOverview"
+    title="DisplayKey.get(&quot;Web.PolicyOverview.Title&quot;)">
+    <LocationEntryPoint
+      signature="PolicyOverview(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.PolicyOverview.PolicySummary.Title&quot;)"
+      location="PolicySummary(plcyPeriod)"/>
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.PolicyOverview.PolicyDetails.Title&quot;)"
+      location="PolicyDetailSummary(plcyPeriod)"/>
+  </LocationGroup>
+</PCF>

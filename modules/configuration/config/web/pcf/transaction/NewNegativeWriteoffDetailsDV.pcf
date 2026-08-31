@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="NewNegativeWriteoffDetailsDV">
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizardDetailsStepScreen.NegativeWriteoffDetails&quot;)"/>
+      <CheckBoxInput
+        editable="uiWriteoff.FullAmount.IsPositive"
+        id="UseFullAmount"
+        label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizardDetailsStepScreen.FullAmount&quot;, uiWriteoff.FullAmount.render())"
+        value="uiWriteoff.UseFullAmount">
+        <PostOnChange
+          deferUpdate="false"/>
+      </CheckBoxInput>
+      <MonetaryAmountInput
+        available="not uiWriteoff.UseFullAmount"
+        currency="uiWriteoff.WriteOff.TAccountOwner.Currency"
+        editable="true"
+        id="Amount"
+        label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizardDetailsStepScreen.Amount&quot;)"
+        required="true"
+        validationExpression="validateAmount()"
+        value="uiWriteoff.Amount"/>
+    </InputColumn>
+    <Code><![CDATA[// todo EDF unify this with validation in new write-off wizard
+      function validateAmount() : String {
+        var amount = uiWriteoff.Amount;
+
+        // ensure that it is positive and no more than the max allowed
+        if (!amount.IsPositive) {
+          return DisplayKey.get("Web.NewNegativeWriteoffWizard.NonPositiveNegativeWriteoffAmount");
+        }
+        if (amount > uiWriteoff.FullAmount) {
+          return DisplayKey.get("Web.NewNegativeWriteoffWizard.OverFullNegativeWriteoffAmount", uiWriteoff.FullAmount.render());
+        }
+        return null;
+      }]]></Code>
+  </DetailViewPanel>
+</PCF>

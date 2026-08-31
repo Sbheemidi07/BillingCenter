@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An invoice billed work item"
+  entity="InvoiceBilledWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="invoicebilledworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.invoice.impl.InvoiceBilledWorkItemImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <column
+    desc="AccountInvoices to be billed for a given account in the order to be processed, i.e. ordered by date."
+    exportable="false"
+    getterScriptability="doesNotExist"
+    name="AccountInvoiceIDs"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="longtext">
+    <columnParam
+      name="logicalSize"
+      value="1932735283"/>
+  </column>
+</entity>

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    desc="A screen for a new charge reversal wizard that allows selection of a charge as specified from an input reversible charge search criteria."
+    id="NewChargeReversalChargeSelectScreen">
+    <Require
+      name="Reversal"
+      type="ChargeReversal"/>
+    <Require
+      name="SearchCriteria"
+      type="gw.search.ReversibleChargeSearchCriteria"/>
+    <Variable
+      initialValue="SearchCriteria.performSearch()"
+      name="Charges"
+      type="gw.api.database.IQueryBeanResult&lt;Charge&gt;"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <CardViewPanel>
+      <Card
+        id="Charge"
+        title="DisplayKey.get(&quot;Web.NewChargeReversalChargeSearchScreen.ChargeCard&quot;)">
+        <PanelRef
+          def="NewChargeReversalChargesLV(Reversal, Charges)"/>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

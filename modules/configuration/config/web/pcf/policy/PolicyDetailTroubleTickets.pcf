@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.plcytabview and perm.System.plcyttktview and not plcyPeriod.Archived"
+    id="PolicyDetailTroubleTickets"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.Title&quot;)">
+    <LocationEntryPoint
+      signature="PolicyDetailTroubleTickets(plcyPeriod : PolicyPeriod, relatedToPolicy : Boolean, relatedToPolicyPeriod : Boolean)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="getAllTroubleTicket()"
+      name="troubleTickets"
+      recalculateOnRefresh="true"
+      type="java.util.List&lt;entity.TroubleTicket&gt;"/>
+    <Variable
+      name="relatedToPolicy"
+      type="Boolean"/>
+    <Variable
+      name="relatedToPolicyPeriod"
+      type="Boolean"/>
+    <Screen
+      id="PolicyDetailTroubleTicketsScreen">
+      <PanelRef
+        def="TroubleTicketsLV(troubleTickets?.toTypedArray())">
+        <Toolbar>
+          <ToolbarButton
+            action="CreateTroubleTicketWizard.push(plcyPeriod)"
+            id="NewTroubleTicket"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.NewButton&quot;)"
+            visible="perm.TroubleTicket.create"/>
+          <ToolbarDivider/>
+          <ToolbarButton
+            action="relatedToPolicy = true; relatedToPolicyPeriod = false;"
+            id="RelatedToPolicyOnly"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.RelatedToPolicyOnly&quot;)"/>
+          <ToolbarButton
+            action="relatedToPolicy = false; relatedToPolicyPeriod = true;"
+            id="RelatedToPeriodOnly"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.RelatedToPeriodOnly&quot;)"/>
+          <ToolbarButton
+            action="relatedToPolicy = true; relatedToPolicyPeriod = true;"
+            id="All"
+            label="DisplayKey.get(&quot;Web.PolicyDetailTroubleTickets.All&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[
+function getAllTroubleTicket() : java.util.List<TroubleTicket> {
+  var results = new java.util.ArrayList<TroubleTicket>();
+  if(relatedToPolicy) {
+    results.addAll(plcyPeriod.Policy.TroubleTickets?.toList());
+    if(relatedToPolicyPeriod) {
+      for (tt in plcyPeriod.TroubleTickets) {
+        if(not results.contains(tt)) {
+          results.add(tt);
+        }
+      }
+    }
+  }
+  else if (relatedToPolicyPeriod) {
+    results.addAll(plcyPeriod.TroubleTickets?.toList())
+  }
+  else {
+    throw "Must specified trouble ticket related to policy or policy period";
+  }
+  
+  return results
+}
+    ]]></Code>
+  </Page>
+</PCF>

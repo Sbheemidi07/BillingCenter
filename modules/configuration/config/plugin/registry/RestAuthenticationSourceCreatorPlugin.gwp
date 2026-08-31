@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<plugin
+  interface="AuthenticationSourceCreatorPlugin"
+  name="RestAuthenticationSourceCreatorPlugin">
+  <plugin-java
+    additionalInterfaces="gw.api.modules.rest.framework.v1.plugin.security.IRestAuthenticationSourceCreatorPlugin"
+    javaclass="gw.api.modules.rest.framework.v1.plugin.security.RestAuthenticationSourceCreatorPlugin">
+    <param
+      name="unauthenticatedUserPublicId"
+      value="default_data:uauser"/>
+    <param
+      name="externalUserPublicId"
+      value="default_data:extuser"/>
+    <param
+      name="servicePublicId"
+      value="default_data:serviceuser"/>
+    <param
+      name="defaultPublicId"
+      value="default_data:defaultuser"/>
+    <param
+      name="basicAuth"
+      value="lowerOnly"/>
+  </plugin-java>
+</plugin>

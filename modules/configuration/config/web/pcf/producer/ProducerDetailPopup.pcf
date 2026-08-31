@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="false"
+    canVisit="perm.System.prodtabview and perm.System.prodsummview and producer.ViewableByCurrentUser"
+    id="ProducerDetailPopup"
+    title="DisplayKey.get(&quot;Web.ProducerDetail.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerDetailPopup(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <ScreenRef
+      def="ProducerDetailScreen(producer)"/>
+  </Popup>
+</PCF>

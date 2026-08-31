@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ActivityDetailDV"
+    mode="default">
+    <Require
+      name="activity"
+      type="Activity"/>
+    <Require
+      name="AssigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <Variable
+      name="symbolProvider"
+      type="gw.document.SymbolProvider"
+      initialValue="createSymbolProvider()"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.ActivityDetail.ActivityInfo&quot;)"/>
+      <TextInput
+        editable="true"
+        id="ActivityDetailDV_Subject"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Subject&quot;)"
+        required="true"
+        value="activity.Subject"/>
+      <TextAreaInput
+        editable="true"
+        id="ActivityDetailDV_Description"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Description&quot;)"
+        numRows="4"
+        value="activity.Description"/>
+      <TypeKeyInput
+        editable="true"
+        id="ActivityDetailDV_Priority"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Priority&quot;)"
+        value="activity.Priority"
+        valueType="typekey.Priority"/>
+      <DateInput
+        editable="true"
+        id="ActivityDetailDV_TargetDate"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.TargetDate&quot;)"
+        validationExpression="gw.activity.ActivityMethods.validateTargetDate(activity)"
+        value="activity.TargetDate"/>
+      <DateInput
+        editable="true"
+        id="ActivityDetailDV_EscalationDate"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.EscalationDate&quot;)"
+        validationExpression="gw.activity.ActivityMethods.validateEscalationDate(activity)"
+        value="activity.EscalationDate"/>
+      <AssigneeInput
+        assignable="activity"
+        editable="activity.canAssign()"
+        id="ActivityDetailDV_AssignActivity"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.AssignedTo&quot;)"
+        required="true"
+        sortValueRange="false"
+        value="AssigneeHolder[0]"
+        valueRange="activity.SuggestedAssignees"
+        valueType="gw.api.assignment.Assignee"
+        visible="!gw.api.web.activity.ActivityUtil.isShared(activity)"/>
+      <RangeInput
+        id="ActivityDetailDV_Status"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Status&quot;)"
+        value="activity.Status"
+        valueRange="activity.BCStatusRange"
+        valueType="typekey.ActivityStatus"/>
+      <DocumentTemplateInput
+        conversionExpression="PickedValue.TemplateId"
+        freeInputEnabled="false"
+        id="DocumentTemplate"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.DocumentTemplate&quot;)"
+        pickLocation="DocumentTemplateSearchPopup.push( symbolProvider)"
+        value="activity.DocumentTemplate"
+        valueType="java.lang.String"/>
+      <PickerInput
+        conversionExpression="PickedValue.Filename"
+        freeInputEnabled="false"
+        id="EmailTemplate"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.EmailTemplate&quot;)"
+        outputConversion="getDisplayName(VALUE)"
+        pickLocation="PickEmailTemplatePopup.push(new gw.api.email.EmailTemplateSearchCriteria({&quot;activity&quot;}))"
+        value="activity.EmailTemplate"
+        valueType="java.lang.String"/>
+    </InputColumn>
+    <Code><![CDATA[
+      uses gw.document.SymbolProvider
+      uses gw.document.SimpleSymbol
+      uses gw.document.GosuCaseInsensitiveBackwardsCompatibleSymbolProvider
+
+      function createSymbolProvider(): SymbolProvider {
+        return new GosuCaseInsensitiveBackwardsCompatibleSymbolProvider({
+          "Activity"->activity,
+          "AssigneeHolder"->AssigneeHolder
+        })
+      }
+
+      function getDisplayName(templateFilename: String): String {
+        if (templateFilename == null) {
+          return null
+        }
+        var ets = gw.plugin.Plugins.get(gw.plugin.email.IEmailTemplateSource)
+        return ets.getEmailTemplate(templateFilename).getName();
+      }]]></Code>
+  </DetailViewPanel>
+</PCF>

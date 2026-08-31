@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Confirmation screen step in the New Charge Reversal wizard. This is where the user selects a reason and confirms the charge reversal -->
+  <Screen
+    desc="Confirmation screen step of the New Charge Reversal wizard, which allows a user to confirm the charge reversal and select a reason for it."
+    id="Multicurrency_NewChargeReversalConfirmationScreen">
+    <Require
+      name="reversal"
+      type="ChargeReversal"/>
+    <Variable
+      initialValue="reversal.OpenApprovalActivity"
+      name="approvalActivity"
+      type="entity.ChrgRvslApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <PanelRef
+      def="Multicurrency_NewChargeReversalConfirmationDV(reversal)"/>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"/>
+  </Screen>
+</PCF>

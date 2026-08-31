@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.accttabview and perm.System.acctttktview"
+    id="AccountDetailTroubleTickets"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailTroubleTickets.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountDetailTroubleTickets(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Screen
+      id="AccountDetailTroubleTicketsScreen">
+      <PanelRef
+        def="TroubleTicketsLV(account.TroubleTickets)">
+        <Toolbar>
+          <ToolbarDivider/>
+          <ToolbarButton
+            action="CreateTroubleTicketWizard.push(account)"
+            id="NewTroubleTicketButton"
+            label="DisplayKey.get(&quot;Web.AccountDetailTroubleTickets.NewButton&quot;)"
+            visible="perm.TroubleTicket.create"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when money is 'received' from the Payer as part of a Direct Bill Payment. Credits an Unapplied T-account and debits Account Cash."
+  displayName="Direct Bill Money Received"
+  entity="DirectBillMoneyReceivedTxn"
+  supertype="MoneyReceivedTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.DirectBillMoneyReceivedTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.DirectBillMoneyReceivedTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.DirectBillMoneyReceivedTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.DirectBillMoneyReceivedTxnImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="DirectBillMoneyReceivedContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="DirectBillMoneyReceivedContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

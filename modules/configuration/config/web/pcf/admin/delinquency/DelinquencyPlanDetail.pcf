@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    beforeCommit="validatePlan( dlnqPlan )"
+    canEdit="perm.System.delplanedit"
+    canVisit="perm.System.admintabview"
+    id="DelinquencyPlanDetail"
+    onResume="preValidatePlan( dlnqPlan )"
+    parent="DelinquencyPlans()"
+    showUpLink="true"
+    startEditing="preValidatePlan( dlnqPlan )"
+    title="DisplayKey.get(&quot;Web.DelinquencyPlan.Title&quot;,  dlnqPlan )">
+    <LocationEntryPoint
+      signature="DelinquencyPlanDetail(dlnqPlan : DelinquencyPlan)"/>
+    <Variable
+      name="dlnqPlan"
+      type="DelinquencyPlan"/>
+    <ScreenRef
+      def="DelinquencyPlanDetailScreen(dlnqPlan)"/>
+    <Code><![CDATA[
+/**
+ */
+      function preValidatePlan( plan : DelinquencyPlan ) {
+          validatePlan( plan );
+          gw.api.web.delinquency.DelinquencyPlanUtil.validateDelinquencyPlanEvents( plan );
+        }
+        function validatePlan( plan : DelinquencyPlan ) {
+          gw.api.web.delinquency.DelinquencyPlanUtil.validateDelinquencyPlanReasons( plan );
+        }
+    ]]></Code>
+  </Page>
+</PCF>

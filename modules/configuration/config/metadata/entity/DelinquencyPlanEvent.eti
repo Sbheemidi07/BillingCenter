@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  entity="DelinquencyPlanEvent"
+  loadable="false"
+  table="delinquencyplanevent"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="DelinquencyEvent"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.impl.DelinquencyEventInternalMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.DelinquencyPlanEventImpl"/>
+  <foreignkey
+    desc="The associated delinquency plan reason"
+    fkentity="DelinquencyPlanReason"
+    name="DelinquencyPlanReason"
+    nullok="false"/>
+</entity>

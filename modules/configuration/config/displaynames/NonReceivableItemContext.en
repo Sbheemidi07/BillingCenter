@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<Entity
+  name="NonReceivableItemContext">
+  <Columns>
+    <Column
+      beanPath="NonReceivableItemContext.Subtype"
+      name="SubType"/>
+    <Column
+      beanPath="ProdSuspenseContext.ProducerWithSuspense"
+      displayName="true"
+      name="Producer"/>
+    <Column
+      beanPath="AcctSuspenseContext.AccountWithSuspense"
+      displayName="true"
+      name="Account"/>
+    <Column
+      beanPath="CollateralPaidContext.Collateral"
+      displayName="true"
+      name="Collateral"/>
+  </Columns>
+  <DisplayName><![CDATA[
+     var retString = ""
+     if(ProdSuspenseContext.Type.isAssignableFrom(Type.forName("entity." + SubType))){
+        return Producer
+     } else if(AcctSuspenseContext.Type.isAssignableFrom(Type.forName("entity." + SubType))){
+        return Account
+     }else if(CollateralPaidContext.Type.isAssignableFrom(Type.forName("entity." + SubType))){
+        return Collateral
+     }
+     return retString
+  ]]></DisplayName>
+</Entity>

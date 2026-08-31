@@ -1,0 +1,324 @@
+<?xml version="1.0"?>
+<!-- Typelists related to security -->
+<typelistextension
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines all permissions that can be granted to users via privileges and roles."
+  name="SystemPermissionType">
+  <typecode
+    code="workflowview"
+    desc="Permission to view the Workflow page"
+    name="View workflow page"/>
+  <!-- UI Permissions -->
+  <typecode
+    code="viewdesktop"
+    desc="Permission to view the desktop"
+    name="View desktop"/>
+  <typecode
+    code="colagencyview"
+    desc="Permission to view collection agencies"
+    name="View collection agencies"/>
+  <typecode
+    code="colagencycreate"
+    desc="Permission to create a new collection agency"
+    name="Create collection agency"/>
+  <typecode
+    code="colagencyedit"
+    desc="Permission to change an existing collection agency"
+    name="Edit collection agency"/>
+  <typecode
+    code="colagencydelete"
+    desc="Permission to remove an existing collection agency"
+    name="Remove collection agency"/>
+  <typecode
+    code="commplancreate"
+    desc="Permission to create a new commission plan"
+    name="Create commission plans"/>
+  <typecode
+    code="commplanedit"
+    desc="Permission to change an existing commission plan"
+    name="Edit commission plan"/>
+  <typecode
+    code="chargepatternview"
+    desc="Permission to view charge patterns"
+    name="View charge patterns"/>
+  <typecode
+    code="chargepatterncreate"
+    desc="Permission to create a new charge pattern"
+    name="Create charge patterns"/>
+  <typecode
+    code="chargepatternedit"
+    desc="Permission to edit an existing charge pattern"
+    name="Edit charge patterns"/>
+  <typecode
+    code="chargebreakdowncategorytypeedit"
+    desc="Permission to edit an existing charge breakdown category type"
+    name="Edit charge breakdown category types"/>
+  <typecode
+    code="chargebreakdowncategorytypeview"
+    desc="Permission to view charge breakdown category types"
+    name="View charge breakdown category types"/>
+  <typecode
+    code="chargebreakdowncategorytypecreate"
+    desc="Permission to create a new charge breakdown category type"
+    name="Create charge breakdown category types"/>
+  <typecode
+    code="usersearch"
+    desc="Permission to search for users"
+    name="User search"/>
+  <typecode
+    code="alpmanage"
+    desc="Permission create, edit, or delete authority limit profiles"
+    name="Manage authority limit profiles"/>
+  <typecode
+    code="eventmessageview"
+    desc="Permission to view the event messages page"
+    name="View event messages page"/>
+  <typecode
+    code="myttktview"
+    desc="Permission to view Desktop | My Trouble Tickets screen"
+    name="View desktop trouble tickets"/>
+  <typecode
+    code="mydelinquenciesview"
+    desc="Permission to view Desktop | My Delinquencies screen"
+    name="View desktop delinquencies"/>
+  <typecode
+    code="mydisbview"
+    desc="Permission to view Desktop | My Disbursements screen"
+    name="View desktop disbursements"/>
+  <typecode
+    code="myagencyitemsview"
+    desc="Permission to view Desktop | My Agency Items screen"
+    name="View desktop agency items"/>
+  <typecode
+    code="transferreversal"
+    desc="Permission to Execute a transfer reversal"
+    name="Execute Transfer Reversal"/>
+  <typecode
+    code="acctcontview"
+    desc="Permission to view Accounts | Contacts screen"
+    name="View account contacts screen"/>
+  <typecode
+    code="acctchargesview"
+    desc="Permission to view Accounts | Charges screen"
+    name="View account charges screen"/>
+  <typecode
+    code="acctcollview"
+    desc="Permission to view Accounts | Collateral screen"
+    name="View account collateral screen"/>
+  <typecode
+    code="acctdisbview"
+    desc="Permission to view Accounts | Disbursements screen"
+    name="View account disbursements screen"/>
+  <typecode
+    code="acctinvcview"
+    desc="Permission to view Accounts | Invoices screen"
+    name="View account invoices screen"/>
+  <typecode
+    code="accttxnview"
+    desc="Permission to view Accounts | Transactions screen"
+    name="View account transactions screen"/>
+  <typecode
+    code="accthistview"
+    desc="Permission to view Accounts | History screen"
+    name="View account history screen"/>
+  <typecode
+    code="acctevalview"
+    desc="Permission to view Accounts | Evaluation screen"
+    name="View account evaluation screen"/>
+  <typecode
+    code="acctttktview"
+    desc="Permission to view Accounts | Trouble Tickets screen"
+    name="View account trouble tickets screen"/>
+  <typecode
+    code="acctdocview"
+    desc="Permission to view Accounts | Documents screen"
+    name="View account documents screen"/>
+  <typecode
+    code="acctledgerview"
+    desc="Permission to view Accounts | Ledger screen"
+    name="View account ledger screen"/>
+  <typecode
+    code="acctjournalview"
+    desc="Permission to view Accounts | Journal screen"
+    name="View account journal screen"/>
+  <typecode
+    code="plcycommview"
+    desc="Permission to view Policies | Commissions screen"
+    name="View policy commissions screen"/>
+  <typecode
+    code="plcycontview"
+    desc="Permission to view Policies | Contacts screen"
+    name="View policy contacts screen"/>
+  <typecode
+    code="plcychargesview"
+    desc="Permission to view Policies | Charges screen"
+    name="View policy charges screen"/>
+  <typecode
+    code="plcydelview"
+    desc="Permission to view Policies | Delinquencies screen"
+    name="View policy delinquencies screen"/>
+  <typecode
+    code="plcydocview"
+    desc="Permission to view Policies | Documents screen"
+    name="View policy documents screen"/>
+  <typecode
+    code="plcyhistview"
+    desc="Permission to view Policies | History screen"
+    name="View policy histories screen"/>
+  <typecode
+    code="plcyjournalview"
+    desc="Permission to view Policies | Journal screen"
+    name="View policy journal screen"/>
+  <typecode
+    code="plcyledgerview"
+    desc="Permission to view Policies | Ledger screen"
+    name="View policy ledger screen"/>
+  <typecode
+    code="plcypmntview"
+    desc="Permission to view Policies | Payments screen"
+    name="View policy payments screen"/>
+  <typecode
+    code="plcyttktview"
+    desc="Permission to view Policies | Trouble Tickets screen"
+    name="View policy trouble tickets screen"/>
+  <typecode
+    code="plcytxnview"
+    desc="Permission to view Policies | Transactions screen"
+    name="View policy transactions screen"/>
+  <typecode
+    code="prodcontview"
+    desc="Permission to view Producers | Contacts screen"
+    name="View producer contacts screen"/>
+  <typecode
+    code="prodplcyview"
+    desc="Permission to view Producers | Policies screen"
+    name="View producer policies screen"/>
+  <typecode
+    code="prodpmntview"
+    desc="Permission to view Producers | Payments screen"
+    name="View producer payments screen"/>
+  <typecode
+    code="prodpmntedit"
+    desc="Permission to edit Producers | Payments screen"
+    name="Edit producer payments screen"/>
+  <typecode
+    code="prodpromview"
+    desc="Permission to view Producers | Promises screen"
+    name="View producer promises screen"/>
+  <typecode
+    code="prodpromedit"
+    desc="Permission to edit Producers | Promises screen"
+    name="Edit producer promises screen"/>
+  <typecode
+    code="prodabcyclesview"
+    desc="Permission to view Producers | Agency Bill Cycles screen"
+    name="View agency bill cycles screen"/>
+  <typecode
+    code="prodabopenitemsview"
+    desc="Permission to view Producers | Agency Bill Open Items screen"
+    name="View agency bill open items screen"/>
+  <typecode
+    code="prodabexceptionsview"
+    desc="Permission to view Producers | Agency Bill Exceptions screen"
+    name="View agency bill exceptions screen"/>
+  <typecode
+    code="proddbtxnview"
+    desc="Permission to a view Producers | Transactions (Direct Bill) screen"
+    name="View producer transactions screen"/>
+  <typecode
+    code="proddbstmtview"
+    desc="Permission to view Producers | Statements (Direct Bill) screen"
+    name="View producer direct bill statements screen"/>
+  <typecode
+    code="prodttktview"
+    desc="Permission to view Producers | Trouble Tickets screen"
+    name="View producer trouble tickets screen"/>
+  <typecode
+    code="proddocview"
+    desc="Permission to view Producers | Documents screen"
+    name="View producer documents screen"/>
+  <typecode
+    code="prodnoteview"
+    desc="Permission to view Producers | Notes screen"
+    name="View producer notes screen"/>
+  <typecode
+    code="prodhistview"
+    desc="Permission to view Producers | History screen"
+    name="View producer history screen"/>
+  <typecode
+    code="prodledgerview"
+    desc="Permission to view Producers | Ledger screen"
+    name="View producer ledger screen"/>
+  <typecode
+    code="prodjournalview"
+    desc="Permission to view Producers | Journal screen"
+    name="View producer journal screen"/>
+  <typecode
+    code="prodwriteoffsview"
+    desc="Permission to view Producers | Write-Offs screen"
+    name="View producer write-offs screen"/>
+  <typecode
+    code="prodwriteoffsedit"
+    desc="Permission to make edits on the Producers | Write-Offs screen"
+    name="Make edits on the producer write-offs screen"/>
+  <typecode
+    code="prodsuspitemsview"
+    desc="Permission to view Producers | Suspense Items screen"
+    name="View producer suspense items screen"/>
+  <typecode
+    code="prodsuspitemsedit"
+    desc="Permission to make edits on the Producers | Suspense Items screen"
+    name="Make edits on the producer suspense items screen"/>
+  <typecode
+    code="invcsearch"
+    desc="Permission to search for invoices"
+    name="Search invoices"/>
+  <typecode
+    code="pmntsearch"
+    desc="Permission to search for payments"
+    name="Search payments"/>
+  <typecode
+    code="txnsearch"
+    desc="Permission to search for transactions"
+    name="Search transactions"/>
+  <typecode
+    code="actsearch"
+    desc="Permission to search for activities"
+    name="Search activities"/>
+  <typecode
+    code="ttktsearch"
+    desc="Permission to search for trouble tickets"
+    name="Search trouble tickets"/>
+  <typecode
+    code="delsearch"
+    desc="Permission to search for delinquencies"
+    name="Search delinquencies"/>
+  <typecode
+    code="disbsearch"
+    desc="Permission to search for disbursements"
+    name="Search disbursements"/>
+  <typecode
+    code="outpmntsearch"
+    desc="Permission to search for outgoing payments"
+    name="Search outgoing payments"/>
+  <typecode
+    code="agencymoneyrecdsearch"
+    desc="Permission to search for agency money receipts"
+    name="Search Agency Money Receipts"/>
+  <typecode
+    code="pmntreqsearch"
+    desc="Permission to search for payment requests"
+    name="Search payment requests"/>
+  <typecode
+    code="monitoradmin"
+    desc="General monitoring admin"
+    name="Monitoring admin"/>
+  <typecode
+    code="utilitiesadmin"
+    desc="General utilities admin"
+    name="Utilities admin"/>
+  <typecode
+    code="acctfundstrackingview"
+    desc="Permission to view Account | Funds Tracking screen"
+    name="View account funds tracking screen"/>
+</typelistextension>

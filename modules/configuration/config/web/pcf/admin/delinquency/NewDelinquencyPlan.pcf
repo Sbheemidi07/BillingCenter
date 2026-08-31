@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="DelinquencyPlans.go()"
+    afterCommit="DelinquencyPlans.go()"
+    canEdit="true"
+    canVisit="perm.System.admintabview and perm.System.delplancreate"
+    id="NewDelinquencyPlan"
+    onResume="preValidatePlan( dlnqPlan )"
+    parent="DelinquencyPlans()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewDelinquencyPlan.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewDelinquencyPlan(currency:Currency)"/>
+    <Variable
+      initialValue="initDelinquencyPlan()"
+      name="dlnqPlan"
+      type="DelinquencyPlan"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <ScreenRef
+      def="DelinquencyPlanDetailScreen(dlnqPlan)"/>
+    <Code><![CDATA[uses gw.api.util.CurrencyUtil
+
+function initDelinquencyPlan() : DelinquencyPlan {
+  var newDelinquencyPlan = new DelinquencyPlan(CurrentLocation);
+  if (not isMultiCurrencyMode()) {
+    newDelinquencyPlan.addToCurrencies(currency);
+  }
+  newDelinquencyPlan.EffectiveDate = gw.api.util.DateUtil.currentDate();
+  return newDelinquencyPlan;
+}
+
+function preValidatePlan(plan : DelinquencyPlan) {
+  validatePlan(plan);
+  gw.api.web.delinquency.DelinquencyPlanUtil.validateDelinquencyPlanEvents(plan);
+}
+
+function validatePlan(plan : DelinquencyPlan) {
+  gw.api.web.delinquency.DelinquencyPlanUtil.validateDelinquencyPlanReasons(plan);
+}
+
+function isMultiCurrencyMode(): boolean {
+  return CurrencyUtil.isMultiCurrencyMode() and Currency.getTypeKeys(true).Count > 1
+}]]></Code>
+  </Page>
+</PCF>

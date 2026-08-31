@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="PolicyPeriodAgreement"
+  extendable="true">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="OwnerID"
+    desc="The owning policy period"
+    fkentity="PolicyPeriod"
+    name="Owner"
+    nullok="false"/>
+  <column
+    desc="The suffix that we will add to the policy number for the policy period owning this agreement. This is necessary to comply with uniqueness constraints on the policy period entity"
+    name="PolicyNumberSuffix"
+    nullok="false"
+    type="varchar">
+    <columnParam
+      name="size"
+      value="8"/>
+  </column>
+  <column
+    desc="Agreement leader's fee, if any"
+    name="LeadersFee"
+    nullok="true"
+    type="percentagedec"/>
+  <column
+    desc="The percentage taken by us"
+    name="OurShare"
+    nullok="true"
+    type="decimal">
+    <columnParam
+      name="precision"
+      value="5"/>
+    <columnParam
+      name="scale"
+      value="2"/>
+  </column>
+  <typekey
+    desc="Identifies our role on this agreement"
+    name="OurRole"
+    nullok="true"
+    typelist="CoinsuranceRole"/>
+  <typekey
+    desc="Identifies the model used for the agreement"
+    name="Model"
+    nullok="true"
+    typelist="CoinsuranceModel"/>
+</delegate>

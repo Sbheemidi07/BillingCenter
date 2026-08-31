@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<delegate
+  extendable="true"
+  xmlns="http://guidewire.com/datamodel"
+  name="ThresholdOverride">
+  <fulldescription>Delegate for monetary business rule overrides to administrative and plan threshold data elements</fulldescription>
+  <implementsEntity
+    name="MonetaryOverride"/>
+  <typekey
+    desc="The type of threshold whose default amount should be overridden"
+    name="ThresholdType"
+    nullok="false"
+    typelist="ThresholdOverrideType">
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+</delegate>

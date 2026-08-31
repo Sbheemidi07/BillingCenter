@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="CoinsuranceRole" desc="Different types of coinsurance roles">
+  <typecode
+    code="lead"
+    desc="A lead insurer in a coinsurance agreement"
+    name="Lead"
+    priority="10"/>
+  <typecode
+    code="follow"
+    desc="A follower in coinsurance agreement"
+    name="Follow"
+    priority="20"/>
+</typelist>

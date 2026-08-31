@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="DelinquencyPlanThresholdHandlingInputSet"
+    mode="default">
+    <Require
+      name="delinquencyPlan"
+      type="DelinquencyPlan"/>
+    <Require
+      name="planNotInUse"
+      type="boolean"/>
+    <TextInput
+      editable="planNotInUse"
+      id="GracePeriodDays"
+      label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.GracePeriodDays&quot;)"
+      validationExpression="gw.api.web.delinquency.DelinquencyPlanUtil.validateGracePeriod( delinquencyPlan )"
+      value="delinquencyPlan.GracePeriodDays"
+      valueType="java.lang.Integer"/>
+    <TypeKeyInput
+      editable="planNotInUse"
+      id="GracePeriodDayUnit"
+      label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.GracePeriodDayUnit&quot;)"
+      value="delinquencyPlan.GracePeriodDayUnit"
+      valueType="typekey.DayUnit"/>
+  </InputSet>
+</PCF>

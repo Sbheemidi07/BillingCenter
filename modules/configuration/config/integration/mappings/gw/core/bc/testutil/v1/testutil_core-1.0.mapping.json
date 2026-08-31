@@ -1,0 +1,35 @@
+{
+  "schemaName": "gw.core.bc.testutil.v1.testutil_core-1.0",
+  "combine": [
+    "gw.core.bc.common.v1.common_core-1.0"
+  ],
+  "mappers": {
+    "TestUtilPlan": {
+      "schemaDefinition": "TestUtilPlan",
+      "root": "entity.Plan",
+      "properties": {
+        "id": {
+          "path": "Plan.RestId"
+        },
+        "inUse": {
+          "path": "Plan.InUse"
+        }
+      }
+    },
+    "TestUtilRole": {
+      "schemaDefinition": "TestUtilRole",
+      "root": "entity.Role",
+      "properties": {
+        "id": {
+          "path": "Role.RestId"
+        },
+        "name": {
+          "path": "Role.Name"
+        },
+        "permissions": {
+          "path": "Role.Privileges*.Permission*.Code"
+        }
+      }
+    }
+  }
+}

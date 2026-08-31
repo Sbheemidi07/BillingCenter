@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="DocumentTemplateSearchPopup"
+    returnType="gw.plugin.document.IDocumentTemplateDescriptor"
+    title="DisplayKey.get(&quot;Web.DocumentTemplateSearchPopup.DocumentTemplates&quot;)">
+    <LocationEntryPoint
+      signature="DocumentTemplateSearchPopup()"/>
+    <LocationEntryPoint
+      signature="DocumentTemplateSearchPopup(documentContainer : DocumentContainer, documentCreationInfo : gw.document.DocumentCreationInfo)"/>
+    <LocationEntryPoint
+      signature="DocumentTemplateSearchPopup(symbolProvider : gw.document.SymbolProvider)"/>
+    <Variable
+      name="documentContainer"
+      type="DocumentContainer"/>
+    <Variable
+      name="documentCreationInfo"
+      type="gw.document.DocumentCreationInfo"/>
+    <Variable
+      name="symbolProvider"
+      type="gw.document.SymbolProvider"/>
+    <Screen
+      id="DocumentTemplateSearchScreen">
+      <Toolbar/>
+      <SearchPanel
+        criteriaName="searchCriteria"
+        resultCachingEnabled="false"
+        resultsName="documentTemplateSearchResultsList"
+        search="searchCriteria.performSearch(symbolProvider != null ? symbolProvider : documentCreationInfo)"
+        searchCriteria="createSearchCriteria()"
+        searchCriteriaType="entity.DocumentTemplateSearchCriteria"
+        searchResultsType="entity.DocumentTemplateSearchResults[]">
+        <PanelRef
+          def="DocumentTemplateSearchDV(searchCriteria)"/>
+        <PanelRef
+          def="DocumentTemplateSearchResultsLV(documentTemplateSearchResultsList)">
+          <TitleBar
+            title="DisplayKey.get(&quot;Web.DocumentTemplateSearchPopup.SearchResults&quot;)"/>
+          <Toolbar/>
+        </PanelRef>
+      </SearchPanel>
+    </Screen>
+    <Code><![CDATA[function createSearchCriteria() : DocumentTemplateSearchCriteria {
+      var rtn = new DocumentTemplateSearchCriteria()
+      if (documentCreationInfo != null && documentCreationInfo.DocumentTemplateDescriptor != null) {
+        rtn.Language = gw.api.util.LocaleUtil.toLanguageType(documentCreationInfo.DocumentTemplateDescriptor.Language)
+      }
+      return rtn
+    }]]></Code>
+  </Popup>
+</PCF>

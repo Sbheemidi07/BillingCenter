@@ -1,0 +1,130 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <PanelSet
+    id="Multicurrency_AgencyBillSuspenseItemPanelSet">
+    <Require
+      name="suspenseItems"
+      type="BaseSuspDistItem[]"/>
+    <Require
+      name="suspenseType"
+      type="gw.agencybill.AgencyBillSuspenseType"/>
+    <Require
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="uiHelper"
+      type="gw.agencybill.Multicurrency_AgencyBillSuspenseItemPanelSetHelper"/>
+    <PanelRef
+      id="SuspenseItemsPanel">
+      <Toolbar
+        id="ReleaseToolbar">
+        <CheckedValuesToolbarButton
+          allCheckedRowsAction="gw.agencybill.AgencyBillSuspenseItemsHelper.release(CheckedValues)"
+          available="perm.System.prodsuspitemsedit"
+          id="ReleaseItems"
+          iterator="AgencyBillSuspenseItemsIterator"
+          label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.Toolbar.Release&quot;)"/>
+        <ToolbarDivider/>
+        <ToolbarFilter
+          iterator="AgencyBillSuspenseItemsIterator"
+          label="DisplayKey.get(&quot;Web.Producer.CurrencyFilter.Label&quot;)"
+          name="CurrencyFilter">
+          <ToolbarFilterOptionGroup
+            filterType="gw.api.filters.IBeanFilter"
+            filters="gw.pcf.currencyfilters.ProducerCurrencyFilters.getProducerSuspenseItemCurrencyFilters(producer)"/>
+        </ToolbarFilter>
+        <ToolbarFilter
+          iterator="AgencyBillSuspenseItemsIterator"
+          label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.StatusFilter&quot;)"
+          name="StatusFilter">
+          <ToolbarFilterOption
+            filter="new gw.api.web.producer.agencybill.AgencyBillSuspenseItemsFilters.All()"/>
+          <ToolbarFilterOption
+            filter="new gw.api.web.producer.agencybill.AgencyBillSuspenseItemsFilters.Executed()"
+            selectOnEnter="true"/>
+          <ToolbarFilterOption
+            filter="new gw.api.web.producer.agencybill.AgencyBillSuspenseItemsFilters.Released()"
+            visible="suspenseType == Payment"/>
+          <ToolbarFilterOption
+            filter="new gw.api.web.producer.agencybill.AgencyBillSuspenseItemsFilters.Reversed()"/>
+          <ToolbarFilterOption
+            filter="new gw.api.web.producer.agencybill.AgencyBillSuspenseItemsFilters.Saved()"/>
+          <ToolbarFilterOption
+            filter="new gw.api.web.producer.agencybill.AgencyBillSuspenseItemsFilters.Applied()"
+            visible="suspenseType == Promise"/>
+        </ToolbarFilter>
+      </Toolbar>
+      <ListViewPanel
+        editable="true"
+        id="SuspenseItemsLV"
+        stretch="true">
+        <RowIterator
+          checkBoxVisible="suspenseItem.CanRelease"
+          editable="false"
+          elementName="suspenseItem"
+          hasCheckBoxes="true"
+          id="AgencyBillSuspenseItemsIterator"
+          value="suspenseItems"
+          valueType="entity.BaseSuspDistItem[]">
+          <Row
+            editable="false">
+            <LinkCell
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.Edit&quot;)">
+              <Link
+                action="suspenseItem.goToSuspenseItemPopupForMulticurrency()"
+                available="uiHelper.isEditable(suspenseItem, suspenseType)"
+                icon="&quot;edit&quot;"
+                iconType="svgFileName"
+                id="GoToContainingPayment"
+                styleClass="none"
+                tooltip="uiHelper.isEditable(suspenseItem, suspenseType) ? DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.Tooltip&quot;): null"/>
+            </LinkCell>
+            <DateCell
+              id="ReceivedDate"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.ReceivedDate&quot;)"
+              value="suspenseItem.BaseDist.BaseMoneyReceived.ReceivedDate"/>
+            <TextCell
+              id="Status"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.Status&quot;)"
+              value="suspenseItem.Status"/>
+            <DateCell
+              id="ExecutionDate"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.ExecutionDate&quot;)"
+              value="suspenseItem.ExecutedDate"/>
+            <TextCell
+              grow="true"
+              id="PolicyNumber"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.PolicyNumber&quot;)"
+              value="suspenseItem.PolicyNumber"/>
+            <MonetaryAmountCell
+              currency="suspenseItem.Currency"
+              formatType="currency"
+              id="GrossAmount"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.GrossAmount&quot;)"
+              required="false"
+              value="suspenseItem.GrossAmountToApply"/>
+            <MonetaryAmountCell
+              currency="suspenseItem.Currency"
+              formatType="currency"
+              id="CommissionAmount"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.CommissionAmount&quot;)"
+              value="suspenseItem.CommissionAmountToApply"/>
+            <MonetaryAmountCell
+              currency="suspenseItem.Currency"
+              formatType="currency"
+              id="NetAmount"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.NetAmount&quot;)"
+              value="suspenseItem.NetAmountToApply"/>
+            <TextCell
+              grow="true"
+              id="Comments"
+              label="DisplayKey.get(&quot;Web.AgencyBillSuspenseItems.AgencyBillSuspenseItemsLV.Comments&quot;)"
+              value="suspenseItem.PaymentComments"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </PanelRef>
+  </PanelSet>
+</PCF>

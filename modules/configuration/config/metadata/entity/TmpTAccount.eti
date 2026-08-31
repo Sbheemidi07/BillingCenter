@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Temp table used during BalanceDenorm update of all T-Accounts."
+  entity="TmpTAccount"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  table="TmpTAccount"
+  temporary="true"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="ID for T-Account"
+    name="TAccountID"
+    nullok="true"
+    type="softentityreference"/>
+  <column
+    desc="Balance Denorm for t-account"
+    name="Balance"
+    nullok="true"
+    type="money"/>
+  <index
+    desc="Legacy"
+    name="TAccountID"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="TAccountID"/>
+  </index>
+</entity>

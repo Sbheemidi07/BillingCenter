@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="UserProfileDV">
+    <Require
+      name="User"
+      type="User"/>
+    <Variable
+      initialValue="new gw.api.address.ContactAddressOwner(User.Contact) { :Editable = true }"
+      name="addressOwner"
+      type="gw.api.address.AddressOwner"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.Admin.UserProfileDV.UserProfile&quot;)"/>
+      <TextInput
+        editable="perm.User.edit"
+        id="EmployeeNumber"
+        label="DisplayKey.get(&quot;Web.Admin.UserProfileDV.EmployeeNumber&quot;)"
+        value="User.Contact.EmployeeNumber"/>
+      <InputSetRef
+        def="GlobalAddressInputSet(addressOwner)"
+        id="globalAddressContainer"
+        mode="gw.api.address.AddressCountrySettings.getSettings(addressOwner.SelectedCountry).PCFMode"
+        widgets="globalAddressContainer"/>
+      <InputDivider
+        visible="CurrentLocation.InEditMode"/>
+      <TypeKeyInput
+        editable="perm.User.edit"
+        id="PrimaryPhone"
+        label="DisplayKey.get(&quot;Web.Admin.UserProfileDV.PrimaryPhone&quot;)"
+        required="true"
+        value="User.Contact.PrimaryPhone"
+        valueType="typekey.PrimaryPhoneType">
+        <PostOnChange/>
+      </TypeKeyInput>
+      <InputSetRef
+        def="GlobalPhoneInputSet(new gw.api.phone.StandardPhoneOwner(new gw.api.phone.ContactPhoneDelegate(User.Contact, Contact#HomePhone), DisplayKey.get(&quot;Web.Admin.UserProfileDV.HomePhone&quot;), User.Contact.PrimaryPhone == PrimaryPhoneType.TC_HOME))"
+        editable="perm.User.edit"
+        id="HomePhone"/>
+      <InputSetRef
+        def="GlobalPhoneInputSet(new gw.api.phone.BusinessPhoneOwner(new gw.api.phone.ContactPhoneDelegate(User.Contact,  Contact#WorkPhone), DisplayKey.get(&quot;Web.Admin.UserProfileDV.WorkPhone&quot;), User.Contact.PrimaryPhone == PrimaryPhoneType.TC_WORK))"
+        editable="perm.User.edit"
+        id="WorkPhone"/>
+      <InputSetRef
+        def="GlobalPhoneInputSet(new gw.api.phone.StandardPhoneOwner(new gw.api.phone.ContactPhoneDelegate(User.Contact, Person#CellPhone), DisplayKey.get(&quot;Web.Admin.UserProfileDV.CellPhone&quot;), User.Contact.PrimaryPhone == PrimaryPhoneType.TC_MOBILE))"
+        editable="perm.User.edit"
+        id="CellPhone"/>
+      <InputSetRef
+        def="GlobalPhoneInputSet(new gw.api.phone.StandardPhoneOwner(new gw.api.phone.ContactPhoneDelegate(User.Contact, Contact#FaxPhone), false))"
+        editable="perm.User.edit"
+        id="FaxPhone"/>
+      <TextInput
+        editable="perm.User.edit"
+        id="EmailAddress1"
+        label="DisplayKey.get(&quot;Web.Admin.UserProfileDV.EmailAddress1&quot;)"
+        value="User.Contact.EmailAddress1"/>
+      <TextInput
+        editable="perm.User.edit"
+        id="EmailAddress2"
+        label="DisplayKey.get(&quot;Web.Admin.UserProfileDV.EmailAddress2&quot;)"
+        value="User.Contact.EmailAddress2"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

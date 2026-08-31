@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CreateTroubleTicketHelper  ==================================================================== -->
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Used to help create a new trouble ticket on the create trouble ticket screen"
+  entity="CreateTroubleTicketHelper">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.CreateTroubleTicketHelperPublicMethods"
+    impl="com.guidewire.bc.domain.troubleticket.impl.CreateTroubleTicketHelperImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+</nonPersistentEntity>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ActivityCategory  ==================================================================== -->
+<internaltypelistextension
+  xmlns="http://guidewire.com/typelists"
+  name="ActivityCategory"
+  desc="">
+  <typecode code="reminder" desc="Reminder" name="Reminder">
+    <category code="general" typelist="ActivityType"/>
+  </typecode>
+</internaltypelistextension>

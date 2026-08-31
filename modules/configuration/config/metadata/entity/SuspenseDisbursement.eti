@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A disbursement from a Suspense Payment"
+  displayName="Suspense Disbursement"
+  entity="SuspenseDisbursement"
+  supertype="Disbursement">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.disbursement.impl.SuspenseDisbursementImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.disbursement.SuspenseDisbursementPublicMethods"
+    impl="com.guidewire.bc.domain.disbursement.impl.SuspenseDisbursementImpl"/>
+  <foreignkey
+    columnName="SuspensePaymentID"
+    desc="The associated suspense payment, if applicable"
+    fkentity="SuspensePayment"
+    name="SuspensePayment"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

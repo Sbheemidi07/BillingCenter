@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="CommissionPlanSearchDV">
+    <Require
+      name="searchCriteria"
+      type="CommissionPlanSearchCriteria"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.CommissionPlanSearchDV.SearchCriteria&quot;)"/>
+      <TextInput
+        editable="true"
+        id="NameCriterion"
+        label="DisplayKey.get(&quot;Web.CommissionPlanSearchDV.Name&quot;)"
+        value="searchCriteria.Name"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

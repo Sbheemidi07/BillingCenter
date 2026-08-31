@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Summary info about the invoice items that belonged to the linked collateral on the linked invoice. The linked invoice is frozen and may or may not have had some of its invoice items archived, and therefore this summary info should be consulted instead."
+  entity="InvoiceArchiveReferenceForCollateral"
+  final="true"
+  supertype="InvoiceArchiveReferenceByChargeOwner">
+  <foreignkey
+    columnName="CollateralID"
+    desc="The collateral that everything under this archive reference belonged to"
+    fkentity="Collateral"
+    name="Collateral"
+    nullok="false"/>
+  <implementsInterface
+    iface="gw.archiving.ArchiveReferenceByChargeOwner"
+    impl="gw.archiving.InvoiceArchiveReferenceForCollateralImpl"/>
+</subtype>

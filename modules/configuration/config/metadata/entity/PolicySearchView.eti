@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicySearchView  ==================================================================== -->
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of PolicyPeriod lists in BillingCenter's views."
+  entity="PolicySearchView"
+  exportable="false"
+  primaryEntity="PolicyPeriod">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.search.view.PolicySearchViewPublicMethods"
+    impl="com.guidewire.bc.domain.search.view.impl.PolicySearchViewImpl"/>
+  <viewEntityLink
+    name="PolicyPeriod"
+    path="ID"/>
+  <viewEntityLink
+    name="Account"
+    path="Policy.Account"/>
+  <viewEntityLink
+    name="Policy"
+    path="Policy"/>
+  <viewEntityTypekey
+    name="Currency"
+    path="Policy.Account.Currency"/>
+  <viewEntityColumn
+    name="AccountNumber"
+    path="Policy.Account.AccountNumber"/>
+  <viewEntityTypekey
+    name="LOBCode"
+    path="Policy.LOBCode"/>
+  <viewEntityColumn
+    name="PolicyNumberLong"
+    path="PolicyNumberLong"/>
+  <viewEntityTypekey
+    name="ClosureStatus"
+    path="ClosureStatus"/>
+  <viewEntityColumn
+    name="PolicyPerEffDate"
+    path="PolicyPerEffDate"/>
+  <viewEntityColumn
+    name="PolicyPerExpirDate"
+    path="PolicyPerExpirDate"/>
+  <viewEntityName
+    desc="The primary policy commission Producer name."
+    name="Producer"
+    path="PrimaryPolicyCommission.ProducerCode.Producer"/>
+  <viewEntityColumn
+    desc="The primary policy commission ProducerCode Code."
+    name="Code"
+    path="PrimaryPolicyCommission.ProducerCode.Code"/>
+  <viewEntityName
+    desc="The primary policy commission Producer name for an archived policy period."
+    name="PrimaryArchivedPolicyCommissionProducer"
+    path="PrimaryCommissionArchiveSummary.ProducerCode.Producer"
+    setterScriptability="doesNotExist"/>
+  <viewEntityColumn
+    desc="The primary policy commission ProducerCode Code for an archived policy period."
+    name="PrimaryArchivedPolicyCommissionCode"
+    path="PrimaryCommissionArchiveSummary.ProducerCode.Code"
+    setterScriptability="doesNotExist"/>
+  <viewEntityTypekey
+    desc="The archiving state of the underlying PolicyPeriod."
+    name="ArchiveState"
+    path="ArchiveState"
+    setterScriptability="doesNotExist"/>
+</viewEntity>

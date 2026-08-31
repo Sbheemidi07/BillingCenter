@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="bulkRestoreArchivedPolicyPeriodsHelper.clearInputFile(file); policyList = null; file = null; BulkRestoreArchivedPolicyPeriodsRestoreRecord.go()"
+    afterCommit="afterCommit()"
+    autosaveable="false"
+    alwaysInEditMode="true"
+    canEdit="true"
+    id="NewBulkRestoreArchivedPolicies"
+    parent="BulkRestoreArchivedPolicyPeriodsRestoreRecord()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.PageTitle&quot;)">
+    <LocationEntryPoint
+      signature="NewBulkRestoreArchivedPolicies()"/>
+    <Variable
+      name="policyList"
+      type="String"/>
+    <Variable
+      initialValue="new String(DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.Or&quot;))"
+      name="OR"
+      type="String"/>
+    <Variable
+      name="description"
+      type="String"/>
+    <Variable
+      name="bulkRestoreRecordTitle"
+      type="String"/>
+    <Variable
+      name="file"
+      type="gw.api.web.WebFile"/>
+    <Variable
+      name="bulkRestoreEntitiesResponseInfo"
+      type="gw.api.archiving.BulkRestoreArchivedEntitiesResponseInfo"/>
+    <Variable
+      initialValue="new gw.api.archive.BulkRestoreArchivedPolicyPeriodsHelper()"
+      name="bulkRestoreArchivedPolicyPeriodsHelper"
+      type="gw.api.archiving.IBulkRestoreArchivedEntitiesHelper"/>
+    <Variable
+      initialValue="BulkRestoreType.TC_POLICIES_LIST"
+      name="restoreType"
+      type="BulkRestoreType"/>
+    <Variable
+      initialValue="gw.api.system.PLConfigParameters.MaxNumberOfArchivedEntitiesToRestore.getValue()"
+      name="maxLimit"
+      type="Integer"/>
+    <Screen
+      id="BulkRestoreArchivedPoliciesScreen">
+      <Toolbar>
+        <EditButtons
+          cancelVisible="false"
+          updateVisible="false"/>
+        <ToolbarButton
+          action="bulkRestoreEntitiesResponseInfo = bulkRestoreArchivedPolicyPeriodsHelper.submitRequest(CurrentLocation.getBundle(), bulkRestoreRecordTitle, description, policyList, file);CurrentLocation.commit()"
+          id="Update"
+          label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.Button.SubmitRequest&quot;)"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="Cancel"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <PanelSet>
+        <Verbatim
+          id="bulkRestoreRecordMessage"
+          label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.Message.CreationOfBulkRestoreRecord&quot;)"/>
+        <DetailViewPanel
+          editable="true">
+          <InputColumn
+            minWidth="55em">
+            <TextInput
+              editable="true"
+              id="Title"
+              label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.Title&quot;)"
+              required="true"
+              value="bulkRestoreRecordTitle"/>
+            <TextAreaInput
+              editable="true"
+              id="Description"
+              inputMask="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.DescriptionMask&quot;)"
+              label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.Description&quot;)"
+              numRows="3"
+              value="description"/>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelSet>
+      <DetailViewPanel>
+        <InputColumn>
+          <TypeKeyInput
+            editable="true"
+            id="RestoreType"
+            label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.RestoreType&quot;)"
+            required="true"
+            value="restoreType"
+            valueType="typekey.BulkRestoreType"
+            visible="true">
+            <PostOnChange/>
+          </TypeKeyInput>
+        </InputColumn>
+      </DetailViewPanel>
+      <DetailViewPanel>
+        <InputColumn
+          minWidth="55em">
+          <TextAreaInput
+            inputMask="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.PolicyListMask&quot;)"
+            numRows="10"
+            editable="true"
+            id="policyListId"
+            label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.PolicyList&quot;, maxLimit)"
+            required="restoreType.getValue() == BulkRestoreType.TC_POLICIES_LIST"
+            value="policyList"
+            visible="restoreType.getValue() == BulkRestoreType.TC_POLICIES_LIST"/>
+          <FileInput
+            editable="true"
+            id="fileId"
+            label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.PolicyNumbersCsvFile&quot;, maxLimit)"
+            required="restoreType.getValue() == BulkRestoreType.TC_POLICIES_CSV"
+            helpText="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.FileInputMask&quot;)"
+            value="file"
+            visible="restoreType.getValue() == BulkRestoreType.TC_POLICIES_CSV">
+            <MenuItem
+              action="bulkRestoreArchivedPolicyPeriodsHelper.clearInputFile(file); file = null"
+              id="clearButtonId"
+              label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.NewBulkRestoreArchivedPolicies.Button.Clear&quot;)"/>
+          </FileInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[
+
+    function afterCommit() {
+      if (bulkRestoreArchivedPolicyPeriodsHelper.onAfterCommit(bulkRestoreEntitiesResponseInfo, file)) {
+        policyList = null;
+        file = null;
+      }
+      if (bulkRestoreEntitiesResponseInfo != null && bulkRestoreEntitiesResponseInfo.hasBulkRestoreRecord()) {
+        BulkRestorePolicyPeriodsRecordDetail.go(bulkRestoreEntitiesResponseInfo.getBulkRestoreRecord(), bulkRestoreEntitiesResponseInfo)
+      }
+    }
+    ]]></Code>
+  </Page>
+</PCF>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Commission Payment Type used by New Comm Paymt Screen"
+  final="true"
+  name="CommissionPaymentType">
+  <typecode
+    code="allcurrent"
+    desc="Pay all commission due"
+    name="All Current"/>
+  <typecode
+    code="other"
+    desc="Pay other amount"
+    name="Other Amount"/>
+</typelist>

@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="Multicurrency_PolicyDetailCommissionsProducerInfoInputSet">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="role"
+      type="PolicyRole"/>
+    <Variable
+      initialValue="policyPeriod.getPolicyCommissionHistoryForRole(role)"
+      name="history"
+      recalculateOnRefresh="true"
+      type="gw.api.domain.account.PolicyCommissionHistoryEntry[]"/>
+    <Variable
+      initialValue="history.length == 0 ? null : history[0]"
+      name="current"
+      recalculateOnRefresh="true"
+      type="gw.api.domain.account.PolicyCommissionHistoryEntry"/>
+    <Variable
+      initialValue="gw.api.util.ArrayUtil.subArray(history, 1, history.length) as gw.api.domain.account.PolicyCommissionHistoryEntry[]"
+      name="previousEntries"
+      recalculateOnRefresh="true"
+      type="gw.api.domain.account.PolicyCommissionHistoryEntry[]"/>
+    <Variable
+      initialValue="new gw.api.web.policy.Multicurrency_PolicyDetailCommissionProducerInfoHelper()"
+      name="policyDetailCommissionProducerInfoHelper"
+      type="gw.api.web.policy.Multicurrency_PolicyDetailCommissionProducerInfoHelper"/>
+    <Variable
+      initialValue="new gw.api.web.producer.PolicyLeadersFeeHelper()"
+      name="leadersFeeHelper"
+      type="gw.api.web.producer.PolicyLeadersFeeHelper"/>
+    <Label
+      label="role.DisplayName"/>
+    <TextInput
+      action="Multicurrency_ProducerDetailPopup.push(current.PolicyCommission.ProducerCode.Producer)"
+      available="current.PolicyCommission != null"
+      id="ProducerName"
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.ProducerName&quot;)"
+      value="current.PolicyCommission == null ? DisplayKey.get(&quot;Web.PolicyDetailCommissions.ProducerName.None&quot;) : current.PolicyCommission.ProducerCode.Producer"
+      valueType="java.lang.Comparable&lt;java.lang.Object&gt;"/>
+    <TextInput
+      id="ProducerCode"
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.ProducerCode&quot;)"
+      value="current.PolicyCommission.ProducerCode.Code"
+      visible="current.PolicyCommission != null"/>
+    <TextInput
+      id="DateRange"
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.Dates&quot;)"
+      value="policyDetailCommissionProducerInfoHelper.formatDateRange(current)"
+      visible="previousEntries.length &gt; 0"/>
+    <TextInput
+      action="CommissionPlanDetailPopup.push(current.PolicyCommission.CommissionSubPlan.CommissionPlan)"
+      id="CommissionPlan"
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.CommissionPlan&quot;)"
+      value="current.PolicyCommission.CommissionSubPlan.CommissionPlan"
+      valueType="entity.CommissionPlan"
+      visible="current.PolicyCommission != null"/>
+    <TextInput
+      id="CommissionRate"
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.CommissionRate&quot;)"
+      outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+      value="current.PolicyCommission.getCommissionRateAsBigDecimal( null )"
+      valueType="java.math.BigDecimal"
+      visible="current.PolicyCommission != null"/>
+    <TextInput
+      id="LeadersFee"
+      label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRate.Leader&quot;)"
+      outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+      value="leadersFeeHelper.getLeadersFee(policyPeriod)"
+      valueType="java.math.BigDecimal"
+      visible="leadersFeeHelper.isCoinsuranceOrCoinsuredLayer(policyPeriod)"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="policyPeriod.Currency"
+      formatType="currency"
+      id="CommissionReserved"
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.CommissionReserved&quot;)"
+      value="current.PolicyCommission.CommissionReserveBalanceForAllCurrencies"
+      visible="current.PolicyCommission != null"/>
+    <ListViewInput
+      id="SectionTypesLV"
+      labelAbove="true"
+      visible="policyPeriod.PolicySections.HasElements">
+      <Toolbar/>
+      <ListViewPanel>
+        <Row
+          renderAsSmartHeader="true">
+          <TextCell
+            id="SectionTypePolicyTitle"
+            value="DisplayKey.get(&quot;Web.PolicyDetailCommissions.SectionTypesLV.SectionType.Title&quot;)"/>
+          <TextCell
+            id="PercentageTitle"
+            value="DisplayKey.get(&quot;Web.PolicyDetailCommissions.SectionTypesLV.Percentage.Title&quot;)"
+            visible="true"/>
+        </Row>
+        <Row
+          visible="not (role == PolicyRole.TC_PRIMARY)">
+          <TextCell
+            id="PolicyCommissionLabel"
+            value="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PolicyLevel.CommissionRate&quot;)"/>
+          <TextCell
+            align="center"
+            id="PolicyPercentage"
+            outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+            value="current.PolicyCommission.CmsnPlanOverridePercentage ?: current.PolicyCommission.CommissionSubPlan.getBaseRate(null, role, null)"
+            valueType="java.math.BigDecimal"/>
+        </Row>
+        <RowIterator
+          editable="true"
+          elementName="policySection"
+          id="SectionType"
+          value="policyPeriod.getPolicySectionsOrderedForAllCurrencies() "
+          valueType="PolicySection[]">
+          <Row>
+            <TypeKeyCell
+              id="Section"
+              value="policySection.SectionType"
+              valueType="typekey.SectionType"/>
+            <TextCell
+              align="center"
+              id="SectionPercentage"
+              outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+              value="current.PolicyCommission.getCommissionRateBySection(policySection)"
+              valueType="java.math.BigDecimal"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </ListViewInput>
+    <ListViewInput
+      label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PriorProducerCodes&quot;)"
+      boldLabel="true"
+      visible="previousEntries.length &gt; 0">
+      <Toolbar/>
+      <ListViewPanel
+        id="PriorPolicyCommissionsLV">
+        <RowIterator
+          editable="false"
+          elementName="historyEntry"
+          value="previousEntries"
+          valueType="gw.api.domain.account.PolicyCommissionHistoryEntry[]">
+          <Row>
+            <TextCell
+              action="Multicurrency_ProducerDetailPopup.push(historyEntry.PolicyCommission.ProducerCode.Producer)"
+              available="historyEntry.PolicyCommission != null"
+              id="PriorPolicyCommissionsLV_ProducerCode"
+              label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PriorProducerCodes.ProducerCode&quot;)"
+              value="historyEntry.PolicyCommission == null ? DisplayKey.get(&quot;Web.PolicyDetailCommissions.ProducerName.None&quot;) : historyEntry.PolicyCommission.ProducerCode.DisplayName"/>
+            <TextCell
+              id="PriorPolicyCommissionsLV_Dates"
+              label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PriorProducerCodes.Dates&quot;)"
+              sortBy="historyEntry.StartDate"
+              value="policyDetailCommissionProducerInfoHelper.formatDateRange(historyEntry)"/>
+            <TextCell
+              action="CommissionPlanDetailPopup.push(historyEntry.PolicyCommission.CommissionSubPlan.CommissionPlan)"
+              id="PriorPolicyCommissionsLV_CommissionPlan"
+              label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PriorProducerCodes.CommissionPlan&quot;)"
+              value="historyEntry.PolicyCommission.CommissionSubPlan.CommissionPlan"
+              valueType="entity.CommissionPlan"/>
+            <TextCell
+              enableSort="false"
+              id="PriorPolicyCommissionsLV_CommissionRate"
+              label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PriorProducerCodes.CommissionRate&quot;)"
+              outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+              value="historyEntry.PolicyCommission != null ? historyEntry.PolicyCommission.getCommissionRateAsBigDecimal(null) : null"
+              valueType="java.math.BigDecimal"/>
+            <MonetaryAmountCell
+              currency="policyPeriod.Currency"
+              formatType="currency"
+              id="PriorPolicyCommissionsLV_CommissionReserved"
+              label="DisplayKey.get(&quot;Web.PolicyDetailCommissions.PriorProducerCodes.CommissionReserved&quot;)"
+              value="historyEntry.PolicyCommission == null ? null : historyEntry.PolicyCommission.CommissionReserveBalance"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </ListViewInput>
+  </InputSet>
+</PCF>

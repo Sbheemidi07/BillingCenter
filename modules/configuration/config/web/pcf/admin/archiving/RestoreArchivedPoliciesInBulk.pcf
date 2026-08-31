@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <LocationGroup
+    canVisit="gw.api.system.PLConfigParameters.ArchiveEnabled.getValue()"
+    id="RestoreArchivedPoliciesInBulk"    
+    title="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesTab&quot;)">    
+    <LocationRef
+      location="BulkRestoreArchivedPolicyPeriodsRestoreRecord()"/>
+  </LocationGroup>  
+</PCF>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DelinquencySearchView  ==================================================================== -->
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of DelinquencyProcess lists in BillingCenter's views."
+  entity="DelinquencySearchView"
+  exportable="false"
+  final="false"
+  primaryEntity="DelinquencyProcess">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.search.view.DelinquencySearchViewPublicMethods"
+    impl="com.guidewire.bc.domain.search.view.impl.DelinquencySearchViewImpl"/>
+  <viewEntityLink
+    name="DelinquencyProcess"
+    path="ID"/>
+  <viewEntityLink
+    name="Account"
+    path="Account"/>
+  <viewEntityLink
+    name="DelinquencyPlan"
+    path="Account.DelinquencyPlan"/>
+  <viewEntityColumn
+    name="StartDate"
+    path="StartDate"/>
+  <viewEntityColumn
+    name="AccountNumber"
+    path="Account.AccountNumber"/>
+  <viewEntityColumn
+    name="InsuredName"
+    path="Account.Insured.Contact.Name"/>
+  <viewEntityTypekey
+    name="Status"
+    path="Status"/>
+  <viewEntityTypekey
+    name="CurrentEvent"
+    path="CurrentEventDenorm.EventName"/>
+</viewEntity>

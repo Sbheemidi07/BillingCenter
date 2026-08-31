@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <Screen
+    id="ReturnPremiumPlanDetailScreen">
+    <Require
+      name="returnPremiumPlan"
+      type="ReturnPremiumPlan"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <Toolbar>
+      <EditButtons/>
+      <ToolbarButton
+        action="CloneReturnPremiumPlan.go(returnPremiumPlan)"
+        hideIfEditable="true"
+        id="Clone"
+        label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailScreen.Clone&quot;)"
+        visible="perm.System.retpremplancreate"/>
+    </Toolbar>
+    <DetailViewPanel
+      editable="true"
+      id="ReturnPremiumPlanDetailDV">
+      <InputColumn>
+        <Label
+          id="ReturnPremiumPlanLabel"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.ReturnPremiumPlan&quot;)"/>
+        <TextInput
+          editable="true"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.Name&quot;)"
+          required="true"
+          value="returnPremiumPlan.Name">
+          <PostOnChange/>
+        </TextInput>
+        <TextInput
+          editable="true"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.Description&quot;)"
+          value="returnPremiumPlan.Description">
+          <PostOnChange/>
+        </TextInput>
+        <DateInput
+          editable="true"
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.EffectiveDate&quot;)"
+          required="true"
+          value="returnPremiumPlan.EffectiveDate"/>
+        <DateInput
+          editable="true"
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.ExpirationDate&quot;)"
+          validationExpression="returnPremiumPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+          value="returnPremiumPlan.ExpirationDate"/>
+        <TypeKeyInput
+          editable="true"
+          id="ChargeQualification"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.ChargeQualifier&quot;)"
+          required="true"
+          value="returnPremiumPlan.ChargeQualification"
+          valueType="typekey.ReturnPremiumChargeQualification"/>
+        <TypeKeyInput
+          editable="true"
+          id="ListBillAccountExcessOption"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.ListBillAccountExcessTreatment&quot;)"
+          required="true"
+          value="returnPremiumPlan.ListBillAccountExcessTreatment"
+          valueType="typekey.ListBillAccountExcess"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.Title&quot;)"/>
+      <Toolbar
+        visible="true">
+        <AddButton
+          flags="exists AddEnabled"
+          hideIfReadOnly="true"
+          id="AddScheme"
+          iterator="HandlingSchemesIterator"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlansLV.Add&quot;)"
+          subMenuOnDemand="true">
+          <AddMenuItemIterator
+            elementName="schemeConditionSelector"
+            id="schemeCondition"
+            value="availableConditions()"
+            valueType="java.util.List&lt;typekey.ReturnPremiumHandlingCondition&gt;">
+            <AddMenuItem
+              id="AddSchemeMenuItem"
+              iterator="HandlingSchemesIterator"
+              label="schemeConditionSelector"
+              toCreateAndAdd="addScheme(schemeConditionSelector)"/>
+          </AddMenuItemIterator>
+        </AddButton>
+        <RemoveButton
+          flags="all NotOther"
+          hideIfReadOnly="true"
+          id="RemoveScheme"
+          iterator="HandlingSchemesIterator"
+          label="DisplayKey.get(&quot;Web.ReturnPremiumPlansLV.Remove&quot;)"/>
+      </Toolbar>
+      <ListViewPanel
+        id="ReturnPremiumSchemesLV"
+        stretch="true">
+        <RowIterator
+          editable="true"
+          elementName="returnPremiumScheme"
+          hideCheckBoxesIfReadOnly="true"
+          id="HandlingSchemesIterator"
+          toRemove="if (returnPremiumScheme.HandlingCondition != TC_OTHER) returnPremiumPlan.removeHandlingScheme(returnPremiumScheme)"
+          value="java.util.Arrays.asList(returnPremiumPlan.getReturnPremiumHandlingSchemes())"
+          valueType="java.util.List&lt;entity.ReturnPremiumHandlingScheme&gt;">
+          <ToolbarFlag
+            condition="returnPremiumScheme.HandlingCondition != TC_OTHER"
+            name="NotOther"/>
+          <ToolbarFlag
+            condition="availableConditions().Count &gt; 0"
+            name="AddEnabled"/>
+          <Row>
+            <TextCell
+              id="Priority"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.Priority&quot;)"
+              sortOrder="1"
+              value="returnPremiumScheme.Priority"
+              valueType="java.lang.Integer"/>
+            <TextCell
+              enableSort="false"
+              grow="true"
+              id="Condition"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.IdentificationType&quot;)"
+              value="returnPremiumScheme.HandlingCondition.Value"
+              valueType="typekey.ReturnPremiumHandlingCondition"/>
+            <TypeKeyCell
+              editable="true"
+              enableSort="false"
+              id="StartDateOption"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.StartDate&quot;)"
+              value="returnPremiumScheme.StartDateOption"
+              valueType="typekey.ReturnPremiumStartDateOption"
+              wrap="false"/>
+            <TypeKeyCell
+              editable="true"
+              enableSort="false"
+              id="AllocateTiming"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.AllocateTiming&quot;)"
+              value="returnPremiumScheme.AllocateTiming"
+              valueType="typekey.ReturnPremiumAllocateTiming"
+              wrap="false"/>
+            <TypeKeyCell
+              editable="true"
+              enableSort="false"
+              id="AllocateMethod"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.AllocateMethod&quot;)"
+              value="returnPremiumScheme.AllocateMethod"
+              valueType="typekey.ReturnPremiumAllocateMethod"
+              wrap="false"/>
+            <TypeKeyCell
+              editable="true"
+              enableSort="false"
+              id="ExcessTreatment"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.ExcessTreatment&quot;)"
+              value="returnPremiumScheme.ExcessTreatment"
+              valueType="typekey.ReturnPremiumExcessTreatment"
+              wrap="false"/>
+            <LinkCell
+              id="MovePriority"
+              label="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.PriorityOrder.MovePriority&quot;)">
+              <Link
+                action="moveUp(returnPremiumScheme)"
+                available="perm.System.retpremplanedit &amp;&amp; CurrentLocation.InEditMode"
+                icon="&quot;arrow_up&quot;"
+                iconType="svgFileName"
+                id="MoveUp"
+                tooltip="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.PriorityOrder.MoveUp&quot;)"
+                visible="returnPremiumScheme.Priority &gt; 1 and returnPremiumScheme.HandlingCondition != TC_OTHER"/>
+              <Link
+                action="moveDown(returnPremiumScheme)"
+                available="perm.System.retpremplanedit &amp;&amp; CurrentLocation.InEditMode"
+                icon="&quot;arrow_down&quot;"
+                iconType="svgFileName"
+                id="MoveDown"
+                tooltip="DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.HandlingSchemesLV.PriorityOrder.MoveDown&quot;)"
+                visible="canMoveDown(returnPremiumScheme)"/>
+            </LinkCell>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </PanelRef>
+    <PanelRef
+      def="LocalizedValuesDV(returnPremiumPlan, { &quot;Name&quot;, &quot;Description&quot; }, { DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.Name&quot;), DisplayKey.get(&quot;Web.ReturnPremiumPlanDetailDV.Description&quot;) })"/>
+    <Code><![CDATA[uses java.util.ArrayList
+
+function addScheme(identifyingCondition : ReturnPremiumHandlingCondition) : ReturnPremiumHandlingScheme {
+    return returnPremiumPlan.addHandlingSchemeFor(identifyingCondition)
+}
+
+function availableConditions() : java.util.List<ReturnPremiumHandlingCondition> {
+    // don't include those for existing schemes because schemes are unique by condition...
+    var conditions = new ArrayList<ReturnPremiumHandlingCondition>(ReturnPremiumHandlingCondition.getTypeKeys(false))
+    conditions.removeAll(returnPremiumPlan.ReturnPremiumHandlingSchemes.toList().map(\ scheme -> scheme.HandlingCondition))
+    return conditions
+}
+
+function moveUp(returnPremiumScheme : ReturnPremiumHandlingScheme) {
+    returnPremiumPlan.increaseHandlingSchemePriority(returnPremiumScheme)
+}
+
+function moveDown(returnPremiumScheme : ReturnPremiumHandlingScheme) {
+    returnPremiumPlan.decreaseHandlingSchemePriority(returnPremiumScheme)
+}
+
+function canMoveDown(returnPremiumScheme : ReturnPremiumHandlingScheme) : boolean {
+  final var schemes = returnPremiumPlan.ReturnPremiumHandlingSchemes
+  final var defaultSchemePriority = returnPremiumPlan.DefaultHandlingSchemePriority
+  return schemes.Count > 2 and returnPremiumScheme.Priority < defaultSchemePriority - 1
+    // there is a scheme with lower priority that is not the default
+    // (which is the absolute lowest)
+    and schemes.hasMatch(\ scheme -> scheme.Priority != defaultSchemePriority
+          and scheme.Priority > returnPremiumScheme.Priority)
+}]]></Code>
+  </Screen>
+</PCF>

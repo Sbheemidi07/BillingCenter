@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    id="EditableAuthorityLimitsLV"
+    stretch="true">
+    <ExposeIterator
+      valueType="entity.AuthorityLimit"
+      widget="EditableAuthorityLimitsLV"/>
+    <Require
+      name="user"
+      type="User"/>
+    <RowIterator
+      editable="true"
+      elementName="authorityLimit"
+      pageSize="20"
+      toAdd="user.AuthorityProfile.addToLimits(createAuthorityLimit(authorityLimit))"
+      toRemove="user.AuthorityProfile.removeFromLimits(authorityLimit)"
+      value="user.AuthorityProfile.Limits"
+      valueType="entity.AuthorityLimit[]">
+      <Variable
+        initialValue="new gw.admin.AuthorityLimitWrapper(authorityLimit)"
+        name="authorityLimitWrapper"
+        type="gw.admin.AuthorityLimitWrapper"/>
+      <Row>
+        <TypeKeyCell
+          editable="true"
+          grow="true"
+          id="LimitType"
+          label="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDV.LimitType&quot;)"
+          required="true"
+          value="authorityLimit.LimitType"
+          valueType="typekey.AuthorityLimitType"/>
+        <TypeKeyCell
+          editable="true"
+          id="LimitCurrency"
+          label="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDV.LimitCurrency&quot;)"
+          required="true"
+          value="authorityLimitWrapper.Currency"
+          valueType="typekey.Currency"
+          visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+          <PostOnChange
+            deferUpdate="false"/>
+        </TypeKeyCell>
+        <TextCell
+          editable="true"
+          id="LimitAmount"
+          inputConversion="VALUE == null ? 0 : VALUE"
+          label="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDV.LimitNumber&quot;)"
+          value="authorityLimitWrapper.Amount"
+          valueType="java.math.BigDecimal"
+          visible="CurrentLocation.InEditMode">
+          <PostOnChange
+            deferUpdate="false"/>
+        </TextCell>
+        <MonetaryAmountCell
+          formatType="currency"
+          id="LimitMonetaryAmount"
+          label="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDV.LimitAmount&quot;)"
+          value="authorityLimit.LimitAmount"
+          wrap="false"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function createAuthorityLimit(authorityLimit : AuthorityLimit) : AuthorityLimit {
+  var defautCurrency = gw.api.util.CurrencyUtil.getDefaultCurrency()
+  authorityLimit.LimitAmount = gw.api.financials.MonetaryAmounts.zeroIfNull(authorityLimit.LimitAmount, defautCurrency)
+  return authorityLimit
+}]]></Code>
+  </ListViewPanel>
+</PCF>

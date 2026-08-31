@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for ProducerPayableTransfer transaction"
+  entity="ProducerPayableTransferContext"
+  supertype="ProducerContext">
+  <foreignkey
+    columnName="CreditsPayableOfID"
+    desc="The producer whose cash t-account we will be crediting."
+    fkentity="Producer"
+    ignoreforevents="true"
+    name="CreditsPayableOf"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="ProducerPayableXferID"
+    desc="The ProducerPayableTransfer funds entity that wraps the transaction associated with this context."
+    fkentity="ProducerPayableTransfer"
+    ignoreforevents="true"
+    name="ProducerPayableTransfer"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="PayableReceiverStatementID"
+    createbackingindex="false"
+    desc="Producer statement of producer being credited on which this transaction appears, or null if this transaction has not yet been connected up to a statement."
+    fkentity="ProducerStatement"
+    ignoreforevents="true"
+    name="PayableReceiverStatement"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <index
+    desc="For performance of Producer autoPay"
+    name="PyblRcvrStmtPerf">
+    <indexcol
+      keyposition="1"
+      name="payablereceiverstatementid"/>
+  </index>
+</subtype>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="InvoiceFeeDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.InvoiceFeeDefault") </DisplayName>
+</Entity>

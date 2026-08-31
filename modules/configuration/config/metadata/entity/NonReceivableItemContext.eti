@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Context for non receivable item-level transactions."
+  entity="NonReceivableItemContext"
+  final="false"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="nonreceivableitemctx"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="BaseNonReceivableDistItemID"
+    fkentity="BaseNonReceivableDistItem"
+    name="BaseNonReceivableDistItem"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to suspense payment transaction"
+    fkentity="BaseNonReceivableTxn"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

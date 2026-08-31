@@ -1,0 +1,181 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewNegativeWriteoffReversalSearchScreen">
+    <Require
+      name="negativeWriteoffToReverse"
+      type="NegativeWriteoffRev"/>
+    <Require
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter()"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="account == null"
+      name="accountEditable"
+      type="boolean"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <CardViewPanel>
+      <Card
+        id="Writeoff"
+        title="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalSearchScreen.NegativeWriteoffCard&quot;)">
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="negativeWriteoffs"
+          search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+          searchCriteria="initializeSearchCriteria()"
+          searchCriteriaType="entity.NegWriteoffSearchCrit"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;NegativeWriteoff&gt;">
+          <DetailViewPanel
+            id="NegativeWriteoffSearchDV">
+            <InputColumn>
+              <Label
+                id="WriteoffBasics"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.WriteoffBasics&quot;)"/>
+              <TypeKeyInput
+                editable="gw.api.util.CurrencyUtil.isMultiCurrencyMode() &amp;&amp; accountEditable"
+                id="CurrencyCriterion"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.Currency&quot;)"
+                value="searchCriteria.Currency"
+                valueType="typekey.Currency"
+                visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+                <PostOnChange
+                  onChange="blankMinimumAndMaximumFields(searchCriteria)"/>
+              </TypeKeyInput>
+              <MonetaryAmountInput
+                available="searchCriteria.Currency != null || gw.api.util.CurrencyUtil.isSingleCurrencyMode()"
+                currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency) "
+                editable="true"
+                id="MinAmountCriterion"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.MinAmount&quot;)"
+                value="searchCriteria.MinAmount"/>
+              <MonetaryAmountInput
+                available="searchCriteria.Currency != null || gw.api.util.CurrencyUtil.isSingleCurrencyMode()"
+                currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+                editable="true"
+                id="MaxAmountCriterion"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.MaxAmount&quot;)"
+                value="searchCriteria.MaxAmount"/>
+              <Label
+                id="WriteoffDatesCriterion"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.Dates&quot;)"/>
+              <DateInput
+                editable="true"
+                id="EarliestDateCriterion"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.EarliestDate&quot;)"
+                value="searchCriteria.EarliestDate"/>
+              <DateInput
+                editable="true"
+                id="LatestDateCriterion"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.LatestDate&quot;)"
+                value="searchCriteria.LatestDate"/>
+            </InputColumn>
+            <InputColumn>
+              <Label
+                id="RelatedItems"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.RelatedItems&quot;)"/>
+              <TypeKeyInput
+                editable="true"
+                id="WriteoffChannelCriteria"
+                label="DisplayKey.get(&quot;Web.NegativeWriteoffSearchDV.Channel&quot;)"
+                value="searchCriteria.Channel"
+                valueType="typekey.WriteoffChannel"/>
+              <TextInput
+                editable="accountEditable"
+                id="AccountCriterion"
+                inputConversion="accountSearchConverter.getAccount(VALUE)"
+                label="DisplayKey.get(&quot;Web.WriteoffSearchDV.Account&quot;)"
+                value="searchCriteria.Account"
+                valueType="entity.Account">
+                <MenuItem
+                  action="AccountSearchPopup.push()"
+                  icon="&quot;search&quot;"
+                  iconType="svgFileName"
+                  id="AccountPicker"/>
+              </TextInput>
+            </InputColumn>
+            <InputFooterSection>
+              <InputSetRef
+                def="SearchAndResetInputSet()"/>
+            </InputFooterSection>
+          </DetailViewPanel>
+          <PanelRef>
+            <Toolbar/>
+            <ListViewPanel
+              id="NegativeWriteoffsLV">
+              <RowIterator
+                editable="false"
+                elementName="negativeWriteoff"
+                value="negativeWriteoffs"
+                valueType="gw.api.database.IQueryBeanResult&lt;entity.NegativeWriteoff&gt;">
+                <Row>
+                  <LinkCell
+                    id="SelectCell"
+                    label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWriteoffsLV.Select&quot;)">
+                    <Link
+                      action="negativeWriteoffToReverse.setNegativeWriteoffAndAddToBundle(negativeWriteoff); (CurrentLocation as pcf.api.Wizard).next();"
+                      id="Select"
+                      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWriteoffsLV.Select&quot;)"
+                      styleClass="miniButton"
+                      visible="negativeWriteoff.canReverse()"/>
+                  </LinkCell>
+                  <DateCell
+                    enableSort="false"
+                    id="WriteoffDate"
+                    label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWriteoffsLV.WriteoffDate&quot;)"
+                    value="negativeWriteoff.CreateTime"/>
+                  <TextCell
+                    enableSort="false"
+                    id="Description"
+                    label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWriteoffsLV.Description&quot;)"
+                    value="negativeWriteoff"
+                    valueType="entity.NegativeWriteoff"/>
+                  <MonetaryAmountCell
+                    enableSort="false"
+                    formatType="currency"
+                    id="Amount"
+                    label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWriteoffsLV.Amount&quot;)"
+                    value="negativeWriteoff.Amount"/>
+                  <TextCell
+                    enableSort="false"
+                    id="UnappliedFund"
+                    label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWriteoffsLV.UnappliedFund&quot;)"
+                    value="getUnappliedFund(negativeWriteoff)"
+                    valueType="entity.UnappliedFund"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+    <Code><![CDATA[function initializeSearchCriteria() : NegWriteoffSearchCrit {
+  var criteria = new NegWriteoffSearchCrit();
+  
+  if (!accountEditable) {
+    criteria.Account = account;
+    criteria.Currency = account.Currency;
+  }
+  
+  return criteria;
+}
+
+function blankMinimumAndMaximumFields(searchCriteria : NegWriteoffSearchCrit) {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}
+
+function getUnappliedFund(negativeWriteoff : NegativeWriteoff): UnappliedFund {
+  if(negativeWriteoff typeis AcctNegativeWriteoff) {
+    return negativeWriteoff.getUnappliedFund()
+  }
+  return null
+}]]></Code>
+  </Screen>
+</PCF>

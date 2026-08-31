@@ -1,0 +1,17 @@
+{
+  "schemaName": "gw.core.bc.testutil.v1.testutil_core-1.0",
+  "combine": [
+    "gw.core.bc.framework.v1.framework_core-1.0"
+  ],
+  "updaters": {
+    "TestUtilRole": {
+      "schemaDefinition": "TestUtilRole",
+      "root": "entity.Role",
+      "properties": {
+        "name": {
+          "path": "Role.Name"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This is a popup page that displays the details of a delinquency process -->
+  <Popup
+    canEdit="false"
+    id="DelinquencyProcessDetailPopup"
+    title="DisplayKey.get(&quot;Web.DelinquencyProcessDetailPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="DelinquencyProcessDetailPopup(delinquencyProcess : DelinquencyProcess)"/>
+    <Variable
+      name="delinquencyProcess"
+      type="DelinquencyProcess"/>
+    <Screen
+      id="DelinquencyProcessDetailPopupScreen">
+      <Toolbar/>
+      <PanelRef
+        def="DelinquencyProcessDetailPanelSet(delinquencyProcess)"/>
+    </Screen>
+  </Popup>
+</PCF>

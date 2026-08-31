@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Options for transferring commission during a policy period transfer between producer codes"
+  final="true"
+  name="CommissionTransferOption">
+  <typecode
+    code="allfuture"
+    desc="All future commissions to new producer"
+    name="All Future"
+    priority="1"/>
+  <typecode
+    code="retroactive"
+    desc="Commissions retroactive to effective date transfer to new producer"
+    name="Retroactive"
+    priority="2"/>
+  <typecode
+    code="pointintime"
+    desc="Point-in-time transfer to new producer"
+    name="Point-in-time"
+    priority="3"/>
+  <typecode
+    code="afterrenewal"
+    desc="Future commissions on or after renewal to new producer"
+    name="After Renewal"
+    retired="true"/>
+</typelist>

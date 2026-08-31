@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A commission rollup transaction for an archived PolicyPeriod."
+  displayName="Archived Commission Earned (Payable)"
+  entity="ArchiveCommissionPayableRollupTxn"
+  final="true"
+  setterScriptability="doesNotExist"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.archive.ArchiveCommissionPayableRollupTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveCommissionPayableRollupTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveCommissionPayableRollupTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveCommissionPayableRollupTxnImpl"/>
+  <onetoone
+    desc="Related archive rollup context."
+    fkentity="ArchiveCommissionPayableRollupCtx"
+    name="RollupContext"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

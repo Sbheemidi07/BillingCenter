@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<entity
+  final="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolicyPeriodCIAgreement"
+  desc="A policy period coinsurance agreement"
+  table="policyperiodciagreement"
+  type="retireable">
+  <implementsEntity
+    name="PolicyPeriodAgreement"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    desc="The coinsurance agreement grouping to which the owning entity (policy period) and its agreement belongs"
+    fkentity="PolicyPeriodCIGrouping"
+    name="ForeignEntity"
+    nullok="false"/>
+  <column
+    desc="The fixed ID of the coinsurance agreement, from PolicyCenter"
+    name="AgreementFixedID"
+    nullok="false"
+    type="publicid"/>
+  <array
+    desc="The parties participating in this coinsurance agreement"
+    arrayentity="CoinsuranceParty"
+    name="Parties"/>
+  <array
+    desc="The policy sections, if any, for this coinsurance agreement"
+    arrayentity="PolicySection"
+    name="Sections"/>
+  <index
+    desc="Uniqueness index"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="OwnerID"/>
+    <indexcol
+      keyposition="2"
+      name="AgreementFixedID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

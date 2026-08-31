@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TroubleTicketStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The status of the trouble ticket"
+  final="true"
+  name="TroubleTicketStatus">
+  <typecode
+    code="open"
+    desc="Open"
+    name="Open"
+    priority="1"/>
+  <typecode
+    code="closed"
+    desc="Closed"
+    name="Closed"
+    priority="2"/>
+</typelist>

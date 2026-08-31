@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Worksheet
+    afterCancel="DesktopActivities.go()"
+    afterCommit="gw.api.web.activity.ActivityUtil.markActivityAsViewed(activity)"
+    canEdit="true"
+    id="NewActivityWorksheet"
+    startInEditMode="true"
+    tabLabel="DisplayKey.get(&quot;Web.Activity.ActivityDetailTab&quot;)"
+    title="DisplayKey.get(&quot;Web.NewActivity.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewActivityWorksheet()"/>
+    <Scope
+      location="*"/>
+    <Variable
+      initialValue="new Activity()"
+      name="activity"
+      type="Activity"/>
+    <Variable
+      initialValue="activity.InitialAssigneeForPicker"
+      name="assigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <Screen
+      id="NewActivityScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="assigneeHolder[0].assignToThis(activity); CurrentLocation.commit()"
+          id="NewActivityScreen_CreateActivityButton"
+          label="DisplayKey.get(&quot;Web.NewActivityScreen.CreateActivity&quot;)"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="NewActivityWorksheet_CancelButton"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <PanelRef
+        def="ActivityDetailDV(activity, assigneeHolder)"/>
+    </Screen>
+  </Worksheet>
+</PCF>

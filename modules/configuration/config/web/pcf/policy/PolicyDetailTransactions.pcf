@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.plcytabview and perm.System.plcytxnview"
+    id="PolicyDetailTransactions"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailTransactions.Title&quot;)">
+    <LocationEntryPoint
+      signature="PolicyDetailTransactions(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Screen
+      id="PolicyDetailJournalScreen">
+      <Toolbar/>
+      <AlertBar
+        allowDismiss="false"
+        id="ArchivedAlert"
+        label="DisplayKey.get(&quot;Web.Archive.PolicyPeriod.ArchivedAlertBar&quot;, plcyPeriod.ArchiveDate.AsUIStyle)"
+        visible="plcyPeriod.Archived"/>
+      <PanelRef
+        def="TransactionDetailsLV(plcyPeriod)">
+        <Toolbar/>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

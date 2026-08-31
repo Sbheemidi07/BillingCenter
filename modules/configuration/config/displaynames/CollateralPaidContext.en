@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="CollateralPaidContext">
+  <Columns>
+    <Column
+      beanPath="CollateralPaidContext.Collateral"
+      displayName="true"
+      name="Collateral"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    Collateral
+  ]]></DisplayName>
+</Entity>

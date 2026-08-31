@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="DesktopGroup.go()"
+    afterFinish="DesktopGroup.go()"
+    beforeCommit="finalDataSet()"
+    id="NewPaymentRequestWizard">
+    <LocationEntryPoint
+      signature="NewPaymentRequestWizard()"/>
+    <Variable
+      name="paymentRequest"
+      type="PaymentRequest"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.TAccountOwnerReference()"
+      name="tAccountOwnerReference"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <WizardStep
+      allowFinish="false"
+      allowNext="tAccountOwnerReference.TAccountOwner != null"
+      id="newPaymentRequestAccount"
+      label="DisplayKey.get(&quot;Web.NewPaymentRequestWizard.AccountSearch.Label&quot;)"
+      onExit="setUpPaymentRequest()"
+      screen="NewPaymentRequestAccountSearchScreen(tAccountOwnerReference)"
+      title="DisplayKey.get(&quot;Web.NewPaymentRequestWizard.AccountSearch.Title&quot;)"/>
+    <WizardStep
+      allowFinish="false"
+      id="newPaymentRequest"
+      label="DisplayKey.get(&quot;Web.NewPaymentRequestWizard.NewPaymentRequest.Label&quot;)"
+      screen="NewPaymentRequestScreen(paymentRequest)"
+      title="DisplayKey.get(&quot;Web.NewPaymentRequestWizard.NewPaymentRequest.Title&quot;)"/>
+    <WizardStep
+      allowFinish="paymentRequest.Account != null"
+      id="newPaymentRequestConfirmation"
+      label="DisplayKey.get(&quot;Web.NewPaymentRequestWizard.Confirmation.Label&quot;)"
+      screen="NewPaymentRequestConfirmationScreen(paymentRequest)"
+      title="DisplayKey.get(&quot;Web.NewPaymentRequestWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function finalDataSet() {
+  paymentRequest.StatusDate = paymentRequest.ChangeDeadlineDate
+}
+
+function setUpPaymentRequest() {
+  if (paymentRequest == null) {
+    paymentRequest = createRequestWithAccountCurrency()
+  }
+  else if (paymentRequest.Currency != tAccountOwnerReference.TAccountOwner.Currency)
+  {
+    paymentRequest.remove()
+    paymentRequest = createRequestWithAccountCurrency()
+  }
+
+  paymentRequest.Account = (tAccountOwnerReference.TAccountOwner as Account)
+  paymentRequest.DraftDate = paymentRequest.Account.BillingPlan.DraftInterval.addTo(paymentRequest.RequestDate)
+  paymentRequest.DueDate = paymentRequest.Account.BillingPlan.DraftInterval.addTo(paymentRequest.DraftDate)
+}
+
+function createRequestWithAccountCurrency() : PaymentRequest {
+  var newPaymentRequest = new PaymentRequest(CurrentLocation, tAccountOwnerReference.TAccountOwner.Currency)
+  newPaymentRequest.RequestDate = gw.api.util.DateUtil.currentDate();
+  newPaymentRequest.Status = TC_REQUESTED;
+  return newPaymentRequest
+}]]></Code>
+  </Wizard>
+</PCF>

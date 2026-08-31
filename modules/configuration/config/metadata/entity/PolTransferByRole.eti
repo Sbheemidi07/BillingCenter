@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Describes the transfer of a role on a policy period to another producer code."
+  entity="PolTransferByRole"
+  supertype="PolicyTransfer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.PolTransferByRolePublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolTransferByRoleImpl"/>
+  <implementsEntity
+    name="Extractable"/>
+  <typekey
+    desc="The role to transfer"
+    name="RoleToTransfer"
+    nullok="false"
+    typelist="PolicyRole"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="The policy period to transfer"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="false"/>
+</subtype>

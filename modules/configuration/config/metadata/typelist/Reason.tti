@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Reason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Reason for refunding account"
+  name="Reason">
+  <typecode
+    code="Automatic"
+    desc="Automatic"
+    name="Automatic"/>
+</typelist>

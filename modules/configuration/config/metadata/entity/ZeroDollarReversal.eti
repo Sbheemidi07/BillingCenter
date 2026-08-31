@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A DirectBillMoneyReceived used for paying off reversals with reversed and vise versa.  The amount is always $0."
+  entity="ZeroDollarReversal"
+  supertype="ZeroDollarDMR">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.ZeroDollarReversalImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.ZeroDollarDMRPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.ZeroDollarReversalImpl"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.payment.ZeroDollarReversalDBCheckBuilder"/>
+</subtype>

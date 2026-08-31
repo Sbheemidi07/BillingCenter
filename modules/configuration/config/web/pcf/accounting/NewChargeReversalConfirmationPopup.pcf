@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="reversal.reverse()"
+    canEdit="true"
+    desc="A popup that creates and confirms a ChargeReversal for a specified charge."
+    id="NewChargeReversalConfirmationPopup"
+    startEditing="reversal = new ChargeReversal(); reversal.setChargeAndAddToBundle(charge); reversal.initiateApprovalActivityIfUserLacksAuthority()"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewChargeReversalConfirmationPopup.Title&quot;, charge.DisplayName)">
+    <LocationEntryPoint
+      signature="NewChargeReversalConfirmationPopup(charge : Charge)"/>
+    <Variable
+      name="charge"
+      type="Charge"/>
+    <Variable
+      name="reversal"
+      type="ChargeReversal"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"/>
+      </Toolbar>
+      <AlertBar
+        id="ApprovalActivityAlertBar"
+        label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+        visible="reversal.OpenApprovalActivity != null"/>
+      <PanelRef
+        def="NewChargeReversalConfirmationDV(reversal)"/>
+      <PanelRef
+        def="ApprovalActivityDV(reversal.OpenApprovalActivity)"/>
+    </Screen>
+  </Popup>
+</PCF>

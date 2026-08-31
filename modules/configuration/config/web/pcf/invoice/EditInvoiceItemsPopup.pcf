@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="changer.execute()"
+    canEdit="true"
+    id="EditInvoiceItemsPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.InvoiceItemsLV.Title&quot;)">
+    <LocationEntryPoint
+      signature="EditInvoiceItemsPopup(charge : Charge)"/>
+    <Variable
+      name="charge"
+      type="Charge"/>
+    <Variable
+      initialValue="new gw.api.domain.invoice.ChargeInstallmentChanger(charge)"
+      name="changer"
+      type="gw.api.domain.invoice.ChargeInstallmentChanger"/>
+    <Variable
+      initialValue="charge.Currency"
+      name="currency"
+      type="typekey.Currency"/>
+    <Variable
+      initialValue="gw.api.web.invoice.InvoiceUtil.getUserVisibleInvoiceItemTypes()"
+      name="availableTypes"
+      type="typekey.InvoiceItemType[]"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          showUpdateConfirmMessage="changer.isValid()"
+          updateConfirmMessage="gw.api.util.EquityValidationHelper.isEquityViolated(charge.PolicyPeriod, changer)"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextInput
+            id="itemOwner"
+            label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Owner&quot;)"
+            value="charge.OwnerAccount"
+            valueType="entity.Account"/>
+          <TextInput
+            id="Context"
+            label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Context&quot;)"
+            value="charge.BillingInstruction"
+            valueType="entity.BillingInstruction"/>
+          <MonetaryAmountInput
+            currency="currency"
+            id="Amount"
+            label="DisplayKey.get(&quot;Web.InvoiceItemsLV.ChargeAmount&quot;)"
+            value="charge.Amount"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef>
+        <Toolbar>
+          <IteratorButtons
+            addVisible="!charge.Reversed &amp;&amp; !charge.Reversal"
+            iterator="InvoiceItemsLV"
+            removeVisible="false"
+            showAddConfirmMessage="false"
+            showRemoveConfirmMessage="false"/>
+        </Toolbar>
+        <ListViewPanel
+          id="InvoiceItemsLV"
+          stretch="true">
+          <RowIterator
+            canPick="false"
+            editable="true"
+            elementName="entry"
+            forceRefreshDespiteChangedEntries="true"
+            toCreateAndAdd="changer.newEntry()"
+            value="changer.Entries"
+            valueType="java.util.List&lt;gw.api.domain.invoice.ChargeInstallmentChanger.Entry&gt;">
+            <Row
+              editable="entry.canSetAmount()"
+              useArchivedStyle="entry.removesItem() || entry.isInOrphanedState()">
+              <TextCell
+                align="right"
+                footerLabel="DisplayKey.get(&quot;Web.InvoiceItemsLV.Total&quot;)"
+                id="InstallmentNumber"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.InstallmentNumber&quot;)"
+                value="entry.InvoiceItem.InstallmentNumber"
+                valueType="java.lang.Integer"
+                visible="true"/>
+              <DateCell
+                editable="entry.addsItem()"
+                id="EventDate"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.EventDate&quot;)"
+                required="true"
+                value="entry.EventDate"
+                wrap="false"
+                wrapLabel="true">
+                <PostOnChange
+                  deferUpdate="false"/>
+              </DateCell>
+              <PickerCell
+                editable="entry.addsItem()"
+                freeInputEnabled="false"
+                id="Invoice"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Invoice&quot;)"
+                pickLocation="ChooseInvoicePlacementPopup.push(entry, charge.DefaultPayer)"
+                required="true"
+                value="entry.Invoice"
+                valueType="entity.Invoice"
+                wrap="false"/>
+              <DateCell
+                id="DueDate"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.DueDate&quot;)"
+                value="entry.InvoiceItem.Invoice == null ? entry.Invoice.PaymentDueDate : entry.InvoiceItem.InvoiceDueDate"
+                wrapLabel="true"/>
+              <TextCell
+                enableSort="false"
+                grow="true"
+                id="itemPayer"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Payer&quot;)"
+                value="getPayerDisplay(entry)"
+                wrap="false"/>
+              <RangeCell
+                editable="entry.addsItem()"
+                id="Type"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Type&quot;)"
+                required="true"
+                value="entry.InvoiceItemType"
+                valueRange="availableTypes"
+                valueType="typekey.InvoiceItemType"
+                wrap="false"/>
+              <MonetaryAmountCell
+                currency="currency"
+                editable="entry.canSetAmount()"
+                footerSumValue="entry.Amount"
+                formatType="currency"
+                id="Amount"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Amount&quot;)"
+                required="true"
+                value="entry.Amount">
+                <PostOnChange/>
+              </MonetaryAmountCell>
+              <MonetaryAmountCell
+                align="right"
+                currency="currency"
+                footerSumValue="entry.InvoiceItem.PaidAmount"
+                formatType="currency"
+                id="PaidAmount"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.PaidAmount&quot;)"
+                required="false"
+                value="entry.InvoiceItem.PaidAmount"/>
+              <TextCell
+                id="EditType"
+                label="DisplayKey.get(&quot;Web.InvoiceItemsLV.EditType&quot;)"
+                required="false"
+                value="entry.DisplayName"/>
+              <ButtonCell
+                action="entry.revert()"
+                available="entry.removesItem() || entry.modifiesItem() || entry.isReversedItem()"
+                id="Revert"
+                value="DisplayKey.get(&quot;Web.InvoiceItemsLV.Revert&quot;)"/>
+              <ButtonCell
+                action="removeOrReverseAndInvalidateIterator(entry)"
+                available="entry.canReverse() || entry.canRemove()"
+                id="ReverseOrRemove"
+                value="entry.canReverseButNotRemove() ? DisplayKey.get(&quot;Web.InvoiceItemsLV.Reverse&quot;) : DisplayKey.get(&quot;Web.InvoiceItemsLV.Remove&quot;)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[uses gw.api.util.EquityValidationHelper
+
+    function getPayerDisplay(itemEntry: gw.api.domain.invoice.ChargeInstallmentChanger.Entry): String {
+      var invoiceHolder = itemEntry.Invoice == null ? charge.DefaultPayer : itemEntry.Invoice.Payer
+
+      if (typeof invoiceHolder == Account) {
+        return invoiceHolder as String
+      } else {
+        var itemProducerCode = itemEntry.InvoiceItem.ActivePrimaryItemCommission.PolicyCommission.ProducerCode
+        var chargeProducerCode = charge.DefaultPrimaryEarningProducerCode
+
+        return itemProducerCode == null ? formatProducerCodeDisplay(chargeProducerCode) : formatProducerCodeDisplay(itemProducerCode)
+      }
+    }
+
+    function formatProducerCodeDisplay(producerCode: ProducerCode): String {
+      return producerCode.Producer.DisplayName + " " + producerCode.Code
+    }
+
+    function removeOrReverseAndInvalidateIterator(itemEntry: gw.api.domain.invoice.ChargeInstallmentChanger.Entry) {
+      if (itemEntry.canReverseButNotRemove()) itemEntry.reverse()
+      else itemEntry.remove()
+    }]]></Code>
+  </Popup>
+</PCF>

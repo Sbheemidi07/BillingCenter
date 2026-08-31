@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  InvoiceStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The type of a Producer Statement"
+  final="true"
+  name="ProducerStatementType">
+  <typecode
+    code="upgrade"
+    desc="Upgrade"
+    name="Upgrade"/>
+  <typecode
+    code="production"
+    desc="Production"
+    name="Production"/>
+  <typecode
+    code="preupgrade"
+    desc="Pre-Upgrade"
+    name="Pre-Upgrade"/>
+</typelist>

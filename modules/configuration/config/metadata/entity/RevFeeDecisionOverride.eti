@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="RevFeeDecisionOverride"
+  desc="Implements boolean overrides to override decision on whether or not to charge a payment reversal fee or activate a review activity on a reversed payment"
+  table="revfeedecisionoverride"
+  type="retireable">
+  <implementsEntity
+    name="BooleanOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.RevFeeDecisionOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.RevFeeDecisionOverrideImpl"/>
+  <typekey
+    desc="The reason for the payment reversal that applies to this decision based business rule override. Query on this property to find the correct override, should match on the reason for the actual payment reversal"
+    name="PaymentRevReason"
+    nullok="false"
+    typelist="PaymentReversalReason">
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <column
+    desc="Should we create a review activity if a payment is reversed with a combination of reversal reason; payment method; and Payment Type"
+    name="ShouldCreateActivity"
+    nullok="true"
+    type="bit">
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </column>
+  <typekey
+    desc=" Payment Method that reversed payment was made by - Used in the Business Override Decision. "
+    name="PaymentMethod"
+    nullok="false"
+    typelist="PaymentMethod">
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <events/>
+</entity>

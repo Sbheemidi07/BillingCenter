@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AccountEvaluation  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Evaluation rating for an account"
+  name="AccountEvaluation"/>

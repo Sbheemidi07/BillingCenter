@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="Multicurrency_CollateralChargePopup"
+    title="DisplayKey.get(&quot;Web.CollateralChargePopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_CollateralChargePopup(chargePatternOwnerPair: com.google.gdata.util.common.base.Pair&lt;ChargePattern, TAccountOwner&gt;, collateralUtil : gw.api.web.account.CollateralUtil)"/>
+    <Variable
+      name="chargePatternOwnerPair"
+      type="com.google.gdata.util.common.base.Pair&lt;ChargePattern, TAccountOwner&gt;"/>
+    <Variable
+      name="collateralUtil"
+      type="gw.api.web.account.CollateralUtil"/>
+    <Variable
+      initialValue="chargePatternOwnerPair.First"
+      name="chargePattern"
+      type="entity.ChargePattern"/>
+    <Variable
+      initialValue="chargePatternOwnerPair.Second"
+      name="owner"
+      type="entity.TAccountOwner"/>
+    <Screen>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextInput
+            id="chargePatternType"
+            label="DisplayKey.get(&quot;Web.CollateralChargePopup.ChargePatternName&quot;)"
+            value="chargePattern.DisplayName"/>
+          <MonetaryAmountInput
+            currency="chargePatternOwnerPair.Second.Currency"
+            formatType="currency"
+            id="remainingAmount"
+            label="DisplayKey.get(&quot;Web.CollateralChargePopup.RemainingAmount&quot;)"
+            value="collateralUtil.getRemainingAmount(chargePatternOwnerPair)"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <ListDetailPanel
+        id="CollateralChargesListDetailPanel"
+        selectionName="charge"
+        selectionType="Charge">
+        <PanelRef
+          def="Multicurrency_ChargesLV(collateralUtil.getChargesOfChargePatternType(chargePatternOwnerPair)?.toTypedArray(), true, 0, false, false, true)">
+          <Toolbar>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="Multicurrency_ChargeHoldsPopup.push(CheckedValues)"
+              id="editHold"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.CollateralChargePopup.EditHold&quot;)"/>
+          </Toolbar>
+        </PanelRef>
+        <CardViewPanel>
+          <Card
+            id="InvoiceItems"
+            title="DisplayKey.get(&quot;Web.AccountDetailCharges.InvoiceItems&quot;)">
+            <PanelRef
+              def="Multicurrency_InvoiceItemsLV(charge.AllInvoiceItems, charge, false)">
+              <Toolbar>
+                <ToolbarButton
+                  action="Multicurrency_EditInvoiceItemsPopup.push(charge)"
+                  id="EditInvoiceItems"
+                  label="DisplayKey.get(&quot;Web.AccountDetailCharges.ModifyInvoiceItems&quot;)"/>
+              </Toolbar>
+            </PanelRef>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+  </Popup>
+</PCF>

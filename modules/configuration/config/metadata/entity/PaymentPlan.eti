@@ -1,0 +1,214 @@
+<?xml version="1.0"?>
+<subtype
+  supertype="MultiCurrencyPlan"
+  xmlns="http://guidewire.com/datamodel"
+  desc="new payment plan"
+  entity="PaymentPlan"
+  setterScriptability="all">
+  <implementsInterface
+    iface="gw.api.domain.invoice.ChargeSlicer"
+    impl="com.guidewire.bc.domain.invoice.impl.PaymentPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.impl.PaymentPlanInternalMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.PaymentPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.PaymentPlanPublicMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.PaymentPlanImpl"/>
+  <column
+    default="true"
+    desc="Whether this payment plan shows in lists of payment plans selectable by users"
+    name="UserVisible"
+    nullok="false"
+    type="bit"/>
+  <typekey
+    desc="The periodicity of installments -- Weekly, Monthly, Quarterly, etc."
+    name="Periodicity"
+    nullok="false"
+    typelist="Periodicity"/>
+  <column
+    columnName="DaysBeforePlcyExpForInvBlckout"
+    default="30"
+    desc="The invoicing blackout starts this number days of days before the policy expiration date.  No invoice items            for the charge will be billed or due, depending on the InvoicingBlackoutType, on or after the invoicing blackout."
+    name="DaysBeforePolicyExpirationForInvoicingBlackout"
+    nullok="false"
+    type="integer"/>
+  <typekey
+    default="billed"
+    desc="When placing invoice items, BillingCenter needs to know the last invoice on which items can be placed.             InvoicingBlackoutType determines whether DaysBeforePolicyExpirationForInvoicingBlackout means that no invoice             items will be *billed* that number of days before the policy expires or whether it means that no invoice             items will be *due* that number of days before the policy expires."
+    name="InvoicingBlackoutType"
+    nullok="false"
+    typelist="InvoicingBlackoutType"/>
+  <typekey
+    columnName="InvoiceItemPlacementCutoffType"
+    default="invoicebilldate"
+    desc="Invoice items created by the payment plan can be placed on invoices whose cutoff date is after the date of the invoice item.  InvoiceItemPlacementCutoffType chooses the cutoff date -- it can be either the invoice event (bill) date or the invoice payment due date. This property is applicable only for Agency and Account Level Billing."
+    name="AccountLevelBillingInvoiceItemPlacementCutoffType"
+    nullok="false"
+    typelist="InvoiceItemPlacementCutoffType"/>
+  <column
+    default="false"
+    desc="Whether this payment plan is for premium reporting"
+    name="Reporting"
+    nullok="false"
+    type="bit"/>
+  <column
+    default="true"
+    desc="Whether to skip the installment fee for the down payment"
+    name="SkipFeeForDownPayment"
+    nullok="false"
+    type="bit"/>
+  <column
+    desc="The down payment percent"
+    name="DownPaymentPercent"
+    nullok="true"
+    type="percentagedec"/>
+  <column
+    desc="The maximum number of installments for new business"
+    name="MaximumNumberOfInstallments"
+    nullok="false"
+    type="integer"/>
+  <typekey
+    desc="The down payment is scheduled daysFromReferenceDateToDownPayment after this reference date."
+    name="DownPaymentAfter"
+    nullok="true"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToDownPayment"
+    desc="The down payment is scheduled this many days after the DownPaymentAfter reference date."
+    name="DaysFromReferenceDateToDownPayment"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    default="chargedate"
+    desc="The first installment is scheduled daysFromReferenceDateToFirstInstallment after this reference date."
+    name="FirstInstallmentAfter"
+    nullok="false"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToFirstInstall"
+    default="0"
+    desc="The first installment is scheduled this many days after the FirstInstallmentAfter reference date."
+    name="DaysFromReferenceDateToFirstInstallment"
+    nullok="false"
+    type="integer"/>
+  <typekey
+    default="chargedate"
+    desc="The payment for a one time charge is scheduled daysFromReferenceDateToOneTimeCharge after this reference date."
+    name="OneTimeChargeAfter"
+    nullok="false"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToOneTimeCharge"
+    default="0"
+    desc="The payment for a one time charge is scheduled this many days after the OneTimeChargeAfter reference date."
+    name="DaysFromReferenceDateToOneTimeCharge"
+    nullok="false"
+    type="integer"/>
+  <array
+    arrayentity="ChargeSlicingModifier"
+    desc="A map of BillingInstructionType-&gt;ChargeSlicingModifier.  The ChargeSlicingModifier is used           to customize the charge slicing settings of the payment plan when the plan is used by billing instructions           of the given type."
+    getterScriptability="doesNotExist"
+    name="ChargeSlicingModifiers"
+    owner="true"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="BillingInstructionType"/>
+    </link-association>
+  </array>
+  <column
+    default="30"
+    desc="The default number of days within which a PolicyPeriod created with this PaymentPlan must remain in equity at any given point during its term in order to not trigger a warning. "
+    name="EquityBuffer"
+    nullok="false"
+    type="integer"/>
+  <column
+    default="true"
+    desc="The default EquityWarningsEnabled value to populate on PolicyPeriods that use this PaymentPlan"
+    name="EquityWarningsEnabled"
+    nullok="false"
+    type="bit"/>
+  <column
+    default="true"
+    desc="Whether to align installment dates to invoice dates.  If true, the plan uses the invoice sequence for the installment dates."
+    name="AlignInstallmentsToInvoices"
+    nullok="false"
+    type="bit"/>
+  <typekey
+    desc="The second installment date is scheduled daysFromReferenceDateToSecondInstallment after this reference date."
+    name="SecondInstallmentAfter"
+    nullok="true"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToSecondInstall"
+    desc="The second installment date is scheduled this many days after the SecondInstallmentAfter reference date."
+    name="DaysFromReferenceDateToSecondInstallment"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    desc="This tracks whether the plan uses a either a down payment or a second installment or neither"
+    exportable="false"
+    name="DownPaymentSecondInstallment"
+    nullok="false"
+    typelist="DownPaymentSecondInstallment"/>
+  <column
+    default="false"
+    desc="If true, this PaymentPlan existed previous to 9.0 and has been upgraded"
+    exportable="false"
+    loadable="false"
+    name="UpgradedFromBefore9"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <typekey
+    columnName="BillDateOrDueDateBilling"
+    default="billdatebilling"
+    desc="Whether a new invoice stream having this payment plan is created with BillDateBilling or DueDateBilling. If BillDateBilling, the anchor dates are the dates invoices are sent (Invoice.EventDate). If DueDateBilling the anchor dates are the dates invoices are due (Invoice.PaymentDueDate). This property is applicable only for Policy Level Billing."
+    name="PolicyLevelBillingBillDateOrDueDateBilling"
+    nullok="false"
+    typelist="BillDateOrDueDateBilling"/>
+  <index
+    desc="Legacy"
+    name="uservisible">
+    <indexcol
+      keyposition="1"
+      name="UserVisible"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>
+  <!-- This is our best guess at a set of columns that will be the most selective when we're looking for a
+      custom plan to reuse when making a custom plan with payment plan modifiers. -->
+  <index
+    desc="Legacy"
+    name="matchingplans">
+    <indexcol
+      keyposition="1"
+      name="MaximumNumberOfInstallments"/>
+    <indexcol
+      keyposition="2"
+      name="Periodicity"/>
+    <indexcol
+      keyposition="3"
+      name="FirstInstallmentAfter"/>
+    <indexcol
+      keyposition="4"
+      name="DownPaymentPercent"/>
+  </index>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.invoice.PaymentPlanDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.multicurrency.PaymentPlanMultiCurrencyDBCheckBuilder"/>
+  <array
+    arrayentity="InstallmentFeeDefault"
+    desc="The default installment fee amount for each supported currency"
+    name="InstallmentFeeDefaults"
+    owner="true"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Currency"
+        propertyPrefix="InstallmentFeeDefaults"/>
+    </link-association>
+  </array>
+  </subtype>

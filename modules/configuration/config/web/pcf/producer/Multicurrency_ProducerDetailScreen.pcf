@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_ProducerDetailScreen">
+    <Require
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="producer.AllAssociatedProducers"
+      name="currencyProducers"
+      type="Producer[]"/>
+    <Variable
+      initialValue="new gw.api.web.producer.Multicurrency_ProducerCodesHelper(producer)"
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_ProducerCodesHelper"/>
+    <Toolbar>
+      <EditButtons/>
+    </Toolbar>
+    <AlertBar
+      action="Multicurrency_TroubleTicketAlertForward.push(producer)"
+      available="perm.System.prodttktview"
+      id="ProducerDetail_TroubleTicketAlertAlertBar"
+      label="producer.AlertBarDisplayText"
+      visible="producer.HasActiveTroubleTickets"/>
+    <AlertBar
+      id="ProducerDetail_ArchiveWarningAlertBar"
+      label="DisplayKey.get(&quot;Web.ProducerDetail.Archive.Warning&quot;)"
+      visible="producer.getArchivedPolicyCommissions().Count &gt; 0"/>
+    <PanelRef
+      def="Multicurrency_ProducerDetailDV(producer)"/>
+    <PanelRef
+      def="Multicurrency_ProducerCodesLV(producer, false)">
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes&quot;)"/>
+      <Toolbar>
+        <AddButton
+          hideIfReadOnly="true"
+          id="addProducerCode"
+          iterator="Multicurrency_ProducerCodesLV.Multicurrency_ProducerCodesLV"
+          label="DisplayKey.get(&quot;Button.Add&quot;)"
+          shortcut="A">
+          <AddMenuItemIterator
+            elementName="CurrencyProducer"
+            value="currencyProducers"
+            valueType="entity.Producer[]">
+            <AddMenuItem
+              id="currencySelection"
+              iterator="Multicurrency_ProducerCodesLV.Multicurrency_ProducerCodesLV"
+              label="CurrencyProducer.Currency"
+              toCreateAndAdd="uiHelper.createNewProducerCode(CurrencyProducer.Currency)"/>
+          </AddMenuItemIterator>
+        </AddButton>
+        <RemoveButton
+          flags="all NewProducerCode"
+          hideIfReadOnly="true"
+          id="removeProducerCode"
+          iterator="Multicurrency_ProducerCodesLV.Multicurrency_ProducerCodesLV"
+          label="DisplayKey.get(&quot;Button.Remove&quot;)"
+          shortcut="R"/>
+      </Toolbar>
+    </PanelRef>
+  </Screen>
+</PCF>

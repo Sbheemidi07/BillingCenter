@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="TAccountContainer">
+  <Columns>
+    <Column
+      beanPath="TAccountContainer.PublicID"
+      name="PublicID"/>
+    <Column
+      beanPath="TAccountContainer.Subtype"
+      name="Subtype"/>
+  </Columns>
+  <DisplayName>return gw.api.locale.DisplayKey.get("DisplayName.TAccountContainer", Subtype, PublicID)</DisplayName>
+</Entity>

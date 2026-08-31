@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="gw.api.web.producer.ProducerUtil.schedule(bonusPayment)"
+    canEdit="true"
+    cancelWarning="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusWizard.CancelConfirmation&quot;)"
+    id="NewCommissionPaymentBonusWizard">
+    <LocationEntryPoint
+      signature="NewCommissionPaymentBonusWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="newBonusPayment()"
+      name="bonusPayment"
+      type="entity.BonusCmsnPayment"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusWizard.Details.Label&quot;)"
+      onExit="bonusPayment.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewCommissionPaymentBonusDetailsScreen(bonusPayment, producer)"
+      title="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusWizard.Confirmation.Label&quot;)"
+      screen="NewCommissionPaymentBonusConfirmationScreen(bonusPayment, producer)"
+      title="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function newBonusPayment() : BonusCmsnPayment {
+        var bcp = new BonusCmsnPayment(producer.Currency)
+        bcp.Producer = producer;
+        bcp.PaymentTime = TC_IMMEDIATELY;
+        return bcp;
+      }]]></Code>
+  </Wizard>
+</PCF>

@@ -1,0 +1,139 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <PanelSet
+    id="ItemEventPanelSet">
+    <Require
+      name="invoiceItem"
+      type="InvoiceItem"/>
+    <Variable
+      initialValue="getItemEvents()"
+      name="itemEvents"
+      recalculateOnRefresh="true"
+      type="List&lt;ItemEvent&gt;"/>
+    <Variable
+      initialValue="null"
+      name="selectedPolicyRole"
+      type="PolicyRole"/>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.ItemEventsTitle&quot;)"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <ListViewInput
+            labelAbove="true">
+            <Toolbar>
+              <ToolbarRangeInput
+                id="PolicyRoleFilter"
+                label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.PolicyRole&quot;)"
+                noneSelectedLabel="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.All&quot;)"
+                value="selectedPolicyRole"
+                valueRange="PolicyRole.getTypeKeys(false)"
+                valueType="typekey.PolicyRole">
+                <PostOnChange/>
+              </ToolbarRangeInput>
+            </Toolbar>
+            <ListViewPanel
+              editable="false"
+              id="ItemEventsLV">
+              <RowIterator
+                editable="false"
+                elementName="itemEvent"
+                value="itemEvents"
+                valueType="java.util.List&lt;entity.ItemEvent&gt;">
+                <Row>
+                  <DateCell
+                    footerLabel="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Total&quot;)"
+                    id="eventDate"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.ItemEventDate&quot;)"
+                    sortOrder="1"
+                    value="itemEvent.EventDate"/>
+                  <TextCell
+                    id="eventType"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.EventType&quot;)"
+                    value="itemEvent.DisplayString"/>
+                  <TextCell
+                    action="TransactionDetailPopup.push(itemEvent.Transaction)"
+                    actionAvailable="itemEvent.Transaction != null"
+                    id="eventTransaction"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.TransactionNumber&quot;)"
+                    value="itemEvent.Transaction.TransactionNumber "/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.GrossAmountChanged"
+                    formatType="currency"
+                    id="gross"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Gross&quot;)"
+                    value="itemEvent.GrossAmountChanged"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="getReserveAmount(itemEvent)"
+                    formatType="currency"
+                    id="reserve"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Reserve&quot;)"
+                    value="getReserveAmount(itemEvent)"
+                    valueVisible="isReserveAndPaidVisibleOnPaymentEvent(itemEvent)"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.CommissionWriteoff"
+                    formatType="currency"
+                    id="writeOff"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Writeoff&quot;)"
+                    value="itemEvent.CommissionWriteoff"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.DirectBillEarned"
+                    formatType="currency"
+                    id="directBillEarned"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.DirectBillEarned&quot;)"
+                    value="itemEvent.DirectBillEarned"/>
+                  <TextCell
+                    action="pcf.ProducerStatement.go(itemEvent.Statement)"
+                    actionAvailable="itemEvent.Statement != null"
+                    id="eventTxnStatement"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.StatementNumber&quot;)"
+                    value="itemEvent.Statement  "
+                    valueType="entity.ProducerStatement"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.AgencyBillRetained"
+                    formatType="currency"
+                    id="agencyBillRetained"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.AgencyBillRetained&quot;)"
+                    value="itemEvent.AgencyBillRetained"
+                    valueVisible="isReserveAndPaidVisibleOnPaymentEvent(itemEvent)"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </ListViewInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </PanelRef>
+    <Code><![CDATA[uses gw.pl.currency.MonetaryAmount
+
+      function isReserveAndPaidVisibleOnPaymentEvent(itemEvent: ItemEvent): Boolean {
+        if (!(itemEvent.EventType.equals(ItemEventType.TC_PAYMENT) or itemEvent.EventType.equals(ItemEventType.TC_PAYMENTREVERSED) or itemEvent.EventType.equals(ItemEventType.TC_PAYMENTMOVEDFROM) or itemEvent.EventType.equals(ItemEventType.TC_PAYMENTMOVEDTO))) {
+          return true
+        }
+        return selectedPolicyRole == null or selectedPolicyRole.equals(PolicyRole.TC_PRIMARY)
+      }
+
+      function getItemEvents(): java.util.List<ItemEvent> {
+        // In 9.0, the CmsnPayment item event type is retired, and the item event of this type is no longer made. So we filter out
+        // events of retired types for consistent display of pre-9.0 and 9.0 (or later) data.
+        return invoiceItem.getItemEventsForRole(selectedPolicyRole).where(\itemEvent -> !itemEvent.EventType.Retired)
+      }
+
+      function getReserveAmount(itemEvent: ItemEvent): MonetaryAmount {
+        return (itemEvent.EventType == ItemEventType.TC_POINTINTIME || itemEvent.EventType == ItemEventType.TC_RETROACTIVE) ? 0bd.ofCurrency(itemEvent.Currency) : itemEvent.CmsnReserveChanged
+      }
+
+    ]]></Code>
+  </PanelSet>
+</PCF>

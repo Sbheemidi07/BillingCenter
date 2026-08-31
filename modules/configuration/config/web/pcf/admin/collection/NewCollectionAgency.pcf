@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="CollectionAgencies.go()"
+    afterCommit="CollectionAgencies.go()"
+    canEdit="true"
+    canVisit="perm.System.admintabview and perm.System.colagencycreate"
+    id="NewCollectionAgency"
+    parent="CollectionAgencies()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewCollectionAgency.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewCollectionAgency()"/>
+    <Variable
+      initialValue="initCollectionAgency()"
+      name="collectionAgency"
+      type="CollectionAgency"/>
+    <Screen
+      id="NewCollectionAgencyScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="CollectionAgencyDetailDV(collectionAgency)"/>
+    </Screen>
+    <Code><![CDATA[
+function initCollectionAgency() : CollectionAgency {
+        var newCollectionAgency = new CollectionAgency();
+        newCollectionAgency.Name = "";
+        return newCollectionAgency;
+      }
+    ]]></Code>
+  </Page>
+</PCF>

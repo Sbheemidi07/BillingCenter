@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Displays a list of the transactions associated with a trouble ticket. Has add button that when clicked
+       takes user off to popup where they can select one or more transactions to associate with the trouble ticket. -->
+  <Popup
+    canEdit="true"
+    id="Multicurrency_TroubleTicketTransactionsPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.TroubleTicketTransactionsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_TroubleTicketTransactionsPopup(TroubleTicket : TroubleTicket)"/>
+    <Variable
+      name="TroubleTicket"
+      type="TroubleTicket"/>
+    <Screen
+      id="TroubleTicketsTransactionsScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel
+        id="TroubleTicketWarningMessageDV">
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.TroubleTicketTabbedDetailDV.Warning&quot;)"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="Multicurrency_TroubleTicketRelatedTransactionsDV(TroubleTicket)"/>
+    </Screen>
+  </Popup>
+</PCF>

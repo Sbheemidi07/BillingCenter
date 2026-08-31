@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Account-specific history events"
+  entity="AccountHistory"
+  supertype="History">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.impl.AccountHistoryInternalMethods"
+    impl="com.guidewire.bc.domain.history.impl.AccountHistoryImpl"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The related account."
+    fkentity="Account"
+    name="Account"
+    nullok="false"/>
+  <foreignkey
+    columnName="OtherAccountID"
+    desc="The second account related to this account history. May be null"
+    fkentity="Account"
+    name="OtherAccount"
+    nullok="true"/>
+  <index
+    desc="Legacy"
+    name="ForAccountEval">
+    <indexcol
+      keyposition="1"
+      name="AccountID"/>
+    <indexcol
+      keyposition="2"
+      name="EventType"/>
+  </index>
+</subtype>

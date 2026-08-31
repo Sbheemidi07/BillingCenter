@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Entity
+  name="AgencyBillMoneyReceivedTxn">
+  <Columns>
+    <Column
+      beanPath="Transaction.Subtype"
+      name="Subtype"/>
+    <Column
+      beanPath="Transaction.ReversedTransaction.TransactionNumber"
+      name="ReversedTransactionNumber"/>
+    <Column
+      beanPath="AgencyBillMoneyReceivedTxn.AgencyBillMoneyReceivedContext.Producer"
+      displayName="true"
+      name="Producer"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(
+      Subtype.DisplayName, ReversedTransactionNumber)
+  ]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[
+    gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(
+      gw.api.locale.DisplayKey.get("DisplayName.AgencyMoneyReceivedTxn.Short"), ReversedTransactionNumber)
+  ]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[
+    gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(
+      gw.api.locale.DisplayKey.get("DisplayName.AgencyMoneyReceivedTxn.Long", Producer), ReversedTransactionNumber)
+  ]]></DisplayName>
+</Entity>

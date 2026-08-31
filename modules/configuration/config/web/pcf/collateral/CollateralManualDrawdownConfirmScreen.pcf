@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CollateralManualDrawdownConfirmScreen">
+    <Require
+      name="collateralDrawdown"
+      type="gw.api.web.collateral.CollateralDrawdownUtil"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="CollateralManualDrawdownConfirmDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.CollateralManualDrawdownConfirmScreen.Execute&quot;)"/>
+        <MonetaryAmountInput
+          currency="collateralDrawdown.Collateral.Currency"
+          formatType="currency"
+          id="drawdownAmount"
+          label="DisplayKey.get(&quot;Web.CollateralManualDrawdownConfirmScreen.Amount&quot;)"
+          value="collateralDrawdown.Amount"/>
+        <MonetaryAmountInput
+          currency="collateralDrawdown.Collateral.Currency"
+          formatType="currency"
+          id="chargeAmount"
+          label="DisplayKey.get(&quot;Web.CollateralManualDrawdownConfirmScreen.ChargeAmount&quot;)"
+          value="collateralDrawdown.ChargeAmount"
+          visible="collateralDrawdown.CreateCharge"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

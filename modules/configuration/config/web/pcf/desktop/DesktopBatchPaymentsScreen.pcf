@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="DesktopBatchPaymentsScreen">
+    <Require
+      name="desktopBatchPaymentsView"
+      type="gw.web.payment.batch.DesktopBatchPaymentsView"/>
+    <TitleBar
+      title="DisplayKey.get(&quot;Web.DesktopBatchPaymentsSearch.Title&quot;)"/>
+    <SearchPanel
+      criteriaName="batchSearchCriteria"
+      resultsName="batchPayments"
+      search="batchSearchCriteria.performSearch()"
+      searchCriteria="new gw.search.BatchPaymentsSearchCriteria()"
+      searchCriteriaType="gw.search.BatchPaymentsSearchCriteria"
+      searchOnEnter="false"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;BatchPayment&gt;"
+      maxSearchResults="gw.api.system.BCConfigParameters.MaxSearchResults.Value">
+      <PanelRef
+        def="DesktopBatchPaymentsSearchDV(batchSearchCriteria)"/>
+      <PanelDivider/>
+      <PanelRef
+        def="DesktopBatchPaymentsLV(batchPayments)"
+        id="DesktopBatchPaymentsLVRef">
+        <TitleBar
+          title="DisplayKey.get(&quot;Web.DesktopBatchPaymentsScreen.Results&quot;)"/>
+        <Toolbar>
+          <ToolbarRangeInput
+            available="perm.BatchPayment.process"
+            id="NewBatchPaymentCurrency"
+            required="true"
+            value="desktopBatchPaymentsView.CurrencyToCreateNewBatchWith"
+            valueRange="desktopBatchPaymentsView.AllCurrDerivedFromCurrencyMode"
+            valueType="typekey.Currency"
+            visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+            <PostOnChange
+              deferUpdate="false"/>
+          </ToolbarRangeInput>
+          <ToolbarButton
+            action="pcf.NewBatchPaymentPage.go(desktopBatchPaymentsView.CurrencyToCreateNewBatchWith)"
+            available="perm.BatchPayment.process"
+            id="CreateBatch"
+            label="DisplayKey.get(&quot;Web.DesktopBatchPaymentsScreen.CreateNewBatch&quot;)"
+          />
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="BatchPaymentsActionConfirmationPopup.push(CheckedValues, gw.web.payment.batch.BatchPaymentPopupActions.POST)"
+            available="perm.BatchPayment.modify or perm.BatchPayment.process"
+            flags="all CanBePosted"
+            id="Post"
+            iterator="DesktopBatchPaymentsLVRef.DesktopBatchPaymentsLV"
+            label="DisplayKey.get(&quot;Web.DesktopBatchPaymentsScreen.Post&quot;)"/>
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="BatchPaymentsActionConfirmationPopup.push(CheckedValues, gw.web.payment.batch.BatchPaymentPopupActions.REVERSE)"
+            available="perm.BatchPayment.modify"
+            flags="all CanBeReversed"
+            id="Reverse"
+            iterator="DesktopBatchPaymentsLVRef.DesktopBatchPaymentsLV"
+            label="DisplayKey.get(&quot;Web.DesktopBatchPaymentsScreen.Reverse&quot;)"/>
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="BatchPaymentsActionConfirmationPopup.push(CheckedValues, gw.web.payment.batch.BatchPaymentPopupActions.DELETE)"
+            available="perm.BatchPayment.modify"
+            flags="all CanBeDeleted"
+            id="Delete"
+            iterator="DesktopBatchPaymentsLVRef.DesktopBatchPaymentsLV"
+            label="DisplayKey.get(&quot;Web.DesktopBatchPaymentsScreen.Delete&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </SearchPanel>
+  </Screen>
+</PCF>

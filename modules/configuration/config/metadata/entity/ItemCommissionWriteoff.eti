@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Entity that manages authority limit checking and approval of Commission Writeoffs against a single Invoice Item"
+  entity="ItemCommissionWriteoff"
+  supertype="CommissionWriteoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ItemCommissionWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ItemCommissionWriteoffImpl"/>
+  <foreignkey
+    columnName="ItemCommissionID"
+    desc="The Item Commission targeted for this writeoff"
+    fkentity="ItemCommission"
+    name="ItemCommission"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="CmsnAgencyPmntItemID"
+    desc="This writeoff may be associated with an agency payment item, and if it is, it will be reversed along with the payment item"
+    fkentity="AgencyPaymentItem"
+    getterScriptability="hidden"
+    ignoreforevents="true"
+    name="CmsnAgencyPmntItem"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

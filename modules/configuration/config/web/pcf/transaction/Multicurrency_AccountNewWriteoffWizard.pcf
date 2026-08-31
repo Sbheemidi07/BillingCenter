@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteoff.WriteOff.doWriteOffWithApproval()"
+    cancelWarning="DisplayKey.get(&quot;Web.NewWriteoffWizard.CancelConfirmation&quot;)"
+    id="Multicurrency_AccountNewWriteoffWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountNewWriteoffWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_WriteoffWizardHelper()"
+      name="wizardHelper"
+      type="gw.api.web.account.Multicurrency_WriteoffWizardHelper"/>
+    <Variable
+      initialValue="wizardHelper.createTargetOfWriteOff(account)"
+      name="targetOfWriteoff"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      allowNext="targetOfWriteoff != null"
+      available="!account.isListBill()"
+      id="TargetStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Target.Label&quot;)"
+      screen="Multicurrency_AccountNewWriteoffWizardTargetStepScreen(account, targetOfWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Target.Title&quot;)"
+      visible="!account.isListBill()"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Label&quot;)"
+      onEnter="uiWriteoff = wizardHelper.createUIWriteOff(CurrentLocation.Bundle, uiWriteoff, targetOfWriteoff)"
+      onExit="wizardHelper.onExitFromDetailsStep(uiWriteoff)"
+      screen="Multicurrency_NewWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Label&quot;)"
+      screen="Multicurrency_NewWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

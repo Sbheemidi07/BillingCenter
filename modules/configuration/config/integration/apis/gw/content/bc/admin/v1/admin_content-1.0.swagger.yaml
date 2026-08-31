@@ -1,0 +1,10 @@
+swagger: "2.0"
+consumes:
+- application/json
+produces:
+- application/json
+x-gw-combine:
+- gw.core.bc.admin.v1.admin_core-1.0
+x-gw-schema-import:
+  admin: gw.content.bc.admin.v1.admin_content-1.0
+paths: {}

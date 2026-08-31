@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="LeadTimeType" desc="Lead Time Type">
+  <typecode
+    code="Invoicing"
+    desc="Lead time for sending an invoice to the customer based upon due date"
+    name="Invoicing Lead Time"/>
+  <typecode
+    code="NOIC"
+    desc="Notice of Intent to Cancel"
+    name="Notice of Intent to Cancel"/>
+  <typefilter
+    desc="Invoicing Filter"
+    name="InvFilter">
+    <include
+      code="Invoicing"/>
+  </typefilter>
+  <typefilter
+    desc="Delinquency Filter"
+    name="DQFilter">
+    <include
+      code="NOIC"/>
+  </typefilter>
+</typelist>

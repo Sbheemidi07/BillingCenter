@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProducerTier  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the tiers to which a producer can belong"
+  name="ProducerTier"/>

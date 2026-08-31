@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="The commission rate for a particular PolicyRole and ChargePattern in a CommissionSubPlan"
+  entity="CommissionSubPlanChargePatternRate"
+  platform="false"
+  table="commsubplanchargepattrate"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <typekey
+    desc="The producer code's role on the policy period associated with the charge"
+    name="Role"
+    nullok="false"
+    typelist="PolicyRole"/>
+  <foreignkey
+    columnName="ChargePatternID"
+    fkentity="ChargePattern"
+    name="ChargePattern"
+    nullok="false"/>
+  <column
+    desc="The special commission rate to use for this individual charge and PolicyRole instead of the commission plan defaults"
+    name="Rate"
+    nullok="false"
+    type="percentagedec"/>
+  <foreignkey
+    columnName="CommissionSubPlanID"
+    fkentity="CommissionSubPlan"
+    name="CommissionSubPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Legacy"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ChargePatternID"/>
+    <indexcol
+      keyposition="2"
+      name="Role"/>
+    <indexcol
+      keyposition="3"
+      name="CommissionSubPlanID"/>
+    <indexcol
+      keyposition="4"
+      name="Retired"/>
+  </index>
+</entity>

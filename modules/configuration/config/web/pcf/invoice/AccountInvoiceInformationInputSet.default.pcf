@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="AccountInvoiceInformationInputSet"
+    mode="default">
+    <Require
+      name="invoice"
+      type="AccountInvoice"/>
+    <DateInput
+      editable="invoice.Status == TC_PLANNED and perm.Account.invcdateedit"
+      id="InvoiceDate"
+      label="DisplayKey.get(&quot;Web.InvoiceDetailDV.InvoiceDate&quot;)"
+      required="true"
+      validationExpression="gw.api.web.invoice.InvoiceUtil.validateInvoiceDate(invoice)"
+      value="invoice.EventDate">
+      <PostOnChange/>
+    </DateInput>
+    <DateInput
+      editable="invoice.Status == TC_PLANNED and perm.Account.invcdateedit"
+      id="PaymentDueDate"
+      label="DisplayKey.get(&quot;Web.InvoiceDetailDV.PaymentDueDate&quot;)"
+      required="true"
+      validationExpression="gw.api.web.invoice.InvoiceUtil.validatePaymentDueDate(invoice)"
+      value="invoice.PaymentDueDate">
+      <PostOnChange/>
+    </DateInput>
+    <TextInput
+      id="Status"
+      label="DisplayKey.get(&quot;Web.InvoiceDetailDV.Status&quot;)"
+      value="invoice.StatusForUI"/>
+    <BooleanRadioInput
+      id="AdHoc"
+      label="DisplayKey.get(&quot;Web.InvoiceDetailDV.IsAdHoc&quot;)"
+      value="invoice.isAdHoc()"/>
+  </InputSet>
+</PCF>

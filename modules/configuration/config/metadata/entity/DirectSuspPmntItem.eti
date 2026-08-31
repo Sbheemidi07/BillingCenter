@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DirectSuspPmntItem  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Stores values to be applied to a suspense policy as part of an Direct Bill Payment"
+  entity="DirectSuspPmntItem"
+  supertype="BaseSuspPmntItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.DirectSuspPmntItemPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.DirectSuspPmntItemImpl"/>
+</subtype>

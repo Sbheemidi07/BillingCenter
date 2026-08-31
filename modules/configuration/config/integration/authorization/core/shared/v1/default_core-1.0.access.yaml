@@ -1,0 +1,564 @@
+resources:
+  Account:
+    permissions:
+      view: false
+      edit: false
+  AccountCharges:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountContact:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+      initialize-authorization-id: false
+  AccountContacts:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountDelinquencyProcess:
+    permissions:
+      view: false
+  AccountDelinquencyProcesses:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountDocuments:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountInvoiceStream:
+    permissions:
+      view: false
+      edit: false
+      update-invoice-days: false
+  AccountInvoiceStreams:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountInvoices:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountNotes:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountPaymentInstrument:
+    permissions:
+      view: false
+  AccountPaymentInstruments:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AccountUnappliedFunds:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Accounts:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Activities:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Activity:
+    permissions:
+      view: false
+      edit: false
+      approve: false
+      assign: false
+      complete: false
+      skip: false
+  ActivityAssignees:
+    permissions:
+      view: false
+  ActivityNotes:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ActivityPattern:
+    permissions:
+      view: false
+  AdminOpenApiSchema:
+    permissions:
+      view: true
+  AgencyBillCycle:
+    permissions:
+      view: false
+  AgencyBillCycles:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AgencyBillPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  AgencyBillPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AssignableQueue:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  AssignableQueues:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Assignee:
+    permissions:
+      view: false
+  AuthorityLimit:
+    permissions:
+      view: false
+  AuthorityLimitProfile:
+    permissions:
+      view: false
+  AuthorityLimitProfiles:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AuthorityLimits:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  BillingGraphSchema:
+    permissions:
+      view: false
+  BillingOpenApiSchema:
+    permissions:
+      view: true
+  BillingPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  BillingPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Cancellations:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Charge:
+    permissions:
+      view: false
+  ChargeInvoiceItems:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ChargePattern:
+    permissions:
+      view: false
+  ChargePatterns:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  CommissionPlan:
+    permissions:
+      view: false
+      edit: false
+      change-sub-plan-order: false
+  CommissionPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  CommissionSubPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  CommissionSubPlanChargePatternRate:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  CommissionSubPlanChargePatternRates:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  CommissionSubPlanRate:
+    permissions:
+      view: false
+      edit: false
+  CommissionSubPlanRates:
+    permissions:
+      view: false
+  CommissionSubPlanSectionRate:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  CommissionSubPlanSectionRates:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  CommissionSubPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  CommissionableChargeItem:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  CommissionableChargeItems:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  CommonOpenApiSchema:
+    permissions:
+      view: true
+  DelinquencyPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  DelinquencyPlanEvent:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  DelinquencyPlanEvents:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  DelinquencyPlanReason:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  DelinquencyPlanReasons:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  DelinquencyPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  DirectBillMoneyRcvd:
+    permissions:
+      view: false
+      edit: false
+      reverse: false
+  DirectBillMoneyRcvds:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Disbursement:
+    permissions:
+      view: false
+  Disbursements:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Document:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  DocumentContent:
+    permissions:
+      view: false
+  EntitySchema:
+    permissions:
+      view: false
+  EntitySchemas:
+    permissions:
+      view: false
+  GeographicZone:
+    permissions:
+      view: false
+  GeographicZones:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Group:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  GroupUser:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  GroupUsers:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Groups:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  HistoryEvent:
+    permissions:
+      view: false
+  Incentive:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  Incentives:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Invoice:
+    permissions:
+      view: false
+      edit: false
+  InvoiceInvoiceItems:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  InvoiceItem:
+    permissions:
+      view: false
+  Issuances:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Note:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  PaymentAllocationPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  PaymentAllocationPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PaymentPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  PaymentPlanOverride:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  PaymentPlanOverrides:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PaymentPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PaymentRequest:
+    permissions:
+      view: false
+  PaymentRequests:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Policies:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Policy:
+    permissions:
+      view: false
+  PolicyCommission:
+    permissions:
+      view: false
+  PolicyDocuments:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PolicyNotes:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PolicyPeriod:
+    permissions:
+      view: false
+      edit: false
+      change-payment-plan: false
+  PolicyPeriodCharges:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PolicyPeriodContact:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+      initialize-authorization-id: false
+  PolicyPeriodContacts:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PolicyPeriodPolicyCommissions:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  PolicyPeriods:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Producer:
+    permissions:
+      view: false
+      edit: false
+  ProducerCode:
+    permissions:
+      view: false
+      edit: false
+  ProducerCodePolicyCommissions:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ProducerCodes:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ProducerContact:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  ProducerContacts:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ProducerDocuments:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Producers:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  ReturnPremiumPlan:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  ReturnPremiumPlans:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Role:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  RolePermission:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  RolePermissions:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  Roles:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  SecurityZone:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  SecurityZones:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  StatementInvoices:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  SuspenseDisbursements:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  SuspensePayment:
+    permissions:
+      view: false
+      edit: false
+      apply: false
+      reverse: false
+  SuspensePayments:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  TypeList:
+    permissions:
+      view: true
+  TypeLists:
+    permissions:
+      view: true
+  UnappliedFund:
+    permissions:
+      view: false
+  UniversalPaymentInstrument:
+    permissions:
+      view: false
+  UniversalPaymentInstruments:
+    permissions:
+      view: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  User:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  Users:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter

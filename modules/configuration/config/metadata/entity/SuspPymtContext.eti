@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for suspense payment-level transactions."
+  entity="SuspPymtContext"
+  final="false"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="susppymtcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="SuspensePaymentID"
+    fkentity="SuspensePayment"
+    ignoreforevents="true"
+    name="SuspensePayment"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to suspense payment transaction"
+    fkentity="SuspPymtTransaction"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

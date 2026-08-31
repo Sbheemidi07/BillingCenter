@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued to increase the amount of commission payable to a Producer. Credits Commissions Reserve (liability) and   debits Positive Commission Adjustment (expense)."
+  displayName="Commissions Reserve Writeoff"
+  entity="CommissionsReservePositiveWriteoffTxn"
+  supertype="CommissionsReserveWriteoffTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveWriteoffTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReservePositiveWriteoffTxnImpl"/>
+</subtype>

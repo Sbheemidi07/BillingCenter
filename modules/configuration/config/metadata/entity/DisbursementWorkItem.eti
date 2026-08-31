@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A disbursement work item"
+  entity="DisbursementWorkItem"
+  final="false"
+  loadable="false"
+  table="disbursementworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="DisbursementID"
+    desc="The Disbursement to execute"
+    exportable="false"
+    fkentity="Disbursement"
+    getterScriptability="doesNotExist"
+    name="Disbursement"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

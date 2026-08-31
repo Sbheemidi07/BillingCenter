@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="FeeOverrideAmt"
+  desc="Entity representing currency specific amount of a fee override"
+  table="feeoverrideamt"
+  type="retireable">
+  <implementsEntity
+    name="MonetaryOverrideAmt"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.MonetaryOverrideAmtPublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.FeeOverrideAmtImpl"/>
+  <foreignkey
+    desc="Associated Fee Override"
+    fkentity="FeeOverride"
+    name="FeeOverride"
+    nullok="false"/>
+  <index
+    desc="Index for uniqueness to ensure we do not have more than one record for the same currency pointing back to the same override"
+    name="ForUniqueCurrency"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="FeeOverride"/>
+    <indexcol
+      keyposition="2"
+      name="Currency"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

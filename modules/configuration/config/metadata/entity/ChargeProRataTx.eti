@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Keeps track of a single portion of a non-dynamic pro-rata charge transaction"
+  entity="ChargeProRataTx"
+  table="chargeproratatx"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ChargeProRataTxInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeProRataTxImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <column
+    desc="The date this portion of the pro-rata transaction should be earned"
+    name="EarnDate"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="dateonly"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    desc="The amount of this portion of the pro-rata transaction"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    desc="The status of this portion of the pro-rata transaction"
+    name="Status"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    typelist="ProRataChargeStatus"/>
+  <foreignkey
+    columnName="ChargeID"
+    desc="The related charge"
+    fkentity="Charge"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="Charge"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Index for writer in ChargeProRataTx"
+    name="writerHelper">
+    <indexcol
+      keyposition="1"
+      name="Status"/>
+    <indexcol
+      keyposition="2"
+      name="EarnDate"/>
+    <indexcol
+      keyposition="3"
+      name="ChargeID"/>
+  </index>
+  <index
+    desc="Index for worker in ChargeProRataTx"
+    name="workerHelper"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ChargeID"/>
+    <indexcol
+      keyposition="2"
+      name="Status"/>
+    <indexcol
+      keyposition="3"
+      name="EarnDate"/>
+    <indexcol
+      keyposition="4"
+      name="ID"/>
+  </index>
+</entity>

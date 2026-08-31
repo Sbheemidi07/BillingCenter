@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    afterCommit="DocumentDetailsPopup.push(DocumentDetailsInfo.Document, editMetadata)"
+    canEdit="perm.Document.edit(document)"
+    id="DocumentDetailsPopup"
+    title="DisplayKey.get(&quot;Web.DocumentDetails.Title&quot;)">
+    <LocationEntryPoint
+      signature="DocumentDetailsPopup(document : Document)"/>
+    <LocationEntryPoint
+      signature="DocumentDetailsPopup(document : Document, editMetadata: boolean)"/>
+    <Variable
+      name="document"
+      type="Document"/>
+    <Variable
+      initialValue="new gw.document.DocumentDetailsInfo(document)"
+      name="DocumentDetailsInfo"
+      type="gw.document.DocumentDetailsInfo"/>
+    <Variable
+      initialValue="new gw.document.DocumentsActionsUIHelper()"
+      name="documentsActionsHelper"
+      type="gw.document.DocumentsActionsUIHelper"/>
+    <Variable
+      initialValue="true"
+      name="editMetadata"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.document.DocumentsActionsUIHelper()"
+      name="documentActionsHelper"
+      type="gw.document.DocumentsActionsUIHelper"/>
+    <Screen
+      id="DocumentDetailsScreen">
+      <AlertBar
+        id="DocumentStoreDestinationDisabledWarning"
+        label="DisplayKey.get(&quot;Web.DocumentsLV.Button.Asynchronous.DocumentStoreDisabled&quot;)"
+        visible="documentsActionsHelper.ShowDocumentStoreSuspendedWarning and DocumentDetailsInfo.Document.PendingDocUID != null"/>
+      <AlertBar
+        id="ContentlessNoActionsText"
+        label="DisplayKey.get(&quot;Web.DocumentDetails.ContentActionsDisabled&quot;)"
+        visible="!DocumentDetailsInfo.Document.DMS"/>
+      <PanelRef>
+      <Toolbar>
+        <EditButtons
+          cancelVisible="false"
+          editVisible="editMetadata and documentsActionsHelper.isEditDocumentDetailsVisibleInDocumentProperties(DocumentDetailsInfo.Document)"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="CancelButton"
+          label="DisplayKey.get(&quot;Web.DocumentDetails.Toolbar.Cancel&quot;)"
+          shortcut="L"
+          showConfirmMessage="false"
+          visible="CurrentLocation.InEditMode"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <ContentInput
+            labelAbove="true">
+            <Link
+              action="DocumentDetailsInfo.Document.downloadFileToBrowser()"
+              available="documentActionsHelper.isDocumentContentActionsAvailableInDocumentProperties(CurrentLocation.InEditMode, DocumentDetailsInfo.Document)"
+              download="true"
+              icon="&quot;document_download&quot; "
+              iconType="svgFileName"
+              id="DownloadLink"
+              styleClass="none"
+              tooltip="documentActionsHelper.DownloadDocumentContentTooltip"
+              visible="editMetadata and documentActionsHelper.isDownloadDocumentContentVisibleInDocumentProperties(CurrentLocation.InEditMode, DocumentDetailsInfo.Document)"/>
+            <Link
+              action="UploadDocumentContentPopup.push(DocumentDetailsInfo.Document)"
+              available="documentActionsHelper.isDocumentContentActionsAvailableInDocumentProperties(CurrentLocation.InEditMode, DocumentDetailsInfo.Document)"
+              icon="&quot;document_upload&quot;"
+              iconType="svgFileName"
+              id="UploadLink"
+              styleClass="none"
+              tooltip="documentActionsHelper.UploadDocumentContentTooltip"
+              visible="editMetadata and documentActionsHelper.isUploadDocumentContentVisibleInDocumentProperties(CurrentLocation.InEditMode, DocumentDetailsInfo.Document)"/>
+          </ContentInput>
+        </InputColumn>
+      </DetailViewPanel>
+      </PanelRef>
+      <PanelSet>
+        <PanelRef
+          def="DocumentMetadataEditDV(new gw.document.DocumentMetadataBCHelper(document), false)"
+          editable="true"
+          mode="document.Type"/>
+        <PanelRef
+          def="DocumentDetailsDV(document)"
+          editable="true"
+          mode="document.Type"/>
+      </PanelSet>
+    </Screen>
+  </Popup>
+</PCF>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    editable="false"
+    id="TransferConfirmationScreen">
+    <Require
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.TransferConfirmationScreen.ApprovalActivityAlertBar&quot;)"
+      visible="fundsTransferUtil.ApprovalActivitiesRequired"/>
+    <AlertBar
+      id="DestinationMissingAlertBar"
+      label="DisplayKey.get(&quot;Java.Error.Accoutn.Transaction.NewTransfer.NoTarget&quot;)"
+      visible="fundsTransferUtil.getTransferTargets().length == 0"/>
+    <PanelRef
+      def="TransferDetailsDV(fundsTransferUtil, false)"/>
+  </Screen>
+</PCF>

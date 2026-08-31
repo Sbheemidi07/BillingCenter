@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyCycleDist  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base class for Agency Cycle Payment and Agency Cycle Promise: handles the Agency Payment Items (including prefilling) and the Exception Items"
+  entity="AgencyCycleDist"
+  final="false"
+  supertype="BaseDist">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.agencybill.AgencyCycleDistPublicMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.AgencyCycleDistImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.agencybill.impl.AgencyCycleDistInternalMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.AgencyCycleDistImpl"/>
+</subtype>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PaymentReversalReason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines reasons why a payment was reversed"
+  name="PaymentReversalReason">
+  <typecode
+    code="modification"
+    desc="Payment Modification"
+    name="Payment Modification"/>
+  <typecode
+    code="moved"
+    desc="Payment Moved to New Target"
+    name="Payment Moved"/>
+  <typecode
+    code="internal"
+    desc="Associated Disbursement Reversed or Void"
+    name="Associated Disbursement Reversed or Void"/>
+</typelist>

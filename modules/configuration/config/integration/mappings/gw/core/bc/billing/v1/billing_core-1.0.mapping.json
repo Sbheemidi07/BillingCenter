@@ -1,0 +1,2431 @@
+{
+  "schemaName": "gw.core.bc.billing.v1.billing_core-1.0",
+  "combine": [
+    "gw.core.bc.common.v1.common_core-1.0"
+  ],
+  "mappers": {
+    "Account": {
+      "schemaDefinition": "Account",
+      "root": "entity.Account",
+      "properties": {
+        "accountName": {
+          "path": "Account.AccountName"
+        },
+        "accountNumber": {
+          "path": "Account.AccountNumber"
+        },
+        "accountType": {
+          "path": "Account.AccountType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "billDateOrDueDateBilling": {
+          "path": "Account.BillDateOrDueDateBilling",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "billedUnsettledAmount": {
+          "path": "Account.BilledUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "billingLevel": {
+          "path": "Account.BillingLevel",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "billingPlan": {
+          "path": "Account.BillingPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "chargeHeld": {
+          "path": "Account.ChargeHeld"
+        },
+        "closeDate": {
+          "path": "Account.CloseDate"
+        },
+        "collecting": {
+          "path": "Account.Collecting"
+        },
+        "createTime": {
+          "path": "Account.CreateTime"
+        },
+        "currency": {
+          "path": "Account.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dba": {
+          "path": "Account.DBA"
+        },
+        "defaultPaymentInstrument": {
+          "path": "Account.DefaultPaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "defaultUnappliedFund": {
+          "path": "Account.DefaultUnappliedFund.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "delinquencyPlan": {
+          "path": "Account.DelinquencyPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "delinquencyStatus": {
+          "path": "Account.DelinquencyStatus",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "delinquentAmount": {
+          "path": "Account.DelinquentAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "dueUnsettledAmount": {
+          "path": "Account.DueUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "everyOtherWeekInvoiceAnchorDate": {
+          "path": "Account.EveryOtherWeekInvoiceAnchorDate"
+        },
+        "fein": {
+          "path": "Account.FEIN"
+        },
+        "firstTwicePerMonthInvoiceDayOfMonth": {
+          "path": "Account.FirstTwicePerMonthInvoiceDayOfMonth"
+        },
+        "heldForInvoiceSending": {
+          "path": "Account.HeldForInvoiceSending"
+        },
+        "id": {
+          "path": "Account.RestId"
+        },
+        "invoiceDayOfMonth": {
+          "path": "Account.InvoiceDayOfMonth"
+        },
+        "invoiceDayOfWeek": {
+          "path": "Account.InvoiceDayOfWeek",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "invoiceDeliveryType": {
+          "path": "Account.InvoiceDeliveryType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "lateFees": {
+          "path": "Account.RestV1_getLateFees()",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "negativeWriteoff": {
+          "path": "Account.NegativeWriteoff",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "newPolicyPaymentDistributable": {
+          "path": "Account.NewPolicyPaymentDistributable"
+        },
+        "organizationType": {
+          "path": "Account.OrganizationType"
+        },
+        "outstandingUnsettledAmount": {
+          "path": "Account.OutstandingUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paidAmount": {
+          "path": "Account.PaidAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paymentAllocationPlan": {
+          "path": "Account.PaymentAllocationPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "remainingUnsettledBalance": {
+          "path": "Account.RemainingUnsettledBalance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "secondTwicePerMonthInvoiceDayOfMonth": {
+          "path": "Account.SecondTwicePerMonthInvoiceDayOfMonth"
+        },
+        "securityZone": {
+          "path": "Account.SecurityZone.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "segment": {
+          "path": "Account.Segment",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "serviceTier": {
+          "path": "Account.ServiceTier",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "unappliedAmount": {
+          "path": "Account.UnappliedAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "unbilledUnsettledAmount": {
+          "path": "Account.UnbilledUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "writeoffExpense": {
+          "path": "Account.WriteoffExpense",
+          "mapper": "#/mappers/MonetaryAmount"
+        }
+      }
+    },
+    "AccountContact": {
+      "schemaDefinition": "AccountContact",
+      "root": "entity.AccountContact",
+      "properties": {
+        "addressBookUID": {
+          "path": "AccountContact.Contact.AddressBookUID"
+        },
+        "authorizationID": {
+          "path": "AccountContact.Contact.AuthorizationID"
+        },
+        "cellPhone": {
+          "path": "AccountContact.Contact.RestV1_getPhoneNumber(Person#CellPhone)",
+          "mapper": "#/mappers/PhoneNumber",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "companyName": {
+          "path": "AccountContact.Contact.Name",
+          "predicate": "AccountContact.Contact typeis Company"
+        },
+        "contactSubtype": {
+          "path": "AccountContact.Contact.Subtype"
+        },
+        "correspondenceTypes": {
+          "path": "AccountContact.CorrespondenceTypes.map(\\ct -> ct.AcctCorrespondenceType).sort()",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dateOfBirth": {
+          "path": "(AccountContact.Contact as Person).DateOfBirth",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "displayName": {
+          "path": "AccountContact.Contact.RestV1_SafeDisplayName"
+        },
+        "emailAddress1": {
+          "path": "AccountContact.Contact.EmailAddress1"
+        },
+        "emailAddress2": {
+          "path": "AccountContact.Contact.EmailAddress2"
+        },
+        "firstName": {
+          "path": "(AccountContact.Contact as Person).FirstName",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "gender": {
+          "path": "(AccountContact.Contact as Person).Gender",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "homePhone": {
+          "path": "AccountContact.Contact.RestV1_getPhoneNumber(Contact#HomePhone)",
+          "mapper": "#/mappers/PhoneNumber",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "id": {
+          "path": "AccountContact.RestId"
+        },
+        "lastName": {
+          "path": "(AccountContact.Contact as Person).LastName",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "middleName": {
+          "path": "(AccountContact.Contact as Person).MiddleName",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "prefix": {
+          "path": "(AccountContact.Contact as Person).Prefix",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "primaryAddress": {
+          "path": "AccountContact.Contact.PrimaryAddress",
+          "mapper": "#/mappers/Address"
+        },
+        "primaryLanguage": {
+          "path": "AccountContact.Contact.PrimaryLanguage",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryLocale": {
+          "path": "AccountContact.Contact.PrimaryLocale",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryPayer": {
+          "path": "AccountContact.PrimaryPayer"
+        },
+        "primaryPhone": {
+          "path": "AccountContact.Contact.PrimaryPhoneValue"
+        },
+        "primaryPhoneType": {
+          "path": "AccountContact.Contact.PrimaryPhone",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "pronounAggregate": {
+          "path": "(AccountContact.Contact as Person).PronounAggregate",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "pronounAggregateDisplay": {
+          "path": "(AccountContact.Contact as Person).PronounAggregateDisplay",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "pronounObjective": {
+          "path": "(AccountContact.Contact as Person).PronounObjective",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "pronounPossessive": {
+          "path": "(AccountContact.Contact as Person).PronounPossessive",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "pronounSubjective": {
+          "path": "(AccountContact.Contact as Person).PronounSubjective",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "roles": {
+          "path": "AccountContact.Roles.map(\\r -> r.Role).sort()",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "sexAssignedAtBirth": {
+          "path": "(AccountContact.Contact as Person).SexAssignedAtBirth",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        "suffix": {
+          "path": "(AccountContact.Contact as Person).Suffix",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "AccountContact.Contact typeis Person"
+        },
+        // Suppress warnings. We don't want to reveal the un-obfuscated value, and the masking enhancement is in content, so we override it there with the masked value. Core will return null until an OOTB core solution is added.
+        "taxId": {
+          "path": "null as String"
+        },
+        "workPhone": {
+          "path": "AccountContact.Contact.RestV1_getPhoneNumber(Contact#WorkPhone)",
+          "mapper": "#/mappers/PhoneNumber"
+        }
+      }
+    },
+    "AccountDelinquencyProcess": {
+      "schemaDefinition": "DelinquencyProcess",
+      "root": "entity.DelinquencyProcess",
+      "properties": {
+        "amount": {
+          "path": "DelinquencyProcess.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "delinquencyPlan": {
+          "path": "DelinquencyProcess.DelinquencyPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "exitDate": {
+          "path": "DelinquencyProcess.ExitDate"
+        },
+        "id": {
+          "path": "DelinquencyProcess.RestId"
+        },
+        "inceptionDate": {
+          "path": "DelinquencyProcess.InceptionDate"
+        },
+        "phase": {
+          "path": "DelinquencyProcess.Phase",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "policyPeriod": {
+          "path": "DelinquencyProcess.RestV1_PolicyPeriod.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "reason": {
+          "path": "DelinquencyProcess.Reason",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "startDate": {
+          "path": "DelinquencyProcess.StartDate"
+        },
+        "status": {
+          "path": "DelinquencyProcess.Status",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "AccountInvoiceStream": {
+      "schemaDefinition": "InvoiceStream",
+      "root": "entity.InvoiceStream",
+      "properties": {
+        "creationOrder": {
+          "path": "InvoiceStream.CreationOrder"
+        },
+        "currency": {
+          "path": "InvoiceStream.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "description": {
+          "path": "InvoiceStream.Description"
+        },
+        "displayName": {
+          "path": "InvoiceStream.RestV1_SafeDisplayName"
+        },
+        "id": {
+          "path": "InvoiceStream.RestId"
+        },
+        "overridingBillDateOrDueDateBilling": {
+          "path": "InvoiceStream.OverridingBillDateOrDueDateBilling",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "overridingFirstAnchorDate": {
+          "path": "InvoiceStream.OverridingFirstAnchorDate"
+        },
+        "overridingLeadTimeDayCount": {
+          "path": "InvoiceStream.OverridingLeadTimeDayCount"
+        },
+        "overridingPaymentInstrument": {
+          "path": "InvoiceStream.OverridingPaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "overridingSecondAnchorDate": {
+          "path": "InvoiceStream.OverridingSecondAnchorDate"
+        },
+        "periodicity": {
+          "path": "InvoiceStream.Periodicity",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "policy": {
+          "path": "InvoiceStream.Policy.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "unappliedFund": {
+          "path": "InvoiceStream.UnappliedFund.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        }
+      }
+    },
+    "AccountInvoiceStreamInvoiceDays": {
+      "schemaDefinition": "AccountInvoiceStreamInvoiceDays",
+      "root": "entity.InvoiceStream",
+      "properties": {
+        "overridingAnchorDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "overridingDayOfWeek": {
+          "path": "null as DayOfWeek",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "false"
+        },
+        "overridingFirstInvoiceDayOfMonth": {
+          "path": "null as Integer",
+          "predicate": "false"
+        },
+        "overridingSecondInvoiceDayOfMonth": {
+          "path": "null as Integer",
+          "predicate": "false"
+        }
+      }
+    },
+    "AccountPaymentInstrument": {
+      "schemaDefinition": "PaymentInstrument",
+      "root": "entity.PaymentInstrument",
+      "properties": {
+        "detail": {
+          "path": "PaymentInstrument.Detail"
+        },
+        "displayName": {
+          "path": "PaymentInstrument.RestV1_SafeDisplayName"
+        },
+        "id": {
+          "path": "PaymentInstrument.RestId"
+        },
+        "immutable": {
+          "path": "PaymentInstrument.Immutable"
+        },
+        "paymentMethod": {
+          "path": "PaymentInstrument.PaymentMethod",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "token": {
+          "path": "PaymentInstrument.Token"
+        }
+      }
+    },
+    "AgencyBillCycle": {
+      "schemaDefinition": "AgencyBillCycle",
+      "root": "entity.AgencyBillCycle",
+      "properties": {
+        "agencyCycleProcess": {
+          "path": "AgencyBillCycle.AgencyCycleProcess",
+          "mapper": "#/mappers/AgencyCycleProcess"
+        },
+        "currency": {
+          "path": "AgencyBillCycle.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "id": {
+          "path": "AgencyBillCycle.RestId"
+        },
+        "statementInvoice": {
+          "path": "AgencyBillCycle.StatementInvoice",
+          "mapper": "#/mappers/Invoice"
+        }
+      }
+    },
+    "AgencyCycleProcess": {
+      "schemaDefinition": "AgencyCycleProcess",
+      "root": "entity.AgencyCycleProcess",
+      "properties": {
+        "currency": {
+          "path": "AgencyCycleProcess.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dunning1Sent": {
+          "path": "AgencyCycleProcess.Dunning1Sent"
+        },
+        "dunning2Sent": {
+          "path": "AgencyCycleProcess.Dunning2Sent"
+        },
+        "genPastDueExceptionDate": {
+          "path": "AgencyCycleProcess.GenPastDueExceptionDate"
+        },
+        "genPromiseExceptionDate": {
+          "path": "AgencyCycleProcess.GenPromiseExceptionDate"
+        },
+        "id": {
+          "path": "AgencyCycleProcess.RestId"
+        },
+        "pastDueExceptionDismissed": {
+          "path": "AgencyCycleProcess.PastDueExceptionDismissed"
+        },
+        "pastDueExceptionGenerated": {
+          "path": "AgencyCycleProcess.PastDueExceptionGenerated"
+        },
+        "paymentPastDueComments": {
+          "path": "AgencyCycleProcess.PaymentPastDueComments"
+        },
+        "promiseExceptionDismissed": {
+          "path": "AgencyCycleProcess.PromiseExceptionDismissed"
+        },
+        "promiseExceptionGenerated": {
+          "path": "AgencyCycleProcess.PromiseExceptionGenerated"
+        },
+        "promisePastDueComments": {
+          "path": "AgencyCycleProcess.PromisePastDueComments"
+        },
+        "promiseReminderSent": {
+          "path": "AgencyCycleProcess.PromiseReminderSent"
+        },
+        "sendDunning1Date": {
+          "path": "AgencyCycleProcess.SendDunning1Date"
+        },
+        "sendDunning2Date": {
+          "path": "AgencyCycleProcess.SendDunning2Date"
+        },
+        "sendPromiseReminderDate": {
+          "path": "AgencyCycleProcess.SendPromiseReminderDate"
+        },
+        "sendStatementDate": {
+          "path": "AgencyCycleProcess.SendStatementDate"
+        },
+        "statementSent": {
+          "path": "AgencyCycleProcess.StatementSent"
+        }
+      }
+    },
+    "BaseMoneyReceived": {
+      "schemaDefinition": "BaseMoneyReceived",
+      "root": "entity.BaseMoneyReceived",
+      "properties": {
+        "amount": {
+          "path": "null as gw.pl.currency.MonetaryAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "false"
+        },
+        "appliedDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "currency": {
+          "path": "null as Currency",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "false"
+        },
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "modified": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "moneyBeingModified": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "paymentInstrument": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "receivedDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "referenceNumber": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "reversalDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "reversalReason": {
+          "path": "null as PaymentReversalReason",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "false"
+        },
+        "subtype": {
+          "path": "null as typekey.BaseMoneyReceived",
+          "predicate": "false"
+        }
+      }
+    },
+    "BillingInstruction": {
+      "schemaDefinition": "BillingInstruction",
+      "root": "entity.BillingInstruction",
+      "properties": {
+        "charges": {
+          "path": "null as entity.Charge[]",
+          "mapper": "#/mappers/Charge",
+          "predicate": "false"
+        },
+        "createTime": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "executed": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        }
+      }
+    },
+    "Cancellation": {
+      "schemaDefinition": "Cancellation",
+      "root": "entity.Cancellation",
+      "properties": {
+        "cancellationReason": {
+          "path": "Cancellation.CancellationReason"
+        },
+        "cancellationType": {
+          "path": "Cancellation.CancellationType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "charges": {
+          "path": "Cancellation.RestV1_ChargesSortedByChargeDate",
+          "mapper": "#/mappers/Charge"
+        },
+        "createTime": {
+          "path": "Cancellation.CreateTime"
+        },
+        "depositRequirement": {
+          "path": "Cancellation.DepositRequirement",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "description": {
+          "path": "Cancellation.Description"
+        },
+        "effectiveDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "executed": {
+          "path": "Cancellation.Executed"
+        },
+        "expirationDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "holdUnbilledPremiumCharges": {
+          "path": "Cancellation.HoldUnbilledPremiumCharges"
+        },
+        "id": {
+          "path": "Cancellation.RestId"
+        },
+        "modificationDate": {
+          "path": "Cancellation.ModificationDate"
+        },
+        "offerNumber": {
+          "path": "Cancellation.OfferNumber"
+        },
+        "policyPeriod": {
+          "path": "Cancellation.AssociatedPolicyPeriod",
+          "mapper": "#/mappers/PolicyPeriod"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "Cancellation.AssociatedPolicyPeriod.PrimaryInsured",
+          "mapper": "#/mappers/PolicyPeriodContact"
+        },
+        "specialHandling": {
+          "path": "Cancellation.SpecialHandling",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    // Suppress warnings
+    "Charge": {
+      "schemaDefinition": "Charge",
+      "root": "entity.Charge",
+      "properties": {
+        "amount": {
+          "path": "Charge.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "chargeDate": {
+          "path": "Charge.ChargeDate"
+        },
+        "chargeGroup": {
+          "path": "Charge.ChargeGroup"
+        },
+        "chargePattern": {
+          "path": "Charge.ChargePattern.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "earlyItemHandling": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "holdReleaseDate": {
+          "path": "Charge.HoldReleaseDate"
+        },
+        "holdStatus": {
+          "path": "Charge.HoldStatus",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "id": {
+          "path": "Charge.RestId"
+        },
+        "overridingCommissionableAmount": {
+          "path": "Charge.OverridingCommissionableAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "overridingInvoiceStream": {
+          "path": "Charge.OverridingInvoiceStream.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "overridingPayerAccount": {
+          "path": "Charge.OverridingPayerAccount.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "reversed": {
+          "path": "Charge.Reversed"
+        },
+        "reversedCharge": {
+          "path": "Charge.ReversedCharge.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "skipInvoiceItemCreation": {
+          "path": "Charge.SkipInvoiceItemCreation"
+        },
+        "totalInstallments": {
+          "path": "Charge.TotalInstallments"
+        },
+        "writtenDate": {
+          "path": "Charge.WrittenDate"
+        }
+      }
+    },
+    "ContactBase": {
+      "schemaDefinition": "ContactBase",
+      "root": "entity.Contact",
+      "properties": {
+        "addressBookUID": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "authorizationID": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "cellPhone": {
+          "path": "null as gw.rest.core.pl.common.v1.phone.PhoneNumber",
+          "mapper": "#/mappers/PhoneNumber"
+        },
+        "companyName": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "contactSubtype": {
+          "path": "null as typekey.Contact"
+        },
+        "correspondenceTypes": {
+          "path": "null as gw.entity.TypeKey[]",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dateOfBirth": {
+          "path": "null as Date"
+        },
+        "displayName": {
+          "path": "null as String"
+        },
+        "emailAddress1": {
+          "path": "null as String"
+        },
+        "emailAddress2": {
+          "path": "null as String"
+        },
+        "firstName": {
+          "path": "null as String"
+        },
+        "gender": {
+          "path": "(Contact as Person).Gender",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "Contact typeis Person"
+        },
+        "homePhone": {
+          "path": "null as gw.rest.core.pl.common.v1.phone.PhoneNumber",
+          "mapper": "#/mappers/PhoneNumber"
+        },
+        "id": {
+          "path": "null as String"
+        },
+        "lastName": {
+          "path": "null as String"
+        },
+        "middleName": {
+          "path": "null as String"
+        },
+        "prefix": {
+          "path": "null as gw.entity.TypeKey",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryAddress": {
+          "path": "null as Address",
+          "mapper": "#/mappers/Address"
+        },
+        "primaryLanguage": {
+          "path": "null as gw.entity.TypeKey",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryLocale": {
+          "path": "null as gw.entity.TypeKey",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryPhone": {
+          "path": "null as String"
+        },
+        "primaryPhoneType": {
+          "path": "null as gw.entity.TypeKey",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "pronounAggregate": {
+          "path": "(Contact as Person).PronounAggregate",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "Contact typeis Person"
+        },
+        "pronounAggregateDisplay": {
+          "path": "(Contact as Person).PronounAggregateDisplay",
+          "predicate": "Contact typeis Person"
+        },
+        "pronounObjective": {
+          "path": "(Contact as Person).PronounObjective",
+          "predicate": "Contact typeis Person"
+        },
+        "pronounPossessive": {
+          "path": "(Contact as Person).PronounPossessive",
+          "predicate": "Contact typeis Person"
+        },
+        "pronounSubjective": {
+          "path": "(Contact as Person).PronounSubjective",
+          "predicate": "Contact typeis Person"
+        },
+        "sexAssignedAtBirth": {
+          "path": "(Contact as Person).SexAssignedAtBirth",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "Contact typeis Person"
+        },
+        "suffix": {
+          "path": "null as gw.entity.TypeKey",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "taxId": {
+          "path": "null as String"
+        },
+        "workPhone": {
+          "path": "null as gw.rest.core.pl.common.v1.phone.PhoneNumber",
+          "mapper": "#/mappers/PhoneNumber"
+        }
+      }
+    },
+    "DirectBillMoneyRcvd": {
+      "schemaDefinition": "DirectBillMoneyRcvd",
+      "root": "entity.DirectBillMoneyRcvd",
+      "properties": {
+        "amount": {
+          "path": "DirectBillMoneyRcvd.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "appliedDate": {
+          "path": "DirectBillMoneyRcvd.AppliedDate"
+        },
+        "currency": {
+          "path": "DirectBillMoneyRcvd.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "description": {
+          "path": "DirectBillMoneyRcvd.Description"
+        },
+        "id": {
+          "path": "DirectBillMoneyRcvd.RestId"
+        },
+        "invoice": {
+          "path": "DirectBillMoneyRcvd.Invoice.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "modified": {
+          "path": "DirectBillMoneyRcvd.Modified"
+        },
+        "moneyBeingModified": {
+          "path": "DirectBillMoneyRcvd.MoneyBeingModified.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "paymentInstrument": {
+          "path": "DirectBillMoneyRcvd.PaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "policyPeriod": {
+          "path": "DirectBillMoneyRcvd.PolicyPeriod.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "receivedDate": {
+          "path": "DirectBillMoneyRcvd.ReceivedDate"
+        },
+        "referenceNumber": {
+          "path": "DirectBillMoneyRcvd.RefNumber"
+        },
+        "reversalDate": {
+          "path": "DirectBillMoneyRcvd.ReversalDate"
+        },
+        "reversalReason": {
+          "path": "DirectBillMoneyRcvd.ReversalReason",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "subtype": {
+          "path": "DirectBillMoneyRcvd.Subtype"
+        },
+        "unappliedFund": {
+          "path": "DirectBillMoneyRcvd.UnappliedFund.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        }
+      }
+    },
+    "DirectBillMoneyRcvdReverse": {
+      "schemaDefinition": "DirectBillMoneyRcvdReverse",
+      "root": "entity.DirectBillMoneyRcvd",
+      "properties": {
+        "reversalReason": {
+          "path": "null as PaymentReversalReason",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "false"
+        }
+      }
+    },
+    "Disbursement": {
+      "schemaDefinition": "Disbursement",
+      "root": "entity.Disbursement",
+      "properties": {
+        "account": {
+          "path": "Disbursement.RestV1_Account.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "Disbursement typeis AccountDisbursement"
+        },
+        "address": {
+          "path": "Disbursement.Address"
+        },
+        "amount": {
+          "path": "Disbursement.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "assignedUser": {
+          "path": "Disbursement.OpenApprovalActivity.AssignedUser.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "closeDate": {
+          "path": "Disbursement.CloseDate"
+        },
+        "disbursementNumber": {
+          "path": "Disbursement.DisbursementNumber"
+        },
+        "dueDate": {
+          "path": "Disbursement.DueDate"
+        },
+        "id": {
+          "path": "Disbursement.RestId"
+        },
+        "internalComment": {
+          "path": "Disbursement.InternalComment"
+        },
+        "mailTo": {
+          "path": "Disbursement.MailTo"
+        },
+        "memo": {
+          "path": "Disbursement.Memo"
+        },
+        "openActivityCreatedByAppr": {
+          "path": "Disbursement.RestV1_OpenApprovalActivity.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "payTo": {
+          "path": "Disbursement.PayTo"
+        },
+        "paymentInstrument": {
+          "path": "Disbursement.PaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "reason": {
+          "path": "Disbursement.Reason",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "refNumber": {
+          "path": "Disbursement.RefNumber"
+        },
+        "reportingGroup": {
+          "path": "Disbursement.ReportingGroup.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "status": {
+          "path": "Disbursement.Status",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "suspensePayment": {
+          "path": "Disbursement.RestV1_SuspensePayment.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "Disbursement typeis SuspenseDisbursement"
+        },
+        "unappliedFund": {
+          "path": "Disbursement.RestV1_UnappliedFund.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "Disbursement typeis AccountDisbursement"
+        },
+        "voidReason": {
+          "path": "Disbursement.VoidReason",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "ExistingPolicyBillingInstruction": {
+      "schemaDefinition": "ExistingPolicyBillingInstruction",
+      "root": "entity.ExistingPlcyPeriodBI",
+      "properties": {
+        "charges": {
+          "path": "null as entity.Charge[]",
+          "mapper": "#/mappers/Charge",
+          "predicate": "false"
+        },
+        "createTime": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "depositRequirement": {
+          "path": "null as gw.pl.currency.MonetaryAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "false"
+        },
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "effectiveDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "executed": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "expirationDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "modificationDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "offerNumber": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "policyPeriod": {
+          "path": "null as PolicyPeriod",
+          "mapper": "#/mappers/PolicyPeriod",
+          "predicate": "false"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "null as PolicyPeriodContact",
+          "mapper": "#/mappers/PolicyPeriodContact",
+          "predicate": "false"
+        },
+        "specialHandling": {
+          "path": "null as SpecialHandling",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "false"
+        }
+      }
+    },
+    "Invoice": {
+      "schemaDefinition": "Invoice",
+      "root": "entity.Invoice",
+      "properties": {
+        "adHoc": {
+          "path": "Invoice.AdHoc"
+        },
+        "allInvoiceItemsExactlyPaid": {
+          "path": "(Invoice as StatementInvoice).AllInvoiceItemsExactlyPaid",
+          "predicate": "Invoice typeis StatementInvoice"
+        },
+        "amount": {
+          "path": "Invoice.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "amountDue": {
+          "path": "Invoice.AmountDue",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "colOutstandingAmount": {
+          "path": "(Invoice as AccountInvoice).ColOutstandingAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis AccountInvoice"
+        },
+        "colRemainingBalance": {
+          "path": "(Invoice as AccountInvoice).ColRemainingBalance",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis AccountInvoice"
+        },
+        "colUnappliedAmount": {
+          "path": "(Invoice as AccountInvoice).ColUnappliedAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis AccountInvoice"
+        },
+        "description": {
+          "path": "Invoice.Description"
+        },
+        "eventDate": {
+          "path": "Invoice.EventDate"
+        },
+        "id": {
+          "path": "Invoice.RestId"
+        },
+        "invoiceNumber": {
+          "path": "Invoice.InvoiceNumber"
+        },
+        "netAmount": {
+          "path": "(Invoice as StatementInvoice).NetAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis StatementInvoice"
+        },
+        "netAmountPaid": {
+          "path": "(Invoice as StatementInvoice).NetAmountPaid",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis StatementInvoice"
+        },
+        "outstandingAmount": {
+          "path": "(Invoice as AccountInvoice).OutstandingAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis AccountInvoice"
+        },
+        "paymentDueDate": {
+          "path": "Invoice.PaymentDueDate"
+        },
+        "primaryDirectBillEarned": {
+          "path": "(Invoice as StatementInvoice).PrimaryDirectBillEarned",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis StatementInvoice"
+        },
+        "remainingBalance": {
+          "path": "(Invoice as AccountInvoice).RemainingBalance",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis AccountInvoice"
+        },
+        "status": {
+          "path": "Invoice.Status",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "subtype": {
+          "path": "Invoice.Subtype"
+        },
+        "unappliedAmount": {
+          "path": "(Invoice as AccountInvoice).UnappliedAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "Invoice typeis AccountInvoice"
+        }
+      }
+    },
+    "InvoiceItem": {
+      "schemaDefinition": "InvoiceItem",
+      "root": "entity.InvoiceItem",
+      "properties": {
+        "amount": {
+          "path": "InvoiceItem.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "canBePaidMoreByAgencyBill": {
+          "path": "InvoiceItem.CanBePaidMoreByAgencyBill"
+        },
+        "canBePromisedMoreByAgencyBill": {
+          "path": "InvoiceItem.CanBePromisedMoreByAgencyBill"
+        },
+        "charge": {
+          "path": "InvoiceItem.Charge.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "comments": {
+          "path": "InvoiceItem.Comments"
+        },
+        "customPaymentGroup": {
+          "path": "InvoiceItem.CustomPaymentGroup"
+        },
+        "description": {
+          "path": "InvoiceItem.Description"
+        },
+        "eventDate": {
+          "path": "InvoiceItem.EventDate"
+        },
+        "exceptionComments": {
+          "path": "InvoiceItem.ExceptionComments"
+        },
+        "grossAmountWrittenOff": {
+          "path": "InvoiceItem.GrossAmountWrittenOff",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "grossSettled": {
+          "path": "InvoiceItem.GrossSettled"
+        },
+        "hasBeenPaymentException": {
+          "path": "InvoiceItem.HasBeenPaymentException"
+        },
+        "hasChargeBilledTransaction": {
+          "path": "InvoiceItem.HasChargeBilledTransaction"
+        },
+        "hasChargeDueTransaction": {
+          "path": "InvoiceItem.HasChargeDueTransaction"
+        },
+        "id": {
+          "path": "InvoiceItem.RestId"
+        },
+        "installmentNumber": {
+          "path": "InvoiceItem.InstallmentNumber"
+        },
+        "invoice": {
+          "path": "InvoiceItem.Invoice.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "invoiceDateOverride": {
+          "path": "InvoiceItem.InvoiceDateOverride",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "lineItemNumber": {
+          "path": "InvoiceItem.LineItemNumber"
+        },
+        "overridingCommissionableAmount": {
+          "path": "InvoiceItem.OverridingCommissionableAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paidAmount": {
+          "path": "InvoiceItem.PaidAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paymentExceptionDate": {
+          "path": "InvoiceItem.PaymentExceptionDate"
+        },
+        "primaryAgencyBillRetained": {
+          "path": "InvoiceItem.PrimaryAgencyBillRetained",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "primaryCommissionAmount": {
+          "path": "InvoiceItem.PrimaryCommissionAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "primaryDirectBillEarned": {
+          "path": "InvoiceItem.PrimaryDirectBillEarned",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "primaryWrittenOffCommission": {
+          "path": "InvoiceItem.PrimaryWrittenOffCommission",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "promiseExceptionDate": {
+          "path": "InvoiceItem.PromiseExceptionDate"
+        },
+        "promisedAndPaidAmount": {
+          "path": "InvoiceItem.PromisedAndPaidAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "promisedCommission": {
+          "path": "InvoiceItem.PromisedCommission",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "reversed": {
+          "path": "InvoiceItem.Reversed"
+        },
+        "type": {
+          "path": "InvoiceItem.Type",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "Issuance": {
+      "schemaDefinition": "Issuance",
+      "root": "entity.Issuance",
+      "properties": {
+        "charges": {
+          "path": "Issuance.RestV1_ChargesSortedByChargeDate",
+          "mapper": "#/mappers/Charge"
+        },
+        "createTime": {
+          "path": "Issuance.CreateTime"
+        },
+        "depositRequirement": {
+          "path": "Issuance.DepositRequirement",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "description": {
+          "path": "Issuance.Description"
+        },
+        "executed": {
+          "path": "Issuance.Executed"
+        },
+        "id": {
+          "path": "Issuance.RestId"
+        },
+        "offerNumber": {
+          "path": "Issuance.OfferNumber"
+        },
+        "paymentPlan": {
+          "path": "Issuance.PolicyPaymentPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "policy": {
+          "path": "Issuance.PolicyPeriod.Policy",
+          "mapper": "#/mappers/Policy"
+        },
+        "policyPeriod": {
+          "path": "Issuance.PolicyPeriod",
+          "mapper": "#/mappers/PolicyPeriod"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "Issuance.PolicyPeriod.PrimaryInsured",
+          "mapper": "#/mappers/PolicyPeriodContact"
+        },
+        "producerCodesAndRoles": {
+          "path": "Issuance.RestV1_getProducerCodeRoleEntries()",
+          "mapper": "#/mappers/ProducerCodeAndRole"
+        }
+      }
+    },
+    "NewPolicyBillingInstruction": {
+      "schemaDefinition": "NewPolicyBillingInstruction",
+      "root": "entity.NewPlcyPeriodBI",
+      "properties": {
+        "charges": {
+          "path": "null as entity.Charge[]",
+          "mapper": "#/mappers/Charge",
+          "predicate": "false"
+        },
+        "createTime": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "depositRequirement": {
+          "path": "null as gw.pl.currency.MonetaryAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "false"
+        },
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "executed": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "offerNumber": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "paymentPlan": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "policy": {
+          "path": "null as Policy",
+          "mapper": "#/mappers/Policy",
+          "predicate": "false"
+        },
+        "policyPeriod": {
+          "path": "null as PolicyPeriod",
+          "mapper": "#/mappers/PolicyPeriod",
+          "predicate": "false"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "null as PolicyPeriodContact",
+          "mapper": "#/mappers/PolicyPeriodContact",
+          "predicate": "false"
+        }
+      }
+    },
+    "NewPolicyPeriodBillingInstruction": {
+      "schemaDefinition": "NewPolicyPeriodBillingInstruction",
+      "root": "entity.NewPlcyPeriodBI",
+      "properties": {
+        "charges": {
+          "path": "null as entity.Charge[]",
+          "mapper": "#/mappers/Charge",
+          "predicate": "false"
+        },
+        "createTime": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "depositRequirement": {
+          "path": "null as gw.pl.currency.MonetaryAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "false"
+        },
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "executed": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "offerNumber": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "paymentPlan": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "policyPeriod": {
+          "path": "null as PolicyPeriod",
+          "mapper": "#/mappers/PolicyPeriod",
+          "predicate": "false"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "null as PolicyPeriodContact",
+          "mapper": "#/mappers/PolicyPeriodContact",
+          "predicate": "false"
+        }
+      }
+    },
+    "PaymentRequest": {
+      "schemaDefinition": "PaymentRequest",
+      "root": "entity.PaymentRequest",
+      "properties": {
+        "amount": {
+          "path": "PaymentRequest.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "draftDate": {
+          "path": "PaymentRequest.DraftDate"
+        },
+        "dueDate": {
+          "path": "PaymentRequest.DueDate"
+        },
+        "id": {
+          "path": "PaymentRequest.RestId"
+        },
+        "invoice": {
+          "path": "PaymentRequest.Invoice.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "paymentInstrument": {
+          "path": "PaymentRequest.PaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "requestDate": {
+          "path": "PaymentRequest.RequestDate"
+        },
+        "status": {
+          "path": "PaymentRequest.Status",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "statusDate": {
+          "path": "PaymentRequest.StatusDate"
+        }
+      }
+    },
+    "Policy": {
+      "schemaDefinition": "Policy",
+      "root": "entity.Policy",
+      "properties": {
+        "createTime": {
+          "path": "Policy.CreateTime"
+        },
+        "currency": {
+          "path": "Policy.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "displayName": {
+          "path": "Policy.RestV1_SafeDisplayName"
+        },
+        "doNotArchive": {
+          "path": "Policy.DoNotArchive"
+        },
+        "id": {
+          "path": "Policy.RestId"
+        },
+        "lobCode": {
+          "path": "Policy.LOBCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "pcPublicID": {
+          "path": "Policy.PCPublicID"
+        }
+      }
+    },
+    "PolicyBillingInstruction": {
+      "schemaDefinition": "PolicyBillingInstruction",
+      "root": "entity.PlcyBillingInstruction",
+      "properties": {
+        "charges": {
+          "path": "null as entity.Charge[]",
+          "mapper": "#/mappers/Charge",
+          "predicate": "false"
+        },
+        "createTime": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "depositRequirement": {
+          "path": "null as gw.pl.currency.MonetaryAmount",
+          "mapper": "#/mappers/MonetaryAmount",
+          "predicate": "false"
+        },
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "executed": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "offerNumber": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "null as PolicyPeriodContact",
+          "mapper": "#/mappers/PolicyPeriodContact",
+          "predicate": "false"
+        }
+      }
+    },
+    "PolicyCommission": {
+      "schemaDefinition": "PolicyCommission",
+      "root": "entity.PolicyCommission",
+      "properties": {
+        "cmsnPlanOverridePercentage": {
+          "path": "PolicyCommission.CmsnPlanOverridePercentage"
+        },
+        "commissionEarnedRetained": {
+          "path": "PolicyCommission.CommissionEarnedRetained",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "commissionExpenseBalance": {
+          "path": "PolicyCommission.CommissionExpenseBalance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "commissionReserveBalance": {
+          "path": "PolicyCommission.CommissionReserveBalance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "commissionSettled": {
+          "path": "PolicyCommission.CommissionSettled",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "commissionSubPlan": {
+          "path": "PolicyCommission.CommissionSubPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "commissionWrittenOff": {
+          "path": "PolicyCommission.CommissionWrittenOff",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "currency": {
+          "path": "PolicyCommission.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "defaultForPolicy": {
+          "path": "PolicyCommission.DefaultForPolicy"
+        },
+        "endDate": {
+          "path": "PolicyCommission.EndDate"
+        },
+        "id": {
+          "path": "PolicyCommission.RestId"
+        },
+        "negativeCmsnAdjustmentBalance": {
+          "path": "PolicyCommission.NegativeCmsnAdjustmentBalance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paidCommission": {
+          "path": "PolicyCommission.PaidCommission",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "policyPeriod": {
+          "path": "PolicyCommission.PolicyPeriod.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "positiveCmsnAdjustmentBalance": {
+          "path": "PolicyCommission.PositiveCmsnAdjustmentBalance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "producerCode": {
+          "path": "PolicyCommission.ProducerCode.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "role": {
+          "path": "PolicyCommission.Role",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "startDate": {
+          "path": "PolicyCommission.StartDate"
+        }
+      }
+    },
+    "PolicyPeriod": {
+      "schemaDefinition": "PolicyPeriod",
+      "root": "entity.PolicyPeriod",
+      "properties": {
+        "archived": {
+          "path": "PolicyPeriod.isArchived()"
+        },
+        "assignedRisk": {
+          "path": "PolicyPeriod.AssignedRisk"
+        },
+        "billedUnsettledAmount": {
+          "path": "PolicyPeriod.BilledUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "billingMethod": {
+          "path": "PolicyPeriod.BillingMethod",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "boundDate": {
+          "path": "PolicyPeriod.BoundDate"
+        },
+        "cancelReason": {
+          "path": "PolicyPeriod.CancelReason"
+        },
+        "cancelStatus": {
+          "path": "PolicyPeriod.CancelStatus",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "cancellationDate": {
+          "path": "PolicyPeriod.RestV1_getCancellationDate()"
+        },
+        "cancellationType": {
+          "path": "PolicyPeriod.CancellationType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "chargeHeld": {
+          "path": "PolicyPeriod.ChargeHeld"
+        },
+        "closeDate": {
+          "path": "PolicyPeriod.CloseDate"
+        },
+        "closureStatus": {
+          "path": "PolicyPeriod.ClosureStatus",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "confirmationNotificationState": {
+          "path": "PolicyPeriod.ConfirmationNotificationState",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "currency": {
+          "path": "PolicyPeriod.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dba": {
+          "path": "PolicyPeriod.DBA"
+        },
+        "delinquencyPlan": {
+          "path": "PolicyPeriod.PolicyPeriodDelinquencyPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "delinquentAmount": {
+          "path": "PolicyPeriod.DelinquentAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "discountedPaymentThreshold": {
+          "path": "PolicyPeriod.DiscountedPaymentThreshold",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "dueUnsettledAmount": {
+          "path": "PolicyPeriod.DueUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "effectiveDate": {
+          "path": "PolicyPeriod.PolicyPerEffDate"
+        },
+        "eligibleForFullPayDiscount": {
+          "path": "PolicyPeriod.EligibleForFullPayDiscount"
+        },
+        "equityBuffer": {
+          "path": "PolicyPeriod.EquityBuffer"
+        },
+        "equityWarningsEnabled": {
+          "path": "PolicyPeriod.EquityWarningsEnabled"
+        },
+        "expirationDate": {
+          "path": "PolicyPeriod.PolicyPerExpirDate"
+        },
+        "flatCanceled": {
+          "path": "PolicyPeriod.FlatCanceled"
+        },
+        "fullPayDiscountEvaluated": {
+          "path": "PolicyPeriod.FullPayDiscountEvaluated"
+        },
+        "fullPayDiscountUntil": {
+          "path": "PolicyPeriod.FullPayDiscountUntil"
+        },
+        "heldForInvoiceSending": {
+          "path": "PolicyPeriod.HeldForInvoiceSending"
+        },
+        "holdInvoicingWhenDelinquent": {
+          "path": "PolicyPeriod.HoldInvoicingWhenDelinquent"
+        },
+        "id": {
+          "path": "PolicyPeriod.RestId"
+        },
+        "lastPaymentAmount": {
+          "path": "PolicyPeriod.LastPaymentAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "negativeWriteoff": {
+          "path": "PolicyPeriod.NegativeWriteoff",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "nextArchiveCheckDate": {
+          "path": "PolicyPeriod.NextArchiveCheckDate"
+        },
+        "nextDueInvoice": {
+          "path": "PolicyPeriod.RestV1_NextDueInvoice()",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "offerNumber": {
+          "path": "PolicyPeriod.OfferNumber"
+        },
+        "outstandingUnsettledAmount": {
+          "path": "PolicyPeriod.OutstandingUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "overridingInvoiceStream": {
+          "path": "PolicyPeriod.OverridingInvoiceStream.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "overridingPayerAccount": {
+          "path": "PolicyPeriod.OverridingPayerAccount.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "paidAmount": {
+          "path": "PolicyPeriod.PaidAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paidThroughDate": {
+          "path": "PolicyPeriod.PaidThroughDate"
+        },
+        "paymentDistributionEnabled": {
+          "path": "PolicyPeriod.PaymentDistributionEnabled"
+        },
+        "paymentPlan": {
+          "path": "PolicyPeriod.PaymentPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "pendingRemainingBalanceFix": {
+          "path": "PolicyPeriod.PendingRemainingBalanceFix"
+        },
+        "policyEquity": {
+          "path": "PolicyPeriod.PolicyEquity",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "policyNumber": {
+          "path": "PolicyPeriod.PolicyNumber"
+        },
+        "policyNumberLong": {
+          "path": "PolicyPeriod.PolicyNumberLong"
+        },
+        "policyPeriodArchiveSummary": {
+          "path": "PolicyPeriod.PolicyPeriodArchiveSummary",
+          "mapper": "#/mappers/PolicyPeriodArchiveSummary"
+        },
+        "priorPolicyNumber": {
+          "path": "PolicyPeriod.PriorPolicyNumber"
+        },
+        "reinstatementDate": {
+          "path": "PolicyPeriod.RestV1_getReinstatementDate()"
+        },
+        "retrieved": {
+          "path": "PolicyPeriod.Retrieved"
+        },
+        "returnPremiumPlan": {
+          "path": "PolicyPeriod.ReturnPremiumPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "riskJurisdiction": {
+          "path": "PolicyPeriod.RiskJurisdiction",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "securityZone": {
+          "path": "PolicyPeriod.SecurityZone.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "termConfirmed": {
+          "path": "PolicyPeriod.TermConfirmed"
+        },
+        "termNumber": {
+          "path": "PolicyPeriod.TermNumber"
+        },
+        "totalValue": {
+          "path": "PolicyPeriod.TotalValue",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "unbilledUnsettledAmount": {
+          "path": "PolicyPeriod.UnbilledUnsettledAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "underAudit": {
+          "path": "PolicyPeriod.UnderAudit"
+        },
+        "underwriter": {
+          "path": "PolicyPeriod.Underwriter"
+        },
+        "uwCompany": {
+          "path": "PolicyPeriod.UWCompany",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "westernMethod": {
+          "path": "PolicyPeriod.WesternMethod"
+        },
+        "writeoffExpense": {
+          "path": "PolicyPeriod.WriteoffExpense",
+          "mapper": "#/mappers/MonetaryAmount"
+        }
+      }
+    },
+    "PolicyPeriodArchiveSummary": {
+      "schemaDefinition": "PolicyPeriodArchiveSummary",
+      "root": "entity.PolicyPeriodArchiveSummary",
+      "properties": {
+        "delinquencyCount": {
+          "path": "PolicyPeriodArchiveSummary.DelinquencyCount"
+        },
+        "otherCharges": {
+          "path": "PolicyPeriodArchiveSummary.OtherCharges",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "paid": {
+          "path": "PolicyPeriodArchiveSummary.Paid",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "premiumCharges": {
+          "path": "PolicyPeriodArchiveSummary.PremiumCharges",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "writtenOff": {
+          "path": "PolicyPeriodArchiveSummary.WrittenOff",
+          "mapper": "#/mappers/MonetaryAmount"
+        }
+      }
+    },
+    "PolicyPeriodContact": {
+      "schemaDefinition": "PolicyPeriodContact",
+      "root": "entity.PolicyPeriodContact",
+      "properties": {
+        "addressBookUID": {
+          "path": "PolicyPeriodContact.Contact.AddressBookUID"
+        },
+        "authorizationID": {
+          "path": "PolicyPeriodContact.Contact.AuthorizationID"
+        },
+        "cellPhone": {
+          "path": "PolicyPeriodContact.Contact.RestV1_getPhoneNumber(Person#CellPhone)",
+          "mapper": "#/mappers/PhoneNumber",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "companyName": {
+          "path": "PolicyPeriodContact.Contact.Name",
+          "predicate": "PolicyPeriodContact.Contact typeis Company"
+        },
+        "contactSubtype": {
+          "path": "PolicyPeriodContact.Contact.Subtype"
+        },
+        "correspondenceTypes": {
+          "path": "PolicyPeriodContact.CorrespondenceTypes.map(\\ct -> ct.PlcyCorrespondenceType).sort()",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dateOfBirth": {
+          "path": "(PolicyPeriodContact.Contact as Person).DateOfBirth",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "displayName": {
+          "path": "PolicyPeriodContact.Contact.RestV1_SafeDisplayName"
+        },
+        "emailAddress1": {
+          "path": "PolicyPeriodContact.Contact.EmailAddress1"
+        },
+        "emailAddress2": {
+          "path": "PolicyPeriodContact.Contact.EmailAddress2"
+        },
+        "firstName": {
+          "path": "(PolicyPeriodContact.Contact as Person).FirstName",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "gender": {
+          "path": "(PolicyPeriodContact.Contact as Person).Gender",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "homePhone": {
+          "path": "PolicyPeriodContact.Contact.RestV1_getPhoneNumber(Contact#HomePhone)",
+          "mapper": "#/mappers/PhoneNumber",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "id": {
+          "path": "PolicyPeriodContact.RestId"
+        },
+        "lastName": {
+          "path": "(PolicyPeriodContact.Contact as Person).LastName",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "middleName": {
+          "path": "(PolicyPeriodContact.Contact as Person).MiddleName",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "prefix": {
+          "path": "(PolicyPeriodContact.Contact as Person).Prefix",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "primaryAddress": {
+          "path": "PolicyPeriodContact.Contact.PrimaryAddress",
+          "mapper": "#/mappers/Address"
+        },
+        "primaryLanguage": {
+          "path": "PolicyPeriodContact.Contact.PrimaryLanguage",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryLocale": {
+          "path": "PolicyPeriodContact.Contact.PrimaryLocale",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryPhone": {
+          "path": "PolicyPeriodContact.Contact.PrimaryPhoneValue"
+        },
+        "primaryPhoneType": {
+          "path": "PolicyPeriodContact.Contact.PrimaryPhone",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryPolicyPeriod": {
+          "path": "PolicyPeriodContact.PrimaryPolicyPeriod.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "pronounAggregate": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounAggregate",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "pronounAggregateDisplay": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounAggregateDisplay",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "pronounObjective": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounObjective",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "pronounPossessive": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounPossessive",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "pronounSubjective": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounSubjective",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "roles": {
+          "path": "PolicyPeriodContact.Roles.map(\\r -> r.Role).sort()",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "sexAssignedAtBirth": {
+          "path": "(PolicyPeriodContact.Contact as Person).SexAssignedAtBirth",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        "suffix": {
+          "path": "(PolicyPeriodContact.Contact as Person).Suffix",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "PolicyPeriodContact.Contact typeis Person"
+        },
+        // Suppress warnings. We don't want to reveal the un-obfuscated value, and the masking enhancement is in content, so we override it there with the masked value. Core will return null until an OOTB core solution is added.
+        "taxId": {
+          "path": "null as String"
+        },
+        "workPhone": {
+          "path": "PolicyPeriodContact.Contact.RestV1_getPhoneNumber(Contact#WorkPhone)",
+          "mapper": "#/mappers/PhoneNumber"
+        }
+      }
+    },
+    "PolicyPeriodPaymentPlanChange": {
+      "schemaDefinition": "PolicyPeriodPaymentPlanChange",
+      "root": "entity.PolicyPeriod",
+      "properties": {
+        "includeDownPaymentItems": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "invoiceItemsToInclude": {
+          "path": "null as InvoiceItemFilterType",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "false"
+        },
+        "paymentPlan": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "redistributePayments": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        }
+      }
+    },
+    "Producer": {
+      "schemaDefinition": "Producer",
+      "root": "entity.Producer",
+      "properties": {
+        "accountRep": {
+          "path": "Producer.AccountRep.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "advanceBalance": {
+          "path": "Producer.AdvanceBalance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "agencyBillPlan": {
+          "path": "Producer.AgencyBillPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "commissionPaidYearToDateForAllCurrencies": {
+          "path": "Producer.CommissionPaidYearToDateForAllCurrencies",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "currency": {
+          "path": "Producer.Currency",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "defaultPaymentInstrument": {
+          "path": "Producer.DefaultPaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "holdStatement": {
+          "path": "Producer.HoldStatement"
+        },
+        "id": {
+          "path": "Producer.RestId"
+        },
+        "name": {
+          "path": "Producer.Name"
+        },
+        "recurDayOfMonth": {
+          "path": "Producer.RecurDayOfMonth"
+        },
+        "recurPeriodicity": {
+          "path": "Producer.RecurPeriodicity",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "securityZone": {
+          "path": "Producer.SecurityZone.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "statementHoldNegativeLimit": {
+          "path": "Producer.StatementHoldNegativeLimit",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "statementHoldPositiveLimit": {
+          "path": "Producer.StatementHoldPositiveLimit",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "suspenseAmount": {
+          "path": "Producer.SuspenseAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "tier": {
+          "path": "Producer.Tier",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "totalCommissionExpense": {
+          "path": "Producer.TotalCommissionExpense",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "totalCommissionPayable": {
+          "path": "Producer.TotalCommissionPayable",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "totalCommissionReserve": {
+          "path": "Producer.TotalCommissionReserve",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "unappliedAmount": {
+          "path": "Producer.UnappliedAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "writeoffExpense": {
+          "path": "Producer.WriteoffExpense",
+          "mapper": "#/mappers/MonetaryAmount"
+        }
+      }
+    },
+    "ProducerCode": {
+      "schemaDefinition": "ProducerCode",
+      "root": "entity.ProducerCode",
+      "properties": {
+        "active": {
+          "path": "ProducerCode.Active"
+        },
+        "code": {
+          "path": "ProducerCode.Code"
+        },
+        "commissionPlan": {
+          "path": "ProducerCode.CommissionPlan.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "id": {
+          "path": "ProducerCode.RestId"
+        },
+        "planRate": {
+          "path": "ProducerCode.CommissionPlan.RestV1_getCommissionPlanRate()"
+        }
+      }
+    },
+    "ProducerCodeAndRole": {
+      "schemaDefinition": "ProducerCodeAndRole",
+      "root": "entity.ProducerCodeRoleEntry",
+      "properties": {
+        "commissionPlanOverridePercentage": {
+          "path": "ProducerCodeRoleEntry.CmsnPlanOverridePercentage"
+        },
+        "producerCode": {
+          "path": "ProducerCodeRoleEntry.ProducerCode.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "role": {
+          "path": "ProducerCodeRoleEntry.Role",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "ProducerContact": {
+      "schemaDefinition": "ProducerContact",
+      "root": "entity.ProducerContact",
+      "properties": {
+        "addressBookUID": {
+          "path": "ProducerContact.Contact.AddressBookUID"
+        },
+        "authorizationID": {
+          "path": "ProducerContact.Contact.AuthorizationID"
+        },
+        "cellPhone": {
+          "path": "ProducerContact.Contact.RestV1_getPhoneNumber(Person#CellPhone)",
+          "mapper": "#/mappers/PhoneNumber",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "companyName": {
+          "path": "ProducerContact.Contact.Name",
+          "predicate": "ProducerContact.Contact typeis Company"
+        },
+        "contactSubtype": {
+          "path": "ProducerContact.Contact.Subtype"
+        },
+        "correspondenceTypes": {
+          "path": "ProducerContact.CorrespondenceTypes.map(\\ct -> ct.ProdCorrespondenceType).sort()",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "dateOfBirth": {
+          "path": "(ProducerContact.Contact as Person).DateOfBirth",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "displayName": {
+          "path": "ProducerContact.Contact.RestV1_SafeDisplayName"
+        },
+        "emailAddress1": {
+          "path": "ProducerContact.Contact.EmailAddress1"
+        },
+        "emailAddress2": {
+          "path": "ProducerContact.Contact.EmailAddress2"
+        },
+        "firstName": {
+          "path": "(ProducerContact.Contact as Person).FirstName",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "gender": {
+          "path": "(ProducerContact.Contact as Person).Gender",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "homePhone": {
+          "path": "ProducerContact.Contact.RestV1_getPhoneNumber(Contact#HomePhone)",
+          "mapper": "#/mappers/PhoneNumber",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "id": {
+          "path": "ProducerContact.RestId"
+        },
+        "lastName": {
+          "path": "(ProducerContact.Contact as Person).LastName",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "middleName": {
+          "path": "(ProducerContact.Contact as Person).MiddleName",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "prefix": {
+          "path": "(ProducerContact.Contact as Person).Prefix",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "primaryAddress": {
+          "path": "ProducerContact.Contact.PrimaryAddress",
+          "mapper": "#/mappers/Address"
+        },
+        "primaryLanguage": {
+          "path": "ProducerContact.Contact.PrimaryLanguage",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryLocale": {
+          "path": "ProducerContact.Contact.PrimaryLocale",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryPhone": {
+          "path": "ProducerContact.Contact.PrimaryPhoneValue"
+        },
+        "primaryPhoneType": {
+          "path": "ProducerContact.Contact.PrimaryPhone",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "primaryProducer": {
+          "path": "ProducerContact.PrimaryProducer.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "pronounAggregate": {
+          "path": "(ProducerContact.Contact as Person).PronounAggregate",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "pronounAggregateDisplay": {
+          "path": "(ProducerContact.Contact as Person).PronounAggregateDisplay",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "pronounObjective": {
+          "path": "(ProducerContact.Contact as Person).PronounObjective",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "pronounPossessive": {
+          "path": "(ProducerContact.Contact as Person).PronounPossessive",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "pronounSubjective": {
+          "path": "(ProducerContact.Contact as Person).PronounSubjective",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "roles": {
+          "path": "ProducerContact.Roles.map(\\r -> r.Role).sort()",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "sexAssignedAtBirth": {
+          "path": "(ProducerContact.Contact as Person).SexAssignedAtBirth",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        "suffix": {
+          "path": "(ProducerContact.Contact as Person).Suffix",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "ProducerContact.Contact typeis Person"
+        },
+        // Suppress warnings. We don't want to reveal the un-obfuscated value, and the masking enhancement is in content, so we override it there with the masked value. Core will return null until an OOTB core solution is added.
+        "taxId": {
+          "path": "null as String"
+        },
+        "workPhone": {
+          "path": "ProducerContact.Contact.RestV1_getPhoneNumber(Contact#WorkPhone)",
+          "mapper": "#/mappers/PhoneNumber"
+        }
+      }
+    },
+    "SuspensePayment": {
+      "schemaDefinition": "SuspensePayment",
+      "root": "entity.SuspensePayment",
+      "properties": {
+        "accountAppliedTo": {
+          "path": "SuspensePayment.AccountAppliedTo.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "accountNumber": {
+          "path": "SuspensePayment.AccountNumber"
+        },
+        "amount": {
+          "path": "SuspensePayment.Amount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "appliedByUser": {
+          "path": "SuspensePayment.AppliedByUser.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "description": {
+          "path": "SuspensePayment.Description"
+        },
+        "id": {
+          "path": "SuspensePayment.RestId"
+        },
+        "invoiceNumber": {
+          "path": "SuspensePayment.InvoiceNumber"
+        },
+        "offerNumber": {
+          "path": "SuspensePayment.OfferNumber"
+        },
+        "offerOption": {
+          "path": "SuspensePayment.OfferOption"
+        },
+        "paymentDate": {
+          "path": "SuspensePayment.PaymentDate"
+        },
+        "paymentInstrument": {
+          "path": "SuspensePayment.PaymentInstrument.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "paymentMoneyReceived": {
+          "path": "SuspensePayment.PaymentMoneyReceived.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "policyNumber": {
+          "path": "SuspensePayment.PolicyNumber"
+        },
+        "policyPeriodAppliedTo": {
+          "path": "SuspensePayment.PolicyPeriodAppliedTo.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "producerName": {
+          "path": "SuspensePayment.ProducerName"
+        },
+        "refNumber": {
+          "path": "SuspensePayment.RefNumber"
+        },
+        "reportingGroup": {
+          "path": "SuspensePayment.ReportingGroup.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "reversedByUser": {
+          "path": "SuspensePayment.ReversedByUser.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "status": {
+          "path": "SuspensePayment.Status",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "SuspensePaymentApply": {
+      "schemaDefinition": "SuspensePaymentApply",
+      "root": "entity.SuspensePayment",
+      "properties": {
+        "account": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "policyPeriod": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        },
+        "producer": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        }
+      }
+    },
+    "UnappliedFund": {
+      "schemaDefinition": "UnappliedFund",
+      "root": "entity.UnappliedFund",
+      "properties": {
+        "balance": {
+          "path": "UnappliedFund.Balance",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "description": {
+          "path": "UnappliedFund.Description"
+        },
+        "displayName": {
+          "path": "UnappliedFund.DisplayName"
+        },
+        "id": {
+          "path": "UnappliedFund.RestId"
+        },
+        "policy": {
+          "path": "UnappliedFund.Policy.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "tAccount": {
+          "path": "UnappliedFund.TAccount.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        }
+      }
+    },
+    "UniversalPaymentInstrument": {
+      "schemaDefinition": "PaymentInstrument",
+      "root": "entity.PaymentInstrument",
+      "properties": {
+        "detail": {
+          "path": "PaymentInstrument.Detail"
+        },
+        "displayName": {
+          "path": "PaymentInstrument.RestV1_SafeDisplayName"
+        },
+        "id": {
+          "path": "PaymentInstrument.RestId"
+        },
+        "immutable": {
+          "path": "PaymentInstrument.Immutable"
+        },
+        "paymentMethod": {
+          "path": "PaymentInstrument.PaymentMethod",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "token": {
+          "path": "PaymentInstrument.Token"
+        }
+      }
+    }
+  }
+}

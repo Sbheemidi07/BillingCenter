@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for transactions involving a transfer between two entities."
+  entity="TransferTxContext"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="transfertxcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to transaction"
+    fkentity="TransferTransaction"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="SourceProducerID"
+    desc="The source producer"
+    fkentity="Producer"
+    ignoreforevents="true"
+    name="SourceProducer"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="TargetProducerID"
+    desc="The target producer"
+    fkentity="Producer"
+    ignoreforevents="true"
+    name="TargetProducer"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="SourceAccountID"
+    desc="The source account"
+    fkentity="Account"
+    ignoreforevents="true"
+    name="SourceAccount"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="TargetAccountID"
+    desc="The target account"
+    fkentity="Account"
+    ignoreforevents="true"
+    name="TargetAccount"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="SourceUnappliedTAccountID"
+    desc="The source unapplied t-account"
+    fkentity="TAccount"
+    ignoreforevents="true"
+    name="SourceUnappliedTAccount"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TargetUnappliedTAccountID"
+    desc="The target unapplied t-account"
+    fkentity="TAccount"
+    ignoreforevents="true"
+    name="TargetUnappliedTAccount"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="FundsTransferID"
+    desc="Funds Transfer funds that created this transaction and context"
+    fkentity="FundsTransfer"
+    ignoreforevents="true"
+    name="FundsTransfer"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <checkconstraint
+    applicabletostagingtable="false"
+    desc="TransferTxContext must have exactly one non-null SourceAccount or SourceProducer."
+    predicate="(SourceProducerID IS NOT NULL AND SourceAccountID IS NULL) OR (SourceProducerID IS NULL AND SourceAccountID IS NOT NULL)"/>
+  <checkconstraint
+    applicabletostagingtable="false"
+    desc="TransferTxContext must have exactly one non-null TargetAccount or TargetProducer."
+    predicate="(TargetProducerID IS NOT NULL AND TargetAccountID IS NULL) OR (TargetProducerID IS NULL AND TargetAccountID IS NOT NULL)"
+    stagingtablepredicate="(TargetProducerID IS NOT NULL AND TargetAccountID IS NULL) OR (TargetProducerID IS NULL AND TargetAccountID IS NOT NULL)"/>
+</entity>

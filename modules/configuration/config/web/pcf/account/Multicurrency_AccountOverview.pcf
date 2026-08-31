@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <LocationGroup
+    canVisit="account.ViewableByCurrentUser"
+    id="Multicurrency_AccountOverview"
+    tabBar="TabBar()"
+    title="DisplayKey.get(&quot;Web.AccountOverview.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountOverview(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.AccountGroup.AccountSummary.Title&quot;)"
+      location="Multicurrency_AccountSummary(account)"/>
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.AccountGroup.AccountDetails.Title&quot;)"
+      location="Multicurrency_AccountDetailSummary(account)"/>
+  </LocationGroup>
+</PCF>

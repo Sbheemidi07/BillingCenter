@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    beforeCommit="gw.api.web.account.AccountUtil.validateAccountContacts(account)"
+    canEdit="perm.AccountContact.edit"
+    canVisit="perm.System.accttabview and perm.System.acctcontview"
+    id="Multicurrency_AccountDetailContacts"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailContacts.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailContacts(account : Account)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailContacts(account : Account, contactToSelectOnEnter : AccountContact)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="contactToSelectOnEnter"
+      type="AccountContact"/>
+    <Screen
+      id="AccountDetailContactsScreen">
+      <Toolbar>
+        <EditButtons/>
+        <ToolbarButton
+          hideIfReadOnly="true"
+          id="addNewContact"
+          label="DisplayKey.get(&quot;Button.Add&quot;)">
+          <MenuItem
+            action="NewAccountContactPopup.push(account, Company)"
+            id="addNewCompany"
+            label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddNewCompany&quot;)"/>
+          <MenuItem
+            action="NewAccountContactPopup.push(account, Person)"
+            id="addNewPerson"
+            label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddNewPerson&quot;)"/>
+        </ToolbarButton>
+        <IteratorButtons
+          addVisible="false"
+          iterator="AccountDetailContactsLV"/>
+        <PickerToolbarButton
+          action="ContactSearchPopup.push(false)"
+          available="true"
+          hideIfReadOnly="true"
+          id="addExistingContact"
+          label="DisplayKey.get(&quot;Web.AccountDetailContacts.AddExistingContact&quot;)"
+          onPick="gw.contact.ContactConnection.connectContactToAccount(PickedValue, account)"/>
+      </Toolbar>
+      <ListDetailPanel
+        id="DetailPanel"
+        selectionName="contact"
+        selectionOnEnter="contactToSelectOnEnter"
+        selectionType="AccountContact">
+        <ListViewPanel
+          id="AccountDetailContactsLV">
+          <RowIterator
+            editable="true"
+            elementName="accountContact"
+            hideCheckBoxesIfReadOnly="true"
+            id="accountContactIterator"
+            toRemove="account.removeFromContacts(accountContact)"
+            value="account.Contacts"
+            valueType="entity.AccountContact[]">
+            <Row>
+              <TextCell
+                id="ContactName"
+                label="DisplayKey.get(&quot;Web.AccountDetailContacts.Name&quot;)"
+                sortOrder="1"
+                value="accountContact"
+                valueType="entity.AccountContact"/>
+              <TextCell
+                id="ContactAddress"
+                label="DisplayKey.get(&quot;Web.AccountDetailContacts.Address&quot;)"
+                value="accountContact.Contact.PrimaryAddress"
+                valueType="entity.Address"/>
+              <TextCell
+                id="ContactRoles"
+                label="DisplayKey.get(&quot;Web.AccountDetailContacts.Roles&quot;)"
+                value="gw.api.web.account.AccountUtil.getRolesForDisplay(accountContact)"/>
+              <BooleanRadioCell
+                id="ContactPrimaryPayer"
+                label="DisplayKey.get(&quot;Web.AccountDetailContacts.PrimaryPayer&quot;)"
+                value="accountContact.PrimaryPayer"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+        <PanelRef
+          def="AccountContactCV(contact)"
+          visible="account.Contacts.length &gt; 0"/>
+      </ListDetailPanel>
+    </Screen>
+  </Page>
+</PCF>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This worksheet allows the user to upload a document file that exists on their local machine into the system -->
+  <Worksheet
+    beforeCommit="gw.document.DocumentContainerMethods.addHistoryIfDCIsAccount(documentContainer)"
+    canEdit="true"
+    canVisit="perm.Document.create"
+    id="NewDocumentLinkedWorksheet"
+    startInEditMode="true"
+    tabLabel="DisplayKey.get(&quot;Web.NewDocumentLinked.UploadDocuments&quot;)"
+    title="DisplayKey.get(&quot;Web.NewDocumentLinked.UploadDocuments&quot;)">
+    <LocationEntryPoint
+      signature="NewDocumentLinkedWorksheet(documentContainer : DocumentContainer)"/>
+    <LocationEntryPoint
+      signature="NewDocumentLinkedWorksheet(policyPeriod : PolicyPeriod)"/>
+    <Scope
+      location="*"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="policyPeriod != null ? policyPeriod.Policy : documentContainer"
+      name="documentContainer"
+      type="DocumentContainer"/>
+    <Variable
+      initialValue="new gw.document.DocumentBCContext(documentContainer)"
+      name="DocumentApplicationContext"
+      type="gw.document.DocumentApplicationContext"/>
+    <ScreenRef
+      def="UploadDocumentScreen(DocumentApplicationContext)"/>
+  </Worksheet>
+</PCF>

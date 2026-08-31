@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<entity
+  desc="A batch payment work item"
+  final="false"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="ReverseBatchPmntsWorkItem"
+  table="reversebatchpmntsworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="BatchPaymentID"
+    desc="The batch payment to process"
+    exportable="false"
+    fkentity="BatchPayment"
+    name="BatchPayment"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

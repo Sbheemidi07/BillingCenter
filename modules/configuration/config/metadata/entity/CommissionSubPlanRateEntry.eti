@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents an entry in a commission sub-plan's rates table."
+  entity="CommissionSubPlanRateEntry">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.CommissionSubPlanRateEntryPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionSubPlanRateEntryImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="CommissionSubPlanID"
+    fkentity="CommissionSubPlan"
+    getterScriptability="hidden"
+    name="CommissionSubPlan"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <column
+    name="Rate"
+    nullok="false"
+    type="percentagedec"/>
+  <typekey
+    name="Role"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PolicyRole"/>
+</nonPersistentEntity>

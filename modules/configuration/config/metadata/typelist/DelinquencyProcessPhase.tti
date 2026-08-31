@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The phase of the delinquency process"
+  final="true"
+  name="DelinquencyProcessPhase">
+  <typecode
+    code="Delinquency"
+    desc="Delinquency"
+    name="Delinquency"/>
+  <typecode
+    code="ExitDelinquency"
+    desc="Exit Delinquency"
+    name="ExitDelinquency"/>
+</typelist>

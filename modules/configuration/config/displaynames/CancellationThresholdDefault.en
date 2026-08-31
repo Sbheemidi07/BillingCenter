@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<Entity
+  name="CancellationThresholdDefault">
+  <Columns></Columns>
+  <DisplayName
+    type="default">DisplayKey.get("DisplayName.CancellationThresholdDefault") </DisplayName>
+</Entity>

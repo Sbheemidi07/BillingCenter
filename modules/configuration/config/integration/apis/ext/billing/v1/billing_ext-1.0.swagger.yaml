@@ -1,0 +1,12 @@
+swagger: "2.0"
+consumes:
+- application/json
+produces:
+- application/json
+x-gw-combine:
+- gw.content.bc.billing.v1.billing_content-1.0
+x-gw-schema-import:
+  billing: ext.billing.v1.billing_ext-1.0
+x-gw-apihandlers:
+- gw.rest.ext.bc.billing.v1.BillingApiExtHandler
+paths: {}

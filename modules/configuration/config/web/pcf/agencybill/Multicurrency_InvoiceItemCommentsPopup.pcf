@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    afterCommit="invoiceItemView.updateItem(item)"
+    canEdit="true"
+    id="Multicurrency_InvoiceItemCommentsPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.InvoiceItemCommentsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_InvoiceItemCommentsPopup(invoiceItemView : gw.api.web.invoice.AgencyBillInvoiceItemView)"/>
+    <Variable
+      initialValue="invoiceItemView.InvoiceItem"
+      name="item"
+      type="InvoiceItem"/>
+    <Variable
+      name="invoiceItemView"
+      type="gw.api.web.invoice.AgencyBillInvoiceItemView"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextAreaInput
+            editable="true"
+            id="Comments"
+            label="DisplayKey.get(&quot;Web.NewNoteDV.Text&quot;)"
+            labelAbove="true"
+            maxChars="1000"
+            numRows="15"
+            value="item.Comments"
+            valueSectionMinWidth="40em"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="BillingPlanPaymentDueIntervalInputSet"
+    mode="default">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Require
+      name="planNotInUse"
+      type="boolean"/>
+    <TextInput
+      editable="planNotInUse"
+      id="PaymentDueInterval"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.PaymentDueInterval&quot;)"
+      required="true"
+      value="billingPlan.PaymentDueInterval"
+      valueType="java.lang.Integer"/>
+    <TextInput
+      editable="planNotInUse"
+      id="NonResponsivePaymentDueInterval"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.NonResponsivePaymentDueInterval&quot;)"
+      required="true"
+      validationExpression="isPaymentDueIntervalBigEnough(billingPlan.NonResponsivePmntDueInterval) ? null : DisplayKey.get(&quot;Java.Error.PaymentRequestInterval&quot;)"
+      value="billingPlan.NonResponsivePmntDueInterval"
+      valueType="java.lang.Integer"/>
+    <RangeRadioInput
+      editable="planNotInUse"
+      id="LeadTimeBusiness"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.LeadTimeBusiness&quot;)"
+      required="true"
+      value="billingPlan.LeadTimeDayUnit"
+      valueRange="DayUnit.getTypeKeys(false)"
+      valueType="typekey.DayUnit">
+      <PostOnChange/>
+    </RangeRadioInput>
+    <Code><![CDATA[function isPaymentDueIntervalBigEnough(interval : int) : boolean {
+      return interval >= billingPlan.MinimumAcceptablePaymentDueIntervalDayCount
+    }
+]]></Code>
+  </InputSet>
+</PCF>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="NegWoffRevApprActivity"
+  final="true"
+  supertype="ActivityCreatedByAppr">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ApprovableActivitySharedInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.NegWoffRevApprActivityImpl"/>
+  <foreignkey
+    columnName="NegativeWriteoffRevID"
+    desc="The associated negative writeoff reversal for approval"
+    fkentity="NegativeWriteoffRev"
+    name="NegativeWriteoffRev"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

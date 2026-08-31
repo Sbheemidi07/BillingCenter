@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="true"
+    id="DelinquencyPlanDetailDV">
+    <Require
+      name="delinquencyPlan"
+      type="DelinquencyPlan"/>
+    <Variable
+      initialValue="not delinquencyPlan.InUse"
+      name="planNotInUse"
+      recalculateOnRefresh="true"
+      type="boolean"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <Variable
+      initialValue="\plan : DelinquencyPlan, currency : Currency -&gt; gw.api.web.delinquency.DelinquencyPlanUtil.validateCancellationThreshold(plan, currency)"
+      name="cancellationThresholdValidationExp"
+      type="gw.lang.function.IBlock"/>
+    <Variable
+      initialValue="\plan : DelinquencyPlan, currency : Currency -&gt; gw.api.web.delinquency.DelinquencyPlanUtil.validateExitDelinquencyThreshold(plan, currency)"
+      name="exitDelinquencyThresholdValidationExp"
+      type="gw.lang.function.IBlock"/>
+    <Variable
+      initialValue="\plan : DelinquencyPlan, currency : Currency -&gt; gw.api.web.delinquency.DelinquencyPlanUtil.validateWriteoffThreshold(plan, currency)"
+      name="writeoffThresholdValidationExp"
+      type="gw.lang.function.IBlock"/>
+    <Variable
+      initialValue="\plan : DelinquencyPlan, currency : Currency -&gt; gw.api.web.delinquency.DelinquencyPlanUtil.validateAcctEnterDelinquencyThreshold(plan, currency)"
+      name="acctEnterDelinquencyThresholdValidationExp"
+      type="gw.lang.function.IBlock"/>
+    <Variable
+      initialValue="\plan : DelinquencyPlan, currency : Currency -&gt; gw.api.web.delinquency.DelinquencyPlanUtil.validatePolEnterDelinquencyThreshold(plan, currency)"
+      name="polEnterDelinquencyThresholdValidationExp"
+      type="gw.lang.function.IBlock"/>
+    <InputColumn>
+      <Label
+        id="PlanDetails"
+        label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailDV.PlanDetails&quot;)"/>
+      <TextInput
+        editable="planNotInUse"
+        id="Name"
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.Name&quot;)"
+        required="true"
+        value="delinquencyPlan.Name">
+        <PostOnChange/>
+      </TextInput>
+      <DateInput
+        editable="planNotInUse"
+        id="EffectiveDate"
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.EffectiveDate&quot;)"
+        required="true"
+        value="delinquencyPlan.EffectiveDate"/>
+      <DateInput
+        editable="true"
+        id="ExpirationDate"
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.ExpirationDate&quot;)"
+        validationExpression="delinquencyPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+        value="delinquencyPlan.ExpirationDate"/>
+      <InputSetRef
+        def="PlanMultiCurrencyInputSet(delinquencyPlan)"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.CancellationTarget&quot;)"/>
+      <RangeRadioInput
+        editable="planNotInUse"
+        id="CancellationTarget"
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.CancellationTarget&quot;)"
+        value="delinquencyPlan.CancellationTarget"
+        valueRange="typekey.CancellationTarget.getTypeKeys(false)"
+        valueType="typekey.CancellationTarget"/>
+      <BooleanRadioInput
+        editable="planNotInUse"
+        id="HoldInvoicing"
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.HoldInvoicingOnDlnqPolicies&quot;)"
+        value="delinquencyPlan.HoldInvoicingOnDlnqPolicies"/>
+      <Label
+        label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailDV.GracePeriod&quot;)"/>
+      <InputSetRef
+        def="DelinquencyPlanThresholdHandlingInputSet(delinquencyPlan, planNotInUse)"
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailDV.Fees&quot;)"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#LateFeeAmountDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.LateFeeAmount&quot;), true, false, null)"
+        id="LateFeeAmountDefaults"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#ReinstatementFeeAmountDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.ReinstatementFeeAmount&quot;), true, false, null)"
+        id="ReinstatementFeeAmountDefaults"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailDV.AmountThresholds&quot;)"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#WriteoffThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.WriteoffThreshold&quot;), true, false, writeoffThresholdValidationExp)"
+        id="WriteoffThresholdDefaults"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#AcctEnterDelinquencyThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.AcctEnterDelinquencyThreshold&quot;), true, false, acctEnterDelinquencyThresholdValidationExp)"
+        id="AcctEnterDelinquencyThresholdDefaults"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#PolEnterDelinquencyThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.PolEnterDelinquencyThreshold&quot;), true, false, polEnterDelinquencyThresholdValidationExp)"
+        id="PolEnterDelinquencyThresholdDefaults"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#CancellationThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.CancellationThreshold&quot;), true, false, cancellationThresholdValidationExp)"
+        id="CancellationThresholdDefaults"/>
+      <InputSetRef
+        def="PlanMultiCurrencyFeeThresholdInputSet(delinquencyPlan, DelinquencyPlan#ExitDelinquencyThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Java.DelinquencyPlan.Field.ExitDelinquencyThreshold&quot;), true, false, exitDelinquencyThresholdValidationExp)"
+        id="ExitDelinquencyThresholdDefaults"/>
+      <Label
+        label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailDV.Availability&quot;)"/>
+      <TypeKeyInput
+        editable="planNotInUse"
+        id="ApplicableSegments"
+        label="DisplayKey.get(&quot;Java.DelinquencyPlan.Field.ApplicableSegments&quot;)"
+        required="true"
+        value="delinquencyPlan.ApplicableSegments"
+        valueType="typekey.ApplicableSegments"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputDivider/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

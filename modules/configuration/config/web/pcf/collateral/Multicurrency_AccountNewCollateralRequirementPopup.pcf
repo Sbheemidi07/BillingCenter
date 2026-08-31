@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    afterCommit="Multicurrency_AccountCollateral.go(collateral.Account.MainCurrencyAccount)"
+    canEdit="true"
+    id="Multicurrency_AccountNewCollateralRequirementPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewCollateralRequirement.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountNewCollateralRequirementPopup(collateral:Collateral)"/>
+    <Variable
+      name="collateral"
+      type="Collateral"/>
+    <Variable
+      initialValue="new gw.api.web.account.CollateralUtil()"
+      name="collateralUtil"
+      type="gw.api.web.account.CollateralUtil"/>
+    <Variable
+      initialValue="collateralUtil.createNewRequirement(collateral)"
+      name="requirement"
+      type="CollateralRequirement"/>
+    <Screen
+      id="AccountNewCollateralRequirementScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <AlertBar
+        id="effectiveDateAlert"
+        label="DisplayKey.get(&quot;Web.NewCollateralRequirement.Alert&quot;, collateralUtil.getNextInvoiceDate(requirement))"
+        visible="collateralUtil.showEffectiveDateAlert(requirement)"/>
+      <PanelRef
+        def="Multicurrency_CollateralRequirementDV(requirement, true)"/>
+    </Screen>
+  </Popup>
+</PCF>

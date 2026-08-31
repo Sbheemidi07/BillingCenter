@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="a negative writeoff Context "
+  entity="NegWriteoffProdContext"
+  supertype="ProducerContext">
+  <foreignkey
+    columnName="ProdNegativeWriteoffID"
+    desc="Foreign key back to the ProdNegativeWriteoff container entity that contains this transaction"
+    fkentity="ProdNegativeWriteoff"
+    ignoreforevents="true"
+    name="ProdNegativeWriteoff"
+    nullok="true"
+    setterScriptability="hidden"/>
+</subtype>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="BillingPlanDetail.go(billingPlan)"
+    afterCommit="BillingPlanDetail.go(clonedBillingPlan)"
+    canEdit="true"
+    id="CloneBillingPlan"
+    parent="BillingPlans()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.CloneBillingPlan.Title&quot;, billingPlan)">
+    <LocationEntryPoint
+      signature="CloneBillingPlan(billingPlan : BillingPlan, includeSpecs : boolean)"/>
+    <Variable
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Variable
+      name="includeSpecs"
+      type="boolean"/>
+    <Variable
+      initialValue="gw.plugin.Plugins.get(gw.module.IFeesThresholds).cloneBillingPlan(billingPlan, includeSpecs)"
+      name="clonedBillingPlan"
+      type="entity.BillingPlan"/>
+    <ScreenRef
+      def="BillingPlanDetailScreen(clonedBillingPlan)"/>
+  </Page>
+</PCF>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    beforeCommit="paymentView.execute( CurrentLocation )"
+    canEdit="true"
+    canVisit="perm.DirectBillMoneyRcvd.pmntmanproc"
+    id="MoveDirectBillPayment"
+    parent="AccountGroup( account )"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.MoveDirectBillPayment.Title&quot;)">
+    <LocationEntryPoint
+      signature="MoveDirectBillPayment(account: Account, originalMoney : DirectBillMoneyRcvd)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="originalMoney"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      initialValue="createPaymentView()"
+      name="paymentView"
+      type="gw.api.web.payment.MoveDirectBillPaymentView"/>
+    <ScreenRef
+      def="EditDBPaymentScreen(paymentView) "/>
+    <Code>uses gw.api.web.payment.MoveDirectBillPaymentView
+
+function createPaymentView() : MoveDirectBillPaymentView{
+  var view = new gw.api.web.payment.MoveDirectBillPaymentView(originalMoney, DBPmntGroupingCriteria.TC_INVOICE, DBPmntAggregateCriteria.TC_ITEM)
+  view.IncludeOnlyCriteria = account.DistributionLimitTypeFromPlan
+  return view
+}</Code>
+  </Page>
+</PCF>

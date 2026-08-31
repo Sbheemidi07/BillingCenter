@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  loadable="false"
+  platform="true"
+  xmlns="http://guidewire.com/datamodel"
+  entity="EpdrPackage"
+  desc="Extension Package Design Runtime package"
+  table="epdrpackage"
+  type="editable"
+  extendable="false">
+  <column
+    desc="Extension Package code"
+    name="Code"
+    nullok="false"
+    setterScriptability="hidden"
+    type="shorttext"/>
+  <column
+    desc="Extension Package JSON definition"
+    name="Definition"
+    nullok="false"
+    setterScriptability="hidden"
+    type="text"/>
+  <index
+    desc="Alternate key"
+    name="UniqueCode"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="Code"/>
+  </index>
+</entity>

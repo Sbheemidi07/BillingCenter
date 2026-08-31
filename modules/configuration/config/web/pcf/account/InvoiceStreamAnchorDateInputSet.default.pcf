@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="InvoiceStreamAnchorDateInputSet"
+    mode="default">
+    <Require
+      name="invoiceDayChangeHelper"
+      type="gw.api.web.invoice.InvoiceDayChangeHelper"/>
+    <Require
+      name="isEditMode"
+      type="boolean"/>
+    <DateInput
+      id="AccountInvoiceAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.AccountInvoiceDate&quot;)"
+      value="invoiceDayChangeHelper.PayerDefaultAnchorDateViews[0].Date"
+      visible="invoiceDayChangeHelper.PayerDefaultAnchorDateViews.Count &gt; 0"/>
+    <DateInput
+      id="AccountSecondInvoiceAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.AccountSecondInvoiceDate&quot;)"
+      value="invoiceDayChangeHelper.PayerDefaultAnchorDateViews[1].Date"
+      visible="invoiceDayChangeHelper.PayerDefaultAnchorDateViews.Count &gt; 1"/>
+    <BooleanRadioInput
+      editable="isEditMode &amp;&amp; invoiceDayChangeHelper.PayerDefaultAnchorDateViews.Count &gt; 0"
+      id="OverrideInvoiceAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverrideAccountInvoiceDate&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverrideAnchorDates"
+      visible="CurrentLocation.InEditMode">
+      <PostOnChange/>
+    </BooleanRadioInput>
+    <DateInput
+      editable="isEditMode &amp;&amp; invoiceDayChangeHelper.OverrideAnchorDates"
+      id="OverridingAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverridingAnchorDate&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverridingAnchorDateViews[0].Date"
+      visible="invoiceDayChangeHelper.OverrideAnchorDates">
+      <PostOnChange/>
+    </DateInput>
+    <DateInput
+      editable="isEditMode &amp;&amp; invoiceDayChangeHelper.OverrideAnchorDates"
+      id="OverridingSecondAnchorDate"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverridingSecondAnchorDate&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverridingAnchorDateViews[1].Date"
+      visible="invoiceDayChangeHelper.OverrideAnchorDates &amp;&amp; invoiceDayChangeHelper.OverridingAnchorDateViews.Count &gt; 1">
+      <PostOnChange/>
+    </DateInput>
+  </InputSet>
+</PCF>

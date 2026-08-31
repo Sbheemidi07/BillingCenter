@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="MultiTAccountPattern">
+  <Columns>
+    <Column
+      beanPath="TAccountPattern.TAccountName"
+      name="name"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    uses gw.api.locale.DisplayKey
+
+    var key = TAccountPattern.getDisplayKeyFor(name)
+    var localizedTAccountName = key == null
+                        ? name
+                        : key
+    return DisplayKey.get("DisplayName.TAccountPattern", localizedTAccountName)
+        ]]></DisplayName>
+</Entity>

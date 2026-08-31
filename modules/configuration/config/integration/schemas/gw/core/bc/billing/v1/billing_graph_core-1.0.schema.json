@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "x-gw-combine": [
+    "gw.core.bc.billing.v1.billing_core-1.0"
+  ],
+  "definitions": {
+    "Account": {
+      "properties": {
+        "paymentInstruments": {
+          "title": "Account Payment Instruments",
+          "description": "The collection of payment instruments belonging to this account",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PaymentInstrument"
+          },
+          "x-gw-sinceVersion": "1.7.0"
+        },
+        "paymentRequests": {
+          "title": "Payment Requests",
+          "description": "The collection of payment requests on this account",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PaymentRequest"
+          },
+          "x-gw-sinceVersion": "1.7.0"
+        }
+      }
+    }
+  }
+}

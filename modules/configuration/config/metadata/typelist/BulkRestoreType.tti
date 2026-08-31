@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="BulkRestoreType" desc="Archived Policies Restore Type" tableName="bulkrestoretype">
+  <typecode
+    code="policies_list"
+    desc="Enter policy numbers"
+    name="Enter policy numbers"
+    priority="1"/>
+  <typecode
+    code="policies_csv"
+    desc="Upload a file with policy numbers to restore(.csv file)"
+    name="Upload a list of policy numbers"
+    priority="2"/>
+</typelist>

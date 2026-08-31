@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="DirectBillSuspenseItemSearchScreen">
+    <SearchPanel
+      criteriaName="searchCriteria"
+      maxSearchResults="gw.api.system.BCConfigParameters.MaxSearchResults.Value"
+      resultsName="suspenseItems"
+      search="gw.search.SearchMethods.validateAndSearch(searchCriteria) as gw.api.database.IQueryBeanResult&lt;DirectSuspPmntItemSearchView&gt;"
+      searchCriteria="new gw.search.DirectSuspPmntItemSearchCriteria()"
+      searchCriteriaType="gw.search.DirectSuspPmntItemSearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;DirectSuspPmntItemSearchView&gt;">
+      <PanelRef
+        def="DirectBillSuspenseItemSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <Toolbar/>
+        <ListViewPanel
+          editable="false"
+          id="DirectBillSuspenseItemSearchResultsLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="suspenseItem"
+            value="suspenseItems"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.DirectSuspPmntItemSearchView&gt;">
+            <Row>
+              <ButtonCell
+                action="editAssociatedDirectBillPayment(suspenseItem)"
+                id="ReleaseSuspenseItem"
+                value="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchResultsLV.ReleaseSuspenseItem&quot;)"/>
+              <TextCell
+                id="PolicyNumber"
+                label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchResultsLV.PolicyNumber&quot;)"
+                value="suspenseItem.PolicyNumber"
+                wrap="false"/>
+              <DateCell
+                id="ExecutedDate"
+                label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchResultsLV.ExecutedDate&quot;)"
+                value="suspenseItem.ExecutedDate"/>
+              <MonetaryAmountCell
+                currency="suspenseItem.Currency"
+                id="GrossAmountToApply"
+                label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchResultsLV.GrossAmountToApply&quot;)"
+                sortBy="suspenseItem.Currency, suspenseItem.GrossAmountToApply"
+                value="suspenseItem.GrossAmountToApply.ofCurrency(suspenseItem.Currency)"/>
+              <TextCell
+                grow="true"
+                id="PaymentComments"
+                label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchResultsLV.PaymentComments&quot;)"
+                value="suspenseItem.PaymentComments"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </SearchPanel>
+    <Code><![CDATA[function editAssociatedDirectBillPayment(suspenseItemView : DirectSuspPmntItemSearchView) {
+  var directBillMoneyReceived = suspenseItemView.BaseDist.BaseMoneyReceived as DirectBillMoneyRcvd;
+  ModifyDirectBillPaymentPopup.push(directBillMoneyReceived.Account, directBillMoneyReceived, 
+                          gw.api.web.payment.WhenModifyingDirectBillMoney.EditDistribution);
+}]]></Code>
+  </Screen>
+</PCF>

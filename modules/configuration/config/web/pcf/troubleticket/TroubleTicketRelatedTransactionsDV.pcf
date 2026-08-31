@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="!TroubleTicket.IsClosed"
+    id="TroubleTicketRelatedTransactionsDV">
+    <Require
+      name="TroubleTicket"
+      type="TroubleTicket"/>
+    <Variable
+      initialValue="TroubleTicket.ArchivedAssociatedTransactionCount"
+      name="archivedTransactions"
+      type="int"/>
+    <InputHeaderSection
+      id="ArchivedTransactionsHeader">
+      <Label
+        id="ArchivedTransactionsLabel"
+        label="DisplayKey.get(&quot;Web.TroubleTicketDetailsPopup.ArchivedTransactions&quot;, archivedTransactions)"
+        visible="archivedTransactions &gt; 0"/>
+    </InputHeaderSection>
+    <InputColumn>
+      <ListViewInput
+        def="TroubleTicketTransactionsLV(TroubleTicket.AssociatedTransactions, true)"
+        editable="true"
+        labelAbove="true">
+        <Toolbar>
+          <ToolbarButton
+            action="TroubleTicketTransactionsPopup.push(TroubleTicket)"
+            available="!TroubleTicket.IsClosed"
+            hideIfEditable="true"
+            id="transactions"
+            label="DisplayKey.get(&quot;Web.TroubleTicketDetailsPopup.Transactions&quot;)"/>
+          <PickerToolbarButton
+            action="TransactionsPopup.push(TroubleTicket.PotentialAssociatedTransactions.iterator().toList().toTypedArray())"
+            available="!TroubleTicket.IsClosed"
+            hideIfReadOnly="true"
+            id="TroubleTicketRelatedTransactionsDV_AddButton"
+            label="DisplayKey.get(&quot;Button.Add&quot;)"
+            onPick="TroubleTicket.associateWithTransactions(PickedValue)"/>
+          <CheckedValuesToolbarButton
+            available="!TroubleTicket.IsClosed"
+            checkedRowAction="TroubleTicket.removeAssociatedTransaction(CheckedValue)"
+            hideIfReadOnly="true"
+            id="TroubleTicketRelatedTransactionsDV_RemoveButton"
+            iterator="TroubleTicketTransactionsLV.TroubleTicketTransactionsLV"
+            label="DisplayKey.get(&quot;Button.Remove&quot;)"/>
+        </Toolbar>
+      </ListViewInput>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><internalExtension xmlns="http://guidewire.com/datamodel" entityName="Document">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.document.impl.DocumentCoreExtMethods"
+    impl="com.guidewire.bc.domain.document.impl.DocumentCoreExtMethodsImpl"/>
+  <implementsEntity name="NotInCurrencySilo"/>
+  <foreignkey columnName="AccountID" desc="The related Account" exportable="true" fkentity="Account" name="Account" nullok="true"/>
+  <foreignkey columnName="PolicyID" desc="The related Policy" exportable="true" fkentity="Policy" name="Policy" nullok="true"/>
+  <foreignkey columnName="ProducerID" desc="The related Producer" exportable="true" fkentity="Producer" name="Producer" nullok="true"/>
+</internalExtension>

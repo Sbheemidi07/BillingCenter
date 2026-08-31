@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context table for CommissionWriteoffDistItem"
+  entity="CommissionWriteoffDistItemContext"
+  supertype="ProducerContext">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CommissionWriteoffDistItemContextInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionWriteoffDistItemContextImpl"/>
+  <foreignkey
+    columnName="CommissionWriteoffDistItemID"
+    fkentity="CommissionWriteoffDistItem"
+    ignoreforevents="true"
+    name="CommissionWriteoffDistItem"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

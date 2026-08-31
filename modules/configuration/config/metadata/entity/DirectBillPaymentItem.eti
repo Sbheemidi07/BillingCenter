@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Stores values to be applied to an invoice item as part of an Direct bill Payment"
+  entity="DirectBillPaymentItem"
+  supertype="BasePaymentItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.DirectBillPaymentItemInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.DirectBillPaymentItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.DirectBillPaymentItemPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.DirectBillPaymentItemImpl"/>
+  <implementsInterface
+    iface="gw.api.domain.fundstracking.GroupablePaymentItem"
+    impl="com.guidewire.bc.domain.payment.impl.DirectBillPaymentItemImpl"/>
+</subtype>

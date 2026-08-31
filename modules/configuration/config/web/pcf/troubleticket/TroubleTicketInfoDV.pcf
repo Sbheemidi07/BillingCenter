@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This Detail View displays basic information about an existing Trouble Ticket.
+       Typical usage is on the Trouble Ticket Details page. -->
+  <DetailViewPanel
+    editable="!ticket.IsClosed"
+    id="TroubleTicketInfoDV">
+    <Require
+      name="ticket"
+      type="TroubleTicket"/>
+    <Require
+      name="AssigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <!-- First Column displays information about the trouble ticket such as the title, creation date, priority, etc -->
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.TroubleTicketInformation&quot;)"/>
+      <TextInput
+        id="TicketNumber"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.TicketNumber&quot;)"
+        value="ticket.TroubleTicketNumber"
+        visible="ticket.TroubleTicketNumber != null"/>
+      <RangeInput
+        editable="true"
+        id="TicketType"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.Type&quot;)"
+        required="true"
+        value="ticket.TicketType"
+        valueRange="ticket.AvailableTicketTypes"
+        valueType="typekey.TroubleTicketType"/>
+      <TextInput
+        editable="true"
+        id="Subject"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.Subject&quot;)"
+        required="true"
+        value="ticket.Title"/>
+      <AssigneeInput
+        assignable="ticket"
+        editable="perm.TroubleTicket.assign(ticket)"
+        id="AssignTicketOwner"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.AssignedTo&quot;)"
+        required="true"
+        sortValueRange="false"
+        value="AssigneeHolder[0]"
+        valueRange="ticket.SuggestedAssignees"
+        valueType="gw.api.assignment.Assignee"/>
+      <TextInput
+        id="CreatedBy"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.CreatedBy&quot;)"
+        value="ticket.CreateUser"
+        valueType="entity.User"
+        visible="ticket.CreateUser != null"/>
+      <DateInput
+        id="CreateDate"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.DateOpened&quot;)"
+        value="ticket.CreateTime"
+        visible="ticket.CreateTime != null"/>
+      <DateInput
+        editable="true"
+        id="DueDate"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.DueDate&quot;)"
+        validationExpression="gw.troubleticket.TroubleTicketMethods.validateTargetDate(ticket)"
+        value="ticket.TargetDate"/>
+      <DateInput
+        editable="true"
+        id="EscalationDate"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.EscalationDate&quot;)"
+        validationExpression="gw.troubleticket.TroubleTicketMethods.validateEscalationDate(ticket)"
+        value="ticket.EscalationDate"/>
+      <TypeKeyInput
+        editable="true"
+        id="Priority"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.Priority&quot;)"
+        required="true"
+        value="ticket.Priority"
+        valueType="typekey.Priority"/>
+      <TextInput
+        id="Status"
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.Status&quot;)"
+        value="ticket.TicketStatus"/>
+    </InputColumn>
+    <!-- Second Column displays the detailed description of the trouble ticket -->
+    <InputColumn>
+      <!-- Detailed Description of the Trouble Ticket -->
+      <Label
+        label="DisplayKey.get(&quot;Web.TroubleTicketInfoDV.DetailedDescription&quot;)"/>
+      <TextAreaInput
+        editable="true"
+        id="DetailedDescription"
+        numRows="10"
+        required="true"
+        value="ticket.DetailedDescription"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

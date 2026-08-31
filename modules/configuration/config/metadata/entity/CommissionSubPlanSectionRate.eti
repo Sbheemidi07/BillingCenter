@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="CommissionSubPlanSectionRate"
+  desc="Stores a rate for a given cover class."
+  table="cmsnsubplansectionrate"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="CommissionSubPlanID"
+    fkentity="CommissionSubPlan"
+    name="CommissionSubPlan"
+    nullok="false"/>
+  <typekey
+    desc="The role to which this rate applies"
+    name="Role"
+    nullok="false"
+    typelist="PolicyRole"/>
+  <typekey
+    desc="Section type/class for the commission rate."
+    name="SectionType"
+    nullok="false"
+    typelist="SectionType"/>
+  <column
+    desc="The commission rate to use for this individual cover class instead of the commission plan defaults"
+    name="Rate"
+    nullok="true"
+    type="percentagedec"/>
+  <index
+    desc='Index for entity uniqueness'
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="SectionType"/>
+    <indexcol
+      keyposition="2"
+      name="Role"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+    <indexcol
+      keyposition="4"
+      name="CommissionSubPlanId"/>
+  </index>
+</entity>

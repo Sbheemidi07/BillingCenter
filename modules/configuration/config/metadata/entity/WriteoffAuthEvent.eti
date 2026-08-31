@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains a Writeoff foreign key bean"
+  entity="WriteoffAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="WriteoffID"
+    desc="The associated approvable bean."
+    fkentity="Writeoff"
+    name="Writeoff"
+    nullok="false"/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

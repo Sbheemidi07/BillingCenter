@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the severity level for BillingCenter consistency checks."
+  name="ConsistencyCheckSeverity">
+  <typecode
+    code="Standard"
+    desc="The standard severity level for consistency checks."
+    name="Standard Severity"/>
+  <typecode
+    code="Critical"
+    desc="The critical severity level for consistency checks."
+    name="Critical Severity"/>
+  <typecode
+    code="Blocker"
+    desc="The blocker severity level for consistency checks."
+    name="Blocker Severity"/>
+</typelist>

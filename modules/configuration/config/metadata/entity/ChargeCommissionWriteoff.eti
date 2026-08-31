@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Commission Reduction  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Entity that manages authority limit checking and approval of Charge level Commission Writeoffs"
+  entity="ChargeCommissionWriteoff"
+  supertype="CommissionWriteoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.impl.ChargeCommissionWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.ChargeCommissionWriteoffImpl"/>
+  <foreignkey
+    columnName="ChargeCommissionID"
+    desc="The ChargeCommission instance associated with this commission writeoff"
+    fkentity="ChargeCommission"
+    name="ChargeCommission"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

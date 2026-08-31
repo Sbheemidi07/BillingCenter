@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  table="batchpayment"
+  desc="Container for payment entries, also called batch payment."
+  type="editable"
+  entity="BatchPayment"
+  loadable="false">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.BatchPaymentInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.BatchPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <column
+    columnName="BatchNumber"
+    desc="Specific numeric or alpha/numeric number associated with a batch of manual cash."
+    name="BatchNumber"
+    nullok="false"
+    type="varchar">
+    <columnParam
+      name="size"
+      value="50"/>
+  </column>
+  <typekey
+    default="notbalanced"
+    desc="Current state of the batch."
+    name="BatchStatus"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="BatchPaymentsStatus"/>
+  <array
+    arrayentity="BatchPaymentEntry"
+    desc="The array of new payments"
+    name="Payments"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    amountRange="positive"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="hidden"/>
+  <monetaryamount
+    amountColumnName="RemainingAmount"
+    name="RemainingAmount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"/>
+  <column
+    name="PostedDate"
+    nullok="true"
+    type="datetime"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    fkentity="User"
+    name="PostedBy"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <column
+    desc="The date on which the batch payment was reversed, if any. Null if the batch payment has not been reversed."
+    name="ReversalDate"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="datetime"/>
+  <foreignkey
+    columnName="ReversedByUserID"
+    desc="User who reversed the batch payment. Null unless and until batch payment is reversed."
+    exportable="false"
+    fkentity="User"
+    name="ReversedByUser"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="BatchNumber unique index"
+    name="BatchNumberIndex"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="BatchNumber"/>
+  </index>
+</entity>

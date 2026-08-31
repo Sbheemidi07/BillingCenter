@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="accountTransfer.doTransfer()"
+    id="AccountTransferWizard">
+    <LocationEntryPoint
+      signature="AccountTransferWizard(accountID : gw.pl.persistence.core.Key)"/>
+    <Variable
+      name="accountID"
+      type="gw.pl.persistence.core.Key"/>
+    <Variable
+      initialValue="loadAccount(accountID)"
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.TAccountOwnerReference()"
+      name="tAccountOwnerReference"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      initialValue="new gw.api.domain.account.AccountTransfer(CurrentLocation)"
+      name="accountTransfer"
+      type="gw.api.domain.account.AccountTransfer"/>
+    <WizardStep
+      id="AccountSearchStep"
+      label="DisplayKey.get(&quot;Web.AccountTransferWizard.AccountSearch.Label&quot;)"
+      onExit="accountTransfer.ToAccount = tAccountOwnerReference.TAccountOwner as Account"
+      onFirstEnter="accountTransfer.FromAccount = account"
+      screen="WizardsStep1AccountPolicySearchScreen(tAccountOwnerReference, TAccountOwnerType.TC_ACCOUNT, false, true)"
+      title="DisplayKey.get(&quot;Web.AccountTransferWizard.AccountSearch.Title&quot;)"/>
+    <WizardStep
+      allowFinish="!accountTransfer.ToAccount.ListBill &amp;&amp; accountTransfer.ToAccount!=null"
+      id="TransferStep"
+      label="DisplayKey.get(&quot;Web.AccountTransferWizard.Transfer.Label&quot;)"
+      screen="AccountTransferWizardTransferScreen(accountTransfer)"
+      title="DisplayKey.get(&quot;Web.AccountTransferWizard.Transfer.Title&quot;)"/>
+    <Code><![CDATA[uses gw.api.database.Query
+
+function loadAccount(id : gw.pl.persistence.core.Key) : Account{
+  return Query<Account>.make(entity.Account).compare("ID", Equals, id).select().AtMostOneRow
+}]]></Code>
+  </Wizard>
+</PCF>

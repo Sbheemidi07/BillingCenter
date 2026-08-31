@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An agency to collect on delinquent policies."
+  entity="CollectionAgency"
+  final="false"
+  table="collectionagency"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.CollectionAgencyPublicMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.CollectionAgencyImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="Name of the collection agency"
+    name="Name"
+    nullok="false"
+    type="mediumtext"/>
+  <events/>
+</entity>

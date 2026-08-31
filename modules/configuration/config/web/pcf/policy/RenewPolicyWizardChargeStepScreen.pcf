@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="RenewPolicyWizardChargeStepScreen">
+    <Require
+      name="renewal"
+      type="Renewal"/>
+    <Require
+      name="view"
+      type="gw.web.policy.PolicyWizardChargeStepScreenView"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <PanelRef
+      def="PolicyAddChargesListDetailPanel(renewal, renewal.PolicyPeriod, null)"/>
+    <DetailViewPanel
+      editable="true"
+      id="FullPayDiscountDV"
+      visible="renewal.NewPolicyPeriod.EligibleForFullPayDiscount">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.FullPayDiscountDetails&quot;)"/>
+        <MonetaryAmountInput
+          currency="renewal.Currency"
+          editable="true"
+          formatType="currency"
+          id="DiscountedPayment"
+          label="DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.DiscountedPayment&quot;)"
+          required="renewal.NewPolicyPeriod.EligibleForFullPayDiscount"
+          validationExpression="view.isDiscountedPaymentValid() ? null : DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.DiscountedPaymentNotValid&quot;)"
+          value="renewal.NewPolicyPeriod.DiscountedPaymentThreshold"/>
+        <DateInput
+          editable="true"
+          id="FullPayDate"
+          label="DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.FullPayDate&quot;)"
+          required="renewal.NewPolicyPeriod.EligibleForFullPayDiscount"
+          value="renewal.NewPolicyPeriod.FullPayDiscountUntil"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

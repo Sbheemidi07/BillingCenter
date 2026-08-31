@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Wizard flow that should guide the user through the process of reversing a transaction -->
+  <Wizard
+    beforeCommit="reversal.reverse()"
+    canVisit="perm.Transaction.revtxn"
+    cancelWarning="DisplayKey.get(&quot;Web.NewChargeReversalWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="AccountNewChargeReversalWizard">
+    <LocationEntryPoint
+      signature="AccountNewChargeReversalWizard(accountID : gw.pl.persistence.core.Key)"/>
+    <Variable
+      name="accountID"
+      type="gw.pl.persistence.core.Key"/>
+    <Variable
+      initialValue="new ChargeReversal()"
+      name="reversal"
+      type="ChargeReversal"/>
+    <!-- Specify the steps of the New Reversal Wizard -->
+    <WizardStep
+      allowNext="reversal.Charge != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewChargeReversalWizard.ChargeSearch.Label&quot;)"
+      onExit="reversal.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewChargeReversalAccountChargesScreen(reversal, accountID)"
+      title="DisplayKey.get(&quot;Web.NewChargeReversalWizard.ChargeSearch.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewChargeReversalWizard.Confirmation.Label&quot;)"
+      screen="NewChargeReversalConfirmationScreen(reversal)"
+      title="DisplayKey.get(&quot;Web.NewChargeReversalWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

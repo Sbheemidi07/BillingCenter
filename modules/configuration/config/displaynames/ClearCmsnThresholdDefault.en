@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="ClearCmsnThresholdDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.ClearCmsnThresholdDefault")</DisplayName>
+</Entity>

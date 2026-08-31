@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  displayName="Pro-Rata Charge"
+  entity="ProRataCharge"
+  supertype="ChargePattern">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.config.impl.ProRataChargeInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.config.impl.ProRataChargeImpl"/>
+  <typekey
+    desc="The periodicity of transactions -- Weekly, Monthly, Quarterly, etc."
+    name="Periodicity"
+    nullok="false"
+    typelist="Periodicity"/>
+</subtype>

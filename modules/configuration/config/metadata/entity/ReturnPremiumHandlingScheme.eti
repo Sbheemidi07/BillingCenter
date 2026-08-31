@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="A scheme for handling return premium"
+  entity="ReturnPremiumHandlingScheme"
+  loadable="false"
+  table="retpremhandlingscheme"
+  type="versionable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.impl.ReturnPremiumHandlingSchemeInternalMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.ReturnPremiumHandlingSchemeImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.ReturnPremiumHandlingSchemePublicMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.ReturnPremiumHandlingSchemeImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <typekey
+    desc="The return premium handling condition to which this return premium handling scheme applies."
+    name="HandlingCondition"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="ReturnPremiumHandlingCondition"/>
+  <typekey
+    default="ChargeEffectiveDate"
+    desc="Start date option: Policy Effective Date, etc."
+    name="StartDateOption"
+    nullok="false"
+    setterScriptability="all"
+    typelist="ReturnPremiumStartDateOption"/>
+  <typekey
+    default="receipt"
+    desc="Allocate Timing option: Bill, etc."
+    name="AllocateTiming"
+    nullok="false"
+    setterScriptability="all"
+    typelist="ReturnPremiumAllocateTiming"/>
+  <typekey
+    default="Proportional"
+    desc="Method option: First to Last, Last to First, etc."
+    name="AllocateMethod"
+    nullok="false"
+    setterScriptability="all"
+    typelist="ReturnPremiumAllocateMethod"/>
+  <typekey
+    default="Unapplied"
+    desc="Excess Treatment option: Unapplied, etc."
+    name="ExcessTreatment"
+    nullok="false"
+    setterScriptability="all"
+    typelist="ReturnPremiumExcessTreatment"/>
+  <column
+    desc="The priority of this scheme within its parent return premium plan. Lower number values have higher priority."
+    name="Priority"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="nonnegativeinteger"/>
+  <foreignkey
+    columnName="ReturnPremiumPlanID"
+    desc="The return premium plan to which this handling scheme belongs."
+    fkentity="ReturnPremiumPlan"
+    name="ReturnPremiumPlan"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <index
+    desc="Enforces the HandlingCondition uniqueness constraint for ReturnPremiumHandlingScheme's belonging to a ReturnPremiumPlan."
+    name="PlanCondUnique"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ReturnPremiumPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="HandlingCondition"/>
+  </index>
+</entity>

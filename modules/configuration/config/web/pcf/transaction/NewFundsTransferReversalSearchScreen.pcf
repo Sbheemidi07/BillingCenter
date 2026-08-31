@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewFundsTransferReversalSearchScreen">
+    <Require
+      name="transferFundReversalContext"
+      type="gw.transaction.TransferFundsReversalWizardContext"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <CardViewPanel>
+      <Card
+        id="TransferFunds"
+        title="DisplayKey.get(&quot;Web.NewTransferFundsReversalTransferFundsSearchScreen.TransferFundsCard&quot;)">
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="transferFunds"
+          search="searchCriteria.performSearch()"
+          searchCriteria="new gw.search.TransferTransactionSearchCriteria()"
+          searchCriteriaType="gw.search.TransferTransactionSearchCriteria"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;TransferTransaction&gt;">
+          <DetailViewPanel
+            id="TransactionSearchDV">
+            <InputColumn>
+              <Label
+                id="SearchCriteria"
+                label="DisplayKey.get(&quot;Web.TransactionSearchDV.SearchCriteria&quot;)"/>
+              <TextInput
+                editable="true"
+                id="TransactionNumberCriterion"
+                label="DisplayKey.get(&quot;Web.TransactionSearchDV.TransactionNumber&quot;)"
+                value="searchCriteria.TransactionNumber"/>
+              <RangeInput
+                editable="true"
+                id="TransactionTypeCriterion"
+                label="DisplayKey.get(&quot;Web.TransactionSearchDV.TransactionType&quot;)"
+                sortValueRange="false"
+                value="searchCriteria.TransferType"
+                valueRange="gw.search.TransferTransactionSearchCriteria.TransferType.AllValues.sortBy(\ c -&gt; c.DisplayName)"
+                valueType="gw.search.TransferTransactionSearchCriteria.TransferType">
+                <PostOnChange/>
+              </RangeInput>
+              <DateInput
+                editable="true"
+                id="EarliestDateCriterion"
+                label="DisplayKey.get(&quot;Web.TransactionSearchDV.EarliestDate&quot;)"
+                value="searchCriteria.EarliestDate"/>
+              <DateInput
+                editable="true"
+                id="LatestDateCriterion"
+                label="DisplayKey.get(&quot;Web.TransactionSearchDV.LatestDate&quot;)"
+                value="searchCriteria.LatestDate"/>
+            </InputColumn>
+            <InputFooterSection>
+              <InputSet>
+                <InputSetRef
+                  def="SearchLinksInputSet(true, true)"/>
+              </InputSet>
+            </InputFooterSection>
+          </DetailViewPanel>
+          <PanelRef>
+            <Toolbar/>
+            <ListViewPanel
+              id="TransactionsLV">
+              <RowIterator
+                editable="false"
+                elementName="transferFund"
+                value="transferFunds"
+                valueType="gw.api.database.IQueryBeanResult&lt;entity.TransferTransaction&gt;">
+                <Row>
+                  <LinkCell
+                    id="SelectCell"
+                    label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Select&quot;)">
+                    <Link
+                      action="transferFundReversalContext.TransferFundTransaction = transferFund; (CurrentLocation as pcf.api.Wizard).next();"
+                      id="Select"
+                      label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Select&quot;)"
+                      styleClass="miniButton"
+                      visible="transferFund.canReverse()"/>
+                  </LinkCell>
+                  <DateCell
+                    enableSort="false"
+                    id="WriteoffDate"
+                    label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Date&quot;)"
+                    value="transferFund.CreateTime"/>
+                  <TextCell
+                    enableSort="false"
+                    id="Source"
+                    label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Source&quot;)"
+                    value="getSourceName(transferFund.FundsTransfer)"/>
+                  <TextCell
+                    enableSort="false"
+                    id="Destination"
+                    label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Destination&quot;)"
+                    value="getDestinationName(transferFund.FundsTransfer)"/>
+                  <MonetaryAmountCell
+                    currency="transferFund.Currency"
+                    enableSort="false"
+                    formatType="currency"
+                    id="Amount"
+                    label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Amount&quot;)"
+                    value="transferFund.Amount"/>
+                  <TextCell
+                    enableSort="false"
+                    id="Description"
+                    label="DisplayKey.get(&quot;Web.NewTransferFundsReversal.Description&quot;)"
+                    value="transferFund.ShortDisplayName"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+    <Code><![CDATA[function getSourceName(transfer : FundsTransfer) : String{
+    if (transfer.SourceUnapplied != null) {
+      return transfer.SourceUnapplied.TransactionSpecialDisplayName;
+    } else {
+      return transfer.SourceProducer.DisplayName
+    }
+  }
+  
+  
+  function getDestinationName(transfer : FundsTransfer) : String{
+    if (transfer.TargetUnapplied != null) {
+      return transfer.TargetUnapplied.TransactionSpecialDisplayName;
+    } else {
+      return transfer.TargetProducer.DisplayName
+    }
+  }]]></Code>
+  </Screen>
+</PCF>

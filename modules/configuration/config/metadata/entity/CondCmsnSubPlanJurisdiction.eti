@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="An entry in the CondCmsnSubPlan's IncludedJurisdictions table. Each entry contains a Jurisdiction included by the sub-plan."
+  entity="CondCmsnSubPlanJurisdiction"
+  loadable="false"
+  platform="false"
+  table="condcmsnsubplanjurisdict"
+  type="versionable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="CondCmsnSubPlanID"
+    desc="FK to container."
+    fkentity="CondCmsnSubPlan"
+    getterScriptability="doesNotExist"
+    name="CondCmsnSubPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    desc="The jurisdiction."
+    name="Jurisdiction"
+    nullok="false"
+    typelist="Jurisdiction"/>
+  <index
+    desc="Legacy"
+    name="subplanjurisdict"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CondCmsnSubPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="Jurisdiction"/>
+  </index>
+</entity>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyPaymentItem  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Stores values to be applied to an invoice item as part of an Agency Payment"
+  entity="AgencyPaymentItem"
+  supertype="BasePaymentItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.AgencyPaymentItemInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.AgencyPaymentItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.AgencyPaymentItemPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.AgencyPaymentItemImpl"/>
+  <foreignkey
+    columnName="ProducerCodeID"
+    exportable="false"
+    fkentity="ProducerCode"
+    name="ProducerCode"
+    nullok="true"
+    overwrittenInStagingTable="true"
+    setterScriptability="doesNotExist"/>
+  <array
+    arrayentity="ItemCommissionWriteoff"
+    desc="The commission writeoff transactions that have been associated with this payment item."
+    name="CommissionWriteoffs"/>
+  <array
+    arrayentity="ItemGrossWriteoff"
+    desc="The gross writeoff transactions that have been associated with this payment item."
+    name="GrossWriteoffs"/>
+  <array
+    arrayentity="ChrgePaidFromProdCtx"
+    desc="The set of ChrgePaidFromProdCtxs that are associated with this AgencyPaymentItem."
+    name="ChrgePaidFromProdCtxs"/>
+</subtype>

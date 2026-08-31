@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of Activity lists in BillingCenter's views."
+  entity="ActivitySearchView"
+  exportable="false"
+  primaryEntity="Activity">
+  <viewEntityLink
+    name="Activity"
+    path="ID"/>
+  <viewEntityColumn
+    name="Escalated"
+    path="Escalated"/>
+  <viewEntityColumn
+    name="CreateDate"
+    path="CreateTime"/>
+  <viewEntityColumn
+    name="TargetDate"
+    path="TargetDate"/>
+  <viewEntityColumn
+    name="Subject"
+    path="Subject"/>
+  <viewEntityTypekey
+    name="Priority"
+    path="Priority"/>
+  <viewEntityTypekey
+    name="Status"
+    path="Status"/>
+  <viewEntityLink
+    name="AssignedUser"
+    path="AssignedUser"/>
+  <viewEntityLink
+    name="ActivityPattern"
+    path="ActivityPattern"/>
+</viewEntity>

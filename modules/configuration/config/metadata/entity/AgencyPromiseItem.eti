@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Stores values promised to an invoice item as part of an Agency Cycle Promise"
+  entity="AgencyPromiseItem"
+  supertype="BaseDistItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.agencybill.AgencyPromiseItemPublicMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.AgencyPromiseItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.agencybill.impl.AgencyPromiseItemInternalMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.AgencyPromiseItemImpl"/>
+  <column
+    desc="Date that this promise item was applied."
+    name="AppliedDate"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="pastdatetime"/>
+</subtype>

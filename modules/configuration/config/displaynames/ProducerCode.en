@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Producer Code  ============================================================================================================ -->
+<Entity
+  name="ProducerCode">
+  <Columns>
+    <Column
+      beanPath="ProducerCode.Producer"
+      displayName="true"
+      name="producerName"/>
+    <Column
+      beanPath="ProducerCode.Code"
+      name="code"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.locale.DisplayKey.get("Java.ProducerCode.DisplayName", producerName, code)]]></DisplayName>
+</Entity>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ====  DelinquencyPlanReason  ==== -->
+<Entity
+  name="DelinquencyPlanReason">
+  <Columns>
+    <Column
+      beanPath="DelinquencyPlanReason.DelinquencyReason"
+      name="DelinquencyReason"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[DelinquencyReason]]></DisplayName>
+</Entity>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<entity
+  desc="Overrides the commission for a PolicyPeriodLayer and PolicyRole"
+  xmlns="http://guidewire.com/datamodel"
+  entity="LayerCommissionOverride"
+  table="layercommissionoverride"
+  type="retireable">
+  <implementsEntity
+    name="Extractable"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="LayerID"
+    desc="The layer for which the commission is overridden"
+    fkentity="PolicyPeriodLayer"
+    name="PolicyPeriodLayer"
+    nullok="false"/>
+  <typekey
+    desc="The policy role for which the commission is being overridden"
+    name="Role"
+    nullok="false"
+    typelist="PolicyRole"/>
+  <column
+    desc="The commission rate override for the policy period layer and policy role"
+    name="OverrideRate"
+    nullok="false"
+    type="percentagedec"/>
+  <index
+    desc="Index for entity uniqueness"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="LayerID"/>
+    <indexcol
+      keyposition="2"
+      name="Role"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

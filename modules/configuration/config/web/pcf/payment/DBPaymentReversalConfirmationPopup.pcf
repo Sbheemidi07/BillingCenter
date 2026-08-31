@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="reverseMoneyAndDist()"
+    canEdit="true"
+    canVisit="perm.System.acctpmntview and perm.DirectBillMoneyRcvd.pmntreverse"
+    id="DBPaymentReversalConfirmationPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.DBPaymentReversalConfirmation.Title&quot;)">
+    <LocationEntryPoint
+      signature="DBPaymentReversalConfirmationPopup(moneyReceived : DirectBillMoneyRcvd)"/>
+    <Variable
+      name="moneyReceived"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      name="reason"
+      type="PaymentReversalReason"/>
+    <Variable
+      initialValue="new gw.payment.DBPaymentHelper()"
+      name="helper"
+      type="gw.payment.DBPaymentHelper"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"/>
+      </Toolbar>
+      <AlertBar
+        download="true"
+        id="negativeWarning"
+        label="helper.processWarningMessage()"
+        visible="helper.isNegative(moneyReceived)"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            id="Confirmation"
+            label="(moneyReceived typeis ZeroDollarDMR) ? DisplayKey.get(&quot;Web.DBPaymentReversalConfirmation.CreditDistribution&quot;, (moneyReceived.DirectBillPayment.NetDistributedToInvoiceItems + moneyReceived.DirectBillPayment.NetInSuspense).render()) : DisplayKey.get(&quot;Web.DBPaymentReversalConfirmation.Confirmation&quot;, moneyReceived.Amount.render())"/>
+          <TypeKeyInput
+            editable="true"
+            id="Reason"
+            label="DisplayKey.get(&quot;Web.DBPaymentReversalConfirmation.Reason&quot;)"
+            required="true"
+            value="reason"
+            valueType="typekey.PaymentReversalReason"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function reverseMoneyAndDist() {
+      if (moneyReceived.BaseDist != null ) {
+        moneyReceived.BaseDist.reverse(reason)
+      } else {
+        moneyReceived.reverse(reason)
+      }
+    }]]></Code>
+  </Popup>
+</PCF>

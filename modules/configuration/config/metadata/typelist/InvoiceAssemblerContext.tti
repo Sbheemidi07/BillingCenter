@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The context in which the invoice assembler is called. This is a Type List and not         an Enum because it's only exposed to plug-ins (i.e., we don't reference this within BC) and it could be extended         to add more context types during configuration."
+  name="InvoiceAssemblerContext">
+  <typecode
+    code="api"
+    desc="Changed through API"
+    name="Changed through API"/>
+  <typecode
+    code="agencyplanchange"
+    desc="Agency Plan Change"
+    name="Agency Plan Change"/>
+  <typecode
+    code="assignmentofitems"
+    desc="Assignment of Items"
+    name="Assignment of Items"/>
+  <typecode
+    code="billinginstruction"
+    desc="Billing Instruction"
+    name="Billing Instruction"/>
+  <typecode
+    code="carriedforward"
+    desc="Carried Forward"
+    name="Carried Forward"/>
+  <typecode
+    code="collapsefutureinvoices"
+    desc="Collapse Future Invoices"
+    name="Collapse Future Invoices"/>
+  <typecode
+    code="commissionremainder"
+    desc="Commission Remainder"
+    name="Commission Remainder"/>
+  <typecode
+    code="offset"
+    desc="Offset Placement"
+    name="Offset Placement"/>
+  <typecode
+    code="paymentplanchange"
+    desc="Payment Plan Change"
+    name="Payment Plan Change"/>
+  <typecode
+    code="invoiceitemeventdatechange"
+    desc="The invoice item's event date changed"
+    name="Invoice item event date change"/>
+  <typecode
+    code="payerbillingsettingschange"
+    desc="The invoice payer's billing settings changed"
+    name="Invoice payer billing settings change"/>
+  <typecode
+    code="makeitemdue"
+    desc="Moved the invoice item in order to make it due."
+    name="Moved the invoice item in order to make it due."/>
+  <typecode
+    code="invoicingoverridablechange"
+    desc="Invoicing Overridable Changed"
+    name="Invoicing Overridable Changed"/>
+</typelist>

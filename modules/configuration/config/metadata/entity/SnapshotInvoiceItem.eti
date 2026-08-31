@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Captures information about an invoice item at the time an agency bill statement is billed"
+  entity="SnapshotInvoiceItem"
+  ignoreForEvents="true"
+  table="snapshotinvoiceitem"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.impl.SnapshotInvoiceItemInternalMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.SnapshotInvoiceItemImpl"/>
+  <implementsEntity
+    name="ItemState"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <monetaryamount
+    amountColumnName="PaidAmount"
+    desc="Total gross amount paid on the invoice item as of this snapshot"
+    name="PaidAmount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <foreignkey
+    columnName="StatementInvoiceID"
+    desc="The agency bill statement invoice to which this snapshot invoice item is attached."
+    fkentity="StatementInvoice"
+    name="StatementInvoice"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="InvoiceItemID"
+    desc="The invoice item for which we are storing snapshot information"
+    fkentity="InvoiceItem"
+    name="InvoiceItem"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    desc="Status of the invoice item as of the snapshot"
+    name="Status"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="InvoiceStatus"/>
+</entity>

@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_TransactionDetailsLV"
+    stretch="true">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="policyPeriod.AllTransactionsForAllCurrencies"
+      name="policyTransactions"
+      type="gw.api.database.IQueryBeanResult&lt;Transaction&gt;"/>
+    <RowIterator
+      editable="false"
+      elementName="policyTransaction"
+      value="policyTransactions"
+      valueType="gw.api.database.IQueryBeanResult&lt;Transaction&gt;">
+      <ToolbarFilter
+        id="selectedCurrencyFilter"
+        label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+        name="selectedCurrency">
+        <ToolbarFilterOptionGroup
+          filterType="gw.api.filters.IQueryFilter"
+          filters="gw.pcf.currencyfilters.PolicyCurrencyFilters.getPolicyTransactionFilters(policyPeriod)"/>
+      </ToolbarFilter>
+      <ToolbarFilter
+        label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Show&quot;)"
+        name="Filter">
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.Last30Days()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.Last60Days()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.Last90Days()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.Previous12Months()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.PreviousMonth()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.ThisMonth()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.transaction.TransactionFilterSet.YearToDate()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.util.CoreFilters.AllFilter()"/>
+      </ToolbarFilter>
+      <Row>
+        <DateCell
+          id="Date"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Date&quot;)"
+          sortDirection="descending"
+          sortOrder="1"
+          value="policyTransaction.TransactionDate"/>
+        <TextCell
+          action="TransactionDetailPopup.push(policyTransaction)"
+          grow="true"
+          id="TransactionNumber"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.TransactionNumber&quot;)"
+          value="policyTransaction.TransactionNumber"/>
+        <TextCell
+          enableSort="false"
+          grow="true"
+          id="TransactionDesc"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.TransactionDesc&quot;)"
+          value="policyTransaction.LongDisplayName"/>
+        <TextCell
+          enableSort="false"
+          grow="true"
+          id="ChargeType"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Context&quot;)"
+          value="policyTransaction typeis ChargeInstanceTxn ? policyTransaction.Charge.BillingInstruction : null"
+          valueType="entity.BillingInstruction"/>
+        <TextCell
+          enableSort="false"
+          grow="true"
+          id="Invoice"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Invoice&quot;)"
+          value="policyTransaction typeis ChargePaidFromUnapplied ? policyTransaction.InvoiceItem.Invoice : null"
+          valueType="entity.Invoice"/>
+        <MonetaryAmountCell
+          currency="policyTransaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Unbilled"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Unbilled&quot;)"
+          value="policyPeriod.getUnbilledTxAmountForAllCurrencies(policyTransaction)"/>
+        <MonetaryAmountCell
+          currency="policyTransaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Billed"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Billed&quot;)"
+          value="policyPeriod.getBilledTxAmountForAllCurrencies(policyTransaction)"/>
+        <MonetaryAmountCell
+          currency="policyTransaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="PastDue"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Due&quot;)"
+          value="policyPeriod.getDueTxAmountForAllCurrencies(policyTransaction)"/>
+        <MonetaryAmountCell
+          currency="policyTransaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Paid"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Paid&quot;)"
+          value="policyPeriod.getPaidTxAmountForAllCurrencies(policyTransaction)"
+          valueVisible="not (policyTransaction typeis InitialChargeTxn)"/>
+        <TypeKeyCell
+          id="Currency"
+          label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Currency&quot;)"
+          value="policyTransaction.Currency"
+          valueType="typekey.Currency"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

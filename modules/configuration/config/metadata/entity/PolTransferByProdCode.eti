@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Describes the transfer of a set of policy periods owned by one producer code to another producer code."
+  entity="PolTransferByProdCode"
+  supertype="PolicyTransfer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.PolTransferByProdCodePublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolTransferByProdCodeImpl"/>
+  <array
+    arrayentity="PolicyTransferPolicyPeriod"
+    desc="The set of policy periods to transfer"
+    exportable="false"
+    getterScriptability="doesNotExist"
+    name="PolicyTransferPolicyPeriods"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

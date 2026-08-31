@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="PolicyOverview.go(policyPeriod)"
+    afterFinish="PolicyOverview.go(policyPeriod)"
+    beforeCommit="reversal.reverse()"
+    cancelWarning="DisplayKey.get(&quot;Web.PolicyLateFeeReversalWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    desc="A wizard to reverse a late fee for a policy period invoked from the Policy Overview."
+    id="PolicyLateFeeReversalWizard"
+    showUpLink="true">
+    <LocationEntryPoint
+      signature="PolicyLateFeeReversalWizard(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new ChargeReversal()"
+      name="reversal"
+      type="ChargeReversal"/>
+    <WizardStep
+      allowNext="reversal.Charge != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.PolicyLateFeeReversalWizard.ChargeSelect.Label&quot;)"
+      screen="NewChargeReversalChargeSelectScreen(reversal, policyPeriod.ReversibleLateFeeSearchCriteria)"
+      title="DisplayKey.get(&quot;Web.PolicyLateFeeReversalWizard.ChargeSelect.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.PolicyLateFeeReversalWizard.Confirmation.Label&quot;)"
+      onExit="reversal.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewChargeReversalConfirmationScreen(reversal)"
+      title="DisplayKey.get(&quot;Web.PolicyLateFeeReversalWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

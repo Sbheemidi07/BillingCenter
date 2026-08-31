@@ -1,0 +1,11 @@
+version: '2.0'
+apiConfigs:
+  - ext.billing.v1.billing_ext-1.0
+  - ext.common.v1.common_ext-1.0
+entityViews:
+  PaymentInstrument: AccountPaymentInstrument
+viewExcludedEventPatterns:
+  - .*Removed
+destinationIds:
+  - 500
+adminEventDestinationId: 599

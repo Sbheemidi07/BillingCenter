@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A hidden join entity owned by PolicyPeriod that associates it with a {@link MixedCurrencyPolicyPeriodGroup} (implements an explicit edge foreign key for currency denormalization)."
+  entity="PolicyPeriodCurrencyGroup"
+  platform="false"
+  setterScriptability="doesNotExist"
+  table="policyperiodcurrencygroup"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodCurrencyGroupImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodCurrencyGroupImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="OwnerID"
+    desc="The owning policy period"
+    exportable="false"
+    fkentity="PolicyPeriod"
+    ignoreforevents="true"
+    loadable="false"
+    name="Owner"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ForeignEntityID"
+    desc="The mixed currency policy period group to which the owning policy belongs."
+    exportable="false"
+    fkentity="MixedCurrencyPolicyPeriodGroup"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    loadable="false"
+    name="ForeignEntity"
+    nullok="false"/>
+  <typekey
+    desc="The de-normalized currency of the edge owner policy, which is the unique currency in the group defined by the linked (foreign entity) MixedCurrencyPolicyPeriodGroup."
+    getterScriptability="doesNotExist"
+    name="CurrencyInGroup"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="Currency"/>
+  <index
+    desc="Implements the currency uniqueness constraint for mixed currency splinter policy period groups."
+    name="PPGrpCurRestrict"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ForeignEntityID"/>
+    <indexcol
+      keyposition="2"
+      name="CurrencyInGroup"/>
+  </index>
+</entity>

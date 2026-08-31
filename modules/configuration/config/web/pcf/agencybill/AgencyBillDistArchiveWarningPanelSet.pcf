@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <PanelSet
+    id="AgencyBillDistArchiveWarningPanelSet"
+    visible="dist.Frozen">
+    <Require
+      name="dist"
+      type="BaseDist"/>
+    <DetailViewPanel
+      highlighted="true"
+      id="AgencyBillPaymentArchiveWarningDV">
+      <InputColumn>
+        <TextInput
+          id="ArchiveAlertBar"
+          labelAbove="true"
+          value="DisplayKey.get(&quot;Web.AgencyBillPayments.ArchiveAlert&quot;)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <DetailViewPanel>
+      <InputColumn>
+        <TextInput
+          id="spaceInput"
+          value="null"
+          valueType="java.lang.Object"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </PanelSet>
+</PCF>

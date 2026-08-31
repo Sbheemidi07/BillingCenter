@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="payment.IncomingPayment.handlePaymentReversal(payment, reason)"
+    canEdit="true"
+    id="ProducerPaymentReversalConfirmationPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerPaymentReversalConfirmationPopup(payment : ProducerPaymentRecd)"/>
+    <Variable
+      name="payment"
+      type="ProducerPaymentRecd"/>
+    <Variable
+      name="reason"
+      type="PaymentReversalReason"/>
+    <Screen
+      id="NSFConfirmationScreen">
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            id="Confirmation"
+            label="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.Confirmation&quot;, payment.Amount.render())"/>
+          <TypeKeyInput
+            editable="true"
+            id="Reason"
+            label="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.Reason&quot;)"
+            required="true"
+            value="reason"
+            valueType="typekey.PaymentReversalReason"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

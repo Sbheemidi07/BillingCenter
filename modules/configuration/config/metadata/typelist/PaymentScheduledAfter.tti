@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The event that occurs before a payment is scheduled"
+  name="PaymentScheduledAfter">
+  <typecode
+    code="chargedate"
+    desc="Charge Date"
+    name="Charge Date"
+    priority="10"/>
+  <typecode
+    code="chargeeffectivedate"
+    desc="Charge Effective Date"
+    name="Charge Effective Date"
+    priority="20"/>
+  <typecode
+    code="chargeeffectivedateplusoneperiod"
+    desc="One Interval After Charge Effective Date"
+    name="One Interval After Charge Effective Date"
+    priority="30"/>
+  <typecode
+    code="policyeffectivedate"
+    desc="Policy Effective Date"
+    name="Policy Effective Date"
+    priority="40"/>
+  <typecode
+    code="policyeffectivedateplusoneperiod"
+    desc="One Interval After Policy Effective Date"
+    name="One Interval After Policy Effective Date"
+    priority="50"/>
+</typelist>

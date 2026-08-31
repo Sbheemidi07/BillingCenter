@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="PolicyDetailCommissions.go(refreshPolicyPeriod(policyPeriod))"
+    afterFinish="PolicyDetailCommissions.go(policyPeriod)"
+    beforeCommit="policyTransfer.executeTransfer()"
+    canVisit="perm.PolicyPeriod.plcyprodtx"
+    cancelWarning="DisplayKey.get(&quot;Web.TransferPolicyWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="TransferPolicyWizard">
+    <LocationEntryPoint
+      signature="TransferPolicyWizard(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <!-- Helper object -->
+    <Variable
+      initialValue="newPolicyTransfer()"
+      name="policyTransfer"
+      type="entity.PolTransferByRole"/>
+    <WizardStep
+      id="SelectRole"
+      label="DisplayKey.get(&quot;Web.TransferPolicyWizard.Producer.Label&quot;)"
+      screen="TransferPolicyRoleScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferPolicyWizard.Producer.Title&quot;)"/>
+    <WizardStep
+      id="SelectNew"
+      label="DisplayKey.get(&quot;Web.TransferPolicyWizard.New.Label&quot;)"
+      screen="TransferPolicyNewScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferPolicyWizard.New.Title&quot;)"/>
+    <WizardStep
+      id="Confirmation"
+      label="DisplayKey.get(&quot;Web.TransferPolicyWizard.Confirmation.Label&quot;)"
+      screen="TransferPolicyConfirmationScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferPolicyWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function newPolicyTransfer() : PolTransferByRole {
+      var tpolicy = new PolTransferByRole(policyPeriod.Currency)
+      tpolicy.PolicyPeriod = policyPeriod;
+      tpolicy.CommissionTransferOption = policyPeriod.AgencyBill ? 
+        CommissionTransferOption.TC_POINTINTIME : CommissionTransferOption.TC_ALLFUTURE;
+      tpolicy.RoleToTransfer = PolicyRole.TC_PRIMARY;
+      return tpolicy;
+    }
+    
+/**
+ * Force retrieval of the passed-in policy period from the database.  Need this for example so that when we cancel out of 
+ * the wizard, we don't get an exception on another page that we go to after the cancel (CC-53983)
+ */
+function refreshPolicyPeriod(thePolicyPeriod : PolicyPeriod) : PolicyPeriod {
+  var refreshedPolicyPeriod = gw.api.database.Query.make(entity.PolicyPeriod).compare("PublicID", Equals, thePolicyPeriod.PublicID).select().FirstResult
+  return refreshedPolicyPeriod
+}]]></Code>
+  </Wizard>
+</PCF>

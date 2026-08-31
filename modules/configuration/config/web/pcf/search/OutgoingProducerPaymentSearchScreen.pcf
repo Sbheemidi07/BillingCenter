@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="OutgoingProducerPaymentSearchScreen">
+    <SearchPanel
+      criteriaName="searchCriteria"
+      maxSearchResults="gw.api.system.BCConfigParameters.MaxSearchResults.Value"
+      resultsName="outgoingProducerPmntSearchViews"
+      search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+      searchCriteria="new gw.search.OutgoingProducerPmntSearchCriteria()"
+      searchCriteriaType="gw.search.OutgoingProducerPmntSearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;OutgoingProducerPmntSearchView&gt;">
+      <PanelRef
+        def="OutgoingProducerPaymentSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <Toolbar/>
+        <ListViewPanel
+          editable="false"
+          id="OutgoingProducerPaymentSearchResultsLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="outgoingProducerPmntSearchView"
+            value="outgoingProducerPmntSearchViews"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.OutgoingProducerPmntSearchView&gt;">
+            <!-- IMPORTANT: Do not call outgoingProducerPmntSearchView.OutgoingPayment unless as an argument in a go() or push() call.
+              Instead, simply access the field off the viewEntity. To access a field not already on the viewEntity,
+              configure or extend dm_bc_search_view.xml to add the appropriate viewEntityLink/Name/Column/Typekey, etc.
+              Accessing large entities via FK from viewEntities leads to serious performance issues. -->
+            <Row>
+              <DateCell
+                id="IssueDate"
+                label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.IssueDate&quot;)"
+                sortOrder="1"
+                value="outgoingProducerPmntSearchView.IssueDate"/>
+              <TextCell
+                grow="true"
+                id="CheckNumber"
+                label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.CheckNumber&quot;)"
+                sortBy="outgoingProducerPmntSearchView.CheckNumber"
+                value="outgoingProducerPmntSearchView.PaymentMethod == PaymentMethod.TC_ACH ? &quot;ACH&quot; : outgoingProducerPmntSearchView.CheckNumber"/>
+              <TextCell
+                grow="true"
+                id="Payee"
+                label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.Payee&quot;)"
+                value="outgoingProducerPmntSearchView.PayTo"/>
+              <MonetaryAmountCell
+                currency="outgoingProducerPmntSearchView.Currency"
+                id="Amount"
+                label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.Amount&quot;)"
+                sortBy="outgoingProducerPmntSearchView.Currency, outgoingProducerPmntSearchView.Amount"
+                value="outgoingProducerPmntSearchView.Amount.ofCurrency(outgoingProducerPmntSearchView.Currency)"/>
+              <TypeKeyCell
+                id="PaymentMethod"
+                label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.PaymentMethod&quot;)"
+                value="outgoingProducerPmntSearchView.PaymentMethod"
+                valueType="typekey.PaymentMethod"/>
+              <TypeKeyCell
+                action="OutgoingPaymentDetailPopup.push(outgoingProducerPmntSearchView.OutgoingPayment)"
+                id="Status"
+                label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.Status&quot;)"
+                value="outgoingProducerPmntSearchView.Status"
+                valueType="typekey.OutgoingPaymentStatus"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </SearchPanel>
+  </Screen>
+</PCF>

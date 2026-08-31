@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="SectionCommissionOverride"
+  desc="Overrides the commission for a section type/class and PolicyRole"
+  table="sectioncommissionoverride"
+  type="retireable">
+  <implementsEntity
+    name="Extractable"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="SectionID"
+    desc="The section for which the commission is overridden"
+    fkentity="PolicySection"
+    name="PolicySection"
+    nullok="false"/>
+  <typekey
+    desc="The policy role for which the commission is being overridden"
+    name="Role"
+    nullok="false"
+    typelist="PolicyRole"/>
+  <column
+    desc="The commission rate override for the section and policy role"
+    name="OverrideRate"
+    nullok="true"
+    type="percentagedec"/>
+  <index
+    desc="Index for entity uniqueness"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="SectionID"/>
+    <indexcol
+      keyposition="2"
+      name="Role"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

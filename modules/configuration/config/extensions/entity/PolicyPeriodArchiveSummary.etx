@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="PolicyPeriodArchiveSummary">
+  <column
+    desc="Number of Activities open at the time this PolicyPeriod was archived."
+    name="OpenActivitiesCount"
+    nullok="true"
+    type="integer"/>
+</extension>

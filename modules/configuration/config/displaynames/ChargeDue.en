@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Entity
+  name="ChargeDue">
+  <Columns>
+    <Column
+      beanPath="Transaction.ReversedTransaction.TransactionNumber"
+      name="ReversedTransactionNumber"/>
+    <Column
+      beanPath="ChargeDue.Charge"
+      displayName="true"
+      name="Charge"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.ChargeDue", Charge), ReversedTransactionNumber)]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.ChargeDue.Short", Charge), ReversedTransactionNumber)]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.ChargeDue.Long", Charge), ReversedTransactionNumber)]]></DisplayName>
+</Entity>

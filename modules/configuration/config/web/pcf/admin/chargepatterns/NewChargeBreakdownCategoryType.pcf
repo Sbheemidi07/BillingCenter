@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="pcf.ChargeBreakdownCategoryTypes.go()"
+    afterCommit="pcf.ChargeBreakdownCategoryTypes.go()"
+    canEdit="true"
+    canVisit="perm.System.chargebreakdowncategorytypecreate"
+    id="NewChargeBreakdownCategoryType"
+    parent="ChargeBreakdownCategoryTypes()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewChargeBreakdownCategoryType.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewChargeBreakdownCategoryType()"/>
+    <Variable
+      initialValue="new ChargeBreakdownCategoryType()"
+      name="categoryType"
+      type="ChargeBreakdownCategoryType"/>
+    <Screen
+      id="NewChargeBreakdownCategoryTypeScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="ChargeBreakdownCategoryTypeDetailDV(categoryType)"/>
+      <PanelRef
+        def="LocalizedValuesDV(categoryType, {&quot;Name&quot;}, { DisplayKey.get(&quot;Web.ChargeBreakdownCategoryType.Name&quot;) })"/>
+    </Screen>
+  </Page>
+</PCF>

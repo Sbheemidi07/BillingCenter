@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="OutgoingDisbPmnt"
+  final="true"
+  supertype="OutgoingPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.OutgoingDisbPmntInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.OutgoingDisbPmntImpl"/>
+  <foreignkey
+    columnName="DisbursementID"
+    desc="The disbursement associated with this payment."
+    fkentity="Disbursement"
+    importableagainstexistingobject="false"
+    name="Disbursement"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.payment.OutgoingDisbPmntDBCheckBuilder"/>
+</subtype>

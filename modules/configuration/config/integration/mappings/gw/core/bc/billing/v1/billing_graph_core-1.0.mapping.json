@@ -1,0 +1,24 @@
+{
+  "schemaName": "gw.core.bc.billing.v1.billing_graph_core-1.0",
+  "combine": [
+    "gw.core.bc.billing.v1.billing_core-1.0"
+  ],
+  "mappers": {
+    "Account": {
+      "schemaDefinition": "Account",
+      "root": "entity.Account",
+      "properties": {
+        "paymentInstruments": {
+          "path": "Account.OwnedPaymentInstruments",
+          "mapper": "#/mappers/AccountPaymentInstrument",
+          "eventSafe": false
+        },
+        "paymentRequests": {
+          "path": "Account.PaymentRequests",
+          "mapper": "#/mappers/PaymentRequest",
+          "eventSafe": true
+        }
+      }
+    }
+  }
+}

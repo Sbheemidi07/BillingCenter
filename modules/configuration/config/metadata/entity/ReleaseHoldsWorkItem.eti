@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A Release Hold Type Entry work item"
+  entity="ReleaseHoldsWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="releaseholdsworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="HoldTypeEntryID"
+    desc="HoldTypeEntry instance whose release date has arrived and whose associated trouble ticket hold should be released"
+    exportable="false"
+    fkentity="HoldTypeEntry"
+    getterScriptability="doesNotExist"
+    name="HoldTypeEntry"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<entity
+  abstract="true"
+  final="false"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  desc="A BreakdownItem specifies the amount of money used for a particular set of ChargeBreakdownCategories"
+  entity="BreakdownItem"
+  table="breakdownitem"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.BreakdownItemPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.BreakdownItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.BreakdownItemInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.BreakdownItemImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    desc="The amount of money used for the set of categories"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"/>
+</entity>

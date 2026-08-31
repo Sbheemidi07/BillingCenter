@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="canEdit"
+    id="NewCommissionPaymentAdvanceDV">
+    <Require
+      name="advancePayment"
+      type="AdvanceCmsnPayment"/>
+    <Require
+      name="canEdit"
+      type="Boolean"/>
+    <InputColumn>
+      <Label
+        id="invoiceItemType"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceDV.Details&quot;)"/>
+      <MonetaryAmountInput
+        currency="advancePayment.Currency"
+        editable="true"
+        formatType="currency"
+        id="Amount"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceDV.Amount&quot;)"
+        required="true"
+        value="advancePayment.Amount"/>
+      <DateInput
+        editable="true"
+        id="MaintainUntil"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceDV.MaintainUntil&quot;)"
+        required="true"
+        validationExpression="advancePayment.MaintainUntil &lt;= gw.api.util.DateUtil.currentDate() ? DisplayKey.get(&quot;Web.NewCommissionPaymentAdvanceDV.Error.InvalidMaintainUntil&quot;) : null"
+        value="advancePayment.MaintainUntil"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

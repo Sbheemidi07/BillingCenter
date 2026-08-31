@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="false"
+    canVisit="perm.System.plcytabview and perm.System.plcydelview and not plcyPeriod.Archived"
+    id="PolicyDetailDelinquencies"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailDelinquencies.Title&quot;)">
+    <LocationEntryPoint
+      signature="PolicyDetailDelinquencies(plcyPeriod: PolicyPeriod)"/>
+    <LocationEntryPoint
+      signature="PolicyDetailDelinquencies(plcyPeriod : PolicyPeriod, selectedDelinquencyProcessOnEnter : DelinquencyProcess)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      name="selectedDelinquencyProcessOnEnter"
+      type="DelinquencyProcess"/>
+    <ScreenRef
+      def="DelinquencyProcessesDetailScreen(plcyPeriod, selectedDelinquencyProcessOnEnter)"/>
+  </Page>
+</PCF>

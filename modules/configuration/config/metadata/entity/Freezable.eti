@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="Freezable"
+  requiresType="keyable">
+  <fulldescription><![CDATA[An entity that may be considered "frozen", i.e., immutable, when a
+ related entity is archived.
+
+Entities that are frozen may not be modified or updated in most ways, so that
+they will remain synchronized with any data that has been archived.
+
+Usually once frozen, an entity cannot become un-frozen and therefore mutable
+again.]]></fulldescription>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.Freezable"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.impl.FreezableInternalDelegateMethods"
+    impl="com.guidewire.bc.domain.archive.freeze.impl.FreezableImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.impl.FreezableInternalMethods"/>
+</delegate>

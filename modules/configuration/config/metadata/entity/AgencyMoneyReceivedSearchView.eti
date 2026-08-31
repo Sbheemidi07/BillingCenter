@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of AgencyMoneyReceived lists in BillingCenter's views."
+  entity="AgencyMoneyReceivedSearchView"
+  exportable="false"
+  primaryEntity="AgencyBillMoneyRcvd">
+  <viewEntityLink
+    name="AgencyBillMoneyRcvd"
+    path="ID"/>
+  <viewEntityColumn
+    name="ProducerName"
+    path="Producer.Name"/>
+  <viewEntityColumn
+    name="ReceivedDate"
+    path="ReceivedDate"/>
+  <viewEntityColumn
+    name="Amount"
+    path="Amount_amt"/>
+  <viewEntityTypekey
+    name="PaymentMethod"
+    path="PaymentInstrument.PaymentMethod"/>
+  <viewEntityColumn
+    name="Token"
+    path="PaymentInstrument.Token"/>
+  <viewEntityColumn
+    name="RefNumber"
+    path="RefNumber"/>
+  <viewEntityTypekey
+    name="Currency"
+    path="Producer.Currency"/>
+</viewEntity>

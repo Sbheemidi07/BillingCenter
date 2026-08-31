@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    editable="true"
+    id="Multicurrency_NewPaymentRequestScreen">
+    <Require
+      name="paymentRequest"
+      type="PaymentRequest"/>
+    <Variable
+      initialValue="paymentRequest.Account"
+      name="account"
+      type="Account"/>
+    <Variable
+      name="payMethod"
+      type="PaymentMethod"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <PanelRef
+      def="Multicurrency_PaymentRequestDV(paymentRequest)"/>
+  </Screen>
+</PCF>

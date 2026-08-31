@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- LocationGroup for the "Policy" tab pages -->
+  <LocationGroup
+    acceleratedMenuActions="PolicyDetailAcceleratedMenuActions(plcyPeriod)"
+    afterEnter="gw.api.web.policy.PolicyPeriodUtil.addToRecentlyViewedPolicyPeriods(plcyPeriod)"
+    canVisit="plcyPeriod.ViewableByCurrentUser"
+    id="PolicyGroup"
+    infoBar="PolicyInfoBar(plcyPeriod)"
+    menuActions="PolicyDetailMenuActions(plcyPeriod)"
+    parent="PolicyForward()"
+    title="&quot;&quot;">
+    <LocationEntryPoint
+      signature="PolicyGroup(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <LocationRef
+      location="PolicyOverview(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailContacts(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailTransactions(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailCharges(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailPayments(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailCommissions(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailHistory(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailTroubleTickets(plcyPeriod, true, true)"/>
+    <!-- Policy needs to be passed on the entry point to avoid usage of outdated cached searches, where policies have been transferred to different accounts -->
+    <LocationRef
+      location="PolicyDetailDocuments(plcyPeriod.Policy, plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailNotes(plcyPeriod, true)"/>
+    <LocationRef
+      location="PolicyDetailLedger(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailJournal(plcyPeriod)"/>
+    <LocationRef
+      location="PolicyDetailDelinquencies(plcyPeriod)"/>
+  </LocationGroup>
+</PCF>

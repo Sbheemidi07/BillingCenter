@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Wizard flow that should guide the user through the process of creating a generic charge -->
+  <Wizard
+    beforeCommit="helper.BillingInstruction.execute()"
+    canVisit="perm.Transaction.gentxn"
+    cancelWarning="DisplayKey.get(&quot;Web.NewTransactionWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="AccountNewTransactionWizard">
+    <LocationEntryPoint
+      signature="AccountNewTransactionWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.accounting.NewGeneralSingleChargeHelper (account, gw.transaction.UserTransactionType.FEE_OR_GENERAL)"
+      name="helper"
+      type="gw.accounting.NewGeneralSingleChargeHelper"/>
+    <!-- Specify the steps of the New Transaction Wizard -->
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewTransactionWizard.AccountPolicySearch.Label&quot;)"
+      screen="NewTransactionAccountPoliciesScreen(helper)"
+      title="DisplayKey.get(&quot;Web.NewTransactionWizard.AccountPolicySearch.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewTransactionWizard.Charges.Label&quot;)"
+      screen="ChargeDetailsScreen(helper)"
+      title="DisplayKey.get(&quot;Web.NewTransactionWizard.Charges.Title&quot;)"/>
+  </Wizard>
+</PCF>

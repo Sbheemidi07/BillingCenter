@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A collection of payment items to track funds "
+  entity="PaymentItemGroup"
+  loadable="false"
+  table="paymentitemgroup"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsUse"
+    impl="com.guidewire.bc.domain.fundstracking.impl.PaymentItemGroupImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.PaymentItemGroupInternalMethods"
+    impl="com.guidewire.bc.domain.fundstracking.impl.PaymentItemGroupImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsSource"
+    impl="com.guidewire.bc.domain.fundstracking.impl.PaymentItemGroupImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <monetaryamount
+    amountColumnName="TotalAmountDenorm"
+    desc="The sum of the amounts of the payment items in this set"
+    name="TotalAmountDenorm"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <column
+    desc="The event date for this PaymentItemGroup"
+    name="EventDate"
+    nullok="false"
+    setterScriptability="hidden"
+    type="datetime"/>
+  <foreignkey
+    columnName="UnappliedFundID"
+    desc="The unapplied fund associated with paying the items in this group."
+    fkentity="UnappliedFund"
+    name="UnappliedFund"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    desc="The reason that these payment items are linked."
+    name="Reason"
+    nullok="false"
+    typelist="PaymentItemGroupReason"/>
+  <column
+    default="false"
+    desc="True if any dist items in this group have ever been frozen. They may no longer be present due to archiving, they may be retrieved, or they may exist in a slushy dist."
+    name="ImpactedByArchiving"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <array
+    arrayentity="PaymentItemAction"
+    desc="The join entities linking this set to its payment items."
+    name="PaymentItemActions"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.fundstracking.PaymentItemGroupDBCheckBuilder"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.PaymentItemGroupPublicMethods"/>
+</entity>

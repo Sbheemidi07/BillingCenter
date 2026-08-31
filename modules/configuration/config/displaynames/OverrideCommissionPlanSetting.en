@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  OverrideCommissionPlanSetting  ============================================================================================================ -->
+<Entity
+  name="OverrideCommissionPlanSetting">
+  <Columns>
+    <Column
+      beanPath="OverrideCommissionPlanSetting.PolicyCommission.ProducerCode.Producer"
+      displayName="true"
+      name="Producer"/>
+    <Column
+      beanPath="OverrideCommissionPlanSetting.PolicyCommission.Role"
+      name="Role"
+      sortOrder="1"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.locale.DisplayKey.get("Java.OverrideCommissionPlanSetting.DisplayName", Role, Producer)]]></DisplayName>
+</Entity>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  HistoryEventContainer Delegate  ==================================================================== -->
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="HistoryEventContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.HistoryEventContainerPublicMethods"
+    impl="com.guidewire.bc.domain.history.impl.HistoryEventContainerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.impl.HistoryEventContainerInternalMethods"
+    impl="com.guidewire.bc.domain.history.impl.HistoryEventContainerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.impl.HistoryEventContainerImplCallback"/>
+</delegate>

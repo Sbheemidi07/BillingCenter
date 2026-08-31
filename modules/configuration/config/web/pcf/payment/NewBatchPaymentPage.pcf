@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterCancel="DesktopBatchPaymentsSearch.go()"
+    afterCommit="BatchPaymentDetailsPage.go(batchPaymentDetailsView.BatchPayment)"
+    canEdit="true"
+    canVisit="perm.System.viewdesktop and perm.BatchPayment.process"
+    id="NewBatchPaymentPage"
+    parent="DesktopBatchPaymentsSearch()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewBatchPaymentPage.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewBatchPaymentPage(currency:Currency)"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <Variable
+      initialValue="gw.web.payment.batch.BatchPaymentDetailsView.newCreationInstance(CurrentLocation,currency)"
+      name="batchPaymentDetailsView"
+      type="gw.web.payment.batch.BatchPaymentDetailsView"/>
+    <ScreenRef
+      def="BatchPaymentDetailsScreen(batchPaymentDetailsView)"/>
+  </Page>
+</PCF>

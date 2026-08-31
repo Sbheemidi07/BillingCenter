@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Logical bucket for a set of financial transactions"
+  entity="TAccount"
+  final="false"
+  overwrittenInStagingTable="true"
+  table="taccount"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.TAccountPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.TAccountOwnerProvider"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountOwnerProviderImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.TAccountOwnerProvider"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountOwnerProviderImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.system.entity.BCNonRemovable"
+    impl="com.guidewire.bc.system.entity.BCNonRemovableImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <monetaryamount
+    amountColumnName="BalanceDenorm"
+    createAmountHistogram="true"
+    desc="Denormalized current balance of the T-Account. Only valid for database queries. At all times, this balance should be equal to the sum of all &quot;normal&quot; line item amounts less the sum of all &quot;opposite normal&quot; line item amounts. For example, on a T-Account with a normal balance of debit, this column should equal the sum of all debit line items less the sum of all credit line items."
+    name="BalanceDenorm"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <foreignkey
+    columnName="TAccountContainerID"
+    desc="The container of this t-account"
+    fkentity="TAccountContainer"
+    importableagainstexistingobject="false"
+    name="TAccountContainer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="TAccountPatternID"
+    desc="The pattern for this t-account"
+    fkentity="TAccountPattern"
+    ignoreforevents="true"
+    name="TAccountPattern"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <array
+    arrayentity="LineItem"
+    desc="Set of line items associated with this t-account"
+    exportable="false"
+    name="LineItems"
+    setterScriptability="doesNotExist"/>
+  <events/>
+  <index
+    desc="Covers the most commonly accessed columns and also speeds up search by container and pattern"
+    name="taccountcover"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="TAccountContainerID"/>
+    <indexcol
+      keyposition="2"
+      name="TAccountPatternID"/>
+    <indexcol
+      keyposition="3"
+      name="BalanceDenorm"/>
+    <indexcol
+      keyposition="4"
+      name="ID"/>
+  </index>
+  <index
+    desc="Speeds up the new payment and automatic disbursement writer queries"
+    name="taccountwriter">
+    <indexcol
+      keyposition="1"
+      name="TAccountPatternID"/>
+    <indexcol
+      keyposition="2"
+      name="BalanceDenorm"/>
+    <indexcol
+      keyposition="3"
+      name="TAccountContainerID"/>
+  </index>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.TAccountBalanceDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.TAccountsMatchTAccountPatternDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.TAccountsUniqueByFieldsDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.NonProducerCommissionsPayableTAccountBalanceZeroDBCheckBuilder"/>
+</entity>

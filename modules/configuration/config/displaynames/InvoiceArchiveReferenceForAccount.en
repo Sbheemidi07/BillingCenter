@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="InvoiceArchiveReferenceForAccount">
+  <Columns>
+    <Column
+      beanPath="InvoiceArchiveReferenceForAccount.InvoiceArchiveReference.Invoice"
+      displayName="true"
+      name="invoice"/>
+    <Column
+      beanPath="InvoiceArchiveReferenceForAccount.Account"
+      displayName="true"
+      name="account"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get(
+    "DisplayName.InvoiceArchiveReferenceByChargeOwner",
+    invoice,
+    Account.Type.DisplayName,
+    account)</DisplayName>
+</Entity>

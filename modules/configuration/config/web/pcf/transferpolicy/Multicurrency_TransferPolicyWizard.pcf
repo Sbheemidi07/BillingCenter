@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="Multicurrency_PolicyDetailCommissions.go(transferHelper.refreshPolicyPeriod(policyPeriod))"
+    afterFinish="Multicurrency_PolicyDetailCommissions.go(policyPeriod)"
+    beforeCommit="policyTransfer.executeTransferForAllCurrencies()"
+    canVisit="perm.PolicyPeriod.plcyprodtx"
+    cancelWarning="DisplayKey.get(&quot;Web.TransferPolicyWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="Multicurrency_TransferPolicyWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_TransferPolicyWizard(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <!-- Helper object -->
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_TransferPolicyHelper()"
+      name="transferHelper"
+      type="gw.api.web.account.Multicurrency_TransferPolicyHelper"/>
+    <Variable
+      initialValue="transferHelper.newPolicyTransfer(policyPeriod)"
+      name="policyTransfer"
+      type="entity.PolTransferByRole"/>
+    <WizardStep
+      id="SelectRole"
+      label="DisplayKey.get(&quot;Web.TransferPolicyWizard.Producer.Label&quot;)"
+      screen="TransferPolicyRoleScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferPolicyWizard.Producer.Title&quot;)"/>
+    <WizardStep
+      id="SelectNew"
+      label="DisplayKey.get(&quot;Web.TransferPolicyWizard.New.Label&quot;)"
+      screen="TransferPolicyNewScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferPolicyWizard.New.Title&quot;)"/>
+    <WizardStep
+      id="Confirmation"
+      label="DisplayKey.get(&quot;Web.TransferPolicyWizard.Confirmation.Label&quot;)"
+      screen="Multicurrency_TransferPolicyConfirmationScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferPolicyWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when we release money from a producer's suspense t-account back to the unapplied t-account"
+  displayName="Producer Suspense To Unapplied"
+  entity="ProdSuspenseReleaseTxn"
+  supertype="BaseProdSuspenseTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.BaseProdSuspenseTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProdSuspenseReleaseTxnImpl"/>
+</subtype>

@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  admin="true"
+  desc="Represents a sub-plan of a commission plan. A sub-plan consists of a set of restrictions and commission parameters. When calculating commission for a policy, the first sub-plan whose restrictions are satisfied by the policy in question is used to determine commission."
+  entity="CommissionSubPlan"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="commissionsubplan"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.impl.CommissionSubPlanInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionSubPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.CommissionSubPlanPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionSubPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionSubPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionSubPlanImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <array
+    arrayentity="CommissionableChargeItem"
+    desc="The charges for which commission may be calculated."
+    name="CommissionableChargeItems"
+    owner="true"/>
+  <foreignkey
+    columnName="CommissionPlanID"
+    desc="FK to container."
+    fkentity="CommissionPlan"
+    name="CommissionPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <column
+    desc="The name of the sub-plan"
+    name="Name"
+    nullok="false"
+    type="shorttext">
+    <localization
+      nullok="false"
+      tableName="cmsnsp_name_l10n"/>
+  </column>
+  <array
+    arrayentity="Incentive"
+    desc="Incentives for the sub-plan"
+    name="Incentives"
+    owner="true"/>
+  <typekey
+    desc="The criteria used for determining when commission becomes payable."
+    name="PayableCriteria"
+    nullok="false"
+    typelist="PayableCriteria"/>
+  <column
+    desc="If the PayableCriteria property is set to On Percentage Paid, this property must be set to specify the actual percentage that must be paid to cause commissions to be earned"
+    name="PercentageToEarn"
+    nullok="true"
+    type="percentagedec"/>
+  <column
+    desc="If the PayableCriteria property is set to On Percentage Paid, this property must be set to specify the actual percentage that must be paid to prevent already earned commissions from becoming unearned"
+    name="PercentageToUnearn"
+    nullok="true"
+    type="percentagedec"/>
+  <array
+    arrayentity="CommissionSubPlanRate"
+    desc="The table of rates at which different policy roles are commissioned."
+    exportable="false"
+    getterScriptability="hidden"
+    name="Rates"
+    owner="true"
+    setterScriptability="hidden">
+    <link-association>
+      <typelist-map
+        field="Role"/>
+    </link-association>
+  </array>
+  <array
+    arrayentity="CommissionSubPlanSectionRate"
+    desc="The commission rates for the section type/class"
+    name="CommissionSubPlanSectionRates"
+    owner="true"/>
+  <array
+    arrayentity="CommissionSubPlanChargePatternRate"
+    desc="The rates at which special charge patterns are commissioned."
+    exportable="false"
+    name="SpecialChargePatternRates"
+    owner="true"/>
+  <column
+    desc="The order of this sub-plan in the containing commission plan's sub-plans list. When determining which sub-plan to use, sub-plans will be scanned in ascending order by this value."
+    getterScriptability="doesNotExist"
+    name="SubPlanOrder"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="integer"/>
+  <column
+    desc="Determines whether or not to suspend payability if the policy is delinquent"
+    name="SuspendForDelinquency"
+    nullok="false"
+    type="bit"/>
+  <index
+    desc="Legacy"
+    name="commsubplanorder"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CommissionPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="SubPlanOrder"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+  <index
+    desc="Legacy"
+    name="commsubplanname"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CommissionPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="Name"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

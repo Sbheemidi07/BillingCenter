@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="InvoiceSearchDV">
+    <Require
+      name="searchCriteria"
+      type="gw.search.InvoiceSearchCriteria"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.SearchCriteria&quot;)"/>
+      <TextInput
+        editable="true"
+        id="InvoiceNumberCriterion"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.InvoiceNumber&quot;)"
+        value="searchCriteria.InvoiceNumber"/>
+      <DateInput
+        editable="true"
+        id="EarliestDateCriterion"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.EarliestDate&quot;)"
+        value="searchCriteria.EarliestDate"/>
+      <DateInput
+        editable="true"
+        id="LatestDateCriterion"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.LatestDate&quot;)"
+        value="searchCriteria.LatestDate"/>
+      <TypeKeyInput
+        editable="true"
+        id="CurrencyCriterion"
+        label="DisplayKey.get(&quot;Web.AccountSearchDV.Currency&quot;)"
+        value="searchCriteria.CurrencyCriterion"
+        valueType="typekey.Currency"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+        <PostOnChange
+          onChange="blankMinimumAndMaximumFields()"/>
+      </TypeKeyInput>
+      <MonetaryAmountInput
+        available="(searchCriteria.CurrencyCriterion != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.CurrencyCriterion)"
+        editable="true"
+        id="MinAmountCriterion"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.MinAmount&quot;)"
+        value="searchCriteria.MinAmount"/>
+      <MonetaryAmountInput
+        available="(searchCriteria.CurrencyCriterion != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.CurrencyCriterion)"
+        editable="true"
+        id="MaxAmountCriterion"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.MaxAmount&quot;)"
+        value="searchCriteria.MaxAmount"/>
+      <PickerInput
+        conversionExpression="PickedValue.DisplayName"
+        editable="true"
+        id="AccountNumberCriterion"
+        label="DisplayKey.get(&quot;Web.InvoiceSearchDV.AccountNumber&quot;)"
+        pickLocation="AccountSearchPopup.push()"
+        value="searchCriteria.AccountNumber"
+        valueType="java.lang.String"/>
+    </InputColumn>
+    <InputColumn>
+      <InputSetRef
+        def="ContactCriteriaInputSet(searchCriteria.ContactCriteria)"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+    <Code><![CDATA[function blankMinimumAndMaximumFields() {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

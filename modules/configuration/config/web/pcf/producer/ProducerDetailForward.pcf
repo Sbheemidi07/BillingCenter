@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Note: This is called in BCConstructors.java -->
+  <Forward
+    canVisit="perm.System.prodtabview and perm.System.prodsummview and producer.ViewableByCurrentUser"
+    id="ProducerDetailForward">
+    <LocationEntryPoint
+      signature="ProducerDetailForward(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="gw.api.system.BCConfigParameters.MulticurrencyDedicatedUIEnabled.Value"
+      name="MulticurrencyDedicatedUIEnabled"
+      type="boolean"/>
+    <Variable
+      initialValue="producer.isMulticurrencyProducer()"
+      name="MulticurrencyProducer"
+      type="boolean"/>
+    <Variable
+      initialValue="MulticurrencyDedicatedUIEnabled and MulticurrencyProducer"
+      name="RedirectMulticurrency"
+      type="boolean"/>
+    <ForwardCondition
+      action="ProducerDetail.go(producer)"
+      condition="not RedirectMulticurrency"/>
+    <ForwardCondition
+      action="Multicurrency_ProducerDetail.go(producer.MainProducerForCurrencyGroup)"
+      condition="RedirectMulticurrency"/>
+  </Forward>
+</PCF>

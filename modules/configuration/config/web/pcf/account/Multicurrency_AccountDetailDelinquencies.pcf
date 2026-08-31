@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="false"
+    canVisit="perm.System.accttabview and perm.System.acctdelview"
+    id="Multicurrency_AccountDetailDelinquencies"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailDelinquencies.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailDelinquencies(account : Account)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailDelinquencies(account : Account, selectedDelinquencyProcessOnEnter : DelinquencyProcess)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="(account.DelinquencyProcesses.length == 0 ? null : account.DelinquencyProcesses[0])"
+      name="selectedDelinquencyProcessOnEnter"
+      type="DelinquencyProcess"/>
+    <ScreenRef
+      def="Multicurrency_DelinquencyProcessesDetailScreen(account, selectedDelinquencyProcessOnEnter)"/>
+  </Page>
+</PCF>

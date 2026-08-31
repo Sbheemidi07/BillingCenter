@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteoff.doWriteOff()"
+    canVisit="perm.System.agencywo"
+    cancelWarning="DisplayKey.get(&quot;Web.NewWriteoffWizard.CancelConfirmation&quot;)"
+    id="Multicurrency_ProducerWriteoffWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_ProducerWriteoffWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="new gw.api.web.producer.Multicurrency_ProducerWriteOffsHelper(producer)"
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_ProducerWriteOffsHelper"/>
+    <Variable
+      initialValue="uiHelper.createUIWriteoff(CurrentLocation.Bundle)"
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Label&quot;)"
+      onExit="uiHelper.onExitFromDetailsStep(uiWriteoff)"
+      screen="Multicurrency_NewWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.ProducerWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Label&quot;)"
+      screen="NewWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.ProducerWriteoffWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

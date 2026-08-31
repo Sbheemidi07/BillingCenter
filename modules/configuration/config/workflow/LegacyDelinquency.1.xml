@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow
+  subtype="LegacyDelinquency"
+  version="1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="workflow.xsd">
+  <Context>
+    <Symbol
+      name="dlnqProcess"
+      type="DelinquencyProcess"
+      value="Workflow.DelinquencyProcess"/>
+    <Symbol
+      name="acct"
+      type="Account"
+      value="Workflow.DelinquencyProcess.Account"/>
+  </Context>
+  <Start
+    firstStep="Inception"/>
+  <ManualStep
+    desc="Inception"
+    id="Inception"
+    layoutid="1638460516">
+    <Enter><![CDATA[// inception processing
+    if (dlnqProcess.InceptionDate == null) {
+      dlnqProcess.onInception()
+    }]]></Enter>
+    <Trigger
+      desc="Exit if customer paid their balance"
+      id="ExitDelinquency"
+      layoutid="221429860"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc="Send first dunning letter only when scheduled"
+      id="FirstDunningLetter"
+      layoutid="2129980416"
+      nextStep="FirstDunningLetter"
+      timeAbsolute="dlnqProcess.getTargetDate(DelinquencyEventName.TC_DUNNINGLETTER1)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="启动"/>
+    <StepLocalization
+      locale="de"
+      name="Inkrafttreten"/>
+    <StepLocalization
+      locale="es"
+      name="Inicio"/>
+    <StepLocalization
+      locale="pt"
+      name="Início"/>
+    <StepLocalization
+      locale="fr"
+      name="Date d'effet"/>
+    <StepLocalization
+      locale="ru"
+      name="Начало"/>
+    <StepLocalization
+      locale="ja"
+      name="開始"/>
+    <StepLocalization
+      locale="it"
+      name="Inizio"/>
+    <StepLocalization
+      locale="nl"
+      name="Begin"/>
+  </ManualStep>
+  <!-- ====================================================================
+       First Dunning Letter
+       ==================================================================== -->
+  <ManualStep
+    desc="send first dunning letter if legacy system has not already completed the event"
+    id="FirstDunningLetter"
+    layoutid="1749246038">
+    <Enter><![CDATA[// send first dunning letter if legacy system has not already completed the event
+    var eventName = DelinquencyEventName.TC_DUNNINGLETTER1
+      var event = dlnqProcess.getProcessEventById(eventName)
+      if (!event.Completed) {
+        dlnqProcess.sendDunningLetterFromTarget()
+        event.flagCompleted()
+      } else {
+        event.flagCurrent()
+      }]]></Enter>
+    <Trigger
+      desc="Exit if customer paid their balance"
+      id="ExitDelinquency"
+      layoutid="28456222"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc="Send second dunning letter only when scheduled"
+      id="SecondDunningLetter"
+      layoutid="1522353520"
+      nextStep="SecondDunningLetter"
+      timeAbsolute="dlnqProcess.getTargetDate(DelinquencyEventName.TC_DUNNINGLETTER2)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="若遗留系统尚未完成事件则发送第一次催款函"/>
+    <StepLocalization
+      locale="de"
+      name="Erstes Mahnschreiben senden, wenn das Altsystem das Ereignis noch nicht abgeschlossen hat"/>
+    <StepLocalization
+      locale="es"
+      name="enviar primera carta de cobranza en caso de que el sistema heredado no haya completado la acción"/>
+    <StepLocalization
+      locale="pt"
+      name="enviar a primeira carta de cobrança se o sistema legado ainda não tiver concluído o evento"/>
+    <StepLocalization
+      locale="fr"
+      name="Envoyer la première demande de paiement si l'ancien système n'a pas totalement traité l'événement"/>
+    <StepLocalization
+      locale="ru"
+      name="отправить первое письмо-напоминание, если унаследованная система еще не обработала событие"/>
+    <StepLocalization
+      locale="ja"
+      name="レガシーシステムでまだイベントが完了していない場合、1 通目の催促状を送信する"/>
+    <StepLocalization
+      locale="it"
+      name="invia prima comunicazione di messa in mora se il sistema non ha già completato l'evento"/>
+    <StepLocalization
+      locale="nl"
+      name="Eerste betalingsherinnering verzenden indien het oude systeem de gebeurtenis niet reeds voltooid heeft"/>
+  </ManualStep>
+  <!-- ====================================================================
+       Second Dunning Letter
+       ==================================================================== -->
+  <ManualStep
+    desc="Second Dunning Letter"
+    id="SecondDunningLetter"
+    layoutid="527033236">
+    <Enter><![CDATA[// send second dunning letter if legacy system has not already completed the event
+    var eventName = DelinquencyEventName.TC_DUNNINGLETTER2
+      var event = dlnqProcess.getProcessEventById(eventName)
+      if (!event.Completed) {
+        dlnqProcess.sendDunningLetterFromTarget()
+        event.flagCompleted()
+      } else {
+        event.flagCurrent()
+      }]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1075440282"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc=""
+      id="Cancellation"
+      layoutid="1702446422"
+      nextStep="Cancellation"
+      timeAbsolute="dlnqProcess.getTargetDate(DelinquencyEventName.TC_CANCELLATION)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="第二次催款函"/>
+    <StepLocalization
+      locale="de"
+      name="Zweites Mahnschreiben"/>
+    <StepLocalization
+      locale="es"
+      name="Segunda carta de cobranza"/>
+    <StepLocalization
+      locale="pt"
+      name="Segunda carta de cobrança"/>
+    <StepLocalization
+      locale="fr"
+      name="Seconde demande de paiement"/>
+    <StepLocalization
+      locale="ru"
+      name="Второе письмо-напоминание"/>
+    <StepLocalization
+      locale="ja"
+      name="2 通目の催促状"/>
+    <StepLocalization
+      locale="it"
+      name="Seconda comunicazione di messa in mora"/>
+    <StepLocalization
+      locale="nl"
+      name="Tweede betalingsherinnering"/>
+  </ManualStep>
+  <!-- ====================================================================
+       Cancellation
+       ==================================================================== -->
+  <ManualStep
+    desc="Cancellation"
+    id="Cancellation"
+    layoutid="471248927">
+    <Enter><![CDATA[// cancel policy if legacy system has not already completed the event
+    var eventName = DelinquencyEventName.TC_CANCELLATION
+      var event = dlnqProcess.getProcessEventById(eventName)
+      if (!event.Completed) {
+        dlnqProcess.cancelTarget()
+        event.flagCompleted()
+      } else {
+        event.flagCurrent()
+      }]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1178356682"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="CancellationFinished"
+      layoutid="546561740"
+      nextStep="CancellationFinished"
+      timeAbsolute="dlnqProcess.getProcessEventById(DelinquencyEventName.TC_CANCELLATION).CompletionTime"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="取消"/>
+    <StepLocalization
+      locale="de"
+      name="Kündigung"/>
+    <StepLocalization
+      locale="es"
+      name="Cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Расторжение"/>
+    <StepLocalization
+      locale="ja"
+      name="解約"/>
+    <StepLocalization
+      locale="it"
+      name="Cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Annulering"/>
+  </ManualStep>
+  <!-- ====================================================================
+       End Delinquency Process
+       ==================================================================== -->
+  <Outcome
+    desc="Outcome after the policy goes through cancellation, collections, and writeoff"
+    id="CancellationFinished"
+    layoutid="1115332406">
+    <Enter><![CDATA[dlnqProcess.Account.Collecting = false]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="保单经过取消、托收和销账后输出结果"/>
+    <StepLocalization
+      locale="de"
+      name="Ergebnis nachdem die Police Stornierung, Inkasso und Abschreibung durchlaufen hat"/>
+    <StepLocalization
+      locale="es"
+      name="Resultado después de que la política pasa por la cancelación, recolección y anulación"/>
+    <StepLocalization
+      locale="pt"
+      name="Resultado depois que a apólice passa por cancelamento, cobranças e baixa"/>
+    <StepLocalization
+      locale="fr"
+      name="Résultat une fois que la police est passée par l'annulation, le recouvrement et la radiation"/>
+    <StepLocalization
+      locale="ru"
+      name="Результат после выполнения для договора процедуры аннулирования, денежных сборов и списания"/>
+    <StepLocalization
+      locale="ja"
+      name="保険契約の解約、集金、損金処理の完了後の結果"/>
+    <StepLocalization
+      locale="it"
+      name="Risultato dopo che la polizza è oggetto di cancellazione, recupero crediti e storno"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitkomst nadat de polis beëindiging, incasso's en afschrijving heeft doorlopen"/>
+  </Outcome>
+  <Outcome
+    desc="Outcome when the policy returns to good standing before cancellation"
+    id="ExitDelinquencyBeforeCancellation"
+    layoutid="6992979">
+    <Enter><![CDATA[dlnqProcess.Account.Collecting = false]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="保单在取消前恢复良好状态时输出结果"/>
+    <StepLocalization
+      locale="de"
+      name="Ergebnis, wenn Police vor Stornierung wieder „In Ordnung“ ist"/>
+    <StepLocalization
+      locale="es"
+      name="Resultado una vez que la política vuelve a una buena situación antes de la cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Resultado quando a apólice retorna a adimplência antes do cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Résultat lorsque la police est de nouveau en règle avant l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Результат, когда договору возвращается надлежащий статус перед аннулированием"/>
+    <StepLocalization
+      locale="ja"
+      name="保険契約が解約前の健全な状態に戻った場合の結果"/>
+    <StepLocalization
+      locale="it"
+      name="Risultato quando la polizza torna in regola prima della cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitkomst wanneer de polis terugkeert naar goede staat voorafgaand aan beëindiging"/>
+  </Outcome>
+  <Outcome
+    desc="Outcome when the policy returns to good standing after cancellation"
+    id="ExitDelinquencyAfterCancellation"
+    layoutid="1566881115">
+    <Enter><![CDATA[dlnqProcess.rescindOrReinstateTarget()
+      dlnqProcess.Account.Collecting = false
+      dlnqProcess.flagEventCompleted(DelinquencyEventName.TC_RESCINDREINSTATE)]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="保单在取消后恢复良好状态时输出结果"/>
+    <StepLocalization
+      locale="de"
+      name="Ergebnis, wenn Police nach Stornierung wieder „In Ordnung“ ist"/>
+    <StepLocalization
+      locale="es"
+      name="Resultado una vez que la política vuelve a una buena situación después de la cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Resultado quando a apólice retorna a adimplência depois do cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Résultat lorsque la police est de nouveau en règle après l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Результат, когда договору возвращается надлежащий статус после аннулирования"/>
+    <StepLocalization
+      locale="ja"
+      name="保険契約が解約後に健全な状態に戻った場合の結果"/>
+    <StepLocalization
+      locale="it"
+      name="Risultato quando la polizza torna in regola prima dopo la cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitkomst wanneer de polis terugkeert naar goede staat na beëindiging"/>
+  </Outcome>
+  <Finish><![CDATA[// Reset account back to standard delinquency plan, as long as there aren't any loaded, 
+// active delinquencies that haven't had their workflows started yet.
+  dlnqProcess.resetStagingDelinquencyPlanIfPossible()]]></Finish>
+  <Layout>
+    <BoxUI
+      height="4"
+      layoutid="1249619837"
+      width="8"
+      x="0"
+      y="0"/>
+    <BoxUI
+      height="4"
+      layoutid="2130871815"
+      width="8"
+      x="0"
+      y="0"/>
+    <BoxUI
+      height="4"
+      layoutid="1749246038"
+      width="20"
+      x="0"
+      y="13"/>
+    <BoxUI
+      height="4"
+      layoutid="471248927"
+      width="20"
+      x="0"
+      y="31"/>
+    <BoxUI
+      height="4"
+      layoutid="1638460516"
+      width="20"
+      x="0"
+      y="4"/>
+    <BoxUI
+      height="4"
+      layoutid="1115332406"
+      width="20"
+      x="29"
+      y="34"/>
+    <BoxUI
+      height="6"
+      layoutid="6992979"
+      width="20"
+      x="29"
+      y="11"/>
+    <BoxUI
+      height="6"
+      layoutid="1566881115"
+      width="20"
+      x="29"
+      y="26"/>
+    <ArrowUI
+      layoutid="2125297333"
+      visible="false"/>
+    <ArrowUI
+      layoutid="423086931"
+      visible="false"/>
+    <ArrowUI
+      layoutid="28456222"
+      visible="true">
+      <PointUI
+        x="20"
+        y="15"/>
+      <PointUI
+        x="29"
+        y="14"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1522353520"
+      visible="true">
+      <PointUI
+        x="10"
+        y="17"/>
+      <PointUI
+        x="10"
+        y="22"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="221429860"
+      visible="true">
+      <PointUI
+        x="20"
+        y="6"/>
+      <PointUI
+        x="29"
+        y="12"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="2129980416"
+      visible="true">
+      <PointUI
+        x="10"
+        y="8"/>
+      <PointUI
+        x="10"
+        y="13"/>
+    </ArrowUI>
+    <BoxUI
+      height="4"
+      layoutid="527033236"
+      width="20"
+      x="0"
+      y="22"/>
+    <ArrowUI
+      layoutid="1075440282"
+      visible="true">
+      <PointUI
+        x="20"
+        y="24"/>
+      <PointUI
+        x="29"
+        y="16"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1702446422"
+      visible="true">
+      <PointUI
+        x="10"
+        y="26"/>
+      <PointUI
+        x="10"
+        y="31"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1178356682"
+      visible="true">
+      <PointUI
+        x="20"
+        y="32"/>
+      <PointUI
+        x="29"
+        y="31"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="546561740"
+      visible="true">
+      <PointUI
+        x="20"
+        y="34"/>
+      <PointUI
+        x="29"
+        y="35"/>
+    </ArrowUI>
+  </Layout>
+</Workflow>

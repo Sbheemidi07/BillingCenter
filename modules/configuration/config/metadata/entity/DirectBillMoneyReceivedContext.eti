@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for DirectBillMoneyReceived-level transactions."
+  entity="DirectBillMoneyReceivedContext"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="dbmoneyrcvdcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="Reference to the Account from which this payment was received."
+    fkentity="Account"
+    ignoreforevents="true"
+    name="Account"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="DirectBillMoneyRcvdID"
+    desc="Reference to the DirectBillMoneyReceived payment details that goes with this transaction."
+    fkentity="DirectBillMoneyRcvd"
+    ignoreforevents="true"
+    name="DirectBillMoneyRcvd"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to DirectBillMoneyReceivedTxn"
+    fkentity="DirectBillMoneyReceivedTxn"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

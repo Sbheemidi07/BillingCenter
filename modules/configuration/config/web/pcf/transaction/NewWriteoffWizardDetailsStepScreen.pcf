@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewWriteoffWizardDetailsStepScreen">
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="today"
+      type="java.util.Date"/>
+    <Variable
+      initialValue="uiWriteoff.WriteOff.MaxPotentialWriteOffAmount"
+      name="maximumAmount"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <PanelRef
+      def="MinimalTAccountOwnerDetailsDV(uiWriteoff.WriteOff.TAccountOwner, null)"
+      mode="TAccountOwnerDetailsMode"/>
+    <DetailViewPanel
+      id="WriteoffDetailsDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.WriteOffDetails&quot;)"/>
+        <RangeInput
+          editable="true"
+          id="ChargePattern"
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.ChargePattern&quot;)"
+          value="uiWriteoff.ChargePattern"
+          valueRange="uiWriteoff.WriteOff.TAccountOwner.ChargePatterns?.toTypedArray()"
+          valueType="entity.ChargePattern"
+          visible="TAccountOwnerDetailsMode != &quot;producer&quot;">
+          <PostOnChange
+            onChange="if (uiWriteoff.UseFullAmount) {uiWriteoff.Amount = uiWriteoff.FullAmount}"/>
+        </RangeInput>
+        <CheckBoxInput
+          editable="maximumAmount.IsPositive"
+          id="UseFullAmount"
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.FullAmount&quot;, uiWriteoff.WriteOff.MaxPotentialWriteOffAmount.render())"
+          validationExpression="uiWriteoff.UseFullAmount ? validateWriteoffAmount() : null"
+          value="uiWriteoff.UseFullAmount">
+          <PostOnChange/>
+        </CheckBoxInput>
+        <MonetaryAmountInput
+          available="!uiWriteoff.UseFullAmount"
+          currency="uiWriteoff.WriteOff.TAccountOwner.Currency"
+          editable="true"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Amount&quot;)"
+          required="true"
+          validationExpression="validateWriteoffAmount()"
+          value="uiWriteoff.Amount">
+          <PostOnChange/>
+        </MonetaryAmountInput>
+        <TypeKeyInput
+          editable="true"
+          id="Reason"
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Reason&quot;)"
+          required="true"
+          value="uiWriteoff.Reason"
+          valueType="typekey.WriteoffReason"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[// todo EDF unify this with validation in NegativeWriteoff wizard
+function validateWriteoffAmount() : String {     
+  var amount = uiWriteoff.Amount;
+  if (!amount.IsPositive) {
+    return DisplayKey.get("Web.NewWriteoffWizard.NonPositiveWriteoffAmount")
+  }
+  if (amount > uiWriteoff.WriteOff.MaxPotentialWriteOffAmount) {
+    return DisplayKey.get("Web.NewWriteoffWizard.OverFullWriteoffAmount", uiWriteoff.WriteOff.MaxPotentialWriteOffAmount.render());
+  }
+  return null;
+}
+
+property get TAccountOwnerDetailsMode() : String {
+  if (uiWriteoff.WriteOff.TAccountOwner typeis Account) {
+    return "accountdefault";
+  }
+  else if (uiWriteoff.WriteOff.TAccountOwner typeis PolicyPeriod) {
+    return "policy";
+  }
+  else if (uiWriteoff.WriteOff.TAccountOwner typeis Producer) {
+    return "producer";
+  }
+  else {
+    throw new java.lang.UnsupportedOperationException("This t-account owner is unsupported for write-offs.");
+  }  
+}]]></Code>
+  </Screen>
+</PCF>

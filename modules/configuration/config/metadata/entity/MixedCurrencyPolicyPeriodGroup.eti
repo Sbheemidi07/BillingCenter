@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="MixedCurrencyPolicyPeriodGroup"
+  desc="Groups a set of mixed currency BillingCenter splinter policy periods that correspond to one mixed currency PolicyCenter policy period. The group can contain at most one splinter policy period per currency."
+  table="mixedcurrencypolpergroup"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.MixedCurrencyPolicyPeriodGroupPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.MixedCurrencyPolicyPeriodGroupImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="MainPolicyPeriodID"
+    desc="The central (initial) policy for the group, corresponding to the policy period sent from PolicyCenter"
+    fkentity="PolicyPeriod"
+    name="MainPolicyPeriod"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="PolicyPeriodCurrencyGroup"
+    desc="All of the policy period currency groups associated to this mixed currency policy group"
+    name="PolicyPeriodCurrencyGroups"
+    setterScriptability="doesNotExist"/>
+</entity>

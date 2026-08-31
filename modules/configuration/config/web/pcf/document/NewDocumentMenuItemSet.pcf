@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <MenuItemSet
+    id="NewDocumentMenuItemSet">
+    <Require
+      name="documentContainer"
+      type="DocumentContainer"/>
+    <Variable
+      initialValue="new gw.document.DocumentsActionsUIHelper()"
+      name="documentsActionsHelper"
+      type="gw.document.DocumentsActionsUIHelper"/>
+    <MenuItem
+      action="NewDocumentFromTemplateWorksheet.goInWorkspace(documentContainer)"
+      available="documentsActionsHelper.DocumentTemplateActionsAvailable"
+      id="NewDocumentFromTemplate"
+      label="DisplayKey.get(&quot;Web.AccountDetailDocuments.Option.Create&quot;)"/>
+    <MenuItem
+      action="NewDocumentLinkedWorksheet.goInWorkspace(documentContainer)"
+      available="documentsActionsHelper.DocumentLinkActionsAvailable"
+      id="NewDocumentByUpload"
+      label="DisplayKey.get(&quot;Web.AccountDetailDocuments.Option.Link&quot;)"/>
+  </MenuItemSet>
+</PCF>

@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="ChargePatterns.go()"
+    afterCommit="ChargePatterns.go()"
+    canEdit="true"
+    canVisit="perm.System.chargepatterncreate"
+    id="NewChargePattern"
+    parent="ChargePatterns()"
+    showUpLink="true"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewChargePattern.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewChargePattern(patternType : String)"/>
+    <Variable
+      name="patternType"
+      type="String"/>
+    <Variable
+      initialValue="createChargePattern()"
+      name="chargePattern"
+      type="ChargePattern"/>
+    <Screen
+      id="NewChargePatternScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="ChargePatternDetailDV(chargePattern)"/>
+      <PanelRef
+        def="LocalizedValuesDV(chargePattern, { &quot;ChargeName&quot; }, { DisplayKey.get(&quot;Web.ChargePatternDetailDV.ChargeName&quot;) })"/>
+    </Screen>
+    <Code><![CDATA[function createChargePattern() : ChargePattern {
+        if (patternType == "ImmediateCharge") {
+          var immediate = new ImmediateCharge();
+          immediate.InvoiceTreatment = TC_ONETIME
+          return immediate;
+        } else if (patternType == "PassThroughCharge") {
+          var passThrough = new PassThroughCharge();
+          passThrough.InvoiceTreatment = TC_ONETIME
+          return passThrough;
+        } else if (patternType == "RecaptureCharge") {
+          var recapture = new RecaptureCharge();
+          recapture.InvoiceTreatment = TC_ONETIME
+          recapture.Category = ChargeCategory.TC_RECAPTURE
+          recapture.setTAccountOwnerPatternFromString(entity.Account.Type.RelativeName);
+          return recapture;
+        } else {
+          var proRata = new ProRataCharge();
+          proRata.InvoiceTreatment = TC_ONETIME
+          proRata.setTAccountOwnerPatternFromString(entity.PolicyPeriod.Type.RelativeName);
+          return proRata;
+        }
+      }]]></Code>
+  </Page>
+</PCF>

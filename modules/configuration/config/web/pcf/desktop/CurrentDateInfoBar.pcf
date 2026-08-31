@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InfoBar
+    id="CurrentDateInfoBar">
+    <InfoBarElement
+      id="CurrentDate"
+      label="DisplayKey.get(&quot;Web.TabBar.Desktop.InfoBar.CurrentDate&quot;)"
+      value="gw.api.util.DateUtil.currentDate()"/>
+  </InfoBar>
+</PCF>

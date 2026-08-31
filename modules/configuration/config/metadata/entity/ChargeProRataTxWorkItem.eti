@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A charge charge pro rata tx work item"
+  entity="ChargeProRataTxWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="chgproratatxworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeProRataTxWorkItemImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="An Account containing non-dynamic pro-rata charge transactions with a planned status and an earn date that has passed."
+    exportable="false"
+    fkentity="Account"
+    getterScriptability="doesNotExist"
+    name="Account"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="false"
+    id="Multicurrency_MinimalTAccountOwnerDetailsDV"
+    mode="accountdesignated">
+    <Require
+      name="tAccountOwner"
+      type="TAccountOwner"/>
+    <Require
+      name="unapplied"
+      type="UnappliedFund"/>
+    <InputColumn>
+      <InputSet>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.TargetDetails&quot;)"/>
+      </InputSet>
+      <TextInput
+        action="pcf.Multicurrency_AccountSummaryPopup.push(unapplied.Account.MainCurrencyAccount)"
+        id="Account"
+        label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Account&quot;)"
+        value="unapplied.Account.MainCurrencyAccount"
+        valueType="entity.Account"
+        visible="unapplied != null"/>
+      <TextInput
+        id="Insured"
+        label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Name&quot;)"
+        value="unapplied.Account.AccountNameLocalized"
+        visible="unapplied != null"/>
+      <MonetaryAmountInput
+        align="left"
+        boldLabel="true"
+        currency="unapplied.Currency"
+        formatType="currency"
+        id="UnappliedAmount"
+        label="DisplayKey.get(&quot;Web.MinimalAccountDetailsDV.UnappliedAmount&quot;)"
+        value="unapplied.Balance"
+        visible="unapplied != null"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

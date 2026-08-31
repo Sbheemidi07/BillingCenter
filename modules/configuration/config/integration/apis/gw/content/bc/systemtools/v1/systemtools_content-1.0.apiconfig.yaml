@@ -1,0 +1,11 @@
+combine:
+- gw.core.bc.systemtools.v1.systemtools_core-1.0
+resourceAccess:
+  default:
+    yaml: gw.content.bc.systemtools.v1.default_content-1.0
+  internal:
+    yaml: gw.content.bc.systemtools.v1.internal_content-1.0
+  service:
+    yaml: gw.content.bc.systemtools.v1.service_content-1.0
+  unauthenticated:
+    yaml: gw.content.bc.systemtools.v1.unauthenticated_content-1.0

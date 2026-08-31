@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A work item to retrieve an archived policy period  "
+  entity="RetrievePolicyPeriodWorkItem"
+  extendable="false"
+  final="false"
+  loadable="false"
+  table="retrieveplcyprdworkitem"
+  type="keyable"
+  typelistTableName="retrieveplcyprdworkitem">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    desc="The policy period to retrieve"
+    exportable="false"
+    fkentity="PolicyPeriod"
+    getterScriptability="doesNotExist"
+    loadable="false"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

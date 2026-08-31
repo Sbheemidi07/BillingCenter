@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencySuspPmntItem  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Stores values to be applied to a suspense policy as part of a Payment"
+  entity="BaseSuspPmntItem"
+  supertype="BaseSuspDistItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.BaseSuspPmntItemInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BaseSuspPmntItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.BaseSuspDistItemPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BaseSuspPmntItemImpl"/>
+</subtype>

@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    editable="false"
+    id="DisbursementSearchResultsLV"
+    mode="default">
+    <Require
+      name="disbursementSearchViews"
+      type="gw.api.database.IQueryBeanResult&lt;DisbursementSearchView&gt;"/>
+    <RowIterator
+      editable="false"
+      elementName="disbursementSearchView"
+      value="disbursementSearchViews"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.DisbursementSearchView&gt;">
+      <Row>
+        <DateCell
+          id="CloseDate"
+          label="DisplayKey.get(&quot;Web.DisbursementSearchResultsLV.CloseDate&quot;)"
+          sortOrder="1"
+          value="disbursementSearchView.CloseDate"/>
+        <TextCell
+          id="CheckNumber"
+          label="DisplayKey.get(&quot;Web.DisbursementSearchResultsLV.CheckNumber&quot;)"
+          value="disbursementSearchView.CheckNumber"/>
+        <TypeKeyCell
+          action="DisbursementDetail.go(disbursementSearchView.Disbursement, false)"
+          id="Reason"
+          label="DisplayKey.get(&quot;Web.DisbursementSearchResultsLV.Reason&quot;)"
+          value="disbursementSearchView.Reason"
+          valueType="typekey.Reason"/>
+        <TextCell
+          id="Payee"
+          label="DisplayKey.get(&quot;Web.DisbursementSearchResultsLV.Payee&quot;)"
+          value="disbursementSearchView.PayTo"/>
+        <MonetaryAmountCell
+          currency="disbursementSearchView.Currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.DisbursementSearchResultsLV.Amount&quot;)"
+          sortBy="disbursementSearchView.Currency, disbursementSearchView.Amount"
+          value="disbursementSearchView.Amount.ofCurrency(disbursementSearchView.Currency)"/>
+        <TypeKeyCell
+          id="PaymentMethod"
+          label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchResultsLV.PaymentMethod&quot;)"
+          value="disbursementSearchView.PaymentMethod"
+          valueType="typekey.PaymentMethod"/>
+        <TypeKeyCell
+          id="Status"
+          label="DisplayKey.get(&quot;Web.DisbursementSearchResultsLV.Status&quot;)"
+          value="disbursementSearchView.Status"
+          valueType="typekey.DisbursementStatus"/>
+        <TextCell
+          enableSort="false"
+          id="Suspense"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.SuspenseTransactionNumber&quot;)"
+          value="disbursementSearchView.Disbursement typeis SuspenseDisbursement ? disbursementSearchView.Disbursement.SuspensePayment : null"
+          valueType="entity.SuspensePayment"/>
+        <TextCell
+          enableSort="false"
+          id="Collateral"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Collateral&quot;)"
+          value="disbursementSearchView.Disbursement typeis CollateralDisbursement ? disbursementSearchView.Disbursement.Collateral.Account.AccountNumber : null"
+          wrap="false"/>
+        <TextCell
+          enableSort="false"
+          id="Producer"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Producer&quot;)"
+          value="disbursementSearchView.Disbursement typeis AgencyDisbursement ? disbursementSearchView.Disbursement.Producer : null"
+          valueType="entity.Producer"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="false"
+    id="MinimalTAccountOwnerDetailsDV"
+    mode="producer">
+    <Require
+      name="tAccountOwner"
+      type="TAccountOwner"/>
+    <Require
+      name="unapplied"
+      type="UnappliedFund"/>
+    <Variable
+      initialValue="tAccountOwner as Producer"
+      name="producer"
+      type="Producer"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.TargetDetails&quot;)"/>
+      <TextInput
+        action="pcf.ProducerDetailPopup.push(producer)"
+        id="Producer"
+        label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Producer&quot;)"
+        value="producer"
+        valueType="entity.Producer"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.MinimalProducerDetailsDV.Balances&quot;)"/>
+      <MonetaryAmountInput
+        align="left"
+        boldLabel="true"
+        currency="producer.Currency"
+        formatType="currency"
+        id="UnappliedAmount"
+        label="DisplayKey.get(&quot;Web.MinimalProducerDetailsDV.UnappliedAmount&quot;)"
+        value="producer.UnappliedAmount"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

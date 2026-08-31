@@ -1,0 +1,8 @@
+package gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.chargepatternrate
+
+uses gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.chargepatternrate.CommissionSubPlanChargePatternRateCoreResource
+
+@Export
+class CommissionSubPlanChargePatternRateExtResource extends CommissionSubPlanChargePatternRateCoreResource {
+
+}

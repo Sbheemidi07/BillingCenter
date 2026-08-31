@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="ProducerTAcctContainer"
+  supertype="TAccountContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountContainerInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ProducerTAcctContainerImpl"/>
+  <onetoone
+    fkentity="Producer"
+    linkField="HiddenTAccountContainer"
+    name="Producer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

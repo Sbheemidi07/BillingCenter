@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="gw.api.web.producer.agencybill.ExceptionItemUtil.applyCommentToCycleExceptions(agencyCyclesWithException, comments, isLatePayments, CurrentLocation)"
+    canEdit="true"
+    id="AgencyCycleExceptionCommentsPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AgencyCycleExceptionCommentsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyCycleExceptionCommentsPopup(agencyCyclesWithException : AgencyCycleProcess[] , isLatePayments : boolean)"/>
+    <Variable
+      name="agencyCyclesWithException"
+      type="AgencyCycleProcess[]"/>
+    <Variable
+      name="isLatePayments"
+      type="boolean"/>
+    <Variable
+      initialValue="gw.api.web.producer.agencybill.ExceptionItemUtil.getInitialCycleExceptionComments(agencyCyclesWithException, isLatePayments)"
+      name="comments"
+      type="java.lang.String"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextAreaInput
+            boldLabel="true"
+            editable="true"
+            id="exceptionComments"
+            label="DisplayKey.get(&quot;Web.AgencyCycleExceptionCommentsPopup.CommentsExplanation&quot;)"
+            labelAbove="true"
+            numRows="8"
+            value="comments"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

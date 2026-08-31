@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CollateralLevels  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The entity collateral requirements can exist on"
+  final="true"
+  name="CollateralLevel">
+  <typecode
+    code="account"
+    desc="Account"
+    name="Account"/>
+  <typecode
+    code="policy"
+    desc="Policy"
+    name="Policy"/>
+  <typecode
+    code="policyperiod"
+    desc="Policy Period"
+    name="Policy Period"/>
+</typelist>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  InvoiceDeliveryMethod  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines how the invoice is sent"
+  name="InvoiceDeliveryMethod"/>

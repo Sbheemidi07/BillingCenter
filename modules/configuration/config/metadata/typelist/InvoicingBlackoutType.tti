@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The criteria used to determine the last invoice on which items can be placed because of         the blackout period. In other words, whether the invoice bill date or due date should be used."
+  final="true"
+  name="InvoicingBlackoutType"
+  tableName="InvoicingBlackoutType">
+  <typecode
+    code="billed"
+    desc="Invoice bill (event) date"
+    name="Billed"
+    priority="10"/>
+  <typecode
+    code="due"
+    desc="Invoice due date"
+    name="Due"
+    priority="20"/>
+</typelist>

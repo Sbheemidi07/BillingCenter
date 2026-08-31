@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Activity that is created by the Approval Engine"
+  entity="ActivityCreatedByAppr"
+  supertype="Activity">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ActivityCreatedByApprInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.ActivityCreatedByApprImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ApprovableActivitySharedInternalMethods"/>
+</subtype>

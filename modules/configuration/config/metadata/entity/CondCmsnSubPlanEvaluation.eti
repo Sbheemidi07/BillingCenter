@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="Represents an entry in the CondCmsnSubPlan's ExcludedEvaluations table. Each entry represents an                 account evaluation excluded by the sub-plan."
+  entity="CondCmsnSubPlanEvaluation"
+  loadable="false"
+  platform="false"
+  table="condcmsnsubplanevaluation"
+  type="versionable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="CondCmsnSubPlanID"
+    desc="FK to container."
+    fkentity="CondCmsnSubPlan"
+    getterScriptability="doesNotExist"
+    name="CondCmsnSubPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    desc="The evaluation."
+    getterScriptability="doesNotExist"
+    name="Evaluation"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="AccountEvaluation"/>
+  <index
+    desc="Legacy"
+    name="commsubplaneval"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CondCmsnSubPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="Evaluation"/>
+  </index>
+</entity>

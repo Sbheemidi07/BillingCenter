@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when money is received from the producer. Adds funds to the producer's CommissionPayable and the carrier's Cash T-Accounts."
+  displayName="Producer Payment Received"
+  entity="ProducerPaymentRecd"
+  supertype="ProducerPaymentTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerPaymentRecdPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentRecdImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentRecdInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentRecdImpl"/>
+</subtype>

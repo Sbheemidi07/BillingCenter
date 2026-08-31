@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <MenuItemSet
+    id="NewActivityMenuItemSet">
+    <Require
+      name="isShared"
+      type="Boolean"/>
+    <Require
+      name="troubleTicket"
+      type="TroubleTicket"/>
+    <Variable
+      initialValue="gw.api.web.admin.ActivityPatternsUtil.AllManualActivityPatterns"
+      name="activityPatterns"
+      type="entity.ActivityPattern[]"/>
+    <MenuItemIterator
+      elementName="categoryMenuItem"
+      value="gw.api.activity.NewActivityMenuUtil.createMenuItems(activityPatterns)"
+      valueType="gw.api.activity.ActivityPatternMenuCategory[]">
+      <MenuItem
+        id="NewActivityMenuItemSet_Category"
+        label="categoryMenuItem.Category == null ? DisplayKey.get(&quot;Java.NewActivity.NoCategory&quot;) : categoryMenuItem.Category.DisplayName">
+        <MenuItemIterator
+          elementName="pattern"
+          value="categoryMenuItem.Patterns"
+          valueType="entity.ActivityPattern[]">
+          <MenuItem
+            action="NewActivityPopup.push(pattern, isShared, troubleTicket)"
+            id="item"
+            label="pattern.Subject == null ? DisplayKey.get(&quot;Java.NewActivity.NoSubject&quot;) : pattern.Subject"/>
+        </MenuItemIterator>
+      </MenuItem>
+    </MenuItemIterator>
+  </MenuItemSet>
+</PCF>

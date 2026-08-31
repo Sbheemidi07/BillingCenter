@@ -1,0 +1,306 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_ChargesLV">
+    <ExposeIterator
+      flags="hasPrimaryProducerCode,isCommissionEditable,IsReversible"
+      valueType="entity.Charge"
+      widget="Multicurrency_ChargesLV"/>
+    <Require
+      name="charges"
+      type="Charge[]"/>
+    <Require
+      name="showCheckboxes"
+      type="Boolean"/>
+    <Require
+      name="field"
+      type="Number"/>
+    <Require
+      name="showPolicyColumn"
+      type="Boolean"/>
+    <Require
+      name="showAccount"
+      type="Boolean"/>
+    <Variable
+      initialValue="0"
+      name="NONE"
+      type="int"/>
+    <Variable
+      initialValue="1"
+      name="HOLD"
+      type="int"/>
+    <Variable
+      initialValue="2"
+      name="COMMISSION_RATE"
+      type="int"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="currentDate"
+      type="java.util.Date"/>
+    <Require
+      name="showHoldColumn"
+      type="Boolean"/>
+    <Variable
+      initialValue="new java.util.HashMap&lt;Charge, entity.InitialChargeTxn&gt;().toAutoMap(\ c -&gt; c.ChargeInitialTxn)"
+      name="chargeInitialTransactions"
+      type="java.util.Map&lt;entity.Charge, entity.InitialChargeTxn&gt;"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.Multicurrency_ChargesLVHelper()"
+      name="chargesHelper"
+      type="gw.api.web.accounting.Multicurrency_ChargesLVHelper"/>
+    <Variable
+      initialValue="new gw.api.web.producer.PolicyLeadersFeeHelper()"
+      name="leadersFeeHelper"
+      type="gw.api.web.producer.PolicyLeadersFeeHelper"/>
+    <RowIterator
+      checkBoxVisible="showCheckboxes"
+      editable="field != NONE"
+      elementName="charge"
+      hasCheckBoxes="true"
+      id="ChargeRowIterator"
+      value="charges"
+      valueType="entity.Charge[]">
+      <Variable
+        initialValue="new gw.api.web.accounting.ChargeView(charge)"
+        name="chargeView"
+        type="gw.api.web.accounting.ChargeView"/>
+      <Variable
+        initialValue="chargeView.PolicyPeriod"
+        name="policyPeriod"
+        type="entity.PolicyPeriod"/>
+      <Variable
+        initialValue="chargeView.PrimaryProducerCode"
+        name="primaryProducerCode"
+        type="entity.ProducerCode"/>
+      <Variable
+        initialValue="chargeView.CommissionEditable"
+        name="isCommissionEditable"
+        type="boolean"/>
+      <ToolbarFlag
+        condition="primaryProducerCode != null"
+        name="hasPrimaryProducerCode"/>
+      <ToolbarFlag
+        condition="isCommissionEditable"
+        name="isCommissionEditable"/>
+      <ToolbarFlag
+        condition="charge.canReverse()"
+        name="IsReversible"/>
+      <Row>
+        <ButtonCell
+          action="ChargeTransactionDetailsForward.push(charge)"
+          id="TransactionButton"
+          value="DisplayKey.get(&quot;Web.AccountPaymentsLV.Transaction&quot;)"/>
+        <DateCell
+          id="ChargeDate"
+          label="DisplayKey.get(&quot;Web.ChargesLV.ChargeDate&quot;)"
+          sortOrder="1"
+          value="charge.ChargeDate"/>
+        <TextCell
+          action="Multicurrency_AccountSummary.push(chargeView.Account.MainAccount)"
+          id="Account"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Account&quot;)"
+          value="chargeView.Account.MainAccount"
+          valueType="entity.Account"
+          visible="showAccount"
+          wrap="false"/>
+        <TextCell
+          action="chargesHelper.goToPayer(charge)"
+          id="DefaultPayer"
+          label="DisplayKey.get(&quot;Web.ChargesLV.DefaultPayer&quot;)"
+          sortOrder="4"
+          value="charge.getDefaultPayerForCurrencyGroup()"
+          valueType="gw.api.domain.invoice.InvoicePayer"
+          wrap="false"/>
+        <TextCell
+          id="ChargeType"
+          label="DisplayKey.get(&quot;Web.ChargesLV.ChargeType&quot;)"
+          sortOrder="3"
+          value="charge"
+          valueType="entity.Charge"/>
+        <TypeKeyCell
+          id="SectionType"
+          label="DisplayKey.get(&quot;Web.ChargesLV.SectionType&quot;)"
+          value="charge.PolicySection.SectionType"
+          valueType="SectionType"/>
+        <TextCell
+          id="ChargeContext"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Context&quot;)"
+          value="charge.BillingInstruction"
+          valueType="entity.BillingInstruction"/>
+        <TextCell
+          id="ChargeGroup"
+          label="DisplayKey.get(&quot;Web.ChargesLV.ChargeGroup&quot;)"
+          value="charge.ChargeGroup"/>
+        <RangeCell
+          editable="chargeView.canEditHold(field as int)"
+          fontColor="charge.isHeld() ? gw.api.web.color.GWColor.THEME_URGENCY_HIGH : null"
+          id="ChargeHoldStatus"
+          label="DisplayKey.get(&quot;Web.ChargesLV.HoldStatus&quot;)"
+          value="charge.HoldStatus"
+          valueRange="ChargeHoldStatus.getTypeKeys(false).where(\ c -&gt; charge.canBeHeld(c))"
+          valueType="typekey.ChargeHoldStatus"
+          visible="showHoldColumn">
+          <PostOnChange/>
+        </RangeCell>
+        <DateCell
+          editable="chargeView.canEditHoldReleaseDate(field as int)"
+          fontColor="charge.Held ? gw.api.web.color.GWColor.THEME_URGENCY_HIGH : null"
+          id="HoldReleaseDate"
+          label="DisplayKey.get(&quot;Web.ChargesLV.HoldReleaseDate&quot;)"
+          requestValidationExpression="currentDate &gt;= VALUE ? DisplayKey.get(&quot;Web.ChargesLV.HoldReleaseDate.Invalid&quot;) : null"
+          value="charge.HoldReleaseDate"
+          visible="field == HOLD"/>
+        <TextCell
+          action="Multicurrency_PolicySummary.push(policyPeriod.MainPolicyPeriodForCurrencyGroup)"
+          actionAvailable="policyPeriod.ViewableByCurrentUser"
+          id="ChargePolicyPeriod"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Policy&quot;)"
+          value="policyPeriod.MainPolicyPeriodForCurrencyGroup"
+          valueType="entity.PolicyPeriod"
+          valueVisible="policyPeriod != null"
+          visible="showPolicyColumn"
+          wrap="false"/>
+        <MonetaryAmountCell
+          align="right"
+          currency="charge.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Amount&quot;)"
+          value="charge.Amount"/>
+        <MonetaryAmountCell
+          align="right"
+          currency="charge.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="CommissionableAmount"
+          label="DisplayKey.get(&quot;Web.ChargesLV.OverridingCommissionableAmount&quot;)"
+          value="chargeView.CommissionableAmountOrZeroIfNoExpense"
+          visible="field == NONE or field == COMMISSION_RATE"/>
+        <TextCell
+          action="Multicurrency_ProducerDetailPopup.push(primaryProducerCode.Producer)"
+          id="PrimaryProducer"
+          label="DisplayKey.get(&quot;Web.ChargesLV.PrimaryProducer&quot;)"
+          value="primaryProducerCode"
+          valueType="entity.ProducerCode"
+          visible="field == NONE or field == COMMISSION_RATE"/>
+        <TextCell
+          id="Commission"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Commission&quot;)"
+          value="chargesHelper.getCommission(chargeView)"
+          visible="field == NONE"/>
+        <TextCell
+          id="CommissionRate"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRate&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="chargeView.getBaseCommissionRate(PolicyRole.TC_PRIMARY)"
+          valueType="java.math.BigDecimal"
+          visible="field == COMMISSION_RATE"/>
+        <TextCell
+          editable="chargeView.canEditCommission(PolicyRole.TC_PRIMARY, field as int)"
+          formatType="percentagePoints"
+          id="CommissionRateOverride"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRateOverride&quot;)"
+          outputConversion="VALUE == null ? null : VALUE.subtract(chargeView.LeaderCommissionRate?:0bd).toString()"
+          value="chargeView.PrimaryCommissionRateOverride"
+          valueType="java.math.BigDecimal"
+          visible="field == COMMISSION_RATE">
+          <PostOnChange
+            deferUpdate="false"/>
+        </TextCell>
+        <MonetaryAmountCell
+          currency="charge.Currency"
+          editable="chargeView.canEditCommission(PolicyRole.TC_PRIMARY, field as int) and not leadersFeeHelper.isCoinsuranceOrCoinsuredLayer(charge)"
+          formatType="currency"
+          id="CommissionAmountOverride"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionAmountOverride&quot;)"
+          value="chargeView.PrimaryCommissionAmountOverride"
+          visible="field == COMMISSION_RATE">
+          <PostOnChange
+            deferUpdate="false"/>
+        </MonetaryAmountCell>
+        <TextCell
+          id="LeaderCommissionRate"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRate.Leader&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="chargeView.getLeaderCommissionRate()"
+          valueType="java.math.BigDecimal"/>
+        <TextCell
+          id="CoinsuranceRole"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Commission.Role&quot;)"
+          value="chargeView.getCoinsuranceRole()"
+          valueType="typekey.CoinsuranceRole"/>
+        <TextCell
+          id="SecondaryCommission"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Commission.Secondary&quot;)"
+          value="chargesHelper.getSecondaryCommission(chargeView)"
+          visible="field == NONE"/>
+        <TextCell
+          id="SecondaryCommissionRate"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRate.Secondary&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="chargeView.getBaseCommissionRate(PolicyRole.TC_SECONDARY)"
+          valueType="java.math.BigDecimal"
+          visible="field == COMMISSION_RATE"/>
+        <TextCell
+          editable="chargeView.canEditCommission(PolicyRole.TC_SECONDARY, field as int)"
+          formatType="percentagePoints"
+          id="SecondaryCommissionRateOverride"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRateOverride.Secondary&quot;)"
+          value="chargeView.SecondaryCommissionRateOverride"
+          valueType="java.math.BigDecimal"
+          visible="field == COMMISSION_RATE">
+          <PostOnChange
+            deferUpdate="false"/>
+        </TextCell>
+        <MonetaryAmountCell
+          currency="charge.Currency"
+          editable="chargeView.canEditCommission(PolicyRole.TC_SECONDARY, field as int)"
+          formatType="currency"
+          id="SecondaryCommissionAmountOverride"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionAmountOverride.Secondary&quot;)"
+          value="chargeView.SecondaryCommissionAmountOverride"
+          visible="field == COMMISSION_RATE">
+          <PostOnChange
+            deferUpdate="false"/>
+        </MonetaryAmountCell>
+        <TextCell
+          id="ReferrerCommission"
+          label="DisplayKey.get(&quot;Web.ChargesLV.Commission.Referrer&quot;)"
+          value="chargesHelper.getReferrerCommission(chargeView)"
+          visible="field == NONE"/>
+        <TextCell
+          id="ReferrerCommissionRate"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRate.Referrer&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="chargeView.getBaseCommissionRate(PolicyRole.TC_REFERRER)"
+          valueType="java.math.BigDecimal"
+          visible="field == COMMISSION_RATE"/>
+        <TextCell
+          editable="chargeView.canEditCommission(PolicyRole.TC_REFERRER, field as int)"
+          formatType="percentagePoints"
+          id="ReferrerCommissionRateOverride"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionRateOverride.Referrer&quot;)"
+          value="chargeView.ReferrerCommissionRateOverride"
+          valueType="java.math.BigDecimal"
+          visible="field == COMMISSION_RATE">
+          <PostOnChange
+            deferUpdate="false"/>
+        </TextCell>
+        <MonetaryAmountCell
+          currency="charge.Currency"
+          editable="chargeView.canEditCommission(PolicyRole.TC_REFERRER, field as int)"
+          formatType="currency"
+          id="ReferrerCommissionAmountOverride"
+          label="DisplayKey.get(&quot;Web.ChargesLV.CommissionAmountOverride.Referrer&quot;)"
+          value="chargeView.ReferrerCommissionAmountOverride"
+          visible="field == COMMISSION_RATE">
+          <PostOnChange
+            deferUpdate="false"/>
+        </MonetaryAmountCell>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

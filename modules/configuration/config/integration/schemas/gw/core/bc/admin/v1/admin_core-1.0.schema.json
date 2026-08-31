@@ -1,0 +1,2104 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.core.bc.common.v1.common_core-1.0",
+    "gw.core.pl.admin.v1.admin_pl-1.0"
+  ],
+  "definitions": {
+    "AgencyBillPlan": {
+      "title": "Agency bill plan",
+      "description": "Agency bill plan",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "autoProcessWhenPaymentMatches": {
+          "title": "Auto process when payment matches",
+          "description": "Automatically apply payment if the payment matches either the statement or promise as appropriate",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "clearCommissionThresholdDefaults": {
+          "title": "Clear commission threshold defaults",
+          "description": "The default clear commission threshold for each currency. Automatically write off commission differences if lowCommissionCleared is true and they are less than this threshold.",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "clearGrossThresholdDefaults": {
+          "title": "Clear gross threshold defaults",
+          "description": "The default clear gross threshold for each currency. Automatically write off gross differences if lowGrossCleared is true and they are less than this threshold.",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "clearingLogicTarget": {
+          "title": "Clearing logic target",
+          "description": "Clearing logic will be applied on this",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "ClearingLogicTarget"
+          }
+        },
+        "createOffsetsOnBilledInvoices": {
+          "title": "Low gross cleared",
+          "description": "True means when an offset is created for moving or holding a billed item, the offset will be created on the same (billed) invoice. False means it will be created on the next planned invoice.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "currencies": {
+          "title": "Currencies",
+          "description": "Currencies supported by the plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "Currency"
+            }
+          },
+          "minItems": 1,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "cycleCloseDayOfMonth": {
+          "title": "Cycle close day of month",
+          "description": "Preferred day of the month on which billing cycle should close (no invoice items with dates after this day show up on statement)",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "cycleCloseDayOfMonthLogic": {
+          "title": "Cycle close day of month logic",
+          "description": "Defines how the cycle close day of month will be adjusted (if at all) to fall on a business day",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DayOfMonthLogic"
+          }
+        },
+        "daysAfterCycleCloseToSendStmnt": {
+          "title": "Days after cycle close to send statement",
+          "description": "Number of days after the close of a billing cycle that a statement invoice should be sent to the producer",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysUntilFirstDunningSent": {
+          "title": "Days until first dunning sent",
+          "description": "If firstDunningSentIfNotPaid is true, then send a first dunning notice if payment not received within this number of days after the due date",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysUntilPromiseReminderSent": {
+          "title": "Days until promise reminder sent",
+          "description": "If promise to pay hasn't been received by this number of days after cycle close, reminder will be sent to producer",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysUntilSecondDunningSent": {
+          "title": "Days until second dunning sent",
+          "description": "If secondDunningSentIfNotPaid is true, then send a second dunning notice if payment not received within this number of days after the due date",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "exceptionForPastDueStatement": {
+          "title": "Exception for past due statement",
+          "description": "True means an exception item will be generated for a past due statement",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "exceptionIfPromiseNotReceived": {
+          "title": "Exception if promise not received",
+          "description": "True means that a exception will be generated if the producer has not sent in their account current promise to pay",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "firstDunningSentIfNotPaid": {
+          "title": "First dunning sent if not paid",
+          "description": "Send first dunning notice if payment not received within daysUntilFirstDunningSent after due date",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "lowCommissionCleared": {
+          "title": "Low commission cleared",
+          "description": "Automatically writeoff commission differences less than clearCommissionThreshold. If true, the plan cannot be committed unless clearCommissionThreshold has a value.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "lowGrossCleared": {
+          "title": "Low gross cleared",
+          "description": "Automatically writeoff gross differences less than clearGrossThreshold. If true, the plan cannot be committed unless clearGrossThreshold has a value.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "netThresholdForSuppressingStmtDefaults": {
+          "title": "Net threshold for suppressing statement defaults",
+          "description": "The default net threshold for suppressing statement for each currency. If statementsWithLowNetSuppressed is true, then any statement with a net amount less than this field is not sent to the producer.",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "paymentExceptionsSent": {
+          "title": "Payment exceptions sent",
+          "description": "True means that a statement of exceptions will be sent to the producer after the Payment is processed",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "paymentTermsInDays": {
+          "title": "Payment terms in days",
+          "description": "Number of days between close date of cycle and due date for statement associated with that cycle",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "pmntSchdChngOffsetsOnBilled": {
+          "title": "Low gross cleared",
+          "description": "True means, during a payment schedule change, when an offset is created for a payment on a billed item, the offset will be created on the same (billed) invoice. False means it will be created on the next planned invoice.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "producerWriteoffThresholdDefaults": {
+          "title": "Producer writeoff threshold defaults",
+          "description": "The default producer writeoff threshold for each currency. Writeoff threshold at producer level.",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "promiseDueInDays": {
+          "title": "Promise due in days",
+          "description": "The number of days after the cycle close at which the promise is considered due",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "promiseExceptionsSent": {
+          "title": "Promise exceptions sent",
+          "description": "True means that a statement of exceptions will be sent to the producer after the Promise is processed",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "reminderSentIfPromiseNotRcvd": {
+          "title": "Reminder sent if promise not received",
+          "description": "True means that a reminder notice will be sent to the producer if they have not sent in their Account Current Promise to Pay",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "secondDunningSentIfNotPaid": {
+          "title": "Second dunning sent if not paid",
+          "description": "Send second dunning notice if payment not received within daysUntilSecondDunningSent after Due Date",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "snapshotNonPastDueItems": {
+          "title": "Snapshot non past due items",
+          "description": "True means that when a statement invoice is billed, we will snapshot all unpaid invoice items from the previous statement, whether they are past due or not. False means we will only snapshot those unpaid invoice items from the previous statement that are actually past due.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "statementSentAfterCycleClose": {
+          "title": "Statement sent after cycle close",
+          "description": "True means that BillingCenter will send a statement invoice to the producer after the billing cycle has closed. False means no statement is sent.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "statementsWithLowNetSuppressed": {
+          "title": "Statements with low net suppressed",
+          "description": "True means that any statement which has a net amount below a specified threshold will be blocked from being sent to the producer. If true, the plan cannot be committed unless netThresholdForSuppressingStmt has a value.",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "workflowPlan": {
+          "title": "Workflow plan",
+          "description": "The workflow to use for processing this agency bill plan",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Workflow"
+          }
+        }
+      }
+    },
+    "AuthorityLimit": {
+      "title": "Authority limit",
+      "description": "Authority limit",
+      "type": "object",
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "limitAmount": {
+          "title": "Limit amount",
+          "description": "The maximum amount authorized",
+          "$ref": "#/definitions/MonetaryAmount",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "limitType": {
+          "title": "Limit type",
+          "description": "The limit type",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "AuthorityLimitType"
+          }
+        }
+      }
+    },
+    "AuthorityLimitProfile": {
+      "title": "Authority limit profile",
+      "description": "Authority limit profile",
+      "type": "object",
+      "x-gw-sinceVersion": "1.9.0",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "description": "Description of the limit",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "name": {
+          "title": "Name",
+          "description": "Name that identifies the profile",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "BillingPlan": {
+      "title": "Billing plan",
+      "description": "Billing plan",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.4.0",
+      "properties": {
+        "aggregation": {
+          "title": "Aggregation type",
+          "description": "The amount of granularity on the transactions as viewed in the invoice",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "AggregationType"
+          }
+        },
+        "allowModOfManDisb": {
+          "title": "Allow modification of manual disbursements",
+          "description": "Flag to determine if manually created disbursements can have their amounts modified",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "availableDisbAmtType": {
+          "title": "Available disbursement amount type",
+          "description": "Defines how to calculate the amount available to disburse automatically, which is compared to DisbursementOver when deciding whether to create a disbursement",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "AvailableDisbAmtType"
+          }
+        },
+        "changeDeadlineIntervalDayCount": {
+          "title": "Change deadline interval day count",
+          "description": "The number of days before the draft date that a nonresponsive payment is fixed",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "createApprActForAutoDisb": {
+          "title": "Create approval activity for automatic disbursements",
+          "description": "Flag to determine if automatic disbursements should be created with associated approval activities",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "currencies": {
+          "title": "Currencies",
+          "description": "Currencies supported by the plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "Currency"
+            }
+          },
+          "minItems": 1,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "delayDisbursement": {
+          "title": "Payment due interval",
+          "description": "Delay disbursement processing for this many days",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "disbursementOverDefaults": {
+          "title": "Disbursement over defaults",
+          "description": "The default disbursement over threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "draftDayLogic": {
+          "title": "Draft day logic",
+          "description": "Defines how the draft day will be adjusted (if at all) to fall on a business day",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DayOfMonthLogic"
+          }
+        },
+        "draftIntervalDayCount": {
+          "title": "Draft interval day count",
+          "description": "The number of days before the draft date on a nonresponsive payment",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "invoiceFeeDefaults": {
+          "title": "Invoice fee defaults",
+          "description": "The default invoice fee for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "leadTimeDayUnit": {
+          "title": "Lead time day unit",
+          "description": "The DayUnit type of the plan lead time, such as business or calendar",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DayUnit"
+          }
+        },
+        "lowBalanceMethod": {
+          "title": "Low balance method",
+          "description": "The method for handling low balance invoices",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "LowBalanceMethod"
+          }
+        },
+        "lowBalanceThresholdDefaults": {
+          "title": "Low balance threshold defaults",
+          "description": "The default low balance threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "nonResponsivePmntDueInterval": {
+          "title": "Non responsive payment due interval",
+          "description": "The number of days between the statement date and the payment due date for payment methods that are nonresponsive",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "paymentDueDayLogic": {
+          "title": "Payment due day logic",
+          "description": "Defines how the due day will be adjusted (if at all) to fall on a business day",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DayOfMonthLogic"
+          }
+        },
+        "paymentDueInterval": {
+          "title": "Payment due interval",
+          "description": "The number of days between the statement date and the payment due date for responsive payment methods",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "paymentReversalFeeDefaults": {
+          "title": "Payment reversal fee defaults",
+          "description": "The default payment reversal fee for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "requestIntervalDayCount": {
+          "title": "Request interval day count",
+          "description": "The number of days between when the invoice is billed and when the nonresponsive payment request is sent",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "reviewDisbursementOverDefaults": {
+          "title": "Review disbursement over defaults",
+          "description": "The default review disbursement over threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "sendAutoDisbAwaitingApproval": {
+          "title": "Send automatic disbursements awaiting approval",
+          "description": "Flag to determine if automatic disbursements awaiting approval should be sent on their due dates",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "skipInstallmentFees": {
+          "title": "Skip installment fees",
+          "description": "Flag to determine if installment fees should be skipped",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "statement": {
+          "title": "Statement type",
+          "description": "The type of statement to send",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "StatementType"
+          }
+        },
+        "suppressLowBalInvoices": {
+          "title": "Suppress low balance invoices",
+          "description": "Flag to determine if low balance invoices should be suppressed",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "westernMethod": {
+          "title": "Western method",
+          "description": "Flag to determine if Western Method accounting is used for earned premium calculations",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "ChargePattern": {
+      "title": "Charge pattern",
+      "description": "Charge pattern",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "x-gw-extensions": {
+        "discriminatorProperty": "subtype"
+      },
+      "properties": {
+        "category": {
+          "title": "Charge category",
+          "description": "Defines categories of charges available",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "typelist": "ChargeCategory"
+          }
+        },
+        "chargeCode": {
+          "title": "Charge code",
+          "description": "The unique code of this charge pattern",
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "chargeName": {
+          "title": "Charge name",
+          "description": "The non-unique name of this charge pattern",
+          "type": "string",
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "includedInEquityDating": {
+          "title": "Included in equity dating",
+          "description": "Whether charges of this charge pattern are considered in equity dating calculations",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "internalCharge": {
+          "title": "Internal charge",
+          "description": "Flag used to determine whether or not this charge pattern is internal, and therefore cannot be removed/changed",
+          "type": "boolean",
+          "readOnly": true
+        },
+        "invoiceTreatment": {
+          "title": "Invoice treatment",
+          "description": "How to invoice this charge",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "InvoiceTreatment"
+          }
+        },
+        "periodicity": {
+          "title": "Periodicity",
+          "description": "For pro-rata charge patterns only, the periodicity of transactions -- Weekly, Monthly, Quarterly, etc",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "entitySubtype": "ProRataCharge",
+            "requiredForCreate": true,
+            "typelist": "Periodicity"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "description": "Relative priority to other charge patterns",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "typelist": "ChargePriority"
+          }
+        },
+        "reversible": {
+          "title": "Reversible",
+          "description": "Used to determine whether or not charges using this charge pattern can be reversed",
+          "type": "boolean",
+          "readOnly": true
+        },
+        "subtype": {
+          "title": "Subtype",
+          "description": "The specific type of charge pattern that this `ChargePattern` represents",
+          "type": "string",
+          "x-gw-type": "typekey.ChargePattern",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "tAccountOwnerType": {
+          "title": "T-account owner type",
+          "description": "The type of t-account owner that will use this type of charge",
+          "type": "string",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true
+          }
+        },
+        "tAccountsLazyLoaded": {
+          "title": "T-accounts lazy-loaded",
+          "description": "Whether or not the T-accounts required for this charge are added lazily to T-account owners",
+          "type": "boolean"
+        }
+      }
+    },
+    "CommissionPlan": {
+      "title": "Commission plan",
+      "description": "Describes how to calculate the commission on a policy",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "allowedTiers": {
+          "title": "AllowedTiers",
+          "description": "The producer tiers for which this commission plan is valid",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "ProducerTier"
+            }
+          },
+          "minItems": 1,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "currencies": {
+          "title": "Currencies",
+          "description": "Currencies supported by the plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "Currency"
+            }
+          },
+          "minItems": 1,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "defaultSubPlan": {
+          "title": "Default sub plan",
+          "description": "Represents the default sub-plan for the commission plan. The default sub-plan has no conditions, and so may be applied when no other sub-plan applies.",
+          "$ref": "#/definitions/CommissionSubPlan",
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "defaultViews": [
+              "none"
+            ],
+            "requiredForCreate": true
+          }
+        }
+      }
+    },
+    "CommissionPlanChangeSubPlanOrder": {
+      "title": "Commission plan change sub plan order",
+      "description": "Ordered array defining the new priority order of this plan's sub-plans",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "commissionSubPlans": {
+          "title": "Commission sub plans",
+          "description": "Ordered array defining the new priority order of this plan's sub-plans",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/SimpleReference",
+            "x-gw-extensions": {
+              "resourceType": "CommissionSubPlan"
+            }
+          },
+          "minItems": 3,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        }
+      }
+    },
+    "CommissionPlanChangeSubPlanOrderResponse": {
+      "title": "Commission plan change sub plan order response",
+      "description": "Response array of sub-plans confirming the new sub-plan order",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "commissionSubPlans": {
+          "title": "Commission sub plans",
+          "description": "Ordered array defining the new priority order of this plan's sub-plans",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CommissionSubPlan"
+          }
+        }
+      }
+    },
+    "CommissionSubPlan": {
+      "title": "Commission sub plan",
+      "description": "Represents a sub-plan of a commission plan. A sub-plan consists of a set of restrictions and commission parameters. When calculating commission for a policy, the first sub-plan whose restrictions are satisfied by the policy in question is used to determine commission.",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "allEvaluations": {
+          "title": "All evaluations",
+          "description": "If true, indicates that this sub-plan applies to all account evaluations",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        },
+        "allJurisdictions": {
+          "title": "All jurisdictions",
+          "description": "If true, indicates that this sub-plan applies to all jurisdictions",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        },
+        "allLOBCodes": {
+          "title": "All lob codes",
+          "description": "If true, indicates that this sub-plan applies to all LOBs",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        },
+        "allSegments": {
+          "title": "All segments",
+          "description": "If true, indicates that this sub-plan applies to all segments",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        },
+        "allTerms": {
+          "title": "All terms",
+          "description": "If true, indicates that this sub-plan applies to all terms",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        },
+        "allUWCompanies": {
+          "title": "All uw companies",
+          "description": "If true, indicates that this sub-plan applies to all UW company types",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        },
+        "assignedRisk": {
+          "title": "Assigned risk",
+          "description": "The assigned risk restriction for this sub-plan",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "AssignedRiskRestriction"
+          }
+        },
+        "commissionSubPlanRates": {
+          "title": "Commission rates and roles",
+          "description": "Array of all the commission rates at which different policy roles are commissioned. One rate for every possible entry in PolicyRole is required for create.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CommissionSubPlanRate"
+          },
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "includedJurisdictions": {
+          "title": "Included jurisdictions",
+          "description": "Array of jurisdictions, which are used to include or exclude a jurisdiction from this sub-plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "entitySubtype": "CondCmsnSubPlan",
+              "typelist": "Jurisdiction"
+            }
+          }
+        },
+        "name": {
+          "title": "Name",
+          "description": "The name of the plan",
+          "type": "string",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan",
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "payableCriteria": {
+          "title": "Payable criteria",
+          "description": "The criteria used for determining when commission becomes payable",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PayableCriteria"
+          }
+        },
+        "percentageToEarn": {
+          "title": "Percentage to earn",
+          "description": "If the PayableCriteria property is set to On Percentage Paid, this property must be set to specify the actual percentage that must be paid to cause commissions to be earned",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-nullable": true,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "percentageToUnearn": {
+          "title": "Percentage to unearn",
+          "description": "If the PayableCriteria property is set to On Percentage Paid, this property must be set to specify the actual percentage that must be paid to prevent already earned commissions from becoming unearned",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-nullable": true,
+          "minimum": 0,
+          "maximum": 100
+        },
+        "selectedEvaluations": {
+          "title": "Selected evaluations",
+          "description": "Array of AccountEvaluations, which are used to include or exclude an AccountEvaluation from this sub-plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "entitySubtype": "CondCmsnSubPlan",
+              "typelist": "AccountEvaluation"
+            }
+          }
+        },
+        "selectedLOBCodes": {
+          "title": "Selected lob codes",
+          "description": "Array of LOBCodes, which are used to include or exclude an LOBCode from this sub-plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "entitySubtype": "CondCmsnSubPlan",
+              "typelist": "LOBCode"
+            }
+          }
+        },
+        "selectedSegments": {
+          "title": "Selected segments",
+          "description": "Array of AccountSegments, which are used to include or exclude an AccountSegment from this sub-plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "entitySubtype": "CondCmsnSubPlan",
+              "typelist": "AccountSegment"
+            }
+          }
+        },
+        "selectedTerms": {
+          "title": "Selected terms",
+          "description": "Object representing the covered renewal range of terms for a conditional commission subplan",
+          "$ref": "#/definitions/CondCmsnSubPlanTerms",
+          "x-gw-extensions": {
+            "entitySubtype": "CondCmsnSubPlan"
+          }
+        },
+        "selectedUWCompanies": {
+          "title": "Selected uwCompanies",
+          "description": "Array of UWCompany, which are used to include or exclude an UWCompany from this sub-plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "entitySubtype": "CondCmsnSubPlan",
+              "typelist": "UWCompany"
+            }
+          }
+        },
+        "subPlanOrder": {
+          "title": "Sub plan order",
+          "description": "The order of this sub plan in the list of all sub plans (lower values are higher priority)",
+          "type": "integer",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        },
+        "subtype": {
+          "title": "Sub type",
+          "description": "Sub type of the commission sub plan",
+          "type": "string",
+          "x-gw-type": "typekey.CommissionSubPlan",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "suspendForDelinquency": {
+          "title": "Suspend for delinquency",
+          "description": "Determines whether or not to suspend payability if the policy is delinquent",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true
+          }
+        }
+      }
+    },
+    "CommissionSubPlanChargePatternRate": {
+      "title": "Commission sub plan charge pattern rate",
+      "description": "The rates at which special charge patterns are commissioned",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "chargePattern": {
+          "title": "Charge pattern",
+          "description": "A reference to the `Charge pattern` for the special charge pattern rate",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "requiredForCreate": true,
+            "resourceType": "ChargePattern",
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "rate": {
+          "title": "Rate",
+          "description": "The special commission rate to use for this individual charge and PolicyRole instead of the commission plan defaults",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "role": {
+          "title": "Role",
+          "description": "The producer code's role on the policy period associated with the charge",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PolicyRole"
+          }
+        }
+      }
+    },
+    "CommissionSubPlanRate": {
+      "title": "Commission sub plan rate",
+      "description": "Represents an entry in the CommissionSubPlan's Rates table. Each entry maps a policy role to a commission rate.",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "rate": {
+          "title": "Rate",
+          "description": "Base commission rate for this policy role",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-nullable": false,
+          "minimum": 0,
+          "maximum": 100,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "role": {
+          "title": "Role",
+          "description": "Policy role associated with given rate",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PolicyRole"
+          }
+        }
+      }
+    },
+    "CommissionSubPlanSectionRate": {
+      "title": "Commission sub plan section rate",
+      "description": "Stores a rate for a given cover class for the given commission sub plan",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "rate": {
+          "title": "Rate",
+          "description": "The commission rate to use for this individual cover class instead of the commission plan defaults",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "minimum": 0,
+          "maximum": 100,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "role": {
+          "title": "Role",
+          "description": "The role to which this rate applies",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PolicyRole"
+          }
+        },
+        "sectionType": {
+          "title": "Role",
+          "description": "Section type/class for the commission rate",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "SectionType"
+          }
+        }
+      }
+    },
+    "CommissionableChargeItem": {
+      "title": "Commissionable charge item",
+      "description": "The charges for which commission may be calculated",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "chargePattern": {
+          "title": "Charge pattern",
+          "description": "A reference to the `Charge pattern` for the commissionable charge item",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "ChargePattern",
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        }
+      }
+    },
+    "CondCmsnSubPlanTerms": {
+      "title": "Conditional commission sub plan terms",
+      "description": "Object representing the covered renewal range of terms for a conditional commission subplan",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "firstRenewal": {
+          "title": "First renewal",
+          "description": "First renewal - renewal range",
+          "type": "boolean"
+        },
+        "initialBusiness": {
+          "title": "Initial business",
+          "description": "Initial business - renewal range",
+          "type": "boolean"
+        },
+        "secondRenewal": {
+          "title": "Second renewal",
+          "description": "Second renewal - renewal range",
+          "type": "boolean"
+        },
+        "thereafter": {
+          "title": "Thereafter",
+          "description": "Thereafter - renewal range",
+          "type": "boolean"
+        },
+        "thirdRenewal": {
+          "title": "Third renewal",
+          "description": "Third renewal - renewal range",
+          "type": "boolean"
+        }
+      }
+    },
+    "DelinquencyPlan": {
+      "title": "Delinquency plan",
+      "description": "Delinquency plan",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.4.0",
+      "properties": {
+        "acctEnterDelinquencyThresholdDefaults": {
+          "title": "Account enter delinquency threshold defaults",
+          "description": "The default account enter delinquency threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "applicableSegments": {
+          "title": "Applicable segments",
+          "description": "The market segments for which this delinquency plan may be used",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "ApplicableSegments"
+          }
+        },
+        "cancellationTarget": {
+          "title": "Cancellation target",
+          "description": "The cancellation target for the plan",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "CancellationTarget"
+          }
+        },
+        "cancellationThresholdDefaults": {
+          "title": "Cancellation threshold defaults",
+          "description": "The default cancellation threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "currencies": {
+          "title": "Currencies",
+          "description": "Currencies supported by the plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "Currency"
+            }
+          },
+          "minItems": 1,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "exitDelinquencyThresholdDefaults": {
+          "title": "Exit delinquency threshold defaults",
+          "description": "The default exit delinquency threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "gracePeriodDayUnit": {
+          "title": "Grace period day unit",
+          "description": "The DayUnit type of the plan's grace period days, such as business or calendar",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DayUnit"
+          }
+        },
+        "gracePeriodDays": {
+          "title": "Grace period days",
+          "description": "The number of grace period days",
+          "type": "integer",
+          "minimum": 0,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "holdInvoicingOnDlnqPolicies": {
+          "title": "Hold invoicing on delinquent policies",
+          "description": "If true, invoice items associated with delinquent policy periods will be held",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "lateFeeAmountDefaults": {
+          "title": "Late fee amount defaults",
+          "description": "The default late fee for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "polEnterDelinquencyThresholdDefaults": {
+          "title": "Policy enter delinquency threshold defaults",
+          "description": "The default policy enter delinquency threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "reinstatementFeeAmountDefaults": {
+          "title": "Reinstatement fee amount defaults",
+          "description": "The default reinstatement fee for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "writeoffThresholdDefaults": {
+          "title": "Reinstatement fee amount defaults",
+          "description": "The default writeoff threshold for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        }
+      }
+    },
+    "DelinquencyPlanEvent": {
+      "title": "Delinquency plan event",
+      "description": "Delinquency plan event",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "automatic": {
+          "title": "Automatic",
+          "description": "Flag used to determine whether or not this is an automatic event",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "eventName": {
+          "title": "Event name",
+          "description": "The delinquency plan event name",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DelinquencyEventName"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "offsetDays": {
+          "title": "Offset days",
+          "description": "The target date of the event, in terms of the number of days before or after the trigger basis' date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "relativeOrder": {
+          "title": "Relative order",
+          "description": "Used for sorting events with same number of days before or after the same trigger basis",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "triggerBasis": {
+          "title": "Trigger basis",
+          "description": "Date to use as the basis for event trigger target dates",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DelinquencyTriggerBasis"
+          }
+        }
+      }
+    },
+    "DelinquencyPlanReason": {
+      "title": "Delinquency plan reason",
+      "description": "Delinquency plan reason",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "delinquencyReason": {
+          "title": "Delinquency reason",
+          "description": "The delinquency reason, such as past due, failure to report, etc",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DelinquencyReason"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "workflowType": {
+          "title": "Workflow type",
+          "description": "The workflow to use for the delinquency reason",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Workflow"
+          }
+        }
+      }
+    },
+    "FeeThresholdMap": {
+      "title": "A map of fee or threshold defaults",
+      "description": "A map of a type of fee or threshold defaults associated with a Plan",
+      "type": "object",
+      "x-gw-sinceVersion": "1.4.0",
+      "additionalProperties": {
+        "title": "Defaults",
+        "description": "The fee or threshold defaults, with currency code as the key",
+        "type": "string",
+        "format": "gw-bigdecimal",
+        "x-gw-nullable": true
+      }
+    },
+    "Group": {
+      "properties": {
+        "securityZone": {
+          "readOnly": false,
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "resourceType": "SecurityZone"
+          }
+        },
+        "supervisor": {
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        }
+      }
+    },
+    "Incentive": {
+      "title": "Commission sub plan incentive",
+      "description": "Describes an incentive which gives the producer code a bonus if the commissionable charges on the policy exceed a threshold",
+      "type": "object",
+      "x-gw-sinceVersion": "1.10.0",
+      "properties": {
+        "application": {
+          "title": "Application",
+          "description": "Application for the incentive",
+          "type": "string",
+          "readOnly": true
+        },
+        "description": {
+          "title": "Description",
+          "description": "Description for the incentive",
+          "type": "string",
+          "readOnly": true
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "name": {
+          "title": "Name",
+          "description": "Name for the incentive",
+          "type": "string",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        },
+        "subtype": {
+          "title": "Subtype",
+          "description": "The specific type of the Incentive",
+          "type": "string",
+          "x-gw-type": "typekey.Incentive",
+          "x-gw-extensions": {
+            "createOnly": true,
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "InvoiceItemOrdering": {
+      "title": "Invoice item ordering",
+      "description": "Invoice item ordering",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "invoiceItemOrderingType": {
+          "title": "Invoice item ordering type",
+          "description": "Properties associated with an invoice item that can be used to order invoice items eligible for a payment",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "InvoiceItemOrderingType"
+          }
+        },
+        "priority": {
+          "title": "Priority",
+          "description": "The priority of this ordering within its parent payment allocation plan. Lower number values have higher priority.",
+          "type": "integer",
+          "readOnly": true,
+          "minimum": 0,
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        }
+      }
+    },
+    "PaymentAllocationPlan": {
+      "title": "Payment allocation plan",
+      "description": "Payment allocation plan",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "distributionCriteria": {
+          "title": "DistributionCriteria",
+          "description": "A set of filters that together identify the positive, unsettled InvoiceItems available for distribution of moneys",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "DistributionFilterType"
+            }
+          }
+        },
+        "invoiceItemOrderings": {
+          "title": "InvoiceItemOrderings",
+          "description": "A set of orderings that, when compounded, order InvoiceItems according to allocation priority",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/InvoiceItemOrdering"
+          }
+        }
+      }
+    },
+    "PaymentPlan": {
+      "title": "Payment plan",
+      "description": "Payment plan",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "accountLevelBillingInvoiceItemPlacementCutoffType": {
+          "title": "Account level billing invoice item placement cutoff type",
+          "description": "Invoice items created by the payment plan can be placed on invoices whose cutoff date is after the date of the invoice item. `InvoiceItemPlacementCutoffType` chooses the cutoff date, it can be either the invoice event (bill) date or the invoice payment due date. This property is applicable only for Agency and Account Level Billing.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "InvoiceItemPlacementCutoffType"
+          }
+        },
+        "currencies": {
+          "title": "Currencies",
+          "description": "Currencies supported by the plan",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TypeKeyReference",
+            "x-gw-extensions": {
+              "typelist": "Currency"
+            }
+          },
+          "minItems": 1,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        },
+        "daysBeforePolicyExpirationForInvoicingBlackout": {
+          "title": "Days before policy expiration for invoicing blackout",
+          "description": "The invoicing blackout starts this number of days before the policy expiration date. No invoice items for the charge will be billed or due, depending on the `invoicingBlackoutType`, on or after the invoicing blackout.",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToDownPayment": {
+          "title": "Days from reference date to down payment",
+          "description": "The down payment is scheduled this many days after the `downPaymentAfter` reference date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToFirstInstallment": {
+          "title": "Days from reference date to first installment",
+          "description": "The first installment is scheduled this many days after the `firstInstallmentAfter` reference date",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToOneTimeCharge": {
+          "title": "Days from reference date to one time charge",
+          "description": "The payment for a one time charge is scheduled this many days after the `oneTimeChargeAfter` reference date",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToSecondInstallment": {
+          "title": "Days from reference date to second installment",
+          "description": "The second installment date is scheduled this many days after the `secondInstallmentAfter` reference date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "downPaymentAfter": {
+          "title": "Down payment after",
+          "description": "The down payment is scheduled `daysFromReferenceDateToDownPayment` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "downPaymentPercent": {
+          "title": "Down payment percent",
+          "description": "The down payment percent",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-nullable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "downPaymentSecondInstallment": {
+          "title": "Down payment second installment",
+          "description": "This tracks whether the plan uses a down payment or a second installment or neither",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "DownPaymentSecondInstallment"
+          }
+        },
+        "equityBuffer": {
+          "title": "Equity buffer",
+          "description": "The default number of days within which a `PolicyPeriod` created with this `PaymentPlan` must remain in equity at any given point during its term in order to not trigger a warning",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "equityWarningsEnabled": {
+          "title": "Equity warnings enabled",
+          "description": "The default `equityWarningsEnabled` value to populate on `PolicyPeriod`s that use this `PaymentPlan`",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "firstInstallmentAfter": {
+          "title": "First installment after",
+          "description": "The first installment is scheduled `daysFromReferenceDateToFirstInstallment` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "installmentFeeDefaults": {
+          "title": "Installment fee defaults",
+          "description": "The default installment fee amount for each supported currency",
+          "$ref": "#/definitions/FeeThresholdMap"
+        },
+        "invoicingBlackoutType": {
+          "title": "Invoicing blackout type",
+          "description": "When placing invoice items, BillingCenter needs to know the last invoice on which items can be placed. `InvoicingBlackoutType` determines whether `daysBeforePolicyExpirationForInvoicingBlackout` means that no invoice items will be billed that number of days before the policy expires or that no invoice items will be due that number of days before the policy expires.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "InvoicingBlackoutType"
+          }
+        },
+        "maximumNumberOfInstallments": {
+          "title": "Maximum number of installments",
+          "description": "The maximum number of installments for new business",
+          "type": "integer",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "oneTimeChargeAfter": {
+          "title": "One time charge after",
+          "description": "The payment for a one time charge is scheduled `daysFromReferenceDateToOneTimeCharge` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "periodicity": {
+          "title": "Periodicity",
+          "description": "The periodicity of installments, for example weekly, monthly, quarterly",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "Periodicity"
+          }
+        },
+        "policyLevelBillingBillDateOrDueDateBilling": {
+          "title": "Policy level billing bill date or due date billing",
+          "description": "Whether a new invoice stream having this payment plan is created with `BillDateBilling` or `DueDateBilling`. If `BillDateBilling`, the anchor dates are the dates that invoices are sent `(Invoice.EventDate)`. If `DueDateBilling` the anchor dates are the dates that invoices are due `(Invoice.PaymentDueDate)`. This property is applicable only for Policy Level Billing.",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "BillDateOrDueDateBilling"
+          }
+        },
+        "reporting": {
+          "title": "Reporting",
+          "description": "Flag to determine if this payment plan is for premium reporting",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "secondInstallmentAfter": {
+          "title": "Second installment after",
+          "description": "The second installment is scheduled `daysFromReferenceDateToSecondInstallment` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "skipFeeForDownPayment": {
+          "title": "Skip fee for down payment",
+          "description": "Flag to determine whether to skip the installment fee for the down payment",
+          "type": "boolean",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        }
+      }
+    },
+    "PaymentPlanOverride": {
+      "title": "Payment plan override",
+      "description": "Payment plan override",
+      "type": "object",
+      "x-gw-sinceVersion": "1.5.0",
+      "properties": {
+        "billingInstructionType": {
+          "title": "Billing instruction type",
+          "description": "The billing instruction type that this override applies to",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "BillingInstruction"
+          }
+        },
+        "daysFromReferenceDateToDownPayment": {
+          "title": "Days from reference date to down payment",
+          "description": "The down payment is scheduled this many days after the `downPaymentAfter` reference date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToFirstInstallment": {
+          "title": "Days from reference date to first installment",
+          "description": "The first installment is scheduled this many days after the `firstInstallmentAfter` reference date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToOneTimeCharge": {
+          "title": "Days from reference date to one time charge",
+          "description": "The payment for a one time charge is scheduled this many days after the `oneTimeChargeAfter` reference date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "daysFromReferenceDateToSecondInstallment": {
+          "title": "Days from reference date to second installment",
+          "description": "The second installment date is scheduled this many days after the `secondInstallmentAfter` reference date",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "downPaymentAfter": {
+          "title": "Down payment after",
+          "description": "The down payment is scheduled `daysFromReferenceDateToDownPayment` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "downPaymentPercent": {
+          "title": "Down payment percent",
+          "description": "The down payment percent",
+          "type": "string",
+          "format": "gw-bigdecimal",
+          "x-gw-nullable": true,
+          "minimum": 0,
+          "maximum": 100,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "downPaymentSecondInstallment": {
+          "title": "Down payment second installment",
+          "description": "This tracks whether the plan uses a down payment or a second installment or neither",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "DownPaymentSecondInstallment"
+          }
+        },
+        "firstInstallmentAfter": {
+          "title": "First installment after",
+          "description": "The first installment is scheduled `daysFromReferenceDateToFirstInstallment` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "maximumNumberOfInstallments": {
+          "title": "Maximum number of installments",
+          "description": "The maximum number of installments for new business",
+          "type": "integer",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "oneTimeChargeAfter": {
+          "title": "One time charge after",
+          "description": "The payment for a one time charge is scheduled `daysFromReferenceDateToOneTimeCharge` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        },
+        "secondInstallmentAfter": {
+          "title": "Second installment after",
+          "description": "The second installment is scheduled `daysFromReferenceDateToSecondInstallment` after this reference date",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "PaymentScheduledAfter"
+          }
+        }
+      }
+    },
+    "PlanBase": {
+      "title": "Plan base",
+      "description": "Plan base",
+      "type": "object",
+      "x-gw-sinceVersion": "1.4.0",
+      "properties": {
+        "description": {
+          "title": "Description",
+          "description": "Detailed description of the plan",
+          "type": "string",
+          "x-gw-nullable": true
+        },
+        "effectiveDate": {
+          "title": "Effective date",
+          "description": "The date on which this plan becomes effective",
+          "type": "string",
+          "format": "date",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "expirationDate": {
+          "title": "Expiration date",
+          "description": "The date on which this plan expires",
+          "type": "string",
+          "format": "date",
+          "x-gw-nullable": true,
+          "x-gw-extensions": {
+            "after": "now",
+            "filterable": true,
+            "sortable": true
+          }
+        },
+        "id": {
+          "title": "ID",
+          "description": "The unique identifier of this element",
+          "type": "string",
+          "readOnly": true
+        },
+        "inUse": {
+          "title": "In use",
+          "description": "Internal flag used to determine whether or not this plan is in use",
+          "type": "boolean",
+          "readOnly": true,
+          "x-gw-extensions": {
+            "filterable": true,
+            "securityLevel": "internal",
+            "sortable": true
+          }
+        },
+        "name": {
+          "title": "Name",
+          "description": "The name of the plan",
+          "type": "string",
+          "maxLength": 30,
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true
+          }
+        },
+        "planOrder": {
+          "title": "Plan order",
+          "description": "The order of this plan in the list of all plans (lower values are higher priority)",
+          "type": "integer",
+          "x-gw-extensions": {
+            "sortable": true
+          }
+        }
+      }
+    },
+    "ReturnPremiumPlan": {
+      "title": "Return premium plan",
+      "description": "Return premium plan",
+      "type": "object",
+      "x-gw-extend": [
+        "#/definitions/PlanBase"
+      ],
+      "x-gw-sinceVersion": "1.6.0",
+      "properties": {
+        "chargeQualification": {
+          "title": "Charge qualification",
+          "description": "Return premium charge qualification type",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "requiredForCreate": true,
+            "typelist": "ReturnPremiumChargeQualification"
+          }
+        },
+        "listBillAccountExcessTreatment": {
+          "title": "List bill account excess treatment",
+          "description": "Whether the excess from a negative charge goes to the payer or owner of a list bill policy",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-extensions": {
+            "typelist": "ListBillAccountExcess"
+          }
+        }
+      }
+    },
+    "User": {
+      "properties": {
+        "authorityLimitProfile": {
+          "title": "Authority limit profile",
+          "description": "Authority limit profile for this user",
+          "$ref": "#/definitions/SimpleReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.9.0",
+          "x-gw-extensions": {
+            "resourceType": "AuthorityLimitProfile"
+          }
+        }
+      }
+    }
+  }
+}

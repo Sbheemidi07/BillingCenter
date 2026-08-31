@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="An agency promise made against a agency bill cycle"
+  entity="AgencyCyclePromise"
+  supertype="AgencyCycleDist">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.agencybill.impl.AgencyCyclePromiseInternalMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.AgencyCyclePromiseImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.agencybill.AgencyCyclePromisePublicMethods"
+    impl="com.guidewire.bc.domain.producer.agencybill.impl.AgencyCyclePromiseImpl"/>
+  <column
+    desc="Date this promise was applied."
+    name="AppliedDate"
+    nullok="true"
+    type="pastdatetime"/>
+  <checkconstraint
+    desc="The promise must be executed (distributed) before it is applied."
+    predicate="(AppliedDate IS NOT NULL AND DistributedDate IS NOT NULL) OR AppliedDate IS NULL"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.agencybill.AgencyCyclePromiseDBCheckBuilder"/>
+</subtype>

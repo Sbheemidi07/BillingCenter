@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewWriteoffWizardConfirmationStepScreen">
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Variable
+      initialValue="uiWriteoff.WriteOff.getOpenApprovalActivity()"
+      name="approvalActivity"
+      type="entity.ActivityCreatedByAppr"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="NullAmountAlertBar"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizardConfirmationStepScreen.NullAmountErrorMessage&quot;)"
+      visible="!hasAmount()"/>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="ConfirmDV"
+      visible="hasAmount()">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.ClickFinish&quot;)"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation&quot;, uiWriteoff.Amount.render(), uiWriteoff.WriteOff.TAccountOwner)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"
+      visible="hasAmount()"/>
+    <Code><![CDATA[function hasAmount() : boolean {
+  return uiWriteoff != null && uiWriteoff.Amount != null
+}]]></Code>
+  </Screen>
+</PCF>

@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="FundsTrackerLV">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="type"
+      type="gw.entity.IEntityType"/>
+    <RowIterator
+      editable="false"
+      elementName="fundsTracker"
+      id="FundsIterator"
+      value="gw.pcf.fundstracking.AccountDetailFundsTrackingHelper.getFundsTrackers(account, type)"
+      valueType="entity.FundsTracker[]">
+      <ToolbarFilter
+        label="DisplayKey.get(&quot;Web.AccountDetailFundsTracking.UnappliedFilterLabel&quot;)"
+        name="UnappliedFilter">
+        <ToolbarFilterOptionGroup
+          filters="gw.pcf.fundstracking.AccountDetailFundsTrackingHelper.getUnappliedFilters(account)"/>
+      </ToolbarFilter>
+      <Row>
+        <TextCell
+          action="goToPopup(fundsTracker)"
+          id="Description"
+          label="TypeName"
+          sortOrder="4"
+          value="fundsTracker.Description"/>
+        <DateCell
+          id="EventDate"
+          label="DisplayKey.get(&quot;Web.AccountDetailFundsTracking.SourceEventDate&quot;)"
+          sortDirection="descending"
+          sortOrder="1"
+          value="fundsTracker.EventDate"/>
+        <MonetaryAmountCell
+          currency="fundsTracker.Currency"
+          formatType="currency"
+          id="UnallottedAmount"
+          label="DisplayKey.get(&quot;Web.AccountDetailFundsTracking.SourceUnallotted&quot;)"
+          sortOrder="2"
+          value="fundsTracker.UnallottedAmount"/>
+        <MonetaryAmountCell
+          currency="fundsTracker.Currency"
+          formatType="currency"
+          id="TotalAmount"
+          label="DisplayKey.get(&quot;Web.AccountDetailFundsTracking.SourceTotal&quot;)"
+          sortOrder="3"
+          value="fundsTracker.TotalAmount"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function goToPopup(fundsTracker : FundsTracker) : pcf.api.Location{
+  if (fundsTracker typeis FundsSourceTracker){
+     return SourceOfFundsPopup.push(fundsTracker)
+  } else if (fundsTracker typeis FundsUseTracker){
+    return UseOfFundsPopup.push(fundsTracker)
+  }
+  return null //unreachable  
+}
+
+property get TypeName() : String {
+  return (type == FundsSourceTracker) ? DisplayKey.get("Web.AccountDetailFundsTracking.FundsSource") : DisplayKey.get("Web.AccountDetailFundsTracking.FundsUse")
+}]]></Code>
+  </ListViewPanel>
+</PCF>

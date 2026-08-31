@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewPolicyWizardChargeStepScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="billingInstruction"
+      type="NewPlcyPeriodBI"/>
+    <Require
+      name="chargeToInvoicingOverridesViewMap"
+      type="java.util.HashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;"/>
+    <Require
+      name="view"
+      type="gw.web.policy.PolicyWizardChargeStepScreenView"/>
+    <PanelRef
+      def="PolicyAddChargesListDetailPanel(billingInstruction, policyPeriod, chargeToInvoicingOverridesViewMap)"/>
+    <DetailViewPanel
+      editable="true"
+      id="FullPayDiscountDV"
+      visible="policyPeriod.EligibleForFullPayDiscount">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.FullPayDiscountDetails&quot;)"/>
+        <MonetaryAmountInput
+          currency="policyPeriod.Currency"
+          editable="true"
+          formatType="currency"
+          id="DiscountedPayment"
+          label="DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.DiscountedPayment&quot;)"
+          required="policyPeriod.EligibleForFullPayDiscount"
+          validationExpression="view.isDiscountedPaymentValid() ? null : DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.DiscountedPaymentNotValid&quot;)"
+          value="policyPeriod.DiscountedPaymentThreshold"/>
+        <DateInput
+          editable="true"
+          id="FullPayDate"
+          label="DisplayKey.get(&quot;Web.NewPolicyReportingChargeDV.FullPayDate&quot;)"
+          required="policyPeriod.EligibleForFullPayDiscount"
+          value="policyPeriod.FullPayDiscountUntil"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

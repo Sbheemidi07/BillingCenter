@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Entity
+  name="BaseMoneyReceived">
+  <Columns>
+    <Column
+      beanPath="BaseMoneyReceived.Amount"
+      name="Amount"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.BaseMoneyReceived", Amount?.render())]]></DisplayName>
+</Entity>

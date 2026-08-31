@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Methods for overriding a commission plan"
+  final="true"
+  name="CmsnPlanOverrideMethod">
+  <typecode
+    code="nochange"
+    desc="Does not override the commission plan."
+    name="No Change"
+    priority="1"/>
+  <typecode
+    code="alternate"
+    desc="Overrides the commission plan with an alternate."
+    name="Alternate Plan"
+    priority="2"/>
+  <typecode
+    code="percentage"
+    desc="Overrides the base percentage in the commission plan."
+    name="Percentage"
+    priority="3"/>
+</typelist>

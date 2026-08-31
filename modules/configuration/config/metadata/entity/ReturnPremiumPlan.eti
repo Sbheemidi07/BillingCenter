@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A ReturnPremiumPlan specifies how to allocate return premium through a set of ReturnPremiumHandlingSchemes each uniquely identified by a ReturnPremiumHandlingCondition} that identifies whether a scheme applies to a collection of (return premium) InvoiceItems."
+  displayName="Return Premium Plan"
+  entity="ReturnPremiumPlan"
+  setterScriptability="all"
+  supertype="Plan">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.impl.ReturnPremiumPlanInternalMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.ReturnPremiumPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.ReturnPremiumPlanPublicMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.ReturnPremiumPlanImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <typekey
+    default="ChargePattern"
+    desc="Return premium charge qualification type."
+    name="ChargeQualification"
+    nullok="false"
+    setterScriptability="all"
+    typelist="ReturnPremiumChargeQualification"/>
+  <typekey
+    default="PolicyOwnerUnapplied"
+    name="ListBillAccountExcessTreatment"
+    nullok="false"
+    setterScriptability="all"
+    typelist="ListBillAccountExcess"/>
+  <array
+    arrayentity="ReturnPremiumHandlingScheme"
+    desc="An array of ReturnPremiumHandlingSchemes. Each ReturnPremiumHandlingScheme specifies how return premium is allocated for its specific condition."
+    getterScriptability="all"
+    name="ReturnPremiumHandlingSchemes"
+    owner="true"
+    setterScriptability="hidden"/>
+</subtype>

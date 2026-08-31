@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_CreditDetailsScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="credit"
+      type="Credit"/>
+    <Variable
+      initialValue="(credit.UnappliedFund != null and credit.UnappliedFund != account.DefaultUnappliedFund) ? credit.UnappliedFund : null"
+      name="targetUnapplied"
+      type="UnappliedFund"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_CreditScreenHelper()"
+      name="screenHelper"
+      type="gw.api.web.account.Multicurrency_CreditScreenHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <TextInput
+          id="Account"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.Account&quot;)"
+          value="account.MainCurrencyAccount"
+          valueType="entity.Account"/>
+        <RangeInput
+          editable="true"
+          id="DesignatedUnapplieds"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.UnappliedFund&quot;)"
+          required="true"
+          value="targetUnapplied"
+          valueRange="account.UnappliedFundsSortedByDisplayName"
+          valueType="entity.UnappliedFund"
+          visible="account.HasDesignatedUnappliedFund">
+          <PostOnChange
+            onChange="credit.UnappliedFund = targetUnapplied"/>
+        </RangeInput>
+        <RangeInput
+          editable="true"
+          id="creditType"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.Type&quot;)"
+          required="true"
+          value="credit.CreditType"
+          valueRange="CreditType.getTypeKeys(false)"
+          valueType="typekey.CreditType"/>
+        <MonetaryAmountInput
+          currency="credit.Currency"
+          editable="true"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.Amount&quot;)"
+          validationExpression="screenHelper.validateCreditAmount(credit)"
+          value="credit.Amount"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_ProducerSearchResultsLV">
+    <!-- Query that represents the list of ProducerSearchView beans found via search or other mechanism -->
+    <Require
+      name="producerSearchViews"
+      type="gw.api.database.IQueryBeanResult&lt;ProducerSearchView&gt;"/>
+    <Require
+      name="tAccountOwnerReference"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <!-- true if this is part of a multi-step wizard, which will cause .next() to be called on the wizard when the Select link is clicked -->
+    <Require
+      name="isWizard"
+      type="boolean"/>
+    <Require
+      name="showHyperlinks"
+      type="boolean"/>
+    <Require
+      name="showCheckboxes"
+      type="Boolean"/>
+    <Require
+      name="currency"
+      type="Currency"/>
+    <Variable
+      initialValue="new gw.search.Multicurrency_ProducerSearchResultsHelper()"
+      name="uiHelper"
+      type="gw.search.Multicurrency_ProducerSearchResultsHelper"/>
+    <RowIterator
+      canPick="!isWizard"
+      checkBoxVisible="showCheckboxes"
+      editable="false"
+      elementName="producerSearchView"
+      hasCheckBoxes="true"
+      pickValue="gw.api.web.search.SearchPopupUtil.getProducer(producerSearchView).findProducerForCurrency(currency)"
+      value="producerSearchViews"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.ProducerSearchView&gt;">
+      <!-- IMPORTANT: Do not call producerSearchView.Producer unless as an argument in a go() or push() call.
+              Instead, simply access the field off the viewEntity. To access a field not already on the viewEntity,
+              configure or extend dm_bc_search_view.xml to add the appropriate viewEntityLink/Name/Column/Typekey, etc.
+              Accessing large entities via FK from viewEntities leads to serious performance issues. -->
+      <Row>
+        <LinkCell
+          id="SelectCell"
+          label="DisplayKey.get(&quot;Web.ProducerSearchResultsLV.Select&quot;)"
+          visible="isWizard and !showCheckboxes">
+          <Link
+            action="tAccountOwnerReference.TAccountOwner = producerSearchView.Producer; (CurrentLocation as pcf.api.Wizard).next();"
+            id="Select"
+            label="DisplayKey.get(&quot;Web.AccountSearchResultsLV.Select&quot;)"
+            styleClass="miniButton"/>
+        </LinkCell>
+        <!-- Producer name WITH clickable link that will take user to the Producer Details page -->
+        <TextCell
+          action="ProducerDetailForward.go(producerSearchView.Producer)"
+          available="showHyperlinks"
+          grow="true"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.ProducerSearchResultsLV.Name&quot;)"
+          sortBy="producerSearchView.Name"
+          sortOrder="1"
+          value="producerSearchView.NameKanji.HasContent ? producerSearchView.NameKanji : producerSearchView.Name"/>
+        <TypeKeyCell
+          id="Currency"
+          label="DisplayKey.get(&quot;Web.ProducerSearchResultsLV.Currency&quot;)"
+          value="producerSearchView.Currency"
+          valueType="typekey.Currency"
+          visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()"/>
+        <TextCell
+          grow="true"
+          id="Address"
+          label="DisplayKey.get(&quot;Web.ProducerSearchResultsLV.Address&quot;)"
+          sortBy="producerSearchView.Country, producerSearchView.State, producerSearchView.City"
+          value="uiHelper.formattedAddress(producerSearchView)"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

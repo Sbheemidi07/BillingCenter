@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyPaymentItemsFilterType  ==================================================================== Last merged version from stable: 17 -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Valid types of filters on AgencyPaymentItems in the New Agency Payment Wizard Distribution screen."
+  name="AgencyPmntItemsFilterType">
+  <typecode
+    code="all"
+    desc="Default view.  Does not filter at all."
+    name="All"/>
+  <typecode
+    code="unpaid"
+    desc="Show only items that are not fully and exactly paid."
+    name="Not Exactly Paid"/>
+  <typecode
+    code="latestStatement"
+    desc="Show items from this statement only.  Do not show items from past due statements"
+    name="Latest Statement"/>
+  <typecode
+    code="previousStatement"
+    desc="Only show past due items from the most recent statement prior to the selected one"
+    name="Previous Statement"/>
+  <typecode
+    code="pastDue"
+    desc="Show items that are past due, regardless of on which statement they originated"
+    name="Past Due"/>
+  <typecode
+    code="exception"
+    desc="Show items that currently have exceptions"
+    name="Has Exception"/>
+  <typecode
+    code="nonzero"
+    desc="Show items not fully promised"
+    name="Nonzero Amount Owed"/>
+</typelist>

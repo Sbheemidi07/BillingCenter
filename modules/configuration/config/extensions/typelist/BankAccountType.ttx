@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<typelistextension xmlns="http://guidewire.com/typelists" desc="Defines available types of bank accounts" name="BankAccountType">
+  <!--GAR START: Typelists/granite_on_cloud-BankAccountType.ttx [/opt/teamcity/agent/work/45c3a2f1b8ee4237/gpm-generator/downloads/edge/backend/xcenter-config/xcenter-utils/bc-utils/../../../Capabilities/billing/src/main]-->
+    
+  <typecode code="checking" desc="Checking" name="Checking"/>
+    
+  <typecode code="savings" desc="Savings" name="Savings"/>
+  
+  <!--GAR END-->
+</typelistextension>

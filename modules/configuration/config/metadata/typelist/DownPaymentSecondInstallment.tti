@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="DownPayment or SecondInstallment or none"
+  name="DownPaymentSecondInstallment"
+  tableName="DownPaymntSecondInstllmnt">
+  <typecode
+    code="downpayment"
+    desc="Down Payment"
+    name="DownPayment"/>
+  <typecode
+    code="secondinstallment"
+    desc="Second Installment"
+    name="SecondInstallment"/>
+  <typecode
+    code="none"
+    desc="None"
+    name="None"/>
+</typelist>

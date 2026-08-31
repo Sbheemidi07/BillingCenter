@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="DocumentDetailsDV"
+    mode="default">
+    <Require
+      name="document"
+      type="Document"/>
+    <Variable
+      initialValue="new gw.document.DocumentDetailsInfo(document)"
+      name="documentDetailsInfo"
+      type="gw.document.DocumentDetailsInfo"/>
+    <Layout
+      columns="1"
+      type="table"/>
+    <BooleanRadioInput
+      editable="true"
+      id="Hidden"
+      label="DisplayKey.get(&quot;Web.DocumentMetadataEditDV.Obsolete&quot;)"
+      value="document.Obsolete"/>
+  </DetailViewPanel>
+</PCF>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Note: This is called in BCConstructors.java -->
+  <Forward
+    canVisit="perm.System.plcytabview and perm.System.plcysummview and policyPeriod.ViewableByCurrentUser"
+    id="PolicyDetailForward">
+    <LocationEntryPoint
+      signature="PolicyDetailForward(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="gw.api.system.BCConfigParameters.MulticurrencyDedicatedUIEnabled.Value"
+      name="MulticurrencyDedicatedUIEnabled"
+      type="boolean"/>
+    <Variable
+      initialValue="policyPeriod.isMulticurrencyPolicyPeriod()"
+      name="MulticurrencyPolicyPeriod"
+      type="boolean"/>
+    <Variable
+      initialValue="policyPeriod.Account.isMulticurrencyAccount()"
+      name="MulticurrencyAccount"
+      type="boolean"/>
+    <Variable
+      initialValue="MulticurrencyDedicatedUIEnabled and (MulticurrencyPolicyPeriod or MulticurrencyAccount)"
+      name="RedirectMulticurrency"
+      type="boolean"/>
+    <ForwardCondition
+      action="PolicyOverview.go(policyPeriod)"
+      condition="not RedirectMulticurrency"/>
+    <ForwardCondition
+      action="Multicurrency_PolicyOverview.go(policyPeriod.MainPolicyPeriodForCurrencyGroup)"
+      condition="RedirectMulticurrency"/>
+  </Forward>
+</PCF>

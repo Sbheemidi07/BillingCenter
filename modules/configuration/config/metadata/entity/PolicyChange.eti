@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Policy Change Billing Instruction                                    =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to make changes to an existing policy"
+  displayName="Policy Change"
+  entity="PolicyChange"
+  supertype="ExistingPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.ExistingPlcyPeriodBIPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.PolicyChangeImpl"/>
+</subtype>

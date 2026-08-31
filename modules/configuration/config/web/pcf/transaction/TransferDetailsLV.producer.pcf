@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    alternateEntryStyle="false"
+    id="TransferDetailsLV"
+    mode="producer">
+    <ExposeIterator
+      name="TransferDetailsLV"
+      valueType="entity.FundsTransfer"
+      widget="TransferDetailsLV"/>
+    <Require
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <Require
+      name="canEditPage"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter()"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <RowIterator
+      editable="canEditPage"
+      elementName="singleTransfer"
+      hideCheckBoxesIfReadOnly="true"
+      toCreateAndAdd="createAndAddTransfer()"
+      toRemove="removeRow( singleTransfer )"
+      value="fundsTransferUtil.TransferTargets"
+      valueType="entity.FundsTransfer[]">
+      <Row
+        highlighted="singleTransfer.OpenApprovalActivity != null">
+        <PickerCell
+          editable="canEditPage"
+          id="TargetProducer"
+          inputConversion="producerSearchConverter.getProducer( VALUE )"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.Producer&quot;)"
+          pickLocation="ProducerSearchPopup.push()"
+          required="true"
+          value="singleTransfer.TargetProducer"
+          valueType="entity.Producer">
+          <PostOnChange/>
+        </PickerCell>
+        <MonetaryAmountCell
+          currency="singleTransfer.Currency"
+          editable="canEditPage"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.TransferAmount&quot;)"
+          required="true"
+          value="singleTransfer.Amount"/>
+        <TypeKeyCell
+          editable="canEditPage"
+          id="Reason"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.Reason&quot;)"
+          value="singleTransfer.Reason"
+          valueType="typekey.TransferReason"/>
+        <TextCell
+          bold="true"
+          id="Activity"
+          label="DisplayKey.get(&quot;Web.TransferDetailsDV.Activity&quot;)"
+          value="singleTransfer.ApprovalRequiredForCurrentUser ? DisplayKey.get(&quot;Web.TransferDetailsDV.ApprovalRequired&quot;) : null"
+          visible="not canEditPage"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function removeRow(transfer : FundsTransfer) {
+  transfer.remove();
+  fundsTransferUtil.removeFromTransfers(transfer);
+}
+
+function createAndAddTransfer() : FundsTransfer {
+  var transfer =  new FundsTransfer(CurrentLocation, fundsTransferUtil.SourceOwner.Currency)
+  fundsTransferUtil.addToTransfers( transfer )
+  return transfer
+}]]></Code>
+  </ListViewPanel>
+</PCF>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- LocationGroup for the "Desktop" tab pages -->
+  <LocationGroup
+    browserTitle="gw.api.util.DateUtil.currentDate() as String"
+    canVisit="perm.System.viewdesktop"
+    id="DesktopGroup"
+    infoBar="CurrentDateInfoBar()"
+    menuActions="DesktopMenuActions()"
+    title="DisplayKey.get(&quot;Web.TabBar.Desktop&quot;)">
+    <LocationEntryPoint
+      signature="DesktopGroup()"/>
+    <LocationRef
+      location="DesktopActivities()"/>
+    <LocationRef
+      location="DesktopApprovals()"/>
+    <LocationRef
+      location="DesktopTroubleTickets()"/>
+    <LocationRef
+      location="DesktopDelinquencies()"/>
+    <LocationRef
+      location="DesktopDisbursements()"/>
+    <LocationRef
+      location="DesktopSuspensePayments()"/>
+    <LocationRef
+      location="DesktopAgencyItems()"/>
+    <LocationRef
+      location="DesktopHeldCharges()"/>
+    <LocationRef
+      location="DesktopBatchPaymentsSearch()"/>
+  </LocationGroup>
+</PCF>

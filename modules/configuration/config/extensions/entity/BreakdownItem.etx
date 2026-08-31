@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="BreakdownItem">
+  <index name="idx_uk_id_subtype"
+         desc="For DBCC performance improvement "
+         unique="true">
+    <indexcol keyposition="1" name="ID"/>
+    <indexcol keyposition="2" name="Subtype"/>
+  </index>
+</extension>

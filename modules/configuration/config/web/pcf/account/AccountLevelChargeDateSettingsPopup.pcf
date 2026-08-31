@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="AccountLevelChargeDateSettingsPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AccountLevelChargeDateSettingsPopup.AccountLevelCharge&quot;)">
+    <LocationEntryPoint
+      signature="AccountLevelChargeDateSettingsPopup(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <TypeKeyRadioInput
+            editable="true"
+            id="BillDateOrDateBilling"
+            label="DisplayKey.get(&quot;Web.AccountLevelChargeDateSettingsPopup.AccountBillDateOrDueDateBilling&quot;)"
+            required="true"
+            value="account.BillDateOrDueDateBilling"
+            valueType="typekey.BillDateOrDueDateBilling"/>
+          <TextInput
+            editable="true"
+            id="DayOfMonth"
+            label="DisplayKey.get(&quot;Web.AccountLevelChargeDateSettingsPopup.DayOfMonth&quot;)"
+            required="true"
+            validationExpression="account.InvoiceDayOfMonth != null and account.InvoiceDayOfMonth &gt; 0 and account.InvoiceDayOfMonth &lt;= 31 ? null : DisplayKey.get(&quot;Java.Account.InvoiceDayOfMonth.ValidationError&quot;)"
+            value="account.InvoiceDayOfMonth"
+            valueType="java.lang.Integer"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

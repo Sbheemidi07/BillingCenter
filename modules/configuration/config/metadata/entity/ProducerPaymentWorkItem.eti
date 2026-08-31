@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A producer payment work item"
+  entity="ProducerPaymentWorkItem"
+  final="false"
+  loadable="false"
+  table="producerpaymentworkitem"
+  type="keyable">
+ <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The producer to pay"
+    exportable="false"
+    fkentity="Producer"
+    getterScriptability="doesNotExist"
+    name="Producer"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

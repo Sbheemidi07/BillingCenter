@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Commission Payment Time used by New Comm Paymt Screen"
+  final="true"
+  name="CommissionPaymentTime">
+  <typecode
+    code="immediately"
+    desc="Pay commission now"
+    name="Immediately"/>
+  <typecode
+    code="nextpayment"
+    desc="Pay with next payment"
+    name="Next Payment"/>
+  <typecode
+    code="payondate"
+    desc="Pay on Date"
+    name="Pay On Date"/>
+</typelist>

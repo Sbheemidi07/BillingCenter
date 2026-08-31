@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  displayName="Pass-Through Charge"
+  entity="PassThroughCharge"
+  supertype="ChargePattern">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.config.impl.PassThroughChargeInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.config.impl.PassThroughChargeImpl"/>
+</subtype>

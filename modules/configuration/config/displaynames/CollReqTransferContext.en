@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Entity
+  name="CollReqTransferContext">
+  <Columns>
+    <Column
+      beanPath="CollReqTransferContext.Subtype"
+      name="SubType"/>
+    <Column
+      beanPath="CollReqTransferContext.SourceCollReq"
+      name="SourceRequirement"/>
+    <Column
+      beanPath="CollReqTransferContext.CollateralRequirement"
+      name="DestinationRequirement"/>
+  </Columns>
+  <DisplayName><![CDATA[
+      gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.CollReqTransferContext", SourceRequirement, DestinationRequirement), null)
+  ]]></DisplayName>
+</Entity>

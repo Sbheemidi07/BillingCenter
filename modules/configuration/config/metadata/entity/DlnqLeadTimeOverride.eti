@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<entity
+  desc="Implements lead time overrides related to delinquency process event and delinquency notice lead times"
+  xmlns="http://guidewire.com/datamodel"
+  entity="DlnqLeadTimeOverride"
+  table="dlnqleadtimeoverride"
+  type="retireable">
+  <implementsEntity
+    name="LeadTimeOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.DlnqLeadTimeOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.DlnqLeadTimeOverrideImpl"/>
+  <typekey
+    desc="If specified, the delinquency reason by which to target the given DQ override"
+    name="DelinquencyReason"
+    nullok="true"
+    typelist="DelinquencyReason">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <events/>
+</entity>

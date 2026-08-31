@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Base type for suspense payment transactions."
+  displayName="Suspense Payment"
+  entity="SuspPymtTransaction"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.SuspPymtTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.SuspPymtTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.SuspPymtTransactionImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="SuspPymtContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="SuspPymtContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

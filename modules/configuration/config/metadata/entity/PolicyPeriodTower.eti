@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  final="false"
+  xmlns="http://guidewire.com/datamodel"
+  desc="A tower of risk layers for a single policy period in PolicyCenter. Each layer represents a separate accepted layer of risk, which may or may not be coinsured"
+  entity="PolicyPeriodTower"
+  table="policyperiodtower"
+  type="retireable">
+  <implementsEntity
+    name="Extractable"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    desc="The tower grouping to which this tower belongs"
+    fkentity="PolicyPeriodTowerGrouping"
+    name="TowerGrouping"
+    nullok="false"/>
+  <column
+    desc="The fixed ID of the policy tower, from PolicyCenter"
+    name="TowerFixedID"
+    nullok="false"
+    type="publicid"/>
+  <array
+    arrayentity="PolicyPeriodLayer"
+    desc="All of the policy period layers associated to this grouping"
+    name="PolicyPeriodLayers"/>
+  <array
+    desc="The policy sections, if any, for this risk tower"
+    arrayentity="PolicySection"
+    name="Sections"/>
+</entity>

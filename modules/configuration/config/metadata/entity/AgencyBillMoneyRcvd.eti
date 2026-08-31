@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PaymentMoneyReceived  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Money received from an external source as a payment."
+  entity="AgencyBillMoneyRcvd"
+  final="false"
+  supertype="PaymentMoneyReceived">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.payment.impl.AgencyBillMoneyRcvdImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.AgencyBillMoneyRcvdImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.AgencyBillMoneyRcvdInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.AgencyBillMoneyRcvdImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.AgencyBillMoneyRcvdPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.AgencyBillMoneyRcvdImpl"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="Reference to the paying Agency."
+    fkentity="Producer"
+    importableagainstexistingobject="true"
+    name="Producer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="covering index to improve perf of desktop agency items"
+    expectedtobecovering="true"
+    name="producerretired"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="producerid"/>
+    <indexcol
+      keyposition="2"
+      name="retired"/>
+    <indexcol
+      keyposition="3"
+      name="basedistid"/>
+    <indexcol
+      keyposition="4"
+      name="id"/>
+    <indexcol
+      keyposition="5"
+      name="subtype"/>
+  </index>
+</subtype>

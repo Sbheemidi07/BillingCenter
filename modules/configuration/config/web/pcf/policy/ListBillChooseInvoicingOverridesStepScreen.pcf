@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="ListBillChooseInvoicingOverridesStepScreen">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="listBillHelper"
+      type="gw.api.web.policy.ListBillInvoicingOverridesHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <PickerInput
+          editable="true"
+          id="ListBillPayer"
+          inputConversion="(VALUE==null or VALUE ==&quot;&quot;) ?  null : gw.api.database.Query.make(Account).compare(&quot;AccountName&quot;, Equals, VALUE).select().AtMostOneRow "
+          label="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillOverridesStepScreen.ListBillPayer&quot;)"
+          pickLocation="AccountSearchPopup.push()"
+          required="true"
+          validationExpression="gw.api.web.account.PolicyPeriods.checkListBillPolicyPeriodForOverridingPayerError(policyPeriod, listBillHelper.ListBillAccount, listBillHelper.PaymentPlan)"
+          value="listBillHelper.ListBillAccount"
+          valueType="entity.Account">
+          <PostOnChange
+            onChange="clearOverridesOnListBillPayerChange()"/>
+        </PickerInput>
+        <RangeInput
+          editable="true"
+          id="PaymentPlan"
+          label="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillOverridesStepScreen.PaymentPlan&quot;)"
+          required="true"
+          value="listBillHelper.PaymentPlan"
+          valueRange="listBillHelper.ListBillAccount.PaymentPlans"
+          valueType="entity.PaymentPlan">
+          <PostOnChange
+            onChange="if (!gw.api.domain.invoice.InvoiceStreams.getCompatibleInvoiceStreams(listBillHelper.ListBillAccount, listBillHelper.PaymentPlan).contains(listBillHelper.InvoiceStream)) {listBillHelper.InvoiceStream = null}"/>
+        </RangeInput>
+        <RangeInput
+          editable="true"
+          id="InvoiceStream"
+          label="DisplayKey.get(&quot;Web.ChangeBillingMethodToListBillOverridesStepScreen.InvoiceStream&quot;)"
+          required="true"
+          value="listBillHelper.InvoiceStream"
+          valueRange="gw.api.domain.invoice.InvoiceStreams.getCompatibleInvoiceStreams(listBillHelper.ListBillAccount, listBillHelper.PaymentPlan)"
+          valueType="entity.InvoiceStream"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[function clearOverridesOnListBillPayerChange() {
+  if(listBillHelper.ListBillAccount != null and !listBillHelper.ListBillAccount.PaymentPlans.contains(listBillHelper.PaymentPlan)){
+     listBillHelper.PaymentPlan = null
+  }
+   listBillHelper.InvoiceStream = null
+}]]></Code>
+  </Screen>
+</PCF>

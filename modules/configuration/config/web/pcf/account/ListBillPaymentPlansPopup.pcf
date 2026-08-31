@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="ListBillPaymentPlansPopup"
+    title="DisplayKey.get(&quot;Web.AccountListBill.PaymentPlans.Title&quot;)">
+    <LocationEntryPoint
+      signature="ListBillPaymentPlansPopup(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Screen>
+      <DetailViewPanel>
+        <InputColumn>
+          <ListViewInput
+            def="AccountPaymentPlanLV(account)"
+            id="PaymentPlansLV"
+            labelAbove="true">
+            <Toolbar>
+              <ToolbarFilter
+                iterator="PaymentPlansLV.PaymentPlanRowIterator"
+                label="DisplayKey.get(&quot;Web.PaymentPlansLV.Show&quot;)"
+                name="Filter">
+                <ToolbarFilterOptionGroup
+                  filters="new gw.api.web.plan.PlanListFilterSet().FilterOptions"/>
+              </ToolbarFilter>
+              <EditButtons/>
+              <IteratorButtons
+                addVisible="true"
+                id="addRemoveButtons"
+                iterator="PaymentPlansLV.PaymentPlanRowIterator"
+                removeVisible="false"/>
+            </Toolbar>
+          </ListViewInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

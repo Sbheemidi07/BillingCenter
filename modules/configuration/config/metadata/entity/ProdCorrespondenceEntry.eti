@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProdCorrespondenceEntry  ==================================================================== -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents an entry in an ProducerContact's CorrespondenceTypes array."
+  entity="ProdCorrespondenceEntry"
+  platform="false"
+  table="prodcorrespondenceentry"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="ProducerContactID"
+    desc="FK to container"
+    fkentity="ProducerContact"
+    getterScriptability="hidden"
+    name="ProducerContact"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    name="ProdCorrespondenceType"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="ProdCorrespondenceType"/>
+</entity>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AccountSegment  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different segments to which accounts can belong"
+  name="AccountSegment"/>

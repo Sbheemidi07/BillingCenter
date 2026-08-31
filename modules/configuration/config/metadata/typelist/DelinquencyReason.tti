@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Reason for why delinquency was started"
+  final="false"
+  name="DelinquencyReason">
+  <typecode
+    code="PastDue"
+    desc="Past due"
+    name="Past Due"/>
+  <typecode
+    code="FailureToReport"
+    desc="Premium Report was not received on time."
+    name="FailureToReport"/>
+</typelist>

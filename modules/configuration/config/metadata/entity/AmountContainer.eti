@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  entity="AmountContainer">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    amountRange="nonnegative"
+    name="Amount"
+    nullok="true"
+    scaleToCurrency="true"/>
+</nonPersistentEntity>

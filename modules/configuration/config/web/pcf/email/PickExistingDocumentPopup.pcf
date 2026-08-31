@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    autosaveable="false"
+    canVisit="true"
+    countsAsWork="false"
+    id="PickExistingDocumentPopup"
+    returnType="Document"
+    title="DisplayKey.get(&quot;Web.PickExistingDocuments.Documents&quot;)">
+    <LocationEntryPoint
+      signature="PickExistingDocumentPopup(docContainer : entity.DocumentContainer)"/>
+    <Variable
+      name="docContainer"
+      type="entity.DocumentContainer"/>
+    <Screen
+      id="DocumentsScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="CurrentLocation.cancel();"
+          id="PickExistingDocumentPopup_CancelButton"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <SearchPanel
+        criteriaName="DocumentSearchCriteria"
+        resultsName="DocumentList"
+        search="DocumentSearchCriteria.performSearch(false) as gw.api.database.IQueryBeanResult&lt;Document&gt;"
+        searchCriteria="return createSearchCriteria();"
+        searchCriteriaType="entity.DocumentSearchCriteria"
+        searchOnEnter="true"
+        searchResultsType="gw.api.database.IQueryBeanResult&lt;Document&gt;">
+        <PanelRef
+          def="DocumentSearchDV(DocumentSearchCriteria)">
+          <TitleBar
+            title="DisplayKey.get(&quot;Web.PickExistingDocuments.SearchDocuments&quot;)"/>
+        </PanelRef>
+        <PanelRef
+          def="PickExistingDocumentsLV(DocumentList, DocumentSearchCriteria)">
+          <Toolbar/>
+        </PanelRef>
+      </SearchPanel>
+    </Screen>
+    <Code><![CDATA[function createSearchCriteria() : DocumentSearchCriteria {
+        var searchCriteria = new DocumentSearchCriteria();
+  if (docContainer typeis Account) {
+    searchCriteria.Account = docContainer
+  }
+  else if(docContainer typeis Policy) {
+    searchCriteria.Policy = docContainer
+  }
+  else if (docContainer typeis Producer){
+      searchCriteria.Producer = docContainer
+    }
+        return searchCriteria;
+}]]></Code>
+  </Popup>
+</PCF>

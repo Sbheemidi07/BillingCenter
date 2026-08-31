@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="PolicyOverview.go(prevPolicyPeriod)"
+    afterFinish="PolicySummary.go(renewal.NewPolicyPeriod)"
+    beforeCommit="chargesStepView.beforeCommit(); gw.api.web.policy.PolicyPeriodUtil.validatePolicyPeriodCreatedFromUI(renewal); renewal.execute()"
+    canVisit="perm.PolicyPeriod.plcyrenew"
+    id="RenewPolicyWizard">
+    <LocationEntryPoint
+      signature="RenewPolicyWizard(prevPolicyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="prevPolicyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="createNewRenewal()"
+      name="renewal"
+      type="Renewal"/>
+    <Variable
+      initialValue="new gw.invoice.InvoicingOverridesView(renewal.NewPolicyPeriod)"
+      name="invoicingOverridesView"
+      type="gw.invoice.InvoicingOverridesView"/>
+    <Variable
+      initialValue="new gw.web.policy.PolicyWizardChargeStepScreenView(renewal.NewPolicyPeriod, renewal)"
+      name="chargesStepView"
+      type="gw.web.policy.PolicyWizardChargeStepScreenView"/>    
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Basics.Label&quot;)"
+      onExit="invoicingOverridesView.update()"
+      screen="RenewPolicyWizardBasicsStepScreen(prevPolicyPeriod, renewal.NewPolicyPeriod, renewal.ProducerCodes, invoicingOverridesView, renewal)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ChargeStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Charges.Label&quot;)"
+      screen="RenewPolicyWizardChargeStepScreen(renewal, chargesStepView)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.RenewPolicyWizard.Charges.Title&quot;)"/>
+    <Code><![CDATA[
+function createNewRenewal() : Renewal {
+  return gw.api.web.policy.NewPolicyUtil.createRenewal(prevPolicyPeriod)
+}]]></Code>
+  </Wizard>
+</PCF>

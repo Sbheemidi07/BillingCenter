@@ -1,0 +1,186 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CreditReversalCreditSearchScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="creditReversal"
+      type="CreditReversal"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter()"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="account == null"
+      name="accountEditable"
+      type="Boolean"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="CreditSourceDV">
+      <InputColumn>
+        <TextInput
+          boldLabel="true"
+          id="Credit"
+          label="DisplayKey.get(&quot;Web.CreditReversalCreditSearchScreen.Credit&quot;)"
+          value="creditReversal.Credit"
+          valueType="entity.Credit"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <CardViewPanel>
+      <Card
+        id="Credit"
+        title="DisplayKey.get(&quot;Web.NewCreditReversalCreditSearchScreen.CreditCard&quot;)">
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="credits"
+          search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+          searchCriteria="initializeSearchCriteria()"
+          searchCriteriaType="entity.CreditSearchCriteria"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;Credit&gt;">
+          <DetailViewPanel
+            id="CreditSearchDV">
+            <InputColumn>
+              <Label
+                id="CreditBasics"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.CreditBasics&quot;)"/>
+              <TypeKeyInput
+                editable="true"
+                id="ReasonCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.Reason&quot;)"
+                required="false"
+                value="searchCriteria.Reason"
+                valueType="typekey.CreditType"/>
+              <TypeKeyInput
+                editable="gw.api.util.CurrencyUtil.isMultiCurrencyMode() &amp;&amp; accountEditable"
+                id="CurrencyCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.Currency&quot;)"
+                value="searchCriteria.Currency"
+                valueType="typekey.Currency"
+                visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+                <PostOnChange
+                  onChange="blankMinimumAndMaximumFields(searchCriteria)"/>
+              </TypeKeyInput>
+              <MonetaryAmountInput
+                available="searchCriteria.Currency != null || !accountEditable"
+                currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+                editable="true"
+                id="MinAmountCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.MinAmount&quot;)"
+                value="searchCriteria.MinAmount"/>
+              <MonetaryAmountInput
+                available="searchCriteria.Currency != null || !accountEditable"
+                currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+                editable="true"
+                id="MaxAmountCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.MaxAmount&quot;)"
+                value="searchCriteria.MaxAmount"/>
+              <Label
+                id="CreditDatesCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.Dates&quot;)"/>
+              <DateInput
+                editable="true"
+                id="EarliestDateCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.EarliestDate&quot;)"
+                value="searchCriteria.EarliestDate"/>
+              <DateInput
+                editable="true"
+                id="LatestDateCriterion"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.LatestDate&quot;)"
+                value="searchCriteria.LatestDate"/>
+            </InputColumn>
+            <InputColumn>
+              <Label
+                id="RelatedItems"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.RelatedItems&quot;)"/>
+              <TextInput
+                editable="accountEditable"
+                id="AccountCriterion"
+                inputConversion="accountSearchConverter.getAccount(VALUE)"
+                label="DisplayKey.get(&quot;Web.CreditSearchDV.Account&quot;)"
+                value="searchCriteria.Account"
+                valueType="entity.Account">
+                <MenuItem
+                  action="AccountSearchPopup.push()"
+                  icon="&quot;search&quot;"
+                  iconType="svgFileName"
+                  id="AccountPicker"/>
+              </TextInput>
+            </InputColumn>
+            <InputFooterSection>
+              <InputSetRef
+                def="SearchAndResetInputSet()"/>
+            </InputFooterSection>
+          </DetailViewPanel>
+          <PanelRef>
+            <Toolbar/>
+            <ListViewPanel
+              id="CreditReversalCreditLV">
+              <RowIterator
+                editable="true"
+                elementName="credit"
+                pageSize="0"
+                value="credits"
+                valueType="gw.api.database.IQueryBeanResult&lt;entity.Credit&gt;">
+                <Row>
+                  <LinkCell
+                    id="SelectCell"
+                    label="DisplayKey.get(&quot;Web.NewCreditReversalCreditsLV.Select&quot;)">
+                    <Link
+                      action="creditReversal.setCreditAndAddToBundle( credit ); (CurrentLocation as pcf.api.Wizard).next();"
+                      id="Select"
+                      label="DisplayKey.get(&quot;Web.NewCreditReversalCreditsLV.Select&quot;)"
+                      styleClass="miniButton"
+                      visible="credit.canReverse()"/>
+                  </LinkCell>
+                  <DateCell
+                    enableSort="false"
+                    id="CreditDate"
+                    label="DisplayKey.get(&quot;Web.NewCreditReversalCreditsLV.CreditDate&quot;)"
+                    value="credit.CreateTime"/>
+                  <TextCell
+                    enableSort="false"
+                    id="Description"
+                    label="DisplayKey.get(&quot;Web.NewCreditReversalCreditsLV.Description&quot;)"
+                    value="credit"
+                    valueType="entity.Credit"/>
+                  <MonetaryAmountCell
+                    currency="credit.Currency"
+                    enableSort="false"
+                    formatType="currency"
+                    id="Amount"
+                    label="DisplayKey.get(&quot;Web.NewCreditReversalCreditsLV.Amount&quot;)"
+                    value="credit.Amount"/>
+                  <TextCell
+                    id="unappliedFund"
+                    label="DisplayKey.get(&quot;Web.NewCreditReversalCreditsLV.UnappliedFund&quot;)"
+                    value="credit.UnappliedFund"
+                    valueType="entity.UnappliedFund"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+    <Code><![CDATA[function initializeSearchCriteria() : CreditSearchCriteria {
+  var criteria = new CreditSearchCriteria();
+  
+  if (!accountEditable) {
+    criteria.Account = account;
+    criteria.Currency = account.Currency
+  }
+  return criteria;
+}
+
+function blankMinimumAndMaximumFields(searchCriteria : CreditSearchCriteria) {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}]]></Code>
+  </Screen>
+</PCF>

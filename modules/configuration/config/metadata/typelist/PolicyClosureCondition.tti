@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different condition that policy closures have to meet"
+  name="PolicyClosureCondition">
+  <typecode
+    code="ClosureStatus"
+    desc="Closure Status Condition"
+    name="Closure Status"/>
+  <typecode
+    code="ExpirationDate"
+    desc="Expiration Date Condition"
+    name="Expiration Date"/>
+  <typecode
+    code="RemainingBalance"
+    desc="Remaining Balance Condition"
+    name="Remaining Balance"/>
+  <typecode
+    code="ProRataChargesEarned"
+    desc="ProRata Charges Earned Condition"
+    name="ProRata Charges Earned"/>
+</typelist>

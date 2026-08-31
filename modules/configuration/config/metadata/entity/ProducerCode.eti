@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!-- ==============================================  Producer Code  ================================================ -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A producer code"
+  entity="ProducerCode"
+  table="producercode"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.impl.ProducerCodeInternalMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerCodeImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountOwnerImplCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerCodeImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.ProducerCodePublicMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerCodeImpl"/>
+  <implementsEntity
+    name="TAccountOwner"/>
+  <column
+    default="true"
+    desc="Whether or not this producer code is active for the producer."
+    name="Active"
+    nullok="false"
+    type="bit"/>
+  <column
+    desc="The code for this producer code"
+    name="Code"
+    nullok="false"
+    supportsLinguisticSearch="true"
+    type="shorttext"/>
+  <foreignkey
+    columnName="CommissionPlanID"
+    desc="The commission plan to use for calculating commission for this producer code."
+    exportasid="true"
+    fkentity="CommissionPlan"
+    name="CommissionPlan"
+    nullok="false"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="HiddenTAccountContainerID"
+    exportable="false"
+    fkentity="ProdCodeTAcctContainer"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="HiddenTAccountContainer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="FK to container."
+    exportable="false"
+    fkentity="Producer"
+    importableagainstexistingobject="false"
+    name="Producer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Legacy"
+    name="producercode"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ProducerID"/>
+    <indexcol
+      keyposition="2"
+      name="Code"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+  <index
+    desc="Legacy"
+    name="taccountcontainer"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="HiddenTAccountContainerID"/>
+  </index>
+  <!-- NOTE pdalbora 27-Jul-2006: Intentionally leaving Retired off this index. Each new ProducerCode
+      mints a new TAccountContainer. -->
+  <index
+    desc="Legacy"
+    name="codedenorm">
+    <indexcol
+      keyposition="1"
+      name="CodeDenorm"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>
+</entity>

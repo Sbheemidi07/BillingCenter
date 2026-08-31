@@ -1,0 +1,1278 @@
+{
+  "schemaName": "gw.core.bc.admin.v1.admin_core-1.0",
+  "combine": [
+    "gw.core.bc.common.v1.common_core-1.0",
+    "gw.core.pl.admin.v1.admin_pl-1.0"
+  ],
+  "updaters": {
+    "AgencyBillPlan": {
+      "schemaDefinition": "AgencyBillPlan",
+      "root": "entity.AgencyBillPlan",
+      "properties": {
+        "autoProcessWhenPaymentMatches": {
+          "path": "AgencyBillPlan.AutoProcessWhenPaymentMatches"
+        },
+        "clearCommissionThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#ClearCommissionThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "clearGrossThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#ClearGrossThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "clearingLogicTarget": {
+          "path": "AgencyBillPlan.ClearingLogicTarget",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "createOffsetsOnBilledInvoices": {
+          "path": "AgencyBillPlan.CreateOffsetsOnBilledInvoices"
+        },
+        "currencies": {
+          "path": "AgencyBillPlan.PlanCurrencies.map(\\pc -> pc.Currency)",
+          "items": {
+            "add": "AgencyBillPlan.addToCurrencies(value)",
+            "remove": "AgencyBillPlan.RestV1_removeFromCurrenciesCheckingInUse(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "cycleCloseDayOfMonth": {
+          "path": "AgencyBillPlan.CycleCloseDayOfMonth"
+        },
+        "cycleCloseDayOfMonthLogic": {
+          "path": "AgencyBillPlan.CycleCloseDayOfMonthLogic",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "daysAfterCycleCloseToSendStmnt": {
+          "path": "AgencyBillPlan.DaysAfterCycleCloseToSendStmnt"
+        },
+        "daysUntilFirstDunningSent": {
+          "path": "AgencyBillPlan.DaysUntilFirstDunningSent"
+        },
+        "daysUntilPromiseReminderSent": {
+          "path": "AgencyBillPlan.DaysUntilPromiseReminderSent"
+        },
+        "daysUntilSecondDunningSent": {
+          "path": "AgencyBillPlan.DaysUntilSecondDunningSent"
+        },
+        "description": {
+          "path": "AgencyBillPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "AgencyBillPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "exceptionForPastDueStatement": {
+          "path": "AgencyBillPlan.ExceptionForPastDueStatement"
+        },
+        "exceptionIfPromiseNotReceived": {
+          "path": "AgencyBillPlan.ExceptionIfPromiseNotReceived"
+        },
+        "expirationDate": {
+          "path": "AgencyBillPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "firstDunningSentIfNotPaid": {
+          "path": "AgencyBillPlan.FirstDunningSentIfNotPaid"
+        },
+        "lowCommissionCleared": {
+          "path": "AgencyBillPlan.LowCommissionCleared"
+        },
+        "lowGrossCleared": {
+          "path": "AgencyBillPlan.LowGrossCleared"
+        },
+        "name": {
+          "path": "AgencyBillPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanNameValidator"
+            }
+          ]
+        },
+        "netThresholdForSuppressingStmtDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#NetThresholdForSuppressingStmtDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "paymentExceptionsSent": {
+          "path": "AgencyBillPlan.PaymentExceptionsSent"
+        },
+        "paymentTermsInDays": {
+          "path": "AgencyBillPlan.PaymentTermsInDays"
+        },
+        "planOrder": {
+          "path": "AgencyBillPlan.PlanOrder",
+          "setter": "AgencyBillPlan.RestV1_updatePlanOrder(value)"
+        },
+        "pmntSchdChngOffsetsOnBilled": {
+          "path": "AgencyBillPlan.PmntSchdChngOffsetsOnBilled"
+        },
+        "producerWriteoffThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#ProducerWriteoffThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "promiseDueInDays": {
+          "path": "AgencyBillPlan.PromiseDueInDays"
+        },
+        "promiseExceptionsSent": {
+          "path": "AgencyBillPlan.PromiseExceptionsSent"
+        },
+        "reminderSentIfPromiseNotRcvd": {
+          "path": "AgencyBillPlan.ReminderSentIfPromiseNotRcvd"
+        },
+        "secondDunningSentIfNotPaid": {
+          "path": "AgencyBillPlan.SecondDunningSentIfNotPaid"
+        },
+        "snapshotNonPastDueItems": {
+          "path": "AgencyBillPlan.SnapshotNonPastDueItems"
+        },
+        "statementSentAfterCycleClose": {
+          "path": "AgencyBillPlan.StatementSentAfterCycleClose"
+        },
+        "statementsWithLowNetSuppressed": {
+          "path": "AgencyBillPlan.StatementsWithLowNetSuppressed"
+        },
+        "workflowPlan": {
+          "path": "AgencyBillPlan.WorkflowPlan",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "AuthorityLimitProfile": {
+      "schemaDefinition": "AuthorityLimitProfile",
+      "root": "entity.AuthorityLimitProfile",
+      "properties": {
+        "description": {
+          "path": "AuthorityLimitProfile.Description"
+        },
+        "name": {
+          "path": "AuthorityLimitProfile.Name"
+        }
+      }
+    },
+    "BillingPlan": {
+      "schemaDefinition": "BillingPlan",
+      "root": "entity.BillingPlan",
+      "properties": {
+        "aggregation": {
+          "path": "BillingPlan.Aggregation",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "allowModOfManDisb": {
+          "path": "BillingPlan.AllowModOfManDisb"
+        },
+        "availableDisbAmtType": {
+          "path": "BillingPlan.AvailableDisbAmtType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "changeDeadlineIntervalDayCount": {
+          "path": "BillingPlan.ChangeDeadlineIntervalDayCount"
+        },
+        "createApprActForAutoDisb": {
+          "path": "BillingPlan.CreateApprActForAutoDisb"
+        },
+        "currencies": {
+          "path": "BillingPlan.PlanCurrencies.map(\\pc -> pc.Currency)",
+          "items": {
+            "add": "BillingPlan.addToCurrencies(value)",
+            "remove": "BillingPlan.RestV1_removeFromCurrenciesCheckingInUse(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "delayDisbursement": {
+          "path": "BillingPlan.DelayDisbursement"
+        },
+        "description": {
+          "path": "BillingPlan.Description"
+        },
+        "disbursementOverDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#DisbursementOverDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "draftDayLogic": {
+          "path": "BillingPlan.DraftDayLogic",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "draftIntervalDayCount": {
+          "path": "BillingPlan.DraftIntervalDayCount"
+        },
+        "effectiveDate": {
+          "path": "BillingPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "expirationDate": {
+          "path": "BillingPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "invoiceFeeDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#InvoiceFeeDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "leadTimeDayUnit": {
+          "path": "BillingPlan.LeadTimeDayUnit",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "lowBalanceMethod": {
+          "path": "BillingPlan.LowBalanceMethod",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "lowBalanceThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#LowBalanceThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "name": {
+          "path": "BillingPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.billingplan.BillingPlanNameValidator"
+            }
+          ]
+        },
+        "nonResponsivePmntDueInterval": {
+          "path": "BillingPlan.NonResponsivePmntDueInterval"
+        },
+        "paymentDueDayLogic": {
+          "path": "BillingPlan.PaymentDueDayLogic",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "paymentDueInterval": {
+          "path": "BillingPlan.PaymentDueInterval"
+        },
+        "paymentReversalFeeDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#PaymentReversalFeeDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "planOrder": {
+          "path": "BillingPlan.PlanOrder",
+          "setter": "BillingPlan.RestV1_updatePlanOrder(value)"
+        },
+        "requestIntervalDayCount": {
+          "path": "BillingPlan.RequestIntervalDayCount"
+        },
+        "reviewDisbursementOverDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#ReviewDisbursementOverDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "sendAutoDisbAwaitingApproval": {
+          "path": "BillingPlan.SendAutoDisbAwaitingApproval"
+        },
+        "skipInstallmentFees": {
+          "path": "BillingPlan.SkipInstallmentFees"
+        },
+        "statement": {
+          "path": "BillingPlan.Statement",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "suppressLowBalInvoices": {
+          "path": "BillingPlan.SuppressLowBalInvoices"
+        },
+        "westernMethod": {
+          "path": "BillingPlan.WesternMethod"
+        }
+      }
+    },
+    "ChargePattern": {
+      "schemaDefinition": "ChargePattern",
+      "root": "entity.ChargePattern",
+      "properties": {
+        "category": {
+          "path": "ChargePattern.Category",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "chargeCode": {
+          "path": "ChargePattern.ChargeCode",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.chargepattern.ChargePatternCodeValidator"
+            }
+          ]
+        },
+        "chargeName": {
+          "path": "ChargePattern.ChargeName"
+        },
+        "includedInEquityDating": {
+          "path": "ChargePattern.IncludedInEquityDating"
+        },
+        "invoiceTreatment": {
+          "path": "ChargePattern.InvoiceTreatment",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "periodicity": {
+          "path": "(ChargePattern as ProRataCharge).Periodicity",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "priority": {
+          "path": "ChargePattern.Priority",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "subtype": {
+          "ignore": "true"
+        },
+        "tAccountOwnerType": {
+          "path": "ChargePattern.TAccountOwnerPattern",
+          "valueResolver": {
+            "typeName": "gw.api.modules.rest.framework.v1.updater.resolver.TAccountOwnerPatternValueResolver"
+          }
+        },
+        "tAccountsLazyLoaded": {
+          "path": "ChargePattern.TAccountsLazyLoaded"
+        }
+      }
+    },
+    "CommissionPlan": {
+      "schemaDefinition": "CommissionPlan",
+      "root": "entity.CommissionPlan",
+      "properties": {
+        "allowedTiers": {
+          "path": "CommissionPlan.AllowedTiers.map(\\cp -> cp.Tier)",
+          "items": {
+            "add": "CommissionPlan.setAllowedTier(value, true)",
+            "remove": "CommissionPlan.RestV1_removeFromAllowedTiersCheckingInUse(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "currencies": {
+          "path": "CommissionPlan.PlanCurrencies.map(\\pc -> pc.Currency)",
+          "items": {
+            "add": "CommissionPlan.addToCurrencies(value)",
+            "remove": "CommissionPlan.RestV1_removeFromCurrenciesCheckingInUse(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "defaultSubPlan": {
+          "path": "CommissionPlan.RestV1_getDefaultSubPlan",
+          "create": "CommissionPlan.RestV1_getDefaultSubPlan",
+          "updaterRef": "#/updaters/CommissionSubPlan"
+        },
+        "description": {
+          "path": "CommissionPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "CommissionPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "expirationDate": {
+          "path": "CommissionPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "name": {
+          "path": "CommissionPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.CommissionPlanNameValidator"
+            }
+          ]
+        },
+        "planOrder": {
+          "path": "CommissionPlan.PlanOrder",
+          "setter": "CommissionPlan.RestV1_updatePlanOrder(value)"
+        }
+      }
+    },
+    "CommissionSubPlan": {
+      "schemaDefinition": "CommissionSubPlan",
+      "root": "entity.CommissionSubPlan",
+      "properties": {
+        "allEvaluations": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllEvaluations"
+        },
+        "allJurisdictions": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllJurisdictions"
+        },
+        "allLOBCodes": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllLOBCodes"
+        },
+        "allSegments": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllSegments"
+        },
+        "allTerms": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllTerms"
+        },
+        "allUWCompanies": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllUWCompanies"
+        },
+        "assignedRisk": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AssignedRisk",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "commissionSubPlanRates": {
+          "path": "CommissionSubPlan.RestV1_Rates",
+          "items": {
+            "create": "CommissionSubPlan.RestV1_createRate(jsonValue)",
+            "updaterRef": "#/updaters/CommissionSubPlanRate"
+          }
+        },
+        "includedJurisdictions": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).IncludedJurisdictions.map(\\ij -> ij.Jurisdiction)",
+          "items": {
+            "add": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_addToIncludedJurisdictions(value)",
+            "remove": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_removeFromIncludedJurisdictions(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          },
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanSubtypeSpecificFieldValidator"
+            }
+          ]
+        },
+        "name": {
+          "path": "CommissionSubPlan.Name"
+        },
+        "payableCriteria": {
+          "path": "CommissionSubPlan.PayableCriteria",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "percentageToEarn": {
+          "path": "CommissionSubPlan.PercentageToEarn"
+        },
+        "percentageToUnearn": {
+          "path": "CommissionSubPlan.PercentageToUnearn"
+        },
+        "selectedEvaluations": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedEvaluations",
+          "items": {
+            "add": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedEvaluation(value, true)",
+            "remove": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedEvaluation(value, false)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          },
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanSubtypeSpecificFieldValidator"
+            }
+          ]
+        },
+        "selectedLOBCodes": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedLOBCodes",
+          "items": {
+            "add": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedLOBCode(value, true)",
+            "remove": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedLOBCode(value, false)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          },
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanSubtypeSpecificFieldValidator"
+            }
+          ]
+        },
+        "selectedSegments": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedSegments",
+          "items": {
+            "add": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedSegment(value, true)",
+            "remove": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedSegment(value, false)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          },
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanSubtypeSpecificFieldValidator"
+            }
+          ]
+        },
+        "selectedTerms": {
+          "path": "new gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanTermsWrapper(CommissionSubPlan)",
+          "create": "null as gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanTermsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanSubtypeSpecificFieldValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/CondCmsnSubPlanTerms"
+        },
+        "selectedUWCompanies": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedUWCompanies",
+          "items": {
+            "add": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedUWCompany(value, true)",
+            "remove": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_setSelectedUWCompany(value, false)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          },
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanSubtypeSpecificFieldValidator"
+            }
+          ]
+        },
+        "subPlanOrder": {
+          "path": "CommissionSubPlan.SubPlanOrder"
+        },
+        "suspendForDelinquency": {
+          "path": "CommissionSubPlan.SuspendForDelinquency"
+        }
+      }
+    },
+    "CommissionSubPlanChargePatternRate": {
+      "schemaDefinition": "CommissionSubPlanChargePatternRate",
+      "root": "entity.CommissionSubPlanChargePatternRate",
+      "properties": {
+        "chargePattern": {
+          "path": "CommissionSubPlanChargePatternRate.ChargePattern",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "rate": {
+          "path": "CommissionSubPlanChargePatternRate.Rate"
+        },
+        "role": {
+          "path": "CommissionSubPlanChargePatternRate.Role",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "CommissionSubPlanRate": {
+      "schemaDefinition": "CommissionSubPlanRate",
+      "root": "entity.CommissionSubPlanRate",
+      "properties": {
+        "rate": {
+          "path": "CommissionSubPlanRate.RestV1_Rate"
+        },
+        "role": {
+          "path": "CommissionSubPlanRate.RestV1_Role",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "CommissionSubPlanSectionRate": {
+      "schemaDefinition": "CommissionSubPlanSectionRate",
+      "root": "entity.CommissionSubPlanSectionRate",
+      "properties": {
+        "rate": {
+          "path": "CommissionSubPlanSectionRate.Rate"
+        },
+        "role": {
+          "path": "CommissionSubPlanSectionRate.Role",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "sectionType": {
+          "path": "CommissionSubPlanSectionRate.SectionType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "CommissionableChargeItem": {
+      "schemaDefinition": "CommissionableChargeItem",
+      "root": "entity.CommissionableChargeItem",
+      "properties": {
+        "chargePattern": {
+          "path": "CommissionableChargeItem.ChargePattern",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        }
+      }
+    },
+    "CondCmsnSubPlanTerms": {
+      "schemaDefinition": "CondCmsnSubPlanTerms",
+      "root": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanTermsWrapper",
+      "properties": {
+        "firstRenewal": {
+          "path": "CondCmsnSubPlanTermsWrapper.FirstRenewal"
+        },
+        "initialBusiness": {
+          "path": "CondCmsnSubPlanTermsWrapper.InitialBusiness"
+        },
+        "secondRenewal": {
+          "path": "CondCmsnSubPlanTermsWrapper.SecondRenewal"
+        },
+        "thereafter": {
+          "path": "CondCmsnSubPlanTermsWrapper.Thereafter"
+        },
+        "thirdRenewal": {
+          "path": "CondCmsnSubPlanTermsWrapper.ThirdRenewal"
+        }
+      }
+    },
+    "DelinquencyPlan": {
+      "schemaDefinition": "DelinquencyPlan",
+      "root": "entity.DelinquencyPlan",
+      "properties": {
+        "acctEnterDelinquencyThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#AcctEnterDelinquencyThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "applicableSegments": {
+          "path": "DelinquencyPlan.ApplicableSegments",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "cancellationTarget": {
+          "path": "DelinquencyPlan.CancellationTarget",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "cancellationThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#CancellationThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "currencies": {
+          "path": "DelinquencyPlan.PlanCurrencies.map(\\pc -> pc.Currency)",
+          "items": {
+            "add": "DelinquencyPlan.addToCurrencies(value)",
+            "remove": "DelinquencyPlan.RestV1_removeFromCurrenciesCheckingInUse(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "description": {
+          "path": "DelinquencyPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "DelinquencyPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "exitDelinquencyThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#ExitDelinquencyThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "expirationDate": {
+          "path": "DelinquencyPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "gracePeriodDayUnit": {
+          "path": "DelinquencyPlan.GracePeriodDayUnit",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "gracePeriodDays": {
+          "path": "DelinquencyPlan.GracePeriodDays"
+        },
+        "holdInvoicingOnDlnqPolicies": {
+          "path": "DelinquencyPlan.HoldInvoicingOnDlnqPolicies"
+        },
+        "lateFeeAmountDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#LateFeeAmountDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "name": {
+          "path": "DelinquencyPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanNameValidator"
+            }
+          ]
+        },
+        "planOrder": {
+          "path": "DelinquencyPlan.PlanOrder",
+          "setter": "DelinquencyPlan.RestV1_updatePlanOrder(value)"
+        },
+        "polEnterDelinquencyThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#PolEnterDelinquencyThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "reinstatementFeeAmountDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#ReinstatementFeeAmountDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "writeoffThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#WriteoffThresholdDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        }
+      }
+    },
+    "DelinquencyPlanEvent": {
+      "schemaDefinition": "DelinquencyPlanEvent",
+      "root": "entity.DelinquencyPlanEvent",
+      "properties": {
+        "automatic": {
+          "path": "DelinquencyPlanEvent.Automatic"
+        },
+        "eventName": {
+          "path": "DelinquencyPlanEvent.EventName",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "offsetDays": {
+          "path": "DelinquencyPlanEvent.OffsetDays"
+        },
+        "relativeOrder": {
+          "path": "DelinquencyPlanEvent.RelativeOrder"
+        },
+        "triggerBasis": {
+          "path": "DelinquencyPlanEvent.TriggerBasis",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "DelinquencyPlanReason": {
+      "schemaDefinition": "DelinquencyPlanReason",
+      "root": "entity.DelinquencyPlanReason",
+      "properties": {
+        "delinquencyReason": {
+          "path": "DelinquencyPlanReason.DelinquencyReason",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "workflowType": {
+          "path": "DelinquencyPlanReason.WorkflowType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "FeeThresholdMap": {
+      "schemaDefinition": "FeeThresholdMap",
+      "root": "gw.rest.core.bc.admin.v1.plan.MultiCurrencyPlanFeesThresholdsWrapper",
+      "additionalProperties": {
+        "path": "MultiCurrencyPlanFeesThresholdsWrapper.getFeeThresholdDefaultForCurrency(jsonKey)",
+        "setter": "MultiCurrencyPlanFeesThresholdsWrapper.setFeeThresholdDefaultForCurrency(jsonKey, value)",
+        "allowed": "MultiCurrencyPlanFeesThresholdsWrapper.isValidCurrency(jsonKey)"
+      }
+    },
+    "Group": {
+      "schemaDefinition": "Group",
+      "root": "entity.Group",
+      "properties": {
+        "securityZone": {
+          "path": "Group.SecurityZone",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        }
+      }
+    },
+    "Incentive": {
+      "schemaDefinition": "Incentive",
+      "root": "entity.Incentive",
+      "properties": {
+        "subtype": {
+          "ignore": "true"
+        }
+      }
+    },
+    "PaymentAllocationPlan": {
+      "schemaDefinition": "PaymentAllocationPlan",
+      "root": "entity.PaymentAllocationPlan",
+      "properties": {
+        "description": {
+          "path": "PaymentAllocationPlan.Description"
+        },
+        "distributionCriteria": {
+          "path": "PaymentAllocationPlan.DistributionFilters.toList().sortBy(\\f -> f.Code)",
+          "items": {
+            "add": "PaymentAllocationPlan.addDistributionCriteriaFilter(value)",
+            "remove": "PaymentAllocationPlan.removeDistributionCriteriaFilter(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "effectiveDate": {
+          "path": "PaymentAllocationPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "expirationDate": {
+          "path": "PaymentAllocationPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "invoiceItemOrderings": {
+          "path": "PaymentAllocationPlan.InvoiceItemOrderings",
+          "items": {
+            "add": "PaymentAllocationPlan.addInvoiceItemOrderingFor(value)",
+            "remove": "PaymentAllocationPlan.removeInvoiceItemOrderingFor(value)",
+            "jsonKey": "PaymentAllocationPlan.RestV1_GetValue(jsonValue)",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "gw.api.modules.rest.framework.v1.updater.resolver.InvoiceItemOrderingValueResolver"
+            }
+          }
+        },
+        "name": {
+          "path": "PaymentAllocationPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.paymentallocationplan.PaymentAllocationPlanNameValidator"
+            }
+          ]
+        },
+        "planOrder": {
+          "path": "PaymentAllocationPlan.PlanOrder",
+          "setter": "PaymentAllocationPlan.RestV1_updatePlanOrder(value)"
+        }
+      }
+    },
+    "PaymentPlan": {
+      "schemaDefinition": "PaymentPlan",
+      "root": "entity.PaymentPlan",
+      "updateFirst": [
+        "reporting",
+        "equityWarningsEnabled",
+        "downPaymentSecondInstallment"
+      ],
+      "properties": {
+        "accountLevelBillingInvoiceItemPlacementCutoffType": {
+          "path": "PaymentPlan.AccountLevelBillingInvoiceItemPlacementCutoffType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "currencies": {
+          "path": "PaymentPlan.PlanCurrencies.map(\\pc -> pc.Currency)",
+          "items": {
+            "add": "PaymentPlan.addToCurrencies(value)",
+            "remove": "PaymentPlan.RestV1_removeFromCurrenciesCheckingInUse(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "daysBeforePolicyExpirationForInvoicingBlackout": {
+          "path": "PaymentPlan.DaysBeforePolicyExpirationForInvoicingBlackout"
+        },
+        "daysFromReferenceDateToDownPayment": {
+          "path": "PaymentPlan.DaysFromReferenceDateToDownPayment",
+          "allowed": "PaymentPlan.RestV1_disallowSettingPropertyWhenNoDownPayment()"
+        },
+        "daysFromReferenceDateToFirstInstallment": {
+          "path": "PaymentPlan.DaysFromReferenceDateToFirstInstallment"
+        },
+        "daysFromReferenceDateToOneTimeCharge": {
+          "path": "PaymentPlan.DaysFromReferenceDateToOneTimeCharge"
+        },
+        "daysFromReferenceDateToSecondInstallment": {
+          "path": "PaymentPlan.DaysFromReferenceDateToSecondInstallment",
+          "allowed": "PaymentPlan.RestV1_disallowSettingPropertyWhenNoSecondInstallment()"
+        },
+        "description": {
+          "path": "PaymentPlan.Description"
+        },
+        "downPaymentAfter": {
+          "path": "PaymentPlan.DownPaymentAfter",
+          "allowed": "PaymentPlan.RestV1_disallowSettingPropertyWhenNoDownPayment()",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "downPaymentPercent": {
+          "path": "PaymentPlan.DownPaymentPercent",
+          "allowed": "PaymentPlan.RestV1_disallowSettingPropertyWhenNoDownPayment()",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanDownPaymentPercentValidator"
+            }
+          ]
+        },
+        "downPaymentSecondInstallment": {
+          "path": "PaymentPlan.DownPaymentSecondInstallment",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "effectiveDate": {
+          "path": "PaymentPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "equityBuffer": {
+          "path": "PaymentPlan.EquityBuffer",
+          "allowed": "PaymentPlan.RestV1_disallowEquityBuffer()"
+        },
+        "equityWarningsEnabled": {
+          "path": "PaymentPlan.EquityWarningsEnabled",
+          "allowed": "PaymentPlan.RestV1_disallowEquityWarningsEnabled()"
+        },
+        "expirationDate": {
+          "path": "PaymentPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "firstInstallmentAfter": {
+          "path": "PaymentPlan.FirstInstallmentAfter",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "installmentFeeDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanFeesThresholdsWrapper(PaymentPlan, PaymentPlan#InstallmentFeeDefaults)",
+          "create": "null as gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanFeesThresholdsWrapper",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.plan.PlanFeeThresholdCurrencyValidator"
+            }
+          ],
+          "updaterRef": "#/updaters/FeeThresholdMap"
+        },
+        "invoicingBlackoutType": {
+          "path": "PaymentPlan.InvoicingBlackoutType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "maximumNumberOfInstallments": {
+          "path": "PaymentPlan.MaximumNumberOfInstallments"
+        },
+        "name": {
+          "path": "PaymentPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanNameValidator"
+            }
+          ]
+        },
+        "oneTimeChargeAfter": {
+          "path": "PaymentPlan.OneTimeChargeAfter",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "periodicity": {
+          "path": "PaymentPlan.Periodicity",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "planOrder": {
+          "path": "PaymentPlan.PlanOrder",
+          "setter": "PaymentPlan.RestV1_updatePlanOrder(value)"
+        },
+        "policyLevelBillingBillDateOrDueDateBilling": {
+          "path": "PaymentPlan.PolicyLevelBillingBillDateOrDueDateBilling",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "reporting": {
+          "path": "PaymentPlan.Reporting"
+        },
+        "secondInstallmentAfter": {
+          "path": "PaymentPlan.SecondInstallmentAfter",
+          "allowed": "PaymentPlan.RestV1_disallowSettingPropertyWhenNoSecondInstallment()",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "skipFeeForDownPayment": {
+          "path": "PaymentPlan.SkipFeeForDownPayment"
+        }
+      }
+    },
+    "PaymentPlanOverride": {
+      "schemaDefinition": "PaymentPlanOverride",
+      "root": "entity.ChargeSlicingOverrides",
+      "updateFirst": [
+        "downPaymentSecondInstallment"
+      ],
+      "properties": {
+        "daysFromReferenceDateToDownPayment": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToDownPayment",
+          "allowed": "ChargeSlicingOverrides.RestV1_disallowSettingPropertyWhenNoDownPayment()"
+        },
+        "daysFromReferenceDateToFirstInstallment": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToFirstInstallment"
+        },
+        "daysFromReferenceDateToOneTimeCharge": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToOneTimeCharge"
+        },
+        "daysFromReferenceDateToSecondInstallment": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToSecondInstallment",
+          "allowed": "ChargeSlicingOverrides.RestV1_disallowSettingPropertyWhenNoSecondInstallment()"
+        },
+        "downPaymentAfter": {
+          "path": "ChargeSlicingOverrides.DownPaymentAfter",
+          "allowed": "ChargeSlicingOverrides.RestV1_disallowSettingPropertyWhenNoDownPayment()",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "downPaymentPercent": {
+          "path": "ChargeSlicingOverrides.DownPaymentPercent",
+          "allowed": "ChargeSlicingOverrides.RestV1_disallowSettingPropertyWhenNoDownPayment()",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanDownPaymentPercentValidator"
+            }
+          ]
+        },
+        "downPaymentSecondInstallment": {
+          "path": "ChargeSlicingOverrides.DownPaymentSecondInstallment",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "firstInstallmentAfter": {
+          "path": "ChargeSlicingOverrides.FirstInstallmentAfter",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "maximumNumberOfInstallments": {
+          "path": "ChargeSlicingOverrides.MaximumNumberOfInstallments"
+        },
+        "oneTimeChargeAfter": {
+          "path": "ChargeSlicingOverrides.OneTimeChargeAfter",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "secondInstallmentAfter": {
+          "path": "ChargeSlicingOverrides.SecondInstallmentAfter",
+          "allowed": "ChargeSlicingOverrides.RestV1_disallowSettingPropertyWhenNoSecondInstallment()",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "ReturnPremiumPlan": {
+      "schemaDefinition": "ReturnPremiumPlan",
+      "root": "entity.ReturnPremiumPlan",
+      "properties": {
+        "chargeQualification": {
+          "path": "ReturnPremiumPlan.ChargeQualification",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "description": {
+          "path": "ReturnPremiumPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "ReturnPremiumPlan.EffectiveDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "expirationDate": {
+          "path": "ReturnPremiumPlan.ExpirationDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "listBillAccountExcessTreatment": {
+          "path": "ReturnPremiumPlan.ListBillAccountExcessTreatment",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "name": {
+          "path": "ReturnPremiumPlan.Name",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.admin.v1.returnpremiumplan.ReturnPremiumPlanNameValidator"
+            }
+          ]
+        },
+        "planOrder": {
+          "path": "ReturnPremiumPlan.PlanOrder",
+          "setter": "ReturnPremiumPlan.RestV1_updatePlanOrder(value)"
+        }
+      }
+    },
+    "User": {
+      "schemaDefinition": "User",
+      "root": "entity.User",
+      "properties": {
+        "authorityLimitProfile": {
+          "path": "User.AuthorityProfile",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        }
+      }
+    }
+  }
+}

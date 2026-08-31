@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_TransferProducerPolicyConfirmationLV">
+    <Require
+      name="policyPeriods"
+      type="PolicyPeriod[]"/>
+    <RowIterator
+      editable="false"
+      elementName="policyPeriod"
+      value="policyPeriods"
+      valueType="entity.PolicyPeriod[]">
+      <Row>
+        <TextCell
+          action="Multicurrency_PolicySummary.push(policyPeriod)"
+          footerLabel="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Total&quot;)"
+          id="policynumber"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.PolicyNumber&quot;)"
+          sortBy="policyPeriod.PolicyNumber, policyPeriod.TermNumber"
+          value="policyPeriod.DisplayName"/>
+        <TextCell
+          id="insured"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Insured&quot;)"
+          sortBy="policyPeriod.Policy.Account.AccountName"
+          value="policyPeriod.Policy.Account.AccountNameLocalized"/>
+        <TypeKeyCell
+          id="product"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Product&quot;)"
+          value="policyPeriod.Policy.Account.Segment"
+          valueType="typekey.AccountSegment"/>
+        <MonetaryAmountCell
+          currency="policyPeriod.MainCurrencyForCurrencyGroup"
+          footerSumValue="policyPeriod.TotalValueForAllCurrencies"
+          formatType="currency"
+          id="Premium"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Premium&quot;)"
+          value="policyPeriod.TotalValueForAllCurrencies"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

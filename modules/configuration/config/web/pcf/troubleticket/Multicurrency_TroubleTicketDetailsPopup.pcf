@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="!troubleTicket.IsClosed"
+    id="Multicurrency_TroubleTicketDetailsPopup"
+    title="DisplayKey.get(&quot;Web.TroubleTicketDetails.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_TroubleTicketDetailsPopup(troubleTicket : TroubleTicket)"/>
+    <Variable
+      name="troubleTicket"
+      type="TroubleTicket"/>
+    <Variable
+      initialValue="new CreateTroubleTicketHelper()"
+      name="createTroubleTicketHelper"
+      type="CreateTroubleTicketHelper"/>
+    <Variable
+      initialValue="troubleTicket.InitialAssigneeForPicker"
+      name="assigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <Screen
+      editable="!troubleTicket.IsClosed"
+      id="TroubleTicketDetailsScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="TroubleTicketInfoPopup.push(troubleTicket, assigneeHolder)"
+          available="!troubleTicket.IsClosed"
+          id="TroubleTicketDetailsPopup_EditDetailsButton"
+          label="DisplayKey.get(&quot;Web.TroubleTicketDetailsPopup.EditDetails&quot;)"/>
+        <ToolbarButton
+          action="gw.api.web.troubleticket.TroubleTicketUtil.closeTicket(troubleTicket, CurrentLocation)"
+          available="!troubleTicket.IsClosed"
+          confirmMessage="gw.api.web.troubleticket.TroubleTicketUtil.getCloseTicketConfirmationMessage(troubleTicket)"
+          hideIfEditable="true"
+          id="TroubleTicketDetailsPopup_CloseButton"
+          label="DisplayKey.get(&quot;Button.Close&quot;)"
+          visible="!troubleTicket.IsClosed"/>
+      </Toolbar>
+      <PanelRef
+        available="!troubleTicket.IsClosed"
+        def="TroubleTicketInfoDV(troubleTicket, assigneeHolder)"
+        editable="!troubleTicket.IsClosed"/>
+      <PanelRef
+        def="Multicurrency_TroubleTicketTabbedDetailDV(troubleTicket, createTroubleTicketHelper)"/>
+    </Screen>
+  </Popup>
+</PCF>

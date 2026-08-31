@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterEnter="transactions = gw.api.web.account.AccountTransactionsCollector.getAllTransactionsForAllCurrencies(account)"
+    afterReturnFromPopup="transactions = gw.api.web.account.AccountTransactionsCollector.getAllTransactionsForAllCurrencies(account)"
+    canVisit="perm.System.accttabview and perm.System.accttxnview"
+    id="Multicurrency_AccountDetailTransactions"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailTransactions.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailTransactions(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.api.web.transaction.TransactionFilterSet.FilterOptions[0]"
+      name="selectedFilterOption"
+      type="gw.api.filters.StandardQueryFilter"/>
+    <Variable
+      name="transactions"
+      type="gw.api.database.IQueryBeanResult&lt;Transaction&gt;"/>
+    <!-- The "selectedFilterOption" and "transactions" variables have been put at the topmost Page-level scope because of a bug with the "initialValue" property of pcf variables that causes them to be evaluated twice upon first entering a Page. If the call to populate the "transactions" variable was not done at the Page level in "afterPageEnter" but was rather included in the "initialValue" field of a variable at the Screen level then it would be evaluated twice. In most cases this is not an issue but retrieving transactions involves an expensive query, which we don't want to execute a second unnecessary time for performance concerns. -->
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_AccountDetailTransactionsHelper(account)"
+      name="transactionHelper"
+      type="gw.api.web.account.Multicurrency_AccountDetailTransactionsHelper"/>
+    <Screen
+      id="AccountDetailTransactionsScreen">
+      <Toolbar/>
+      <AlertBar
+        allowDismiss="false"
+        id="MissingArchivedTransactions"
+        label="DisplayKey.get(&quot;Web.AccountDetailTransactions.PossibleArchivedTransactions&quot;)"
+        visible="transactionHelper.missingArchivedTransactionsAlertVisible()"/>
+      <PanelRef
+        def="Multicurrency_AccountDetailTransactionsLV(transactions)">
+        <Toolbar
+          id="TransactionsToolbar">
+          <ToolbarFilter
+            id="TransactionsFilter"
+            iterator="TransactionIterator"
+            label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Show&quot;)"
+            name="TransactionsFilter">
+            <ToolbarFilterOptionGroup
+              filterType="gw.api.filters.StandardQueryFilter"
+              filters="gw.api.web.transaction.TransactionFilterSet.FilterOptions"/>
+          </ToolbarFilter>
+          <ToolbarDivider/>
+          <ToolbarFilter
+            id="selectedCurrencyFilter"
+            iterator="TransactionIterator"
+            label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+            name="selectedCurrency">
+            <ToolbarFilterOptionGroup
+              filterType="gw.api.filters.IQueryFilter"
+              filters="gw.pcf.currencyfilters.AccountCurrencyFilters.getAccountTransactionsCurrencyFilter(account)"/>
+          </ToolbarFilter>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

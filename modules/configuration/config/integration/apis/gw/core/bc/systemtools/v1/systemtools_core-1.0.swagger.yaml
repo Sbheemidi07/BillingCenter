@@ -1,0 +1,12 @@
+swagger: "2.0"
+info:
+  title: "BillingCenter System Tools API"
+x-gw-combine:
+- gw.core.pl.systemtools.v1.systemtools_pl-1.0
+- gw.core.bc.framework.v1.framework_core-1.0
+x-gw-schema-import:
+  systemtools: gw.core.bc.systemtools.v1.systemtools_core-1.0
+x-gw-apihandlers:
+- gw.rest.core.bc.systemtools.v1.SystemToolsApiCoreHandler
+paths: {}
+x-gw-cors-policy: systemtools

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The entities to cancel when an account or a sub-policy becomes delinquent"
+  final="true"
+  name="CancellationTarget">
+  <typecode
+    code="DelinquentPolicyOnly"
+    desc="Delinquent Policy Only"
+    name="Delinquent Policy Only"/>
+  <typecode
+    code="AllPoliciesInAccount"
+    desc="All Policies in Account"
+    name="All Policies in Account"/>
+</typelist>

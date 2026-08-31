@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="false"
+    id="ProducerStatementDV">
+    <Require
+      name="producerStatement"
+      type="ProducerStatement"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.ProducerStatementDV.Producer&quot;)"/>
+      <TextInput
+        id="Producer"
+        label="DisplayKey.get(&quot;Web.ProducerDetail.Basics.Name&quot;)"
+        required="true"
+        value="producerStatement.Producer"
+        valueType="entity.Producer"/>
+      <TextInput
+        id="address"
+        label="DisplayKey.get(&quot;Web.NewProducerDV.PrimaryContact.Address&quot;)"
+        required="true"
+        value="producerStatement.Producer.PrimaryContact.Contact typeis Person ? new gw.api.address.AddressFormatter().format(producerStatement.Producer.PrimaryContact.Contact.PrimaryAddress, &quot;\n&quot;) : null"/>
+      <TextInput
+        id="statementNumber"
+        label="DisplayKey.get(&quot;Web.ProducerStatementDV.StatementNumber&quot;)"
+        value="producerStatement.getDisplayName()"/>
+      <TextInput
+        id="producerSupport"
+        label="DisplayKey.get(&quot;Web.ProducerStatementDV.ProducerSupport&quot;)"
+        value="producerStatement.Producer.PrimaryContact.Contact typeis Person ? producerStatement.Producer.PrimaryContact.Contact.WorkPhoneValue : null"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

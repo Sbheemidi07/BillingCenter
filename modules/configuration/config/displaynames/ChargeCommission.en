@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Entity
+  name="ChargeCommission">
+  <Columns>
+    <Column
+      beanPath="ChargeCommission.PolicyCommission.PolicyPeriod"
+      displayName="true"
+      name="policyPeriod"/>
+    <Column
+      beanPath="ChargeCommission.PolicyCommission.Role"
+      name="role"/>
+    <Column
+      beanPath="ChargeCommission.PolicyCommission.ProducerCode"
+      displayName="true"
+      name="producerCode"/>
+    <Column
+      beanPath="ChargeCommission.Charge"
+      displayName="true"
+      name="charge"/>
+    <Column
+      beanPath="ChargeCommission.Charge.BillingInstruction"
+      name="billingInstruction"/>
+    <Column
+      beanPath="ChargeCommission.PolicyCommission.PolicyPeriod.MainPolicyPeriodForCurrencyGroup"
+      name="mainPolicyPeriod"/>
+  </Columns>
+  <DisplayName><![CDATA[
+      var billingInstructionStr = "";
+      if (billingInstruction != null) {
+        billingInstructionStr = "(" + billingInstruction + ")";
+      }
+      if(gw.api.system.BCConfigParameters.MulticurrencyDedicatedUIEnabled.Value){
+        return gw.api.locale.DisplayKey.get("Java.ChargeCommission.DisplayName", mainPolicyPeriod, role, producerCode, charge, billingInstructionStr)  
+      }
+      return gw.api.locale.DisplayKey.get("Java.ChargeCommission.DisplayName", policyPeriod, role, producerCode, charge, billingInstructionStr)
+    ]]></DisplayName>
+</Entity>

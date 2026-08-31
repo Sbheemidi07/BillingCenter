@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Agency Bill Suspense PaymentContext  ============================================================================================================ -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for producer suspense payment-level transactions."
+  entity="ProdSuspenseContext"
+  supertype="NonReceivableItemContext">
+  <foreignkey
+    columnName="ProducerWithSuspenseID"
+    fkentity="Producer"
+    name="ProducerWithSuspense"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

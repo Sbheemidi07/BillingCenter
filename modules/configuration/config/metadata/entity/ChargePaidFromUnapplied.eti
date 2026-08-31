@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Issued when some portion of a charge is paid as a result of a payment from an unapplied account."
+  displayName="Charge Paid from Unapplied"
+  entity="ChargePaidFromUnapplied"
+  supertype="ChargeInvoicingTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargePaidFromUnappliedPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargePaidFromUnappliedImpl"/>
+  <monetaryamount
+    amountColumnName="CommissionAmount"
+    desc="The commission amount of this transaction."
+    name="CommissionAmount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+</subtype>

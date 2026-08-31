@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An commission payable work item"
+  entity="PaymentRequestWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="paymentrequestworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.payment.impl.PaymentRequestWorkItemImpl"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The ids of the PaymentRequests to process"
+    exportable="false"
+    getterScriptability="doesNotExist"
+    name="PaymentRequestIDs"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="varchar">
+    <columnParam
+      name="size"
+      value="1333"/>
+  </column>
+</entity>

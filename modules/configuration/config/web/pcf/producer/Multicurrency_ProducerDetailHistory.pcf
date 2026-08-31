@@ -1,0 +1,125 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodhistview"
+    id="Multicurrency_ProducerDetailHistory"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.ProducerDetailHistory.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_ProducerDetailHistory(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="producer.AllCurrencies"
+      name="associatedCurrencies"
+      type="Currency[]"/>
+    <Variable
+      initialValue="new gw.api.web.producer.Multicurrency_ProducerHistoryHelper(producer)"
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_ProducerHistoryHelper"/>
+    <Screen
+      id="ProducerDetailHistoryScreen">
+      <Variable
+        initialValue="producer.AllCurrencies"
+        name="currencies"
+        type="typekey.Currency[]"/>
+      <Variable
+        initialValue="currencies.first()"
+        name="selectedCurrency"
+        type="Currency"/>
+      <Toolbar/>
+      <ListViewPanel
+        id="ProducerDetailHistoryLV"
+        stretch="true">
+        <RowIterator
+          editable="false"
+          elementName="producerHistory"
+          id="producerHistoryIterator"
+          value="uiHelper.getProducerHistories()"
+          valueType="gw.api.database.IQueryBeanResult&lt;ProducerHistory&gt;">
+          <ToolbarFilter
+            id="selectedCurrencyFilter"
+            label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+            name="selectedCurrency">
+            <ToolbarFilterOptionGroup
+              filterType="gw.api.filters.IQueryFilter"
+              filters="gw.pcf.currencyfilters.ProducerCurrencyFilters.getProducerHistoryCurrencyFilters(producer)"/>
+          </ToolbarFilter>
+          <ToolbarFilter
+            label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.FilterByEventDate&quot;)"
+            name="DateFilter">
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.Last30Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.Last60Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.Last90Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.Last120Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.Last180Days()"
+              selectOnEnter="true"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.LastYear()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.Last3Years()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.ProducerHistoriesFilters.All()"/>
+          </ToolbarFilter>
+          <ToolbarFilter
+            label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.FilterByEventType&quot;)"
+            name="HistoryEventTypeFilter">
+            <ToolbarFilterOptionGroup
+              filters="new gw.api.filters.TypeKeyFilterSet( History.Type.TypeInfo.getProperty( &quot;EventType&quot; ) ).getFilterOptions()"/>
+          </ToolbarFilter>
+          <Row>
+            <DateCell
+              id="Date"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.Date&quot;)"
+              sortOrder="1"
+              value="producerHistory.EventDate"/>
+            <TextCell
+              action="TransactionDetailPopup.push(producerHistory.Transaction)"
+              grow="true"
+              id="Transaction"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.Transaction&quot;)"
+              value="producerHistory.Transaction.TransactionNumber"/>
+            <TextCell
+              grow="true"
+              id="Description"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.Description&quot;)"
+              sortOrder="2"
+              value="producerHistory.Description"/>
+            <TextCell
+              grow="true"
+              id="RefNumber"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.RefNumber&quot;)"
+              value="producerHistory.RefNumber"/>
+            <MonetaryAmountCell
+              align="left"
+              currency="producer.Currency"
+              enableSort="false"
+              formatType="currency"
+              id="TransactionAmount"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.TransactionAmount&quot;)"
+              value="producerHistory.Amount"/>
+            <TextCell
+              action="UserDetailPage.push(producerHistory.User)"
+              id="User"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.User&quot;)"
+              value="producerHistory.User"
+              valueType="entity.User"/>
+            <TypeKeyCell
+              id="Currency"
+              label="DisplayKey.get(&quot;Web.ProducerDetailHistoryLV.Currency&quot;)"
+              value="producerHistory.Producer.Currency"
+              valueType="typekey.Currency"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+  </Page>
+</PCF>

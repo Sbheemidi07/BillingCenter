@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../schema/pcf.xsd">
+  <Forward
+    id="FirstPage">
+    <LocationEntryPoint
+      signature="FirstPage()"/>
+    <Variable
+      initialValue="entity.User.util.CurrentUser"
+      name="user"
+      recalculateOnRefresh="true"
+      type="entity.User"/>
+    <!-- First try to determine the correct location based on startup page. -->
+    <ForwardCondition
+      action="Admin.go()"
+      condition="user.UserSettings.StartupPage == TC_ADMIN"/>
+    <ForwardCondition
+      action="DesktopGroup.go()"
+      condition="user.UserSettings.StartupPage == TC_DESKTOPGROUP"/>
+    <ForwardCondition
+      action="Accounts.go()"
+      condition="user.UserSettings.StartupPage == TC_ACCOUNTS"/>
+    <ForwardCondition
+      action="Policies.go()"
+      condition="user.UserSettings.StartupPage == TC_POLICIES"/>
+    <ForwardCondition
+      action="Producers.go()"
+      condition="user.UserSettings.StartupPage == TC_PRODUCERS"/>
+    <ForwardCondition
+      action="SearchGroup.go()"
+      condition="user.UserSettings.StartupPage == TC_SEARCH"/>
+    <ForwardCondition
+      action="Reports.go()"
+      condition="user.UserSettings.StartupPage == TC_REPORTS"/>
+    <!-- Next just go in a default order -->
+    <ForwardCondition
+      action="Admin.go()"/>
+    <ForwardCondition
+      action="DesktopGroup.go()"/>
+    <ForwardCondition
+      action="Accounts.go()"/>
+    <ForwardCondition
+      action="Policies.go()"/>
+    <ForwardCondition
+      action="Producers.go()"/>
+    <ForwardCondition
+      action="Reports.go()"/>
+    <ForwardCondition
+      action="SearchGroup.go()"/>
+    <ForwardCondition
+      action="NoPermissionsPage.go()"/>
+  </Forward>
+</PCF>

@@ -1,0 +1,9 @@
+swagger: "2.0"
+consumes:
+- application/json
+produces:
+- application/json
+x-gw-combine:
+- gw.core.bc.billing.v1.billing_core-1.0
+x-gw-schema-import:
+  billing: gw.content.bc.billing.v1.billing_content-1.0

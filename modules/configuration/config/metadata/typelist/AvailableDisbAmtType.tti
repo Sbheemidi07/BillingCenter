@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DisbursementOverAmtType ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines how to calculate the amount available for automatic disbursement"
+  final="true"
+  name="AvailableDisbAmtType">
+  <typecode
+    code="unappliedminusauc"
+    desc="Account's unapplied minus the amount under contract"
+    name="Unapplied minus under contract"/>
+  <typecode
+    code="unappliedminusbilled"
+    desc="Account's unapplied minus the amount currently billed and due"
+    name="Unapplied minus billed"/>
+</typelist>

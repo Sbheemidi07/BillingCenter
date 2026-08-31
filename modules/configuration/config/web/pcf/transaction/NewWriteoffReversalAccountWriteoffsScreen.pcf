@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewWriteoffReversalAccountWriteoffsScreen">
+    <Require
+      name="reversal"
+      type="WriteoffReversal"/>
+    <Require
+      name="accountID"
+      type="gw.pl.persistence.core.Key"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="WriteoffSourceDV">
+      <InputColumn>
+        <TextInput
+          boldLabel="true"
+          id="Writeoff"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalAccountWriteoffsScreen.Writeoff&quot;)"
+          value="reversal.Writeoff"
+          valueType="entity.Writeoff"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <CardViewPanel>
+      <Card
+        id="Writeoff"
+        title="DisplayKey.get(&quot;Web.NewWriteoffReversalWriteoffSearchScreen.WriteoffCard&quot;)">
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="writeOffs"
+          search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+          searchCriteria="initializeSearchCriteria()"
+          searchCriteriaType="gw.search.WriteoffSearchCriteria"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;Writeoff&gt;">
+          <PanelRef
+            def="WriteoffSearchDV(searchCriteria, false)">
+            <Toolbar/>
+          </PanelRef>
+          <PanelRef
+            def="NewWriteoffReversalWriteoffsLV(reversal, writeOffs)"/>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+    <Code> uses gw.api.database.Relop
+    uses gw.api.database.Query
+
+    function initializeSearchCriteria() : gw.search.WriteoffSearchCriteria {
+      var account =  Query.make(Account).compare("ID", Relop.Equals, accountID).select().AtMostOneRow;
+      return new gw.search.WriteoffSearchCriteria(account)
+    }</Code>
+  </Screen>
+</PCF>

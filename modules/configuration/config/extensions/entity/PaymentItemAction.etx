@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="PaymentItemAction">
+  <index
+    desc="Prevents duplicated PaymentItemActions"
+    name="UniqueActions"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="DirectBillPaymentItemID"/>
+    <indexcol
+      keyposition="2"
+      name="CollateralPaymentItemID"/>
+    <indexcol
+      keyposition="3"
+      name="ActionKind"/>
+  </index>
+</extension>

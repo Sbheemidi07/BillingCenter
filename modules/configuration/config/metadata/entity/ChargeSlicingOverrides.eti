@@ -1,0 +1,81 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Overrides of a PaymentPlan's charge slicing settings.  All fields are nullable, and when a field is         null it means that the ChargeSlicingOverrides does not override that field."
+  entity="ChargeSlicingOverrides"
+  table="chargeslicingoverrides"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.ChargeSlicingOverridesPublicMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.ChargeSlicingOverridesImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="ChargeSlicingModifierID"
+    desc="The modifier for which this provides the overrides."
+    fkentity="ChargeSlicingModifier"
+    name="ChargeSlicingModifier"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <column
+    desc="Override of the payment plan's DownPaymentPercent"
+    name="DownPaymentPercent"
+    nullok="true"
+    type="percentagedec"/>
+  <column
+    desc="Override of the payment plan's MaximumNumberOfInstallments"
+    name="MaximumNumberOfInstallments"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    desc="Override of the payment plan's DownPaymentAfter"
+    name="DownPaymentAfter"
+    nullok="true"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToDownPayment"
+    desc="Override of the payment plan's DaysFromReferenceDateToDownPayment"
+    name="DaysFromReferenceDateToDownPayment"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    desc="Override of the payment plan's FirstInstallmentAfter"
+    name="FirstInstallmentAfter"
+    nullok="true"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToFirstInstall"
+    desc="Override of the payment plan's DaysFromReferenceDateToFirstInstallment"
+    name="DaysFromReferenceDateToFirstInstallment"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    desc="Override of the payment plan's OneTimeChargeAfter"
+    name="OneTimeChargeAfter"
+    nullok="true"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToOneTimeCharge"
+    desc="Override of the payment plan's DaysFromReferenceDateToOneTimeCharge"
+    name="DaysFromReferenceDateToOneTimeCharge"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    desc="The second installment date is scheduled daysFromReferenceDateToSecondInstallment after this reference date."
+    name="SecondInstallmentAfter"
+    nullok="true"
+    typelist="PaymentScheduledAfter"/>
+  <column
+    columnName="DaysFromRefDateToSecondInstall"
+    desc="The second installment date is scheduled this many days after the SecondInstallmentAfter reference date."
+    name="DaysFromReferenceDateToSecondInstallment"
+    nullok="true"
+    type="integer"/>
+  <typekey
+    desc="DownPayment or SecondInstallment or neither"
+    name="DownPaymentSecondInstallment"
+    nullok="true"
+    typelist="DownPaymentSecondInstallment"/>
+</entity>

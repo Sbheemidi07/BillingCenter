@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="false"
+    id="Multicurrency_InvoiceItemDetailPopup"
+    title="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_InvoiceItemDetailPopup(invoiceItem : InvoiceItem)"/>
+    <Variable
+      name="invoiceItem"
+      type="InvoiceItem"/>
+    <Screen
+      id="ItemEventDetailScreen">
+      <DetailViewPanel>
+        <InputColumn>
+          <DateInput
+            id="eventDate"
+            label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.EventDate&quot;)"
+            value="invoiceItem.EventDate"/>
+          <MonetaryAmountInput
+            currency="invoiceItem.Currency"
+            formatType="currency"
+            id="amount"
+            label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Amount&quot;)"
+            value="invoiceItem.Amount"/>
+          <TextInput
+            id="invoice"
+            label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.InvoiceLabel&quot;)"
+            value="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Invoice&quot;, invoiceItem.Invoice.Subtype, invoiceItem.Invoice.InvoiceNumber,  invoiceItem.Invoice.StatusForUI, gw.api.util.StringUtil.formatDate(invoiceItem.Invoice.DueDate, &quot;short&quot;))"/>
+          <TextInput
+            action="Multicurrency_AccountSummary.push(invoiceItem.Owner.MainCurrencyAccount)"
+            id="owner"
+            label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Owner&quot;)"
+            value="invoiceItem.Owner.MainCurrencyAccount"
+            valueType="entity.Account"/>
+          <TextInput
+            action="gw.invoice.Multicurrency_InvoiceItemScreenHelper.multicurrency_goToPayer(invoiceItem)"
+            id="payer"
+            label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Payer&quot;)"
+            value="invoiceItem.MainPayerForAllCurrencies"
+            valueType="gw.api.domain.invoice.InvoicePayer"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="InvoiceItemBreakdownPanelSet(invoiceItem)"/>
+      <PanelRef
+        def="ItemEventPanelSet(invoiceItem)"
+        id="itemEvents"/>
+    </Screen>
+  </Popup>
+</PCF>

@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    autosaveable="false"
+    canEdit="true"
+    canVisit="perm.System.accttabview and perm.System.acctpmntview"
+    id="AccountPayments"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountPayments.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountPayments(account : Account)"/>
+    <LocationEntryPoint
+      signature="AccountPayments(account : Account, initialSelectedMoneyRcvd : DirectBillMoneyRcvd)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="initialSelectedMoneyRcvd"
+      recalculateOnRefresh="true"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      name="selectedPaymentRequest"
+      type="PaymentRequest"/>
+    <Variable
+      name="inboundPaymentReferences"
+      type="java.util.List&lt;gw.api.paymentgateway.InboundPaymentReference&gt;"/>
+    <Screen
+      id="AccountDetailPaymentsScreen">
+      <ListDetailPanel
+        id="DirectBillPaymentsListDetail"
+        selectionName="moneyReceived"
+        selectionOnEnter="initialSelectedMoneyRcvd"
+        selectionType="DirectBillMoneyRcvd">
+        <PanelRef
+          def="AccountDBPaymentsLV(account, account.findReceivedPaymentMoneysSortedByReceivedDate(), true)">
+          <Toolbar>
+            <ToolbarFilter
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AccountPayments.PaymentsReceivedFilter.Label&quot;)"
+              name="PaymentsReceivedFilter">
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseMoneyReceivedDateFilter(30)"
+                label="DisplayKey.get(&quot;Web.AccountPayments.PaymentsReceivedFilter.Last30Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseMoneyReceivedDateFilter(60)"
+                label="DisplayKey.get(&quot;Web.AccountPayments.PaymentsReceivedFilter.Last60Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseMoneyReceivedDateFilter(90)"
+                label="DisplayKey.get(&quot;Web.AccountPayments.PaymentsReceivedFilter.Last90Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;All&quot;, \ qf -&gt; {})"
+                label="DisplayKey.get(&quot;Web.AccountPayments.PaymentsReceivedFilter.All&quot;)"/>
+            </ToolbarFilter>
+          </Toolbar>
+        </PanelRef>
+        <PanelRef
+          def="AccountPaymentDistributionItemsCV(moneyReceived, account)"/>
+      </ListDetailPanel>
+      <PanelRef
+        def="InboundPaymentReferencesLV(inboundPaymentReferences)"
+        visible="gw.api.system.BCConfigParameters.InboundPaymentIntegrationEnabled.Value">
+        <Toolbar>
+          <ToolbarButton
+            action="inboundPaymentReferences = gw.paymentgateway.AccountPaymentDistributionItemsCVHelper.getInboundPaymentReferences(account)"
+            id="GetInboundPaymentReferences"
+            label="DisplayKey.get(&quot;Web.AccountPaymentDistributionItemsCV.GetInboundPaymentReferencesDV.GetPast30DaysPaymentServices&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[function checkInStoppableState(paymentRequest : PaymentRequest) : boolean {
+      return (paymentRequest.Status == PaymentRequestStatus.TC_CREATED || paymentRequest.Status ==
+      PaymentRequestStatus.TC_REQUESTED);
+}]]></Code>
+  </Page>
+</PCF>

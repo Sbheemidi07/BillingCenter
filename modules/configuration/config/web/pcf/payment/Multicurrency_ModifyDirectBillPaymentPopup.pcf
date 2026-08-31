@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="paymentView.execute( CurrentLocation )"
+    canEdit="true"
+    canVisit="perm.DirectBillMoneyRcvd.pmntmanproc"
+    id="Multicurrency_ModifyDirectBillPaymentPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.ModifyDirectBillPayment.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_ModifyDirectBillPaymentPopup( account : Account, originalMoney : DirectBillMoneyRcvd, whenModifyingDirectBillMoney : gw.api.web.payment.WhenModifyingDirectBillMoney)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="originalMoney"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      name="whenModifyingDirectBillMoney"
+      type="gw.api.web.payment.WhenModifyingDirectBillMoney"/>
+    <Variable
+      initialValue="gw.payment.web.Multicurrency_DBPaymentScreenHelper.createModifyingDBPaymentView(account, originalMoney, whenModifyingDirectBillMoney)"
+      name="paymentView"
+      type="gw.api.web.payment.ModifyingDirectBillPaymentView"/>
+    <ScreenRef
+      def="Multicurrency_EditDBPaymentScreen(paymentView) "/>
+  </Popup>
+</PCF>

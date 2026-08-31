@@ -1,0 +1,363 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="PaymentPlanDetailScreen">
+    <Require
+      name="paymentPlan"
+      type="PaymentPlan"/>
+    <Require
+      name="isClone"
+      type="Boolean"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.admin.paymentplan.PaymentPlanViewHelper(paymentPlan, isClone?:false)"
+      name="paymentPlanHelper"
+      type="gw.admin.paymentplan.PaymentPlanViewHelper"/>
+    <Variable
+      initialValue="gw.api.web.plan.PaymentPlans.areThereVisiblePaymentPlansBefore9()"
+      name="areThereVisiblePaymentPlansBefore9"
+      type="Boolean"/>
+    <Variable
+      initialValue="paymentPlan.getInstallmentFee(paymentPlan.getCurrencies()[0])"
+      name="installmentFee"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Toolbar>
+      <EditButtons/>
+      <ToolbarButton
+        action="ClonePaymentPlan.go(paymentPlan)"
+        hideIfEditable="true"
+        id="Clone"
+        label="DisplayKey.get(&quot;Web.PaymentPlanDetailScreen.Clone&quot;)"
+        visible="perm.System.pmntplancreate and isClone != null"/>
+    </Toolbar>
+    <DetailViewPanel
+      editable="true"
+      id="PaymentPlanDetailDV">
+      <InputColumn>
+        <Label
+          id="PaymentPlanLabel"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.PaymentPlan&quot;)"/>
+        <TextInput
+          editable="true"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.Name&quot;)"
+          required="true"
+          value="paymentPlan.Name">
+          <PostOnChange/>
+        </TextInput>
+        <TextInput
+          editable="true"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.Description&quot;)"
+          value="paymentPlan.Description">
+          <PostOnChange/>
+        </TextInput>
+        <DateInput
+          editable="true"
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.EffectiveDate&quot;)"
+          required="true"
+          value="paymentPlan.EffectiveDate"/>
+        <DateInput
+          editable="true"
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.ExpirationDate&quot;)"
+          validationExpression="paymentPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+          value="paymentPlan.ExpirationDate"/>
+        <BooleanRadioInput
+          editable="true"
+          id="Reporting"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.Reporting&quot;)"
+          required="true"
+          value="paymentPlan.Reporting">
+          <PostOnChange
+            onChange="setVisibilityForEnableEquityWarningsField()"/>
+        </BooleanRadioInput>
+        <InputSetRef
+          def="PlanMultiCurrencyInputSet(paymentPlan)"/>
+        <TypeKeyInput
+          editable="true"
+          id="PaymentInterval"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.PaymentInterval&quot;)"
+          required="true"
+          value="paymentPlan.Periodicity"
+          valueType="typekey.Periodicity"/>
+        <InputDivider/>
+        <Label
+          id="InvoicingTreatmentLabel"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingTreatmentDetails&quot;)"/>
+        <RangeRadioInput
+          editable="true"
+          id="DownPaymentFrequency"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingTreatmentDV.HasDownPayment&quot;)"
+          required="true"
+          stacked="true"
+          value="paymentPlanHelper.FrequencyOfDownPayment"
+          valueRange="gw.admin.paymentplan.DownPaymentFrequency.getValuesForDetailsScreen()"
+          valueType="gw.admin.paymentplan.DownPaymentFrequency">
+          <PostOnChange
+            onChange="paymentPlanHelper.onDownPaymentFrequencyChange()"/>
+        </RangeRadioInput>
+        <InputSetRef
+          def="InstallmentTreatmentInputSet(paymentPlanHelper)"
+          id="InstallmentTreatment"
+          mode="paymentPlanHelper.DownPaymentMode"/>
+        <InputSetRef
+          def="InstallmentAlignmentInputSet(paymentPlan)"
+          editable="paymentPlan.UpgradedFromBefore9"
+          id="InstallmentAlignment"
+          visible="areThereVisiblePaymentPlansBefore9"/>
+      </InputColumn>
+      <InputColumn>
+        <Label
+          id="InstallmentsLabel"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingWindow&quot;)"/>
+        <InputGroup
+          allowToggle="false"
+          childrenVisible="true"
+          id="PolicyLevelBillingInputGroup"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.PolicyLevelBilling&quot;)"
+          visible="paymentPlan.AlignInstallmentsToInvoices">
+          <TypeKeyInput
+            editable="true"
+            id="BillDateOrDueDateBilling"
+            label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.BillDateOrDueDateBilling&quot;)"
+            required="true"
+            value="paymentPlan.PolicyLevelBillingBillDateOrDueDateBilling"
+            valueType="typekey.BillDateOrDueDateBilling"/>
+        </InputGroup>
+        <InputGroup
+          allowToggle="false"
+          childrenVisible="true"
+          id="AccountAgencyBillingInputGroup"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.AccountAgencyBilling&quot;)"
+          visible="paymentPlan.AlignInstallmentsToInvoices">
+          <TextInput
+            id="FixBillDatedueDateSetting"
+            label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.FixBillDateDueDate&quot;)"
+            value="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.SetAtAccountLevel&quot;)"/>
+          <TypeKeyInput
+            editable="true"
+            id="InvoiceItemPlacementCutoffType"
+            label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.ItemPlacementCutoffDate&quot;)"
+            required="true"
+            value="paymentPlan.AccountLevelBillingInvoiceItemPlacementCutoffType"
+            valueType="typekey.InvoiceItemPlacementCutoffType"/>
+          <!--This input displays static text only. Its purpose is to remind the end user that, for account-level billing, Fix Bill Date/Due Date is not set at the payment plan level but rather at the account level.-->
+        </InputGroup>
+        <TypeKeyInput
+          editable="true"
+          id="LegacyInvoiceItemPlacementCutoffType"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.ItemPlacementCutoffDate&quot;)"
+          required="true"
+          value="paymentPlan.AccountLevelBillingInvoiceItemPlacementCutoffType"
+          valueType="typekey.InvoiceItemPlacementCutoffType"
+          visible="not paymentPlan.AlignInstallmentsToInvoices"/>
+        <InputDivider/>
+        <Label
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.FinalInstallment&quot;)"/>        
+        <TypeKeyInput
+          editable="true"
+          id="InvoicingBlackoutType"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingBlackoutType&quot;)"
+          required="true"
+          value="paymentPlan.InvoicingBlackoutType"
+          valueType="typekey.InvoicingBlackoutType"/>
+        <TextInput
+          editable="true"
+          id="LastInvoiceByDaysBeforePolicyExpiration"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.LastInvoiceByDaysBeforePolicyExpiration&quot;)"
+          required="true"
+          value="paymentPlan.DaysBeforePolicyExpirationForInvoicingBlackout"
+          valueType="java.lang.Integer"/>
+        <InputDivider/>
+        <Label
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingFees&quot;)"/>
+        <InputSetRef
+          def="PlanMultiCurrencyFeeThresholdInputSet(paymentPlan, PaymentPlan#InstallmentFeeDefaults.PropertyInfo, DisplayKey.get(&quot;Web.PaymentPlanDetailDV.FeeAmount&quot;), false, true, null)"
+          id="InstallmentFeesDefaults"/>
+        <BooleanRadioInput
+          editable="true"
+          id="SkipFeeForDownPayment"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.SkipFeeForDownPayment&quot;)"
+          required="true"
+          value="paymentPlan.SkipFeeForDownPayment"/>
+        <InputDivider/>
+        <Label
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.EquitySettings&quot;)"
+          visible="gw.api.system.BCConfigParameters.EnableEquityWarnings.Value &amp;&amp; !paymentPlan.Reporting"/>
+        <BooleanRadioInput
+          editable="true"
+          id="EnableEquityWarnings"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.EnableEquityWarnings&quot;)"
+          required="true"
+          value="paymentPlan.EquityWarningsEnabled"
+          visible="gw.api.system.BCConfigParameters.EnableEquityWarnings.Value &amp;&amp; !paymentPlan.Reporting">
+          <PostOnChange/>
+        </BooleanRadioInput>
+        <TextInput
+          editable="true"
+          id="EquityBuffer"
+          label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.EquityBuffer&quot;)"
+          required="true"
+          value="paymentPlan.EquityBuffer"
+          valueType="java.lang.Integer"
+          visible="gw.api.system.BCConfigParameters.EnableEquityWarnings.Value &amp;&amp; paymentPlan.EquityWarningsEnabled"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <ListDetailPanel
+      selectionName="selectedOverridesViewHelper"
+      selectionType="gw.admin.paymentplan.ChargeSlicingOverridesViewHelper">
+      <Variable
+        initialValue="getChargeSlicingOverridesForUI()"
+        name="biOverridesViewHelperList"
+        type="java.util.List&lt;gw.admin.paymentplan.ChargeSlicingOverridesViewHelper&gt;"/>
+      <PanelRef
+        id="PaymentPlanOverridesContextsAndToolbarPanel">
+        <TitleBar
+          title="DisplayKey.get(&quot;Web.PaymentPlanDetailScreen.Overrides&quot;)"/>
+        <Toolbar
+          id="OverrideButtonsToolbar">
+          <AddButton
+            hideIfReadOnly="true"
+            id="AddOverride"
+            iterator="ContextBillingInstructionTypeIterator"
+            label="DisplayKey.get(&quot;Web.PaymentPlanDetailScreen.AddOverride&quot;)">
+            <AddMenuItemIterator
+              elementName="billingInstructionType"
+              value="paymentPlan.getTypesThatCanHaveOverrides().order()"
+              valueType="gw.util.IOrderedList&lt;typekey.BillingInstruction&gt;">
+              <AddMenuItem
+                id="AddButtonMenuItem"
+                iterator="ContextBillingInstructionTypeIterator"
+                label="billingInstructionType"
+                toCreateAndAdd="addOverrides(billingInstructionType, biOverridesViewHelperList)"
+                visible="paymentPlan.getOverridesFor(billingInstructionType) == null"/>
+            </AddMenuItemIterator>
+          </AddButton>
+          <RemoveButton
+            hideIfReadOnly="true"
+            id="RemoveOverride"
+            iterator="ContextBillingInstructionTypeIterator"
+            label="DisplayKey.get(&quot;Web.PaymentPlanDetailScreen.RemoveOverride&quot;)"
+            showConfirmMessage="false"/>
+        </Toolbar>
+        <ListViewPanel
+          id="OverrideContextsLV">
+          <RowIterator
+            checkBoxVisible="CurrentLocation.InEditMode"
+            editable="false"
+            elementName="chargeSlicingOverridesView"
+            hasCheckBoxes="true"
+            id="ContextBillingInstructionTypeIterator"
+            toRemove="removeOverride(chargeSlicingOverridesView, biOverridesViewHelperList)"
+            value="biOverridesViewHelperList"
+            valueType="java.util.List&lt;gw.admin.paymentplan.ChargeSlicingOverridesViewHelper&gt;">
+            <IteratorSort
+              sortBy="chargeSlicingOverridesView.BillingInstruction"
+              sortOrder="1"/>
+            <Row>
+              <TypeKeyCell
+                id="BillingInstructionType"
+                label="DisplayKey.get(&quot;Web.PaymentPlanDetailScreen.ModifierContext&quot;)"
+                value="chargeSlicingOverridesView.BillingInstruction"
+                valueType="typekey.BillingInstruction"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+      <CardViewPanel>
+        <Variable
+          initialValue="selectedOverridesViewHelper.ChargeSlicingOverrides"
+          name="chargeSlicingOverrides"
+          recalculateOnRefresh="true"
+          type="entity.ChargeSlicingOverrides"/>
+        <Card
+          id="OverridesCard"
+          title="selectedOverridesViewHelper.BillingInstruction.DisplayName">
+          <DetailViewPanel
+            highlighted="false"
+            id="PlanOverrideWarningDV"
+            visible="true">
+            <InputColumn>
+              <TextInput
+                boldValue="true"
+                id="OverrideWarning"
+                labelAbove="true"
+                value="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.PaymentPlanOverrideWarning&quot;)"
+                visible="true"/>
+            </InputColumn>
+          </DetailViewPanel>
+          <DetailViewPanel
+            id="OverridesPanelDV">
+            <InputColumn>
+              <Label
+                id="InvoicingTreatmentLabelOverridesCard"
+                label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingTreatmentDetails&quot;)"/>
+              <RangeRadioInput
+                editable="true"
+                id="DownPaymentFrequencyOverride"
+                label="DisplayKey.get(&quot;Web.PaymentPlanDetailDV.InvoicingTreatmentDV.HasDownPayment&quot;)"
+                required="true"
+                stacked="true"
+                value="selectedOverridesViewHelper.FrequencyOfDownPayment"
+                valueRange="gw.admin.paymentplan.DownPaymentFrequency.getValuesForDetailsScreenOverrides()"
+                valueType="gw.admin.paymentplan.DownPaymentFrequency">
+                <PostOnChange
+                  onChange="selectedOverridesViewHelper.onDownPaymentFrequencyChange()"/>
+              </RangeRadioInput>
+            </InputColumn>
+            <InputColumn>
+              <InputSetRef
+                def="InstallmentTreatmentInputSet(selectedOverridesViewHelper)"
+                id="InstallmentTreatment"
+                mode="selectedOverridesViewHelper == null ? &quot;EveryTerm&quot; : selectedOverridesViewHelper.DownPaymentMode"/>
+            </InputColumn>
+          </DetailViewPanel>
+        </Card>
+      </CardViewPanel>
+    </ListDetailPanel>
+    <PanelRef
+      def="LocalizedValuesDV(paymentPlan, { &quot;Name&quot;, &quot;Description&quot; }, { DisplayKey.get(&quot;Web.PaymentPlanDetailDV.Name&quot;), DisplayKey.get(&quot;Web.PaymentPlanDetailDV.Description&quot;) })"
+      editable="not paymentPlan.InUse"/>
+    <Code><![CDATA[uses gw.admin.paymentplan.ChargeSlicingOverridesViewHelper
+uses java.util.ArrayList
+
+function addOverrides(billingInstructionType: typekey.BillingInstruction, biOverridesViewHelperList : List<ChargeSlicingOverridesViewHelper>) : ChargeSlicingOverridesViewHelper {
+  var overrides = new ChargeSlicingOverrides();
+  paymentPlan.setOverridesFor(billingInstructionType, overrides)
+  var overrideViewHelper = new gw.admin.paymentplan.ChargeSlicingOverridesViewHelper(billingInstructionType, overrides, paymentPlan);
+  biOverridesViewHelperList.add(overrideViewHelper)
+  return overrideViewHelper
+}
+
+function removeOverride(overrideViewHelper : ChargeSlicingOverridesViewHelper, biOverridesViewHelperList : List<ChargeSlicingOverridesViewHelper>){
+  paymentPlan.removeOverridesFor(overrideViewHelper.BillingInstruction)
+  biOverridesViewHelperList.remove(overrideViewHelper)
+}
+
+function getChargeSlicingOverridesForUI(): java.util.List<ChargeSlicingOverridesViewHelper> {
+  var chargeSlicingOverrides = new ArrayList<ChargeSlicingOverridesViewHelper>()
+
+
+  var billingInstructions = paymentPlan.getTypesThatCanHaveOverrides()
+      .where(\billingInstructionType -> paymentPlan.getOverridesFor(billingInstructionType) != null)
+
+  for (bi in billingInstructions) {
+    chargeSlicingOverrides.add(new ChargeSlicingOverridesViewHelper(bi, paymentPlan.getOverridesFor(bi), paymentPlan, isClone))
+  }
+  return chargeSlicingOverrides
+}
+
+function setVisibilityForEnableEquityWarningsField() {
+  if (paymentPlan.Reporting) {
+    paymentPlan.EquityWarningsEnabled = false;
+  }
+}]]></Code>
+  </Screen>
+</PCF>

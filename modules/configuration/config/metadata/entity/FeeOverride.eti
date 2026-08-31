@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<entity
+  desc="Implements monetary amount overrides for fee values on admininistrative and plan entities"
+  xmlns="http://guidewire.com/datamodel"
+  entity="FeeOverride"
+  table="feeoverride"
+  type="retireable">
+  <implementsEntity
+    name="MonetaryOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.FeeOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.FeeOverrideImpl"/>
+  <typekey
+    desc="The type of fee whose default amount should be overridden"
+    name="FeeType"
+    nullok="false"
+    typelist="FeeOverrideType">
+    <tag
+      name="DuplicateCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </typekey>
+  <array
+    arrayentity="FeeOverrideAmt"
+    cascadeDelete="true"
+    desc="Currency specific fee override amounts for business rule execution"
+    name="FeeOverrideAmts"/>
+  <events/>
+</entity>

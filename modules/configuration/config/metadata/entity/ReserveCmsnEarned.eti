@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when commission is earned by a producer code on a policy. Moves the amount payable from CommissionReserve to CommissionPayable."
+  displayName="Reserve Commission Earned"
+  entity="ReserveCmsnEarned"
+  supertype="CommissionEarned">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ReserveCmsnEarnedPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ReserveCmsnEarnedImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ReserveCmsnEarnedInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ReserveCmsnEarnedImpl"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.transaction.ReserveCmsnEarnedDBCheckBuilder"/>
+</subtype>

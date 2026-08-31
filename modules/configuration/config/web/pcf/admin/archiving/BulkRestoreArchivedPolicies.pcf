@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<!-- Deprecated since 50.3.1. Use BulkRestoreArchivedPolicyPeriodsRestoreRecord page as the new entry point -->
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canVisit="gw.api.system.PLConfigParameters.ArchiveEnabled.getValue()"
+    afterCommit="if(bulkRestoreArchivedPoliciesHelper.onAfterCommit(bulkRestoreEntitiesResponseInfo, file)) {policyList = null; file = null}"
+    autosaveable="false"
+    alwaysInEditMode="true"
+    canEdit="true"
+    id="BulkRestoreArchivedPolicies"
+    parent="Admin()"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.Title&quot;)">
+    <LocationEntryPoint
+      signature="BulkRestoreArchivedPolicies()"/>
+    <Variable
+      name="policyList"
+      type="String"/>
+    <Variable
+      name="bulkRestoreEntitiesResponseInfo"
+      type="gw.api.archiving.BulkRestoreArchivedEntitiesResponseInfo"/>
+    <Variable
+      initialValue="new gw.api.archive.BulkRestoreArchivedPolicyPeriodsHelper()"
+      name="bulkRestoreArchivedPoliciesHelper"
+      type="gw.api.archiving.IBulkRestoreArchivedEntitiesHelper"/>
+    <Variable
+      name="file"
+      type="gw.api.web.WebFile"/>
+    <Variable
+      initialValue="new String(DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.Or&quot;))"
+      name="OR"
+      type="String"/>
+    <Screen
+      id="BulkRestoreArchivedPoliciesScreen">
+      <Toolbar>
+        <EditButtons
+          cancelVisible="false"
+          updateVisible="false"/>
+        <ToolbarButton
+          action="bulkRestoreEntitiesResponseInfo = bulkRestoreArchivedPoliciesHelper.submitRequest(CurrentLocation.getBundle(), null, null, policyList, file);CurrentLocation.commit()"
+          id="Update"
+          label="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPolicies.Button.SubmitRequest&quot;)"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="Cancel"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <Verbatim
+        id="policySourceVerbatimId"
+        label="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.Message.PolicySource&quot;)"/>
+      <DetailViewPanel>
+        <InputColumn
+          minWidth="55em">
+          <TextAreaInput
+            inputMask="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.PolicyListMask&quot;)"
+            numRows="10"
+            editable="true"
+            id="policyListId"
+            label="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.PolicyList&quot;)"
+            value="policyList"/>
+          <TextInput
+            align="center"
+            boldValue="true"
+            id="orId"
+            subMenuOnDemand="true"
+            value="OR"/>
+          <FileInput
+            editable="true"
+            id="fileId"
+            label="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.PolicyNumbersCsvFile&quot;)"
+            value="file">
+            <MenuItem
+              action="bulkRestoreArchivedPoliciesHelper.clearInputFile(file); file=null"
+              id="clearButtonId"
+              label="DisplayKey.get(&quot;Web.Admin.BulkRestoreArchivedPoliciesDV.Button.Clear&quot;)"/>
+          </FileInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Page>
+</PCF>

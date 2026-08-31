@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A suspense payment work item"
+  entity="SuspensePaymentWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="suspensepaymentworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="SuspensePaymentID"
+    desc="The suspense payment to process"
+    exportable="false"
+    fkentity="SuspensePayment"
+    getterScriptability="doesNotExist"
+    name="SuspensePayment"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PlcyCorrespondenceType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Correspondence Type for Policy Period Contacts"
+  name="PlcyCorrespondenceType"/>

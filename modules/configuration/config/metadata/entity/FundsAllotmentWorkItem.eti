@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A work item to allot an account's unallotted sources of funds to its unallotted uses of funds for funds tracking."
+  entity="FundsAllotmentWorkItem"
+  final="false"
+  loadable="false"
+  table="fundsallotmentworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsAllotmentWorkItemImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <column
+    desc="The ids of the Accounts to process"
+    exportable="false"
+    getterScriptability="doesNotExist"
+    name="AccountIDs"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="mediumtext"/>
+</entity>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ChargeCategory  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines categories of charges available"
+  name="ChargeCategory">
+  <typecode
+    code="fee"
+    desc="Fee"
+    name="Fee"/>
+  <typecode
+    code="general"
+    desc="General"
+    name="General"/>
+  <typecode
+    code="premium"
+    desc="Premium"
+    name="Premium"/>
+  <typecode
+    code="recapture"
+    desc="Recapture"
+    name="Recapture"/>
+  <typecode
+    code="tax"
+    desc="Tax"
+    name="Tax"/>
+</typelist>

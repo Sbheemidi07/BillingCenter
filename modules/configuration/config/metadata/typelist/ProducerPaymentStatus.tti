@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProducerPaymentStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Status of the ProducerPayment"
+  name="ProducerPaymentStatus">
+  <typecode
+    code="sent"
+    desc="Sent"
+    name="Sent"/>
+  <typecode
+    code="voided"
+    desc="Voided"
+    name="Voided"/>
+</typelist>

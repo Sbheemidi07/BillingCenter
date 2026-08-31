@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<Entity
+  name="TAccountPattern">
+  <Columns>
+    <Column
+      beanPath="TAccountPattern.Subtype"
+      name="SubType"/>
+    <Column
+      beanPath="TAccountPattern.TAccountName"
+      name="name"
+      sortOrder="0"/>
+    <Column
+      beanPath="ChargeTAccountPattern.Suffix"
+      name="suffix"
+      sortOrder="1"/>
+    <Column
+      beanPath="ChargeTAccountPattern.ChargePattern.ChargeName"
+      name="chargePattern"
+      sortOrder="2"/>
+  </Columns>
+  <DisplayName><![CDATA[uses typekey.*
+
+uses gw.api.locale.DisplayKey
+  var key : String = null
+  if(SubType == typekey.TAccountPattern.TC_CHARGETACCOUNTPATTERN){
+    key = chargePattern
+  } else{
+    key = entity.TAccountPattern.getDisplayKeyFor(name)
+  }
+var localizedTAccountName = key == null ? name : key
+
+switch (suffix) {
+  case (TAccountPatternSuffix.TC_BILLED):
+      return DisplayKey.get("DisplayName.TAccountPattern.Billed", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_DUE):
+      return DisplayKey.get("DisplayName.TAccountPattern.Due", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_UNBILLED):
+      return DisplayKey.get("DisplayName.TAccountPattern.Unbilled", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_UNEARNED):
+      return DisplayKey.get("DisplayName.TAccountPattern.Unearned", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_EXPENSE):
+      return DisplayKey.get("DisplayName.TAccountPattern.Expense", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_NEGATIVEWRITEOFF):
+      return DisplayKey.get("DisplayName.TAccountPattern.NegativeWriteoff", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_RESERVE):
+      return DisplayKey.get("DisplayName.TAccountPattern.Reserve", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_REVENUE):
+      return DisplayKey.get("DisplayName.TAccountPattern.Revenue", localizedTAccountName);
+  case (TAccountPatternSuffix.TC_WRITEOFFEXPENSE):
+      return DisplayKey.get("DisplayName.TAccountPattern.WriteoffExpense", localizedTAccountName);
+  default: return DisplayKey.get("DisplayName.TAccountPattern", localizedTAccountName)
+}]]></DisplayName>
+</Entity>

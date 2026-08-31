@@ -1,0 +1,11 @@
+
+CrossDomainPublicID
+PersonalData
+ExcludeFromNonRevisionedOwner
+PersonalIdentityInfo
+DefaultValueZero
+CanLinkToAnotherSilo
+ExcludeFromSilo
+ClosestMatchCriteria
+LockedWhenRecordInUse
+DuplicateCriteria

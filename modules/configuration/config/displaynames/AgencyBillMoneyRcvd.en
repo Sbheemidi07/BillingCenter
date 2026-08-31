@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<Entity
+  name="AgencyBillMoneyRcvd">
+  <Columns>
+    <Column
+      beanPath="AgencyBillMoneyRcvd.Producer"
+      name="Producer"
+      sortOrder="0"/>
+    <Column
+      beanPath="AgencyBillMoneyRcvd.Amount"
+      name="Amount"
+      sortOrder="1"/>
+  </Columns>
+  <DisplayName><![CDATA[
+gw.api.locale.DisplayKey.get("DisplayName.AgencyMoneyReceived", Producer, Amount?.render())
+  ]]></DisplayName>
+</Entity>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolTAcctContainer"
+  supertype="ChargeTAcctContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountContainerInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.PolTAcctContainerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.accounting.impl.PolTAcctContainerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.CustomCommissionPayableAware"
+    impl="com.guidewire.bc.domain.accounting.impl.PolTAcctContainerImpl"/>
+  <implementsEntity
+    name="Extractable"/>
+  <onetoone
+    fkentity="PolicyPeriod"
+    linkField="HiddenTAccountContainer"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

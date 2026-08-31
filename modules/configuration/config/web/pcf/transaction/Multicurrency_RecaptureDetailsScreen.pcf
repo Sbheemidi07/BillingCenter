@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_RecaptureDetailsScreen">
+    <Require
+      name="helper"
+      type="gw.accounting.Multicurrency_NewRecaptureChargeHelper"/>
+    <Require
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.transaction.ChargePatternHelper()"
+      name="chargePatternHelper"
+      type="gw.transaction.ChargePatternHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <TextInput
+          id="Account"
+          label="DisplayKey.get(&quot;Web.ChargeDetailsScreen.Account&quot;)"
+          value="account.MainCurrencyAccount"
+          valueType="entity.Account"/>
+        <RangeInput
+          editable="true"
+          id="UnappliedFund"
+          label="DisplayKey.get(&quot;Web.CreditDetailsScreen.UnappliedFund&quot;)"
+          required="true"
+          value="helper.RecaptureUnappliedFund"
+          valueRange="account.UnappliedFundsSortedByDisplayName"
+          valueType="entity.UnappliedFund"
+          visible="helper.BillingInstruction.ChargeInitializers[0].OwnerAccount.HasDesignatedUnappliedFund">
+          <PostOnChange/>
+        </RangeInput>
+        <MonetaryAmountInput
+          align="right"
+          currency="account.UnappliedAmount.Currency"
+          formatType="currency"
+          id="UnappliedAmount"
+          label="DisplayKey.get(&quot;Web.RecaptureDetailsScreen.UnappliedAmount&quot;)"
+          value="helper.RecaptureUnappliedFund.Balance"/>
+        <RangeInput
+          editable="chargePatternHelper.getChargePatterns(helper.RecaptureChargeInitializer.TAccountOwner, gw.transaction.UserTransactionType.RECAPTURE).Count &gt; 1"
+          id="Type"
+          label="DisplayKey.get(&quot;Web.ChargeDetailsScreen.Type&quot;)"
+          required="true"
+          value="helper.RecaptureChargeInitializer.ChargePattern"
+          valueRange="chargePatternHelper.getChargePatterns(helper.RecaptureChargeInitializer.TAccountOwner, gw.transaction.UserTransactionType.RECAPTURE)"
+          valueType="entity.ChargePattern"/>
+        <MonetaryAmountInput
+          currency="helper.RecaptureChargeInitializer.Amount.Currency"
+          editable="true"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.ChargeDetailsScreen.Amount&quot;)"
+          validationExpression="helper.validateChargeAmount()"
+          value="helper.RecaptureChargeInitializer.Amount"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

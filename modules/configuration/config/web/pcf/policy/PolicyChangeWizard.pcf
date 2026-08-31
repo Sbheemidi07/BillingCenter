@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="chargesStepView.beforeCommit(); executePolicyChange()"
+    id="PolicyChangeWizard">
+    <LocationEntryPoint
+      signature="PolicyChangeWizard(policyPeriod: PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="initializePolicyChange()"
+      name="policyChange"
+      type="PolicyChange"/>
+    <Variable
+      initialValue="com.google.common.collect.Maps.newHashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;()"
+      name="chargeToInvoicingOverridesViewMap"
+      type="java.util.HashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;"/>
+    <Variable
+      initialValue="new gw.web.policy.PolicyWizardChargeStepScreenView(policyPeriod, policyChange)"
+      name="chargesStepView"
+      type="gw.web.policy.PolicyWizardChargeStepScreenView"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Basics.Label&quot;)"
+      screen="PolicyChangeWizardBasicsStepScreen(policyChange)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ChargeStep"
+      label="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Charges.Label&quot;)"
+      screen="PolicyChangeWizardChargesStepScreen(policyPeriod, policyChange, chargeToInvoicingOverridesViewMap, chargesStepView)"
+      title="DisplayKey.get(&quot;Web.PolicyDetail.PolicyChangeWizard.Charges.Title&quot;)"/>
+    <Code><![CDATA[function initializePolicyChange() : PolicyChange {
+  var newPolicyChange = new entity.PolicyChange(policyPeriod.Currency)
+  newPolicyChange.AssociatedPolicyPeriod = policyPeriod
+  newPolicyChange.ModificationDate = gw.api.util.DateUtil.currentDate()
+  return newPolicyChange
+}
+
+function executePolicyChange() {
+  policyChange.ModificationDate = policyChange.ModificationDate.trimToMidnight()
+  
+  addModifiersBeforeExecute()
+  policyChange.execute()
+  policyPeriod.addHistoryFromGosu( gw.api.util.DateUtil.currentDate(), HistoryEventType.TC_POLICYCHANGED, 
+      DisplayKey.get("Java.PolicyHistory.PolicyChanged", policyPeriod.PolicyNumberLong), null as Transaction, null, true )
+}
+
+function addModifiersBeforeExecute() {
+  if (policyChange.ModificationDate == policyPeriod.EffectiveDate) {
+    var issuancePaymentPlan = policyChange.AssociatedPolicyPeriod.PaymentPlan
+    if (issuancePaymentPlan.HasDownPayment and issuancePaymentPlan.PolicyChange.ChargeSlicingOverrides.HasDownPayment == Boolean.FALSE /*because HasDownPayment might be null for an override*/) {
+      var paymentPlanOverride = new DownPaymentOverride()
+      paymentPlanOverride.DownPaymentPercent = issuancePaymentPlan.DownPaymentPercent
+      policyChange.addToPaymentPlanModifiers(paymentPlanOverride)
+    }
+  }
+}]]></Code>
+  </Wizard>
+</PCF>

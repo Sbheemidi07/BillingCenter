@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Entity
+  name="AccountContact">
+  <Columns>
+    <Column
+      beanPath="AccountContact.Contact"
+      name="contact"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[return contact.DisplayName;]]></DisplayName>
+</Entity>

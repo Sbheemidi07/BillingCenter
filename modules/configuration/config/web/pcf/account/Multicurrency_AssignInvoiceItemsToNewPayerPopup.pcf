@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="invoiceUtil.assignItemsToPayerAccount(newPayerAccount, overridingInvoiceStream, itemsToAssign, chargesToAssign, createInvoiceForToday, isReversePaymentsSelected)"
+    canEdit="true"
+    id="Multicurrency_AssignInvoiceItemsToNewPayerPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AssignInvoiceItemsToNewPayerPopup(invoiceItems : InvoiceItem[], currentAccount : Account, chargesToAssign : Charge[])"/>
+    <Variable
+      name="invoiceItems"
+      type="InvoiceItem[]"/>
+    <Variable
+      name="currentAccount"
+      type="Account"/>
+    <Variable
+      name="newPayerAccount"
+      type="Account"/>
+    <Variable
+      initialValue="gw.account.AssignBooleanChoice.ASSIGN_NOT_FULLY_PAID.BooleanValue"
+      name="isAssignAllItemsSelected"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.api.web.invoice.Multicurrency_InvoiceUtil()"
+      name="invoiceUtil"
+      type="gw.api.web.invoice.Multicurrency_InvoiceUtil"/>
+    <Variable
+      initialValue="invoiceUtil.computeItemsToAssign(isAssignAllItemsSelected, invoiceItems)"
+      name="itemsToAssign"
+      type="InvoiceItem[]"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter()"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="false"
+      name="isReversePaymentsSelected"
+      type="boolean"/>
+    <Variable
+      initialValue="false"
+      name="createInvoiceForToday"
+      type="boolean"/>
+    <Variable
+      name="chargesToAssign"
+      type="Charge[]"/>
+    <Variable
+      initialValue="null"
+      name="overridingInvoiceStream"
+      type="InvoiceStream"/>
+    <Screen
+      id="AssignInvoiceItemsToNewPayerScreen">
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          updateLabel="DisplayKey.get(&quot;Button.Execute&quot;)"
+          updateVisible="newPayerAccount != null"/>
+      </Toolbar>
+      <AlertBar
+        id="notOwnerOrPayerWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.NotOwnerOrPayerWarning&quot;, currentAccount.DisplayName)"
+        visible="invoiceUtil.hasNonOwnedOrPaidItem(invoiceItems, currentAccount)"/>
+      <AlertBar
+        id="filteringFrozenItemsWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.FilteringFrozenItemsWarning&quot;)"
+        visible="invoiceUtil.showFilteringFrozenItemsWarning(isAssignAllItemsSelected, invoiceItems)"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <PickerInput
+            editable="true"
+            id="PayerAccount"
+            inputConversion="accountSearchConverter.getAccount( VALUE )"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.NewPayerAccount&quot;)"
+            onPick="overridingInvoiceStream = null"
+            pickLocation="AccountSearchPopup.push()"
+            value="newPayerAccount"
+            valueType="entity.Account">
+            <PostOnChange
+              onChange="overridingInvoiceStream = null"/>
+          </PickerInput>
+          <RangeInput
+            editable="true"
+            id="InvoiceStream"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.InvoiceStream&quot;)"
+            required="newPayerAccount.ListBill"
+            value="overridingInvoiceStream"
+            valueRange="newPayerAccount.InvoiceStreamsForAllCurrencies"
+            valueType="entity.InvoiceStream"/>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.AssignOnlyNotFullyPaid&quot;)"
+            id="WhatItemsToAssign"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.WhatItemsToAssign&quot;)"
+            trueLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.AssignAllItems&quot;)"
+            value="isAssignAllItemsSelected">
+            <PostOnChange
+              onChange="itemsToAssign = invoiceUtil.computeItemsToAssign(isAssignAllItemsSelected, invoiceItems)"/>
+          </BooleanRadioInput>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePaymentsNo&quot;)"
+            id="ReversePayments"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePayments&quot;)"
+            trueLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePaymentsYes&quot;)"
+            value="isReversePaymentsSelected"/>
+          <BooleanRadioInput
+            editable="true"
+            id="CreateInvoiceForToday"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.CreateTodayInvoiceForPastItems&quot;)"
+            value="createInvoiceForToday"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <CardViewPanel>
+        <Card
+          id="invoiceItemsCard"
+          title="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.InvoiceItemsToAssign&quot;)">
+          <PanelRef
+            def="Multicurrency_InvoiceItemsLV(itemsToAssign, null, false)"
+            editable="false"
+            id="invoiceItemsLV"/>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

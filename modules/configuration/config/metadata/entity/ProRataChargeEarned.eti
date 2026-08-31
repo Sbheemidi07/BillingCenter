@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when some portion of a pro-rata charge is earned. Moves the amount earned from the charge type's &quot;Unearned&quot; T-Account to its &quot;Earned&quot; T-Account."
+  displayName="Pro-Rata Charge Earned"
+  entity="ProRataChargeEarned"
+  supertype="ChargeInstanceTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargeInstanceTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProRataChargeEarnedImpl"/>
+</subtype>

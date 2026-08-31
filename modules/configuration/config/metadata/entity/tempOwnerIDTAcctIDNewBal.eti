@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="tempOwnerIDTAcctIDNewBal"
+  desc="Temporary table to hold details about TAccount balances during upgrade"
+  table="tempowneridtacctidnewbal"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  extendable="false"
+  temporary="true"
+  type="nonkeyable"
+  replicable="false">
+  <column
+    name="producerID"
+    type="softentityreference"
+    nullok="true"/>
+  <column
+    name="chargeCommissionID"
+    type="softentityreference"
+    nullok="true"/>
+  <column
+    name="PolicyCommissionID"
+    type="softentityreference"
+    nullok="true"/>
+  <column
+    name="CmsnPayableTAcctID"
+    type="softentityreference"
+    nullok="true"/>
+  <column
+    name="NewBalanceDenorm"
+    type="money"
+    nullok="false"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+</entity>
+

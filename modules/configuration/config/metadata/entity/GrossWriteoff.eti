@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  GrossWriteoff  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="A writeoff against a specific charge. (This used to be the Writeoff entity in Athena/Sunflower)"
+  entity="GrossWriteoff"
+  supertype="Writeoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.GrossWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.GrossWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.WriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.GrossWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.WriteoffSharedTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.GrossWriteoffImpl"/>
+  <array
+    arrayentity="ChargeWrittenOffCtx"
+    arrayfield="Writeoff"
+    desc="Contexts of ChargeWrittenOff transactions"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="ChargeWrittenOffCtxs"
+    setterScriptability="doesNotExist"/>
+</subtype>

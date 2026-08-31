@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TAccountOwner Type  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the supported t-account owner types"
+  name="TAccountOwnerType">
+  <typecode
+    code="account"
+    desc="Account"
+    name="Account"/>
+  <typecode
+    code="policyPeriod"
+    desc="Policy Period"
+    name="PolicyPeriod"/>
+  <typecode
+    code="producer"
+    desc="Producer"
+    name="Producer"/>
+</typelist>

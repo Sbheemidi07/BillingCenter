@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CommissionPayableReductionWizardTargetsStepScreen">
+    <Require
+      name="chargeCommissions"
+      type="ChargeCommission[]"/>
+    <Require
+      name="approvalRequiredForWriteoff"
+      type="List&lt;Boolean&gt;"/>
+    <Toolbar
+      id="WizardToolbar">
+      <ToolbarButton
+        action="(CurrentLocation as pcf.api.Wizard).cancel()"
+        id="Cancel"
+        label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      <ToolbarButton
+        action="reduceCommissionPayable()"
+        available="perm.Producer.edit &amp;&amp; (chargeCommissions != null &amp;&amp; chargeCommissions.length &gt; 0)"
+        id="ReduceCommissionPayable"
+        label="DisplayKey.get(&quot;Web.CommissionPayableReductionWizardTargetsStepScreen.ReduceCommissionPayable&quot;)"
+        showConfirmMessage="false"/>
+    </Toolbar>
+    <DetailViewPanel
+      id="PayableReductionDV">
+      <InputColumn>
+        <ListViewInput
+          boldLabel="true"
+          label="DisplayKey.get(&quot;Web.CommissionPayableReductionWizardTargetsStepScreen.SelectTargets&quot;)"
+          labelAbove="true">
+          <Toolbar/>
+          <ListViewPanel
+            id="PolicyCommissionsLV">
+            <RowIterator
+              editable="true"
+              elementName="chargeCommission"
+              value="chargeCommissions"
+              valueType="entity.ChargeCommission[]">
+              <Row
+                highlighted="chargeCommission.SelectedForWriteoff">
+                <CheckBoxCell
+                  editable="true"
+                  id="ChargeCommissionSelected"
+                  value="chargeCommission.SelectedForWriteoff">
+                  <PostOnChange/>
+                </CheckBoxCell>
+                <TextCell
+                  id="ProducerCode"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.ProducerCode&quot;)"
+                  sortBy="chargeCommission.PolicyCommission.ProducerCode.Code"
+                  sortOrder="1"
+                  value="chargeCommission.PolicyCommission.ProducerCode.Code"/>
+                <TextCell
+                  id="PolicyNumber"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.PolicyNumber&quot;)"
+                  sortBy="chargeCommission.PolicyCommission.PolicyPeriod.PolicyNumber"
+                  sortOrder="2"
+                  value="chargeCommission.PolicyCommission.PolicyPeriod.PolicyNumber"/>
+                <TextCell
+                  id="Charge"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.Charge&quot;)"
+                  sortBy="chargeCommission.Charge"
+                  sortOrder="3"
+                  value="chargeCommission.Charge"
+                  valueType="entity.Charge"/>
+                <TextCell
+                  id="Context"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.Context&quot;)"
+                  sortBy="chargeCommission.Charge.BillingInstruction"
+                  sortOrder="4"
+                  value="chargeCommission.Charge.BillingInstruction"
+                  valueType="entity.BillingInstruction"/>
+                <MonetaryAmountCell
+                  currency="chargeCommission.Charge.Currency"
+                  formatType="currency"
+                  id="CommissionReserve"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.CommissionReserve&quot;)"
+                  value="chargeCommission.CommissionReserveBalance"/>
+                <MonetaryAmountCell
+                  currency="chargeCommission.Charge.Currency"
+                  formatType="currency"
+                  id="CommissionExpense"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.CommissionExpenseNetOfAdjustment&quot;)"
+                  value="chargeCommission.getCommissionExpenseNetOfAdjustment()"/>
+                <MonetaryAmountCell
+                  available="chargeCommission.SelectedForWriteoff"
+                  currency="chargeCommission.Charge.Currency"
+                  editable="chargeCommission.AmountWrittenOff.IsZero"
+                  formatType="currency"
+                  id="AmountToWriteOff"
+                  label="DisplayKey.get(&quot;Web.PolicyCommissionsLV.AmountToWriteOff&quot;)"
+                  value="chargeCommission.AmountToWriteOff"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </ListViewInput>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[function validateReductionAmount() {
+  for (var chargeCommission in chargeCommissions) {
+    if (chargeCommission.SelectedForWriteoff && !chargeCommission.AmountToWriteOff.IsPositive) {
+        throw new gw.api.util.DisplayableException(DisplayKey.get("Web.PolicyCommissionsLV.WriteoffZeroOrNegative"))
+      }
+    }
+}
+
+function reduceCommissionPayable() {
+  validateReductionAmount();
+  var chargeCommissionWriteoffs = gw.api.web.producer.ProducerUtil.writeOffCommission(chargeCommissions);
+  if (chargeCommissionWriteoffs.hasMatch(\ writeOff -> writeOff.ApprovalStatus == typekey.ApprovalStatus.TC_UNAPPROVED)) {
+    approvalRequiredForWriteoff[0] = true
+  }
+  (CurrentLocation as pcf.api.Wizard).next()
+}]]></Code>
+  </Screen>
+</PCF>

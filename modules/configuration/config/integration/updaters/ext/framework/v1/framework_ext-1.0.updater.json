@@ -1,0 +1,6 @@
+{
+  "schemaName": "ext.framework.v1.framework_ext-1.0",
+  "combine": [
+    "gw.core.bc.framework.v1.framework_core-1.0"
+  ]
+}

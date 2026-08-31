@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><internalExtension xmlns="http://guidewire.com/datamodel" entityName="DocumentSearchCriteria">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.document.impl.DocumentSearchCriteriaCoreExtMethods"
+    impl="com.guidewire.bc.domain.document.impl.DocumentSearchCriteriaCoreExtMethodsImpl"/>
+  <implementsEntity name="NotInCurrencySilo"/>
+  <typekey desc="the entity the document was originally related to" name="RelatedToEntity" nullok="true" typelist="RelatedTo"/>
+  <foreignkey columnName="DateCriterionChoiceID" desc="Date search" fkentity="DateCriterionChoice" name="DateCriterionChoice" nullok="true"/>
+  <foreignkey columnName="AccountID" desc="Associated account" exportasid="true" fkentity="Account" name="Account" nullok="true"/>
+  <foreignkey columnName="PolicyID" desc="Associated policy" exportasid="true" fkentity="Policy" name="Policy" nullok="true"/>
+  <foreignkey columnName="ProducerID" desc="Associated producer" exportasid="true" fkentity="Producer" name="Producer" nullok="true"/>
+</internalExtension>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ToolbarButtonSet
+    id="BillingPlanCloneToolbarButtonSet"
+    mode="default">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <ToolbarButton
+      action="CloneBillingPlan.go(billingPlan, false)"
+      hideIfEditable="true"
+      id="Clone"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailScreen.Clone&quot;)"
+      visible="perm.System.billplancreate"></ToolbarButton>
+  </ToolbarButtonSet>
+</PCF>

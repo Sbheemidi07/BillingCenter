@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Provides an array of t-accounts to a TAccountOwner."
+  entity="TAccountContainer"
+  final="false"
+  table="TAccountContainer"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountContainerInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountContainerImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.bc.system.entity.BCNonRemovable"
+    impl="com.guidewire.bc.system.entity.BCNonRemovableImpl"/>
+  <array
+    arrayentity="TAccount"
+    desc="Set of directly owned t-accounts"
+    exportable="false"
+    name="TAccounts"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Covers the Producer Policies screen totals query"
+    name="tactcontainertotal"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ID"/>
+    <indexcol
+      keyposition="2"
+      name="Subtype"/>
+  </index>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.TAccountContainerHasOwnerEntityDBCheckBuilder"/>
+</entity>

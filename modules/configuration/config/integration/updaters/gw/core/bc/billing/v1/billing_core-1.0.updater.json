@@ -1,0 +1,1264 @@
+{
+  "schemaName": "gw.core.bc.billing.v1.billing_core-1.0",
+  "combine": [
+    "gw.core.bc.common.v1.common_core-1.0"
+  ],
+  "updaters": {
+    "Account": {
+      "schemaDefinition": "Account",
+      "root": "entity.Account",
+      "properties": {
+        "accountName": {
+          "path": "Account.AccountName"
+        },
+        "accountNumber": {
+          "path": "Account.AccountNumber",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.billing.v1.account.AccountNumberValidator"
+            }
+          ]
+        },
+        "accountType": {
+          "path": "Account.AccountType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "billDateOrDueDateBilling": {
+          "path": "Account.BillDateOrDueDateBilling",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "billingLevel": {
+          "path": "Account.BillingLevel",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "billingPlan": {
+          "path": "Account.BillingPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "collecting": {
+          "path": "Account.Collecting"
+        },
+        "currency": {
+          "path": "Account.Currency",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "dba": {
+          "path": "Account.DBA"
+        },
+        "defaultPaymentInstrument": {
+          "path": "Account.DefaultPaymentInstrument",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.billing.v1.account.AccountDefaultPaymentInstrumentValidator"
+            }
+          ],
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "delinquencyPlan": {
+          "path": "Account.DelinquencyPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "everyOtherWeekInvoiceAnchorDate": {
+          "path": "Account.EveryOtherWeekInvoiceAnchorDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "fein": {
+          "path": "Account.FEIN"
+        },
+        "firstTwicePerMonthInvoiceDayOfMonth": {
+          "path": "Account.FirstTwicePerMonthInvoiceDayOfMonth"
+        },
+        "invoiceDayOfMonth": {
+          "path": "Account.InvoiceDayOfMonth"
+        },
+        "invoiceDayOfWeek": {
+          "path": "Account.InvoiceDayOfWeek",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "invoiceDeliveryType": {
+          "path": "Account.InvoiceDeliveryType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "newPolicyPaymentDistributable": {
+          "path": "Account.NewPolicyPaymentDistributable"
+        },
+        "organizationType": {
+          "path": "Account.OrganizationType"
+        },
+        "paymentAllocationPlan": {
+          "path": "Account.PaymentAllocationPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "secondTwicePerMonthInvoiceDayOfMonth": {
+          "path": "Account.SecondTwicePerMonthInvoiceDayOfMonth"
+        },
+        "securityZone": {
+          "path": "Account.SecurityZone",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "segment": {
+          "path": "Account.Segment",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "serviceTier": {
+          "path": "Account.ServiceTier",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "AccountContact": {
+      "schemaDefinition": "AccountContact",
+      "root": "entity.AccountContact",
+      "updateFirst": [
+        "pronounAggregate"
+      ],
+      "properties": {
+        "addressBookUID": {
+          "path": "AccountContact.Contact.AddressBookUID"
+        },
+        "cellPhone": {
+          "path": "(AccountContact.Contact as Person).RestV1_CellPhone",
+          "setter": "AccountContact.Contact.RestV1_setPhoneNumber(Person#CellPhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        },
+        "companyName": {
+          "path": "AccountContact.Contact.Name"
+        },
+        "contactSubtype": {
+          // This field is ignored, but is present in order to trigger createOnly validation of the field
+          "ignore": "true"
+        },
+        "correspondenceTypes": {
+          "path": "AccountContact.CorrespondenceTypes.map(\\ct -> ct.AcctCorrespondenceType)",
+          "items": {
+            "add": "AccountContact.setRecipientOfCorrespondence(value, true)",
+            "remove": "AccountContact.setRecipientOfCorrespondence(value, false)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "dateOfBirth": {
+          "path": "(AccountContact.Contact as Person).DateOfBirth",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "emailAddress1": {
+          "path": "AccountContact.Contact.EmailAddress1"
+        },
+        "emailAddress2": {
+          "path": "AccountContact.Contact.EmailAddress2"
+        },
+        "firstName": {
+          "path": "(AccountContact.Contact as Person).FirstName"
+        },
+        "gender": {
+          "path": "(AccountContact.Contact as Person).Gender",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "homePhone": {
+          "path": "AccountContact.Contact.RestV1_HomePhone",
+          "setter": "AccountContact.Contact.RestV1_setPhoneNumber(Contact#HomePhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        },
+        "lastName": {
+          "path": "(AccountContact.Contact as Person).LastName"
+        },
+        "middleName": {
+          "path": "(AccountContact.Contact as Person).MiddleName"
+        },
+        "prefix": {
+          "path": "(AccountContact.Contact as Person).Prefix",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryAddress": {
+          "path": "AccountContact.Contact.PrimaryAddress",
+          "create": "new Address(AccountContact)",
+          "touchParent": "currentValue.Changed",
+          "updaterRef": "#/updaters/Address"
+        },
+        "primaryLanguage": {
+          "path": "AccountContact.Contact.PrimaryLanguage",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryLocale": {
+          "path": "AccountContact.Contact.PrimaryLocale",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryPayer": {
+          "path": "AccountContact.PrimaryPayer"
+        },
+        "primaryPhoneType": {
+          "path": "AccountContact.Contact.PrimaryPhone",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "pronounAggregate": {
+          "path": "(AccountContact.Contact as Person).PronounAggregate",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "pronounObjective": {
+          "path": "(AccountContact.Contact as Person).PronounObjective",
+          "allowed": "AccountContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounObjective\")"
+        },
+        "pronounPossessive": {
+          "path": "(AccountContact.Contact as Person).PronounPossessive",
+          "allowed": "AccountContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounPossessive\")"
+        },
+        "pronounSubjective": {
+          "path": "(AccountContact.Contact as Person).PronounSubjective",
+          "allowed": "AccountContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounSubjective\")"
+        },
+        "roles": {
+          "path": "AccountContact.Roles.map(\\r -> r.Role)",
+          "items": {
+            "add": "AccountContact.RestV1_addToRoles(value)",
+            "remove": "AccountContact.RestV1_removeFromRoles(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "sexAssignedAtBirth": {
+          "path": "(AccountContact.Contact as Person).SexAssignedAtBirth",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "suffix": {
+          "path": "(AccountContact.Contact as Person).Suffix",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "taxId": {
+          "path": "AccountContact.Contact.TaxID"
+        },
+        "workPhone": {
+          "path": "AccountContact.Contact.RestV1_WorkPhone",
+          "setter": "AccountContact.Contact.RestV1_setPhoneNumber(Contact#WorkPhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        }
+      }
+    },
+    "AccountInvoiceStream": {
+      "schemaDefinition": "InvoiceStream",
+      "root": "entity.InvoiceStream",
+      "properties": {
+        "description": {
+          "path": "InvoiceStream.Description"
+        },
+        "overridingBillDateOrDueDateBilling": {
+          "path": "InvoiceStream.OverridingBillDateOrDueDateBilling",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "overridingLeadTimeDayCount": {
+          "path": "InvoiceStream.OverridingLeadTimeDayCount"
+        },
+        "overridingPaymentInstrument": {
+          "path": "InvoiceStream.OverridingPaymentInstrument",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        }
+      }
+    },
+    "AccountPaymentInstrument": {
+      "schemaDefinition": "PaymentInstrument",
+      "root": "entity.PaymentInstrument",
+      "properties": {
+        "detail": {
+          "path": "PaymentInstrument.Detail"
+        },
+        "paymentMethod": {
+          "path": "PaymentInstrument.PaymentMethod",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "token": {
+          "path": "PaymentInstrument.Token"
+        }
+      }
+    },
+    "Cancellation": {
+      "schemaDefinition": "Cancellation",
+      "root": "entity.Cancellation",
+      "properties": {
+        "cancellationReason": {
+          "path": "Cancellation.CancellationReason"
+        },
+        "cancellationType": {
+          "path": "Cancellation.CancellationType",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "charges": {
+          "path": "Cancellation.ChargeInitializers",
+          "items": {
+            "create": "Cancellation.RestV1_addCharge(jsonValue)",
+            "updaterRef": "#/updaters/Charge"
+          }
+        },
+        "depositRequirement": {
+          "path": "Cancellation.DepositRequirement",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "description": {
+          "path": "Cancellation.Description"
+        },
+        "effectiveDate": {
+          "path": "Cancellation.AssociatedPolicyPeriod.PolicyPerEffDate",
+          "setter": "Cancellation.RestV1_setEffectiveDate(value)"
+        },
+        "expirationDate": {
+          "path": "Cancellation.AssociatedPolicyPeriod.PolicyPerExpirDate",
+          "setter": "Cancellation.RestV1_setExpirationDate(value)"
+        },
+        "holdUnbilledPremiumCharges": {
+          "path": "Cancellation.HoldUnbilledPremiumCharges"
+        },
+        "modificationDate": {
+          "path": "Cancellation.ModificationDate"
+        },
+        "offerNumber": {
+          "path": "Cancellation.OfferNumber"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "null as PolicyPeriodContact",
+          // No-op setter, since the "create" expression acts as a setter
+          "setter": "value",
+          "create": "Cancellation.RestV1_createPrimaryContact(jsonValue)",
+          "updaterRef": "#/updaters/PolicyPeriodContact"
+        },
+        "specialHandling": {
+          "path": "Cancellation.SpecialHandling",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "Charge": {
+      "schemaDefinition": "Charge",
+      "root": "gw.api.domain.charge.ChargeInitializer",
+      "properties": {
+        "chargeGroup": {
+          "path": "ChargeInitializer.ChargeGroup"
+        },
+        "earlyItemHandling": {
+          "path": "ChargeInitializer.EarlyItemHandling"
+        },
+        "overridingInvoiceStream": {
+          "path": "ChargeInitializer.OverridingInvoiceStream",
+          "valueResolver": {
+            "typeName": "gw.rest.core.bc.billing.v1.charge.ChargeOverridingInvoiceStreamJsonValueResolver"
+          }
+        },
+        "overridingPayerAccount": {
+          "path": "ChargeInitializer.OverridingPayerAccount",
+          "setter": "ChargeInitializer.OverridingAccountPayer = value",
+          "valueResolver": {
+            "typeName": "gw.rest.core.bc.billing.v1.charge.ChargeOverridingPayerAccountJsonValueResolver"
+          }
+        },
+        "writtenDate": {
+          "path": "ChargeInitializer.WrittenDate"
+        }
+      }
+    },
+    "DirectBillMoneyRcvd": {
+      "schemaDefinition": "DirectBillMoneyRcvd",
+      "root": "entity.DirectBillMoneyRcvd",
+      "properties": {
+        "amount": {
+          "path": "DirectBillMoneyRcvd.Amount",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "currency": {
+          "path": "DirectBillMoneyRcvd.Currency",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "description": {
+          "path": "DirectBillMoneyRcvd.Description"
+        },
+        "invoice": {
+          "path": "DirectBillMoneyRcvd.Invoice",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "paymentInstrument": {
+          "path": "DirectBillMoneyRcvd.PaymentInstrument",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "policyPeriod": {
+          "path": "DirectBillMoneyRcvd.PolicyPeriod",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "receivedDate": {
+          "path": "DirectBillMoneyRcvd.ReceivedDate"
+        },
+        "referenceNumber": {
+          "path": "DirectBillMoneyRcvd.RefNumber"
+        }
+      }
+    },
+    "Disbursement": {
+      "schemaDefinition": "Disbursement",
+      "root": "entity.Disbursement",
+      "properties": {
+        "address": {
+          "path": "Disbursement.Address"
+        },
+        "amount": {
+          "path": "Disbursement.Amount",
+          "allowed": "Disbursement.RestV1_disallowAmountUpdateForSuspense()",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "closeDate": {
+          "path": "Disbursement.CloseDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "disbursementNumber": {
+          "path": "Disbursement.DisbursementNumber"
+        },
+        "dueDate": {
+          "path": "Disbursement.DueDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "internalComment": {
+          "path": "Disbursement.InternalComment"
+        },
+        "mailTo": {
+          "path": "Disbursement.MailTo"
+        },
+        "memo": {
+          "path": "Disbursement.Memo"
+        },
+        "payTo": {
+          "path": "Disbursement.PayTo"
+        },
+        "paymentInstrument": {
+          "path": "Disbursement.PaymentInstrument",
+          "allowed": "Disbursement.RestV1_disallowPaymentInstrumentUpdateForSuspense()",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "reason": {
+          "path": "Disbursement.Reason",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "refNumber": {
+          "path": "Disbursement.RefNumber"
+        },
+        "status": {
+          "path": "Disbursement.Status",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "unappliedFund": {
+          "path": "Disbursement.RestV1_UnappliedFund",
+          "allowed": "Disbursement.RestV1_disallowUnappliedFundUpdateForNonAccount()",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "voidReason": {
+          "path": "Disbursement.VoidReason",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "Invoice": {
+      "schemaDefinition": "Invoice",
+      "root": "entity.Invoice",
+      "properties": {
+        "adHoc": {
+          "path": "Invoice.AdHoc"
+        },
+        "description": {
+          "path": "Invoice.Description"
+        },
+        "eventDate": {
+          "path": "Invoice.EventDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "paymentDueDate": {
+          "path": "Invoice.PaymentDueDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "subtype": {
+          "ignore": "true"
+        }
+      }
+    },
+    "Issuance": {
+      "schemaDefinition": "Issuance",
+      "root": "entity.Issuance",
+      "updateFirst": [
+        "policyPeriod",
+        "policy"
+      ],
+      "updateLast": [
+        "charges"
+      ],
+      "properties": {
+        "charges": {
+          "path": "Issuance.ChargeInitializers",
+          "items": {
+            "create": "Issuance.RestV1_addCharge(jsonValue)",
+            "updaterRef": "#/updaters/Charge"
+          }
+        },
+        "depositRequirement": {
+          "path": "Issuance.DepositRequirement",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "description": {
+          "path": "Issuance.Description"
+        },
+        "offerNumber": {
+          "path": "Issuance.OfferNumber"
+        },
+        "paymentPlan": {
+          "path": "Issuance.PolicyPaymentPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "policy": {
+          "path": "Issuance.NewPolicyPeriod.Policy",
+          // No-op setter, since the "create" expression acts as a setter
+          "setter": "value",
+          "create": "Issuance.RestV1_createPolicy()",
+          "updaterRef": "#/updaters/Policy"
+        },
+        "policyPeriod": {
+          "path": "Issuance.NewPolicyPeriod",
+          // No-op setter, since the "create" expression acts as a setter
+          "setter": "value",
+          "create": "Issuance.RestV1_createPolicyPeriod()",
+          "updaterRef": "#/updaters/PolicyPeriod"
+        },
+        "primaryNamedInsuredContact": {
+          "path": "null as PolicyPeriodContact",
+          // No-op setter, since the "create" expression acts as a setter
+          "setter": "value",
+          "create": "Issuance.RestV1_createPrimaryContact(jsonValue)",
+          "updaterRef": "#/updaters/PolicyPeriodContact"
+        },
+        "producerCodesAndRoles": {
+          "path": "Issuance.ProducerCodes",
+          "items": {
+            "create": "Issuance.RestV1_addProducerCodeRoleEntry(jsonValue)",
+            "updaterRef": "#/updaters/ProducerCodeAndRole"
+          },
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.billing.v1.account.billinginstruction.IssuanceProducerCodesValidator"
+            }
+          ]
+        }
+      }
+    },
+    "PaymentRequest": {
+      "schemaDefinition": "PaymentRequest",
+      "root": "entity.PaymentRequest",
+      "properties": {
+        "amount": {
+          "path": "PaymentRequest.Amount",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "draftDate": {
+          "path": "PaymentRequest.DraftDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "dueDate": {
+          "path": "PaymentRequest.DueDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "invoice": {
+          "path": "PaymentRequest.Invoice",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "paymentInstrument": {
+          "path": "PaymentRequest.PaymentInstrument",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        }
+      }
+    },
+    "Policy": {
+      "schemaDefinition": "Policy",
+      "root": "entity.Policy",
+      "properties": {
+        "lobCode": {
+          "path": "Policy.LOBCode",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "pcPublicID": {
+          "path": "Policy.PCPublicID"
+        }
+      }
+    },
+    "PolicyPeriod": {
+      "schemaDefinition": "PolicyPeriod",
+      "root": "entity.PolicyPeriod",
+      "updateLast": [
+        "overridingPayerAccount",
+        "overridingInvoiceStream"
+      ],
+      "properties": {
+        "assignedRisk": {
+          "path": "PolicyPeriod.AssignedRisk"
+        },
+        "billingMethod": {
+          "path": "PolicyPeriod.BillingMethod",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "boundDate": {
+          "path": "PolicyPeriod.BoundDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "dba": {
+          "path": "PolicyPeriod.DBA"
+        },
+        "delinquencyPlan": {
+          "path": "PolicyPeriod.PolicyPeriodDelinquencyPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "discountedPaymentThreshold": {
+          "path": "PolicyPeriod.DiscountedPaymentThreshold",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "effectiveDate": {
+          "path": "PolicyPeriod.PolicyPerEffDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "eligibleForFullPayDiscount": {
+          "path": "PolicyPeriod.EligibleForFullPayDiscount"
+        },
+        "expirationDate": {
+          "path": "PolicyPeriod.PolicyPerExpirDate",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "fullPayDiscountUntil": {
+          "path": "PolicyPeriod.FullPayDiscountUntil",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "holdInvoicingWhenDelinquent": {
+          "path": "PolicyPeriod.HoldInvoicingWhenDelinquent"
+        },
+        "offerNumber": {
+          "path": "PolicyPeriod.OfferNumber"
+        },
+        "overridingInvoiceStream": {
+          "path": "PolicyPeriod.OverridingInvoiceStream",
+          "setter": "PolicyPeriod.RestV1_setOverridingInvoiceStream(value)",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "overridingPayerAccount": {
+          "path": "PolicyPeriod.OverridingPayerAccount",
+          "setter": "PolicyPeriod.RestV1_setOverridingPayer(value)",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "policyNumber": {
+          "path": "PolicyPeriod.PolicyNumber"
+        },
+        "priorPolicyNumber": {
+          "path": "PolicyPeriod.PriorPolicyNumber"
+        },
+        "returnPremiumPlan": {
+          "path": "PolicyPeriod.ReturnPremiumPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "riskJurisdiction": {
+          "path": "PolicyPeriod.RiskJurisdiction",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "securityZone": {
+          "path": "PolicyPeriod.SecurityZone",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "termConfirmed": {
+          "path": "PolicyPeriod.TermConfirmed"
+        },
+        "underAudit": {
+          "path": "PolicyPeriod.UnderAudit"
+        },
+        "underwriter": {
+          "path": "PolicyPeriod.Underwriter"
+        },
+        "uwCompany": {
+          "path": "PolicyPeriod.UWCompany",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "PolicyPeriodContact": {
+      "schemaDefinition": "PolicyPeriodContact",
+      "root": "entity.PolicyPeriodContact",
+      "updateFirst": [
+        "pronounAggregate"
+      ],
+      "properties": {
+        "addressBookUID": {
+          "path": "PolicyPeriodContact.Contact.AddressBookUID"
+        },
+        "cellPhone": {
+          "path": "(PolicyPeriodContact.Contact as Person).RestV1_CellPhone",
+          "setter": "PolicyPeriodContact.Contact.RestV1_setPhoneNumber(Person#CellPhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        },
+        "companyName": {
+          "path": "PolicyPeriodContact.Contact.Name"
+        },
+        "contactSubtype": {
+          // This field is ignored, but is present in order to trigger createOnly validation of the field
+          "ignore": "true"
+        },
+        "correspondenceTypes": {
+          "path": "PolicyPeriodContact.CorrespondenceTypes.map(\\ct -> ct.PlcyCorrespondenceType)",
+          "items": {
+            "add": "PolicyPeriodContact.setRecipientOfCorrespondence(value, true)",
+            "remove": "PolicyPeriodContact.setRecipientOfCorrespondence(value, false)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "dateOfBirth": {
+          "path": "(PolicyPeriodContact.Contact as Person).DateOfBirth",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "emailAddress1": {
+          "path": "PolicyPeriodContact.Contact.EmailAddress1"
+        },
+        "emailAddress2": {
+          "path": "PolicyPeriodContact.Contact.EmailAddress2"
+        },
+        "firstName": {
+          "path": "(PolicyPeriodContact.Contact as Person).FirstName"
+        },
+        "gender": {
+          "path": "(PolicyPeriodContact.Contact as Person).Gender",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "homePhone": {
+          "path": "PolicyPeriodContact.Contact.RestV1_HomePhone",
+          "setter": "PolicyPeriodContact.Contact.RestV1_setPhoneNumber(Contact#HomePhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        },
+        "lastName": {
+          "path": "(PolicyPeriodContact.Contact as Person).LastName"
+        },
+        "middleName": {
+          "path": "(PolicyPeriodContact.Contact as Person).MiddleName"
+        },
+        "prefix": {
+          "path": "(PolicyPeriodContact.Contact as Person).Prefix",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryAddress": {
+          "path": "PolicyPeriodContact.Contact.PrimaryAddress",
+          "create": "new Address(PolicyPeriodContact)",
+          "touchParent": "currentValue.Changed",
+          "updaterRef": "#/updaters/Address"
+        },
+        "primaryLanguage": {
+          "path": "PolicyPeriodContact.Contact.PrimaryLanguage",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryLocale": {
+          "path": "PolicyPeriodContact.Contact.PrimaryLocale",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryPhoneType": {
+          "path": "PolicyPeriodContact.Contact.PrimaryPhone",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryPolicyPeriod": {
+          "path": "PolicyPeriodContact.PrimaryPolicyPeriod",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "pronounAggregate": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounAggregate",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "pronounObjective": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounObjective",
+          "allowed": "PolicyPeriodContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounObjective\")"
+        },
+        "pronounPossessive": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounPossessive",
+          "allowed": "PolicyPeriodContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounPossessive\")"
+        },
+        "pronounSubjective": {
+          "path": "(PolicyPeriodContact.Contact as Person).PronounSubjective",
+          "allowed": "PolicyPeriodContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounSubjective\")"
+        },
+        "roles": {
+          "path": "PolicyPeriodContact.Roles.map(\\r -> r.Role)",
+          "items": {
+            "add": "PolicyPeriodContact.RestV1_addToRoles(value)",
+            "remove": "PolicyPeriodContact.RestV1_removeFromRoles(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "sexAssignedAtBirth": {
+          "path": "(PolicyPeriodContact.Contact as Person).SexAssignedAtBirth",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "suffix": {
+          "path": "(PolicyPeriodContact.Contact as Person).Suffix",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "taxId": {
+          "path": "PolicyPeriodContact.Contact.TaxID"
+        },
+        "workPhone": {
+          "path": "PolicyPeriodContact.Contact.RestV1_WorkPhone",
+          "setter": "PolicyPeriodContact.Contact.RestV1_setPhoneNumber(Contact#WorkPhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        }
+      }
+    },
+    "Producer": {
+      "schemaDefinition": "Producer",
+      "root": "entity.Producer",
+      "properties": {
+        "accountRep": {
+          "path": "Producer.AccountRep",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "agencyBillPlan": {
+          "path": "Producer.AgencyBillPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "currency": {
+          "path": "Producer.Currency",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "defaultPaymentInstrument": {
+          "path": "Producer.DefaultPaymentInstrument",
+          "preUpdateValidators": [
+            {
+              "typeName": "gw.rest.core.bc.billing.v1.producer.ProducerDefaultPaymentInstrumentValidator"
+            }
+          ],
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "holdStatement": {
+          "path": "Producer.HoldStatement"
+        },
+        "name": {
+          "path": "Producer.Name"
+        },
+        "recurDayOfMonth": {
+          "path": "Producer.RecurDayOfMonth"
+        },
+        "recurPeriodicity": {
+          "path": "Producer.RecurPeriodicity",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "securityZone": {
+          "path": "Producer.SecurityZone",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "statementHoldNegativeLimit": {
+          "path": "Producer.StatementHoldNegativeLimit",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "statementHoldPositiveLimit": {
+          "path": "Producer.StatementHoldPositiveLimit",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "tier": {
+          "path": "Producer.Tier",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        }
+      }
+    },
+    "ProducerCode": {
+      "schemaDefinition": "ProducerCode",
+      "root": "entity.ProducerCode",
+      "properties": {
+        "active": {
+          "path": "ProducerCode.Active"
+        },
+        "code": {
+          "path": "ProducerCode.Code"
+        },
+        "commissionPlan": {
+          "path": "ProducerCode.CommissionPlan",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        }
+      }
+    },
+    "ProducerCodeAndRole": {
+      "schemaDefinition": "ProducerCodeAndRole",
+      "root": "entity.ProducerCodeRoleEntry",
+      "properties": {
+        "commissionPlanOverridePercentage": {
+          "path": "ProducerCodeRoleEntry.CmsnPlanOverridePercentage"
+        }
+      }
+    },
+    "ProducerContact": {
+      "schemaDefinition": "ProducerContact",
+      "root": "entity.ProducerContact",
+      "updateFirst": [
+        "pronounAggregate"
+      ],
+      "properties": {
+        "addressBookUID": {
+          "path": "ProducerContact.Contact.AddressBookUID"
+        },
+        "cellPhone": {
+          "path": "(ProducerContact.Contact as Person).RestV1_CellPhone",
+          "setter": "ProducerContact.Contact.RestV1_setPhoneNumber(Person#CellPhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        },
+        "companyName": {
+          "path": "ProducerContact.Contact.Name"
+        },
+        "contactSubtype": {
+          // This field is ignored, but is present in order to trigger createOnly validation of the field
+          "ignore": "true"
+        },
+        "dateOfBirth": {
+          "path": "(ProducerContact.Contact as Person).DateOfBirth",
+          "valueResolver": {
+            "typeName": "gw.rest.pl.framework.v1.updater.resolver.LocalDateValueResolver"
+          }
+        },
+        "emailAddress1": {
+          "path": "ProducerContact.Contact.EmailAddress1"
+        },
+        "emailAddress2": {
+          "path": "ProducerContact.Contact.EmailAddress2"
+        },
+        "firstName": {
+          "path": "(ProducerContact.Contact as Person).FirstName"
+        },
+        "gender": {
+          "path": "(ProducerContact.Contact as Person).Gender",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "homePhone": {
+          "path": "ProducerContact.Contact.RestV1_HomePhone",
+          "setter": "ProducerContact.Contact.RestV1_setPhoneNumber(Contact#HomePhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        },
+        "lastName": {
+          "path": "(ProducerContact.Contact as Person).LastName"
+        },
+        "middleName": {
+          "path": "(ProducerContact.Contact as Person).MiddleName"
+        },
+        "prefix": {
+          "path": "(ProducerContact.Contact as Person).Prefix",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryAddress": {
+          "path": "ProducerContact.Contact.PrimaryAddress",
+          "create": "new Address(ProducerContact)",
+          "touchParent": "currentValue.Changed",
+          "updaterRef": "#/updaters/Address"
+        },
+        "primaryLanguage": {
+          "path": "ProducerContact.Contact.PrimaryLanguage",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryLocale": {
+          "path": "ProducerContact.Contact.PrimaryLocale",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "primaryPhoneType": {
+          "path": "ProducerContact.Contact.PrimaryPhone",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "pronounAggregate": {
+          "path": "(ProducerContact.Contact as Person).PronounAggregate",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "pronounObjective": {
+          "path": "(ProducerContact.Contact as Person).PronounObjective",
+          "allowed": "ProducerContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounObjective\")"
+        },
+        "pronounPossessive": {
+          "path": "(ProducerContact.Contact as Person).PronounPossessive",
+          "allowed": "ProducerContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounPossessive\")"
+        },
+        "pronounSubjective": {
+          "path": "(ProducerContact.Contact as Person).PronounSubjective",
+          "allowed": "ProducerContact.RestV1_Person?.RestV1_pronounUpdateAllowed(\"pronounSubjective\")"
+        },
+        "roles": {
+          "path": "ProducerContact.Roles.map(\\r -> r.Role)",
+          "items": {
+            "add": "ProducerContact.RestV1_addToRoles(value)",
+            "remove": "ProducerContact.RestV1_removeFromRoles(value)",
+            "jsonKey": "jsonValue.get('code')",
+            "valueKey": "value.Code",
+            "valueResolver": {
+              "typeName": "TypeKeyValueResolver"
+            }
+          }
+        },
+        "sexAssignedAtBirth": {
+          "path": "(ProducerContact.Contact as Person).SexAssignedAtBirth",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "suffix": {
+          "path": "(ProducerContact.Contact as Person).Suffix",
+          "valueResolver": {
+            "typeName": "TypeKeyValueResolver"
+          }
+        },
+        "taxId": {
+          "path": "ProducerContact.Contact.TaxID"
+        },
+        "workPhone": {
+          "path": "ProducerContact.Contact.RestV1_WorkPhone",
+          "setter": "ProducerContact.Contact.RestV1_setPhoneNumber(Contact#WorkPhone, value)",
+          "valueResolver": {
+            "typeName": "PhoneNumberResolver"
+          }
+        }
+      }
+    },
+    "SuspensePayment": {
+      "schemaDefinition": "SuspensePayment",
+      "root": "entity.SuspensePayment",
+      "properties": {
+        "accountNumber": {
+          "path": "SuspensePayment.AccountNumber"
+        },
+        "amount": {
+          "path": "SuspensePayment.Amount",
+          "setter": "SuspensePayment.RestV1_setAmount(value)",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        },
+        "description": {
+          "path": "SuspensePayment.Description"
+        },
+        "invoiceNumber": {
+          "path": "SuspensePayment.InvoiceNumber"
+        },
+        "offerNumber": {
+          "path": "SuspensePayment.OfferNumber"
+        },
+        "paymentDate": {
+          "path": "SuspensePayment.PaymentDate"
+        },
+        "paymentInstrument": {
+          "path": "SuspensePayment.PaymentInstrument",
+          "valueResolver": {
+            "typeName": "gw.rest.core.pl.framework.v1.refs.KeyableBeanJsonValueResolver"
+          }
+        },
+        "policyNumber": {
+          "path": "SuspensePayment.PolicyNumber"
+        },
+        "producerName": {
+          "path": "SuspensePayment.ProducerName"
+        },
+        "refNumber": {
+          "path": "SuspensePayment.RefNumber"
+        }
+      }
+    }
+  }
+}

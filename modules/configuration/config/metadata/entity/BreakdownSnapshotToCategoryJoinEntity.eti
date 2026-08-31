@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  desc="Join table for an InvoiceItemBreakdownItemCancellationSnapshot to a ChargeBreakdownCategory."
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="BreakdownSnapshotToCategoryJoinEntity"
+  table="breakdownsnaptocategory"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="SnapshotItemID"
+    fkentity="InvoiceItemBreakdownItemCancellationSnapshot"
+    getterScriptability="hidden"
+    name="SnapshotItem"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="CategoryID"
+    fkentity="ChargeBreakdownCategory"
+    getterScriptability="hidden"
+    name="Category"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <index
+    desc="Ensures each category is used at most once per snapshot item"
+    name="BreakdownItemCat"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="SnapshotItemID"/>
+    <indexcol
+      keyposition="2"
+      name="CategoryID"/>
+  </index>
+</entity>

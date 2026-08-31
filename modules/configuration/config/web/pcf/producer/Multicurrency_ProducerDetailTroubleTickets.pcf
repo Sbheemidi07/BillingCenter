@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodttktview"
+    id="Multicurrency_ProducerDetailTroubleTickets"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.ProducerDetailTroubleTickets.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_ProducerDetailTroubleTickets(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Screen
+      id="ProducerDetailTroubleTicketsScreen">
+      <PanelRef
+        def="Multicurrency_TroubleTicketsLV(producer.TroubleTickets)">
+        <Toolbar>
+          <ToolbarDivider/>
+          <ToolbarButton
+            action="Multicurrency_CreateTroubleTicketWizard.push(producer)"
+            id="NewTroubleTicket"
+            label="DisplayKey.get(&quot;Web.ProducerDetailTroubleTickets.NewButton&quot;)"
+            visible="perm.TroubleTicket.create"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

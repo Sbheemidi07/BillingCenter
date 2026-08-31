@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  StatementViewOption  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different ways of showing the statement detail."
+  name="StatementViewOption">
+  <typecode
+    code="byitem"
+    desc="Show Statement as List of Items"
+    name="By Item"/>
+  <typecode
+    code="bypolicy"
+    desc="Show Statement as List of Policies"
+    name="By Policy"/>
+</typelist>

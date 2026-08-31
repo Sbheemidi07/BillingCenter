@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  New Renewal Billing Instruction                                      =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to add a renewed policy when the policy does not have a prior period in BillingCenter"
+  displayName="New Renewal"
+  entity="NewRenewal"
+  supertype="NewPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.NewRenewalPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.NewRenewalImpl"/>
+  <foreignkey
+    columnName="NewRenewalAccountID"
+    desc="The account to which the new policy period will belong"
+    exportasid="true"
+    fkentity="Account"
+    name="NewRenewalAccount"
+    nullok="false"/>
+</subtype>

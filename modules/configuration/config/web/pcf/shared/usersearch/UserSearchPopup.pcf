@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    id="UserSearchPopup"
+    returnType="User"
+    title="DisplayKey.get(&quot;Web.Admin.UserSearchPopup&quot;)">
+    <LocationEntryPoint
+      signature="UserSearchPopup()"/>
+    <ScreenRef
+      def="UserSearchScreen()"/>
+  </Popup>
+</PCF>

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="NetThresholdForSupStmtDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.NetThresholdForSupStmtDefault")</DisplayName>
+</Entity>

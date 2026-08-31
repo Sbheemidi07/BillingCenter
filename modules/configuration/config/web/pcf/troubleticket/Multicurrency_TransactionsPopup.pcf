@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!-- Popup chooser page that lists transactions. User can select a transaction on this page. -->
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="Multicurrency_TransactionsPopup"
+    returnType="Transaction[]"
+    title="DisplayKey.get(&quot;Web.TransactionsPopup.SelectTransactions&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_TransactionsPopup(transactions:entity.Transaction[])"/>
+    <Variable
+      name="transactions"
+      type="entity.Transaction[]"/>
+    <Screen
+      id="TransactionsPopupScreen">
+      <Toolbar>
+        <!-- Button that can operate on all rows that the user checks via checkboxes -->
+        <CheckedValuesToolbarButton
+          flags="any transaction"
+          id="TransactionsPopup_SelectButton"
+          iterator="Multicurrency_TroubleTicketTransactionsLV.Multicurrency_TroubleTicketTransactionsLV"
+          label="DisplayKey.get(&quot;Button.Select&quot;)"
+          pickValue="CheckedValues"/>
+        <!-- Cancel Button -->
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="TransactionsPopup_CancelButton"
+          label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      </Toolbar>
+      <!-- List view that lists Transactions -->
+      <PanelRef
+        def="Multicurrency_TroubleTicketTransactionsLV(transactions, true)"/>
+    </Screen>
+  </Popup>
+</PCF>

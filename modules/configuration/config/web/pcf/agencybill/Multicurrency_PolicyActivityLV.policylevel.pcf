@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_PolicyActivityLV"
+    mode="policylevel">
+    <Require
+      name="chargeOwnerWithInvoiceItemsViews"
+      type="gw.api.web.invoice.ChargeOwnerWithInvoiceItemsView[]"/>
+    <Require
+      name="viewOption"
+      type="InvoiceItemViewOption"/>
+    <RowIterator
+      editable="false"
+      elementName="policyPeriodInfo"
+      value="chargeOwnerWithInvoiceItemsViews"
+      valueType="gw.api.web.invoice.ChargeOwnerWithInvoiceItemsView[]">
+      <Variable
+        initialValue="policyPeriodInfo.TAccountOwner typeis PolicyPeriod ? policyPeriodInfo.TAccountOwner : null"
+        name="policyPeriod"
+        type="PolicyPeriod"/>
+      <Variable
+        initialValue="policyPeriodInfo.TAccountOwner"
+        name="tAccountOwner"
+        type="entity.TAccountOwner"/>
+      <Row>
+        <TextCell
+          id="PolicyNumber"
+          label="DisplayKey.get(&quot;Web.ProducerPolicies.Summary.PolicyNumber&quot;)"
+          value="tAccountOwner.DisplayName"/>
+        <DateCell
+          footerLabel="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.Total&quot;)"
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.ProducerPolicies.Summary.EffectiveDate&quot;)"
+          value="policyPeriod.PolicyPerEffDate"/>
+        <DateCell
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.ProducerPolicies.Summary.ExpirationDate&quot;)"
+          value="policyPeriod.PolicyPerExpirDate"/>
+        <TextCell
+          id="PrimaryInsured"
+          label="DisplayKey.get(&quot;Web.ProducerPolicies.Summary.Insured&quot;)"
+          value="policyPeriod.PrimaryInsured.DisplayName"/>
+        <MonetaryAmountCell
+          currency="tAccountOwner.Currency"
+          footerSumValue="policyPeriodInfo.FilteredInvoiceItemViewsArray.sum( policyPeriodInfo.TAccountOwner.Currency, \ b -&gt; b.getGross( viewOption ))"
+          formatType="currency"
+          id="Gross"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.GrossAmount&quot;)"
+          value="policyPeriodInfo.FilteredInvoiceItemViewsArray.sum( policyPeriodInfo.TAccountOwner.Currency, \ b -&gt; b.getGross( viewOption ))"/>
+        <MonetaryAmountCell
+          currency="tAccountOwner.Currency"
+          footerSumValue="policyPeriodInfo.FilteredInvoiceItemViewsArray.sum( policyPeriodInfo.TAccountOwner.Currency, \ b -&gt; b.getCommission( viewOption ))"
+          formatType="currency"
+          id="Commission"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.CommissionAmount&quot;)"
+          value="policyPeriodInfo.FilteredInvoiceItemViewsArray.sum( policyPeriodInfo.TAccountOwner.Currency, \ b -&gt; b.getCommission( viewOption ))"/>
+        <MonetaryAmountCell
+          currency="tAccountOwner.Currency"
+          footerSumValue="policyPeriodInfo.FilteredInvoiceItemViewsArray.sum( policyPeriodInfo.TAccountOwner.Currency, \ b -&gt; b.getNet( viewOption ))"
+          formatType="currency"
+          id="Net"
+          label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.NetAmount&quot;)"
+          value="policyPeriodInfo.FilteredInvoiceItemViewsArray.sum( policyPeriodInfo.TAccountOwner.Currency, \ b -&gt; b.getNet( viewOption ))"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

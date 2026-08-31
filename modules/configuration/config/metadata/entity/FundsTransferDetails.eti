@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="FundsTransferDetails">
+  <typekey
+    desc="the reason for the transfer"
+    name="Reason"
+    nullok="true"
+    typelist="TransferReason"/>
+  <typekey
+    desc="The reason for the reversal."
+    name="ReversalReason"
+    nullok="true"
+    typelist="ReversalReason"/>
+</delegate>

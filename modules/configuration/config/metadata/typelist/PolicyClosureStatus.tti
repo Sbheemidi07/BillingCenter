@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyClosureStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The closure status of a policy"
+  final="true"
+  name="PolicyClosureStatus">
+  <typecode
+    code="openlocked"
+    desc="The policy is open, and may not be closed until the PAS sets its status to &quot;Open&quot;"
+    name="Open Locked"/>
+  <typecode
+    code="open"
+    desc="The policy is open"
+    name="Open"/>
+  <typecode
+    code="closed"
+    desc="The policy is closed"
+    name="Closed"/>
+</typelist>

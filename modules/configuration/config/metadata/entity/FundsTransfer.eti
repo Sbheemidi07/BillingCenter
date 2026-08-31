@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Creator of funds transfer transactions"
+  entity="FundsTransfer"
+  platform="false"
+  table="fundstransfer"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.FundsTransferPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.FundsTransferInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferImpl"/>
+  <implementsEntity
+    name="Approvable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    amountRange="positive"
+    desc="Amount to transfer"
+    name="Amount"
+    nullok="true"
+    scaleToCurrency="true"/>
+  <column
+    desc="Date to make funds transfer"
+    name="TransferDate"
+    nullok="true"
+    type="datetime"/>
+  <typekey
+    desc="the reason for the transfer"
+    name="Reason"
+    nullok="true"
+    typelist="TransferReason"/>
+  <foreignkey
+    desc="The t-account owner from which to transfer funds"
+    fkentity="Producer"
+    name="SourceProducer"
+    nullok="true"/>
+  <foreignkey
+    desc="The t-account owner to which to transfer funds"
+    fkentity="Producer"
+    name="TargetProducer"
+    nullok="true"/>
+  <!-- TODO mark SourceUnapplied as nullok="false" when doing the staging story for BC-11515 -->
+  <foreignkey
+    columnName="SourceUnappliedFundID"
+    desc="The unapplied fund from which to transfer funds"
+    fkentity="UnappliedFund"
+    name="SourceUnapplied"
+    nullok="true"/>
+  <!-- TODO mark TargetUnapplied as nullok="false" when doing the staging story for BC-11515 -->
+  <foreignkey
+    columnName="TargetUnappliedFundID"
+    desc="The unapplied fund to which to transfer funds"
+    fkentity="UnappliedFund"
+    name="TargetUnapplied"
+    nullok="true"/>
+  <array
+    arrayentity="TransferTxContext"
+    cascadeDelete="true"
+    desc="The contexts for the transactions executed by this FundsTransfer entity."
+    getterScriptability="hidden"
+    name="TransferTxContexts"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="FundsXferApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.FundsTransferDBCheckBuilder"/>
+</entity>

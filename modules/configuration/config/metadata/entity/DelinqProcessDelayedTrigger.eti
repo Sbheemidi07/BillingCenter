@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Join table between a delinquency process and the delinquent policies on which it is running."
+  entity="DelinqProcessDelayedTrigger"
+  extendable="false"
+  loadable="false"
+  table="delinqprocdelayedtrigger"
+  type="versionable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="DelinquencyProcessID"
+    fkentity="DelinquencyProcess"
+    name="DelinquencyProcess"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <column
+    desc="The date on which the delayed trigger was added"
+    name="DelayedTriggerDate"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="datetime"/>
+  <typekey
+    desc="A trigger invoked while the containing delinquency process is held"
+    name="DelayedTrigger"
+    nullok="false"
+    typelist="WorkflowTriggerKey"/>
+</entity>

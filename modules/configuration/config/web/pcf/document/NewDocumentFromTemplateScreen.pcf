@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewDocumentFromTemplateScreen">
+    <Require
+      name="documentCreationInfo"
+      type="gw.document.DocumentCreationInfo"/>
+    <Require
+      name="documentContainer"
+      type="DocumentContainer"/>
+    <Variable
+      initialValue="new gw.document.DocumentBCContext(documentContainer)"
+      name="documentBCContext"
+      type="gw.document.DocumentBCContext"/>
+    <Toolbar>
+      <ToolbarButtonSetRef
+        toolbarButtonSet="DocumentCreationToolbarButtonSet(documentBCContext,documentCreationInfo)"/>
+    </Toolbar>
+    <PanelRow
+      columnDivider="true">
+      <PanelColumn>
+        <PanelRef
+          def="NewTemplateDocumentDV(documentBCContext, documentCreationInfo, documentContainer)"
+          widgets="NewDocumentFromTemplateScreen"/>
+      </PanelColumn>
+      <PanelColumn>
+        <PanelRef
+          def="DocumentDetailsEditDVPanelSet(new gw.document.DocumentMetadataBCHelper(documentCreationInfo.Document), true)"/>
+      </PanelColumn>
+    </PanelRow>
+  </Screen>
+</PCF>

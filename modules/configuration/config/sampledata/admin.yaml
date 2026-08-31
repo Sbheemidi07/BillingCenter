@@ -1,0 +1,9 @@
+identifier: admin
+displayKey: Web.BCSampleData.Admin.Name
+description: "Example admin sample data for PX"
+className: BCGosuLoadableSampleDataSet
+priority: 1
+visible: true
+params:
+  dataGroups:
+    - us.DefaultSampleData

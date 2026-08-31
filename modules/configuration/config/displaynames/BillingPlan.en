@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Payments and Invoices  ============================================================================================================ -->
+<Entity
+  name="BillingPlan">
+  <Columns>
+    <Column
+      beanPath="BillingPlan.Name"
+      name="Name"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[Name]]></DisplayName>
+</Entity>

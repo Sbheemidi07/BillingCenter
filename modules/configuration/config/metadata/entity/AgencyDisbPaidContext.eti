@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for AgencyDisbursementPaid-level transactions."
+  entity="AgencyDisbPaidContext"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="agencydisbpaidcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="Producer to whom the disbursement is being made"
+    fkentity="Producer"
+    ignoreforevents="true"
+    name="Producer"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="AgencyDisbursementID"
+    desc="Disbursement associated with this transaction"
+    fkentity="AgencyDisbursement"
+    ignoreforevents="true"
+    name="AgencyDisbursement"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to AgencyDisbursementPaid transaction"
+    fkentity="AgencyDisbursementPaid"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

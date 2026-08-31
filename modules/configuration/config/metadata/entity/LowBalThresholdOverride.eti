@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="LowBalThresholdOverride"
+  desc="Implements threshold overrides for low balance thresholds on billing plans, as they pertain to invoicing an individual account invoice"
+  table="lowbalthresholdoverride"
+  type="retireable">
+  <implementsEntity
+    name="ThresholdOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.LowBalThresholdOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.LowBalThresholdOverrideImpl"/>
+  <typekey
+    desc="The low balance method to which this override applies - can be null"
+    name="LowBalanceMethod"
+    nullok="true"
+    typelist="LowBalanceMethod">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="DuplicateCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </typekey>
+  <array
+    arrayentity="LBThresholdOverrideAmt"
+    cascadeDelete="true"
+    desc="Currency specific low balance threshold amounts for business rule execution"
+    name="LBThresholdOverrideAmts"/>
+  <events/>
+</entity>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A grouping of towers of risk layers for a single policy period in PolicyCenter. Each layer represents a separate accepted layer of risk, which may or may not be coinsured"
+  entity="PolicyPeriodTowerGrouping"
+  supertype="PolicyPeriodProgram">
+  <array
+    arrayentity="PolicyPeriodTower"
+    desc="All of the policy period towers associated to this grouping"
+    name="PolicyPeriodTowers"/>
+</subtype>

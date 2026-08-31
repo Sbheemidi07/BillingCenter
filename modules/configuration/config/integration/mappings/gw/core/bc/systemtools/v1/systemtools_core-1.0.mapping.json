@@ -1,0 +1,8 @@
+{
+  "schemaName": "gw.core.bc.systemtools.v1.systemtools_core-1.0",
+  "combine": [
+    "gw.core.pl.systemtools.v1.systemtools_pl-1.0",
+    "gw.core.bc.framework.v1.framework_core-1.0"
+  ],
+  "mappers": { }
+}

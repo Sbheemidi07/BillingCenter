@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="standardPayment.makePayment()"
+    canEdit="true"
+    id="NewCommissionPaymentStandardPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewCommissionPayment.StandardTitle&quot;)">
+    <LocationEntryPoint
+      signature="NewCommissionPaymentStandardPopup(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="newStandardPayment()"
+      name="standardPayment"
+      type="entity.StandardCmsnPayment"/>
+    <Screen
+      id="NewCommissionPaymentStandardScreen">
+      <Toolbar>
+        <ToolbarRangeInput
+          id="producercode"
+          label="DisplayKey.get(&quot;Web.NewCommissionPayment.ProducerCode&quot;)"
+          required="true"
+          value="standardPayment.StandardProducerCode"
+          valueRange="producer.ProducerCodes"
+          valueType="entity.ProducerCode">
+          <PostOnChange/>
+        </ToolbarRangeInput>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Web.NewCommissionPayment.Execute&quot;)"/>
+      </Toolbar>
+      <PanelRef
+        def="NewCommissionPaymentDV(standardPayment)"/>
+    </Screen>
+    <Code><![CDATA[function newStandardPayment() : StandardCmsnPayment {
+        var scp = new StandardCmsnPayment(producer.Currency)
+        scp.StandardProducerCode = producer.ActiveProducerCodes[0];
+        scp.PaymentType = TC_ALLCURRENT;
+        return scp;
+      }]]></Code>
+  </Popup>
+</PCF>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Time-point reference for calculating Delinquency Event dates"
+  final="false"
+  name="DelinquencyTriggerBasis">
+  <typecode
+    code="Inception"
+    desc="Delinquency inception"
+    name="Inception Date"/>
+  <typecode
+    code="PaidThroughDate"
+    desc="Date which account is paid through"
+    name="Paid Through Date"/>
+  <typecode
+    code="External"
+    desc="Externally-triggered event"
+    name="External Event"/>
+</typelist>

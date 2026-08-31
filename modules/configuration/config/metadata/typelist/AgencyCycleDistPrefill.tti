@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyCycleDistPrefill  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different ways in which a user can pre-fill an AgencyCycleDist."
+  name="AgencyCycleDistPrefill">
+  <typecode
+    code="saved"
+    desc="Saved Values"
+    name="Saved Values"
+    retired="true"/>
+</typelist>

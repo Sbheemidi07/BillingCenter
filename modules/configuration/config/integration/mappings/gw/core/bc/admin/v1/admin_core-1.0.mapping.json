@@ -1,0 +1,1013 @@
+{
+  "schemaName": "gw.core.bc.admin.v1.admin_core-1.0",
+  "combine": [
+    "gw.core.bc.common.v1.common_core-1.0",
+    "gw.core.pl.admin.v1.admin_pl-1.0"
+  ],
+  "mappers": {
+    "AgencyBillPlan": {
+      "schemaDefinition": "AgencyBillPlan",
+      "root": "entity.AgencyBillPlan",
+      "properties": {
+        "autoProcessWhenPaymentMatches": {
+          "path": "AgencyBillPlan.AutoProcessWhenPaymentMatches"
+        },
+        "clearCommissionThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#ClearCommissionThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "clearGrossThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#ClearGrossThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "clearingLogicTarget": {
+          "path": "AgencyBillPlan.ClearingLogicTarget",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "createOffsetsOnBilledInvoices": {
+          "path": "AgencyBillPlan.CreateOffsetsOnBilledInvoices"
+        },
+        "currencies": {
+          "path": "AgencyBillPlan.RestV1_CurrenciesSortedByCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "cycleCloseDayOfMonth": {
+          "path": "AgencyBillPlan.CycleCloseDayOfMonth"
+        },
+        "cycleCloseDayOfMonthLogic": {
+          "path": "AgencyBillPlan.CycleCloseDayOfMonthLogic",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "daysAfterCycleCloseToSendStmnt": {
+          "path": "AgencyBillPlan.DaysAfterCycleCloseToSendStmnt"
+        },
+        "daysUntilFirstDunningSent": {
+          "path": "AgencyBillPlan.DaysUntilFirstDunningSent"
+        },
+        "daysUntilPromiseReminderSent": {
+          "path": "AgencyBillPlan.DaysUntilPromiseReminderSent"
+        },
+        "daysUntilSecondDunningSent": {
+          "path": "AgencyBillPlan.DaysUntilSecondDunningSent"
+        },
+        "description": {
+          "path": "AgencyBillPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "AgencyBillPlan.EffectiveDate"
+        },
+        "exceptionForPastDueStatement": {
+          "path": "AgencyBillPlan.ExceptionForPastDueStatement"
+        },
+        "exceptionIfPromiseNotReceived": {
+          "path": "AgencyBillPlan.ExceptionIfPromiseNotReceived"
+        },
+        "expirationDate": {
+          "path": "AgencyBillPlan.ExpirationDate"
+        },
+        "firstDunningSentIfNotPaid": {
+          "path": "AgencyBillPlan.FirstDunningSentIfNotPaid"
+        },
+        "id": {
+          "path": "AgencyBillPlan.RestId"
+        },
+        "inUse": {
+          "path": "AgencyBillPlan.InUse"
+        },
+        "lowCommissionCleared": {
+          "path": "AgencyBillPlan.LowCommissionCleared"
+        },
+        "lowGrossCleared": {
+          "path": "AgencyBillPlan.LowGrossCleared"
+        },
+        "name": {
+          "path": "AgencyBillPlan.Name"
+        },
+        "netThresholdForSuppressingStmtDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#NetThresholdForSuppressingStmtDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "paymentExceptionsSent": {
+          "path": "AgencyBillPlan.PaymentExceptionsSent"
+        },
+        "paymentTermsInDays": {
+          "path": "AgencyBillPlan.PaymentTermsInDays"
+        },
+        "planOrder": {
+          "path": "AgencyBillPlan.PlanOrder"
+        },
+        "pmntSchdChngOffsetsOnBilled": {
+          "path": "AgencyBillPlan.PmntSchdChngOffsetsOnBilled"
+        },
+        "producerWriteoffThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanThresholdsWrapper(AgencyBillPlan, AgencyBillPlan#ProducerWriteoffThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "promiseDueInDays": {
+          "path": "AgencyBillPlan.PromiseDueInDays"
+        },
+        "promiseExceptionsSent": {
+          "path": "AgencyBillPlan.PromiseExceptionsSent"
+        },
+        "reminderSentIfPromiseNotRcvd": {
+          "path": "AgencyBillPlan.ReminderSentIfPromiseNotRcvd"
+        },
+        "secondDunningSentIfNotPaid": {
+          "path": "AgencyBillPlan.SecondDunningSentIfNotPaid"
+        },
+        "snapshotNonPastDueItems": {
+          "path": "AgencyBillPlan.SnapshotNonPastDueItems"
+        },
+        "statementSentAfterCycleClose": {
+          "path": "AgencyBillPlan.StatementSentAfterCycleClose"
+        },
+        "statementsWithLowNetSuppressed": {
+          "path": "AgencyBillPlan.StatementsWithLowNetSuppressed"
+        },
+        "workflowPlan": {
+          "path": "AgencyBillPlan.WorkflowPlan",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "AuthorityLimit": {
+      "schemaDefinition": "AuthorityLimit",
+      "root": "entity.AuthorityLimit",
+      "properties": {
+        "id": {
+          "path": "AuthorityLimit.RestId"
+        },
+        "limitAmount": {
+          "path": "AuthorityLimit.LimitAmount",
+          "mapper": "#/mappers/MonetaryAmount"
+        },
+        "limitType": {
+          "path": "AuthorityLimit.LimitType",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "AuthorityLimitProfile": {
+      "schemaDefinition": "AuthorityLimitProfile",
+      "root": "entity.AuthorityLimitProfile",
+      "properties": {
+        "description": {
+          "path": "AuthorityLimitProfile.Description"
+        },
+        "id": {
+          "path": "AuthorityLimitProfile.RestId"
+        },
+        "name": {
+          "path": "AuthorityLimitProfile.Name"
+        }
+      }
+    },
+    "BillingPlan": {
+      "schemaDefinition": "BillingPlan",
+      "root": "entity.BillingPlan",
+      "properties": {
+        "aggregation": {
+          "path": "BillingPlan.Aggregation",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "allowModOfManDisb": {
+          "path": "BillingPlan.AllowModOfManDisb"
+        },
+        "availableDisbAmtType": {
+          "path": "BillingPlan.AvailableDisbAmtType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "changeDeadlineIntervalDayCount": {
+          "path": "BillingPlan.ChangeDeadlineIntervalDayCount"
+        },
+        "createApprActForAutoDisb": {
+          "path": "BillingPlan.CreateApprActForAutoDisb"
+        },
+        "currencies": {
+          "path": "BillingPlan.RestV1_CurrenciesSortedByCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "delayDisbursement": {
+          "path": "BillingPlan.DelayDisbursement"
+        },
+        "description": {
+          "path": "BillingPlan.Description"
+        },
+        "disbursementOverDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#DisbursementOverDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "draftDayLogic": {
+          "path": "BillingPlan.DraftDayLogic",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "draftIntervalDayCount": {
+          "path": "BillingPlan.DraftIntervalDayCount"
+        },
+        "effectiveDate": {
+          "path": "BillingPlan.EffectiveDate"
+        },
+        "expirationDate": {
+          "path": "BillingPlan.ExpirationDate"
+        },
+        "id": {
+          "path": "BillingPlan.RestId"
+        },
+        "inUse": {
+          "path": "BillingPlan.InUse"
+        },
+        "invoiceFeeDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#InvoiceFeeDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "leadTimeDayUnit": {
+          "path": "BillingPlan.LeadTimeDayUnit",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "lowBalanceMethod": {
+          "path": "BillingPlan.LowBalanceMethod",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "lowBalanceThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#LowBalanceThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "name": {
+          "path": "BillingPlan.Name"
+        },
+        "nonResponsivePmntDueInterval": {
+          "path": "BillingPlan.NonResponsivePmntDueInterval"
+        },
+        "paymentDueDayLogic": {
+          "path": "BillingPlan.PaymentDueDayLogic",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "paymentDueInterval": {
+          "path": "BillingPlan.PaymentDueInterval"
+        },
+        "paymentReversalFeeDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#PaymentReversalFeeDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "planOrder": {
+          "path": "BillingPlan.PlanOrder"
+        },
+        "requestIntervalDayCount": {
+          "path": "BillingPlan.RequestIntervalDayCount"
+        },
+        "reviewDisbursementOverDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.billingplan.BillingPlanFeesThresholdsWrapper(BillingPlan, BillingPlan#ReviewDisbursementOverDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "sendAutoDisbAwaitingApproval": {
+          "path": "BillingPlan.SendAutoDisbAwaitingApproval"
+        },
+        "skipInstallmentFees": {
+          "path": "BillingPlan.SkipInstallmentFees"
+        },
+        "statement": {
+          "path": "BillingPlan.Statement",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "suppressLowBalInvoices": {
+          "path": "BillingPlan.SuppressLowBalInvoices"
+        },
+        "westernMethod": {
+          "path": "BillingPlan.WesternMethod"
+        }
+      }
+    },
+    "ChargePattern": {
+      "schemaDefinition": "ChargePattern",
+      "root": "entity.ChargePattern",
+      "properties": {
+        "category": {
+          "path": "ChargePattern.Category",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "chargeCode": {
+          "path": "ChargePattern.ChargeCode"
+        },
+        "chargeName": {
+          "path": "ChargePattern.ChargeName"
+        },
+        "id": {
+          "path": "ChargePattern.RestId"
+        },
+        "includedInEquityDating": {
+          "path": "ChargePattern.IncludedInEquityDating"
+        },
+        "internalCharge": {
+          "path": "ChargePattern.InternalCharge"
+        },
+        "invoiceTreatment": {
+          "path": "ChargePattern.InvoiceTreatment",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "periodicity": {
+          "path": "(ChargePattern as ProRataCharge).Periodicity",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "ChargePattern typeis ProRataCharge"
+        },
+        "priority": {
+          "path": "ChargePattern.Priority",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "reversible": {
+          "path": "ChargePattern.Reversible"
+        },
+        "subtype": {
+          "path": "ChargePattern.Subtype"
+        },
+        "tAccountOwnerType": {
+          "path": "ChargePattern.TAccountOwnerPattern.TAccountOwner"
+        },
+        "tAccountsLazyLoaded": {
+          "path": "ChargePattern.TAccountsLazyLoaded"
+        }
+      }
+    },
+    "CommissionPlan": {
+      "schemaDefinition": "CommissionPlan",
+      "root": "entity.CommissionPlan",
+      "properties": {
+        "allowedTiers": {
+          "path": "CommissionPlan.RestV1_AllowedTiersSortedByPriority",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "currencies": {
+          "path": "CommissionPlan.RestV1_CurrenciesSortedByCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "defaultSubPlan": {
+          "path": "CommissionPlan.RestV1_getDefaultSubPlan",
+          "mapper": "#/mappers/CommissionSubPlan"
+        },
+        "description": {
+          "path": "CommissionPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "CommissionPlan.EffectiveDate"
+        },
+        "expirationDate": {
+          "path": "CommissionPlan.ExpirationDate"
+        },
+        "id": {
+          "path": "CommissionPlan.RestId"
+        },
+        "inUse": {
+          "path": "CommissionPlan.InUse"
+        },
+        "name": {
+          "path": "CommissionPlan.Name"
+        },
+        "planOrder": {
+          "path": "CommissionPlan.PlanOrder"
+        }
+      }
+    },
+    "CommissionPlanChangeSubPlanOrder": {
+      "schemaDefinition": "CommissionPlanChangeSubPlanOrder",
+      "root": "entity.CommissionPlan",
+      "properties": {
+        "commissionSubPlans": {
+          "path": "null as gw.api.modules.rest.framework.v1.refs.ResourceReference[]",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "false"
+        }
+      }
+    },
+    "CommissionPlanChangeSubPlanOrderResponse": {
+      "schemaDefinition": "CommissionPlanChangeSubPlanOrderResponse",
+      "root": "entity.CommissionPlan",
+      "properties": {
+        "commissionSubPlans": {
+          "path": "CommissionPlan.RestV1_CommissionSubPlansOrdered",
+          "mapper": "#/mappers/CommissionSubPlan"
+        }
+      }
+    },
+    "CommissionSubPlan": {
+      "schemaDefinition": "CommissionSubPlan",
+      "root": "entity.CommissionSubPlan",
+      "properties": {
+        "allEvaluations": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllEvaluations",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "allJurisdictions": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllJurisdictions",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "allLOBCodes": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllLOBCodes",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "allSegments": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllSegments",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "allTerms": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllTerms",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "allUWCompanies": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AllUWCompanies",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "assignedRisk": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).AssignedRisk",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "commissionSubPlanRates": {
+          "path": "null as CommissionSubPlanRate[]",
+          "mapper": "#/mappers/CommissionSubPlanRate",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "CommissionSubPlan.RestId"
+        },
+        "includedJurisdictions": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).IncludedJurisdictions.map(\\ij -> ij.Jurisdiction)",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "name": {
+          "path": "CommissionSubPlan.Name"
+        },
+        "payableCriteria": {
+          "path": "CommissionSubPlan.PayableCriteria",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "percentageToEarn": {
+          "path": "CommissionSubPlan.PercentageToEarn"
+        },
+        "percentageToUnearn": {
+          "path": "CommissionSubPlan.PercentageToUnearn"
+        },
+        "selectedEvaluations": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedEvaluations",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "selectedLOBCodes": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedLOBCodes",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "selectedSegments": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedSegments",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "selectedTerms": {
+          "path": "new gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanTermsWrapper(CommissionSubPlan)",
+          "mapper": "#/mappers/CondCmsnSubPlanTerms",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "selectedUWCompanies": {
+          "path": "(CommissionSubPlan as CondCmsnSubPlan).RestV1_getSelectedUWCompanies",
+          "mapper": "#/mappers/TypeKeyReference",
+          "predicate": "CommissionSubPlan typeis CondCmsnSubPlan"
+        },
+        "subPlanOrder": {
+          "path": "CommissionSubPlan.SubPlanOrder"
+        },
+        "subtype": {
+          "path": "CommissionSubPlan.Subtype"
+        },
+        "suspendForDelinquency": {
+          "path": "CommissionSubPlan.SuspendForDelinquency"
+        }
+      }
+    },
+    "CommissionSubPlanChargePatternRate": {
+      "schemaDefinition": "CommissionSubPlanChargePatternRate",
+      "root": "entity.CommissionSubPlanChargePatternRate",
+      "properties": {
+        "chargePattern": {
+          "path": "CommissionSubPlanChargePatternRate.ChargePattern.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "id": {
+          "path": "CommissionSubPlanChargePatternRate.RestId"
+        },
+        "rate": {
+          "path": "CommissionSubPlanChargePatternRate.Rate"
+        },
+        "role": {
+          "path": "CommissionSubPlanChargePatternRate.Role",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "CommissionSubPlanRate": {
+      "schemaDefinition": "CommissionSubPlanRate",
+      "root": "entity.CommissionSubPlanRate",
+      "properties": {
+        "id": {
+          "path": "CommissionSubPlanRate.RestId"
+        },
+        "rate": {
+          "path": "CommissionSubPlanRate.RestV1_Rate"
+        },
+        "role": {
+          "path": "CommissionSubPlanRate.RestV1_Role",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "CommissionSubPlanSectionRate": {
+      "schemaDefinition": "CommissionSubPlanSectionRate",
+      "root": "entity.CommissionSubPlanSectionRate",
+      "properties": {
+        "id": {
+          "path": "CommissionSubPlanSectionRate.RestId"
+        },
+        "rate": {
+          "path": "CommissionSubPlanSectionRate.Rate"
+        },
+        "role": {
+          "path": "CommissionSubPlanSectionRate.Role",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "sectionType": {
+          "path": "CommissionSubPlanSectionRate.SectionType",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "CommissionableChargeItem": {
+      "schemaDefinition": "CommissionableChargeItem",
+      "root": "entity.CommissionableChargeItem",
+      "properties": {
+        "chargePattern": {
+          "path": "CommissionableChargeItem.ChargePattern.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "id": {
+          "path": "CommissionableChargeItem.RestId"
+        }
+      }
+    },
+    "CondCmsnSubPlanTerms": {
+      "schemaDefinition": "CondCmsnSubPlanTerms",
+      "root": "gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CondCmsnSubPlanTermsWrapper",
+      "properties": {
+        "firstRenewal": {
+          "path": "CondCmsnSubPlanTermsWrapper.FirstRenewal"
+        },
+        "initialBusiness": {
+          "path": "CondCmsnSubPlanTermsWrapper.InitialBusiness"
+        },
+        "secondRenewal": {
+          "path": "CondCmsnSubPlanTermsWrapper.SecondRenewal"
+        },
+        "thereafter": {
+          "path": "CondCmsnSubPlanTermsWrapper.Thereafter"
+        },
+        "thirdRenewal": {
+          "path": "CondCmsnSubPlanTermsWrapper.ThirdRenewal"
+        }
+      }
+    },
+    "DelinquencyPlan": {
+      "schemaDefinition": "DelinquencyPlan",
+      "root": "entity.DelinquencyPlan",
+      "properties": {
+        "acctEnterDelinquencyThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#AcctEnterDelinquencyThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "applicableSegments": {
+          "path": "DelinquencyPlan.ApplicableSegments",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "cancellationTarget": {
+          "path": "DelinquencyPlan.CancellationTarget",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "cancellationThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#CancellationThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "currencies": {
+          "path": "DelinquencyPlan.RestV1_CurrenciesSortedByCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "description": {
+          "path": "DelinquencyPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "DelinquencyPlan.EffectiveDate"
+        },
+        "exitDelinquencyThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#ExitDelinquencyThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "expirationDate": {
+          "path": "DelinquencyPlan.ExpirationDate"
+        },
+        "gracePeriodDayUnit": {
+          "path": "DelinquencyPlan.GracePeriodDayUnit",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "gracePeriodDays": {
+          "path": "DelinquencyPlan.GracePeriodDays"
+        },
+        "holdInvoicingOnDlnqPolicies": {
+          "path": "DelinquencyPlan.HoldInvoicingOnDlnqPolicies"
+        },
+        "id": {
+          "path": "DelinquencyPlan.RestId"
+        },
+        "inUse": {
+          "path": "DelinquencyPlan.InUse"
+        },
+        "lateFeeAmountDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#LateFeeAmountDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "name": {
+          "path": "DelinquencyPlan.Name"
+        },
+        "planOrder": {
+          "path": "DelinquencyPlan.PlanOrder"
+        },
+        "polEnterDelinquencyThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#PolEnterDelinquencyThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "reinstatementFeeAmountDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#ReinstatementFeeAmountDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "writeoffThresholdDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanFeesThresholdsWrapper(DelinquencyPlan, DelinquencyPlan#WriteoffThresholdDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        }
+      }
+    },
+    "DelinquencyPlanEvent": {
+      "schemaDefinition": "DelinquencyPlanEvent",
+      "root": "entity.DelinquencyPlanEvent",
+      "properties": {
+        "automatic": {
+          "path": "DelinquencyPlanEvent.Automatic"
+        },
+        "eventName": {
+          "path": "DelinquencyPlanEvent.EventName",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "id": {
+          "path": "DelinquencyPlanEvent.RestId"
+        },
+        "offsetDays": {
+          "path": "DelinquencyPlanEvent.OffsetDays"
+        },
+        "relativeOrder": {
+          "path": "DelinquencyPlanEvent.RelativeOrder"
+        },
+        "triggerBasis": {
+          "path": "DelinquencyPlanEvent.TriggerBasis",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "DelinquencyPlanReason": {
+      "schemaDefinition": "DelinquencyPlanReason",
+      "root": "entity.DelinquencyPlanReason",
+      "properties": {
+        "delinquencyReason": {
+          "path": "DelinquencyPlanReason.DelinquencyReason",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "id": {
+          "path": "DelinquencyPlanReason.RestId"
+        },
+        "workflowType": {
+          "path": "DelinquencyPlanReason.WorkflowType",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "FeeThresholdMap": {
+      "schemaDefinition": "FeeThresholdMap",
+      "root": "gw.rest.core.bc.admin.v1.plan.MultiCurrencyPlanFeesThresholdsWrapper",
+      "additionalProperties": {
+        "path": "MultiCurrencyPlanFeesThresholdsWrapper.FeesThresholds",
+        "propertyKey": "value.Currency.Code",
+        "propertyValue": "value.Value.Amount"
+      }
+    },
+    "Incentive": {
+      "schemaDefinition": "Incentive",
+      "root": "entity.Incentive",
+      "properties": {
+        "application": {
+          "path": "Incentive.Application"
+        },
+        "description": {
+          "path": "Incentive.Description"
+        },
+        "id": {
+          "path": "Incentive.RestId"
+        },
+        "name": {
+          "path": "Incentive.DisplayName"
+        },
+        "subtype": {
+          "path": "Incentive.Subtype"
+        }
+      }
+    },
+    "InvoiceItemOrdering": {
+      "schemaDefinition": "InvoiceItemOrdering",
+      "root": "entity.InvoiceItemOrdering",
+      "properties": {
+        "id": {
+          "path": "InvoiceItemOrdering.RestId"
+        },
+        "invoiceItemOrderingType": {
+          "path": "InvoiceItemOrdering.InvoiceItemOrderingType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "priority": {
+          "path": "InvoiceItemOrdering.Priority"
+        }
+      }
+    },
+    "PaymentAllocationPlan": {
+      "schemaDefinition": "PaymentAllocationPlan",
+      "root": "entity.PaymentAllocationPlan",
+      "properties": {
+        "description": {
+          "path": "PaymentAllocationPlan.Description"
+        },
+        "distributionCriteria": {
+          "path": "PaymentAllocationPlan.RestV1_DistributionCriteriaSortedByCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "effectiveDate": {
+          "path": "PaymentAllocationPlan.EffectiveDate"
+        },
+        "expirationDate": {
+          "path": "PaymentAllocationPlan.ExpirationDate"
+        },
+        "id": {
+          "path": "PaymentAllocationPlan.RestId"
+        },
+        "inUse": {
+          "path": "PaymentAllocationPlan.InUse"
+        },
+        "invoiceItemOrderings": {
+          "path": "PaymentAllocationPlan.RestV1_InvoiceItemOrderingsSortedByPriority",
+          "mapper": "#/mappers/InvoiceItemOrdering"
+        },
+        "name": {
+          "path": "PaymentAllocationPlan.Name"
+        },
+        "planOrder": {
+          "path": "PaymentAllocationPlan.PlanOrder"
+        }
+      }
+    },
+    "PaymentPlan": {
+      "schemaDefinition": "PaymentPlan",
+      "root": "entity.PaymentPlan",
+      "properties": {
+        "accountLevelBillingInvoiceItemPlacementCutoffType": {
+          "path": "PaymentPlan.AccountLevelBillingInvoiceItemPlacementCutoffType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "currencies": {
+          "path": "PaymentPlan.RestV1_CurrenciesSortedByCode",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "daysBeforePolicyExpirationForInvoicingBlackout": {
+          "path": "PaymentPlan.DaysBeforePolicyExpirationForInvoicingBlackout"
+        },
+        "daysFromReferenceDateToDownPayment": {
+          "path": "PaymentPlan.DaysFromReferenceDateToDownPayment"
+        },
+        "daysFromReferenceDateToFirstInstallment": {
+          "path": "PaymentPlan.DaysFromReferenceDateToFirstInstallment"
+        },
+        "daysFromReferenceDateToOneTimeCharge": {
+          "path": "PaymentPlan.DaysFromReferenceDateToOneTimeCharge"
+        },
+        "daysFromReferenceDateToSecondInstallment": {
+          "path": "PaymentPlan.DaysFromReferenceDateToSecondInstallment"
+        },
+        "description": {
+          "path": "PaymentPlan.Description"
+        },
+        "downPaymentAfter": {
+          "path": "PaymentPlan.DownPaymentAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "downPaymentPercent": {
+          "path": "PaymentPlan.DownPaymentPercent"
+        },
+        "downPaymentSecondInstallment": {
+          "path": "PaymentPlan.DownPaymentSecondInstallment",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "effectiveDate": {
+          "path": "PaymentPlan.EffectiveDate"
+        },
+        "equityBuffer": {
+          "path": "PaymentPlan.EquityBuffer",
+          "predicate": "PaymentPlan.EquityWarningsEnabled == true"
+        },
+        "equityWarningsEnabled": {
+          "path": "PaymentPlan.EquityWarningsEnabled",
+          "predicate": "PaymentPlan.Reporting == false"
+        },
+        "expirationDate": {
+          "path": "PaymentPlan.ExpirationDate"
+        },
+        "firstInstallmentAfter": {
+          "path": "PaymentPlan.FirstInstallmentAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "id": {
+          "path": "PaymentPlan.RestId"
+        },
+        "inUse": {
+          "path": "PaymentPlan.InUse"
+        },
+        "installmentFeeDefaults": {
+          "path": "new gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanFeesThresholdsWrapper(PaymentPlan, PaymentPlan#InstallmentFeeDefaults)",
+          "mapper": "#/mappers/FeeThresholdMap"
+        },
+        "invoicingBlackoutType": {
+          "path": "PaymentPlan.InvoicingBlackoutType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "maximumNumberOfInstallments": {
+          "path": "PaymentPlan.MaximumNumberOfInstallments"
+        },
+        "name": {
+          "path": "PaymentPlan.Name"
+        },
+        "oneTimeChargeAfter": {
+          "path": "PaymentPlan.OneTimeChargeAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "periodicity": {
+          "path": "PaymentPlan.Periodicity",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "planOrder": {
+          "path": "PaymentPlan.PlanOrder"
+        },
+        "policyLevelBillingBillDateOrDueDateBilling": {
+          "path": "PaymentPlan.PolicyLevelBillingBillDateOrDueDateBilling",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "reporting": {
+          "path": "PaymentPlan.Reporting"
+        },
+        "secondInstallmentAfter": {
+          "path": "PaymentPlan.SecondInstallmentAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "skipFeeForDownPayment": {
+          "path": "PaymentPlan.SkipFeeForDownPayment"
+        }
+      }
+    },
+    "PaymentPlanOverride": {
+      "schemaDefinition": "PaymentPlanOverride",
+      "root": "entity.ChargeSlicingOverrides",
+      "properties": {
+        "billingInstructionType": {
+          "path": "ChargeSlicingOverrides.ChargeSlicingModifier.BillingInstructionType",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "daysFromReferenceDateToDownPayment": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToDownPayment"
+        },
+        "daysFromReferenceDateToFirstInstallment": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToFirstInstallment"
+        },
+        "daysFromReferenceDateToOneTimeCharge": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToOneTimeCharge"
+        },
+        "daysFromReferenceDateToSecondInstallment": {
+          "path": "ChargeSlicingOverrides.DaysFromReferenceDateToSecondInstallment"
+        },
+        "downPaymentAfter": {
+          "path": "ChargeSlicingOverrides.DownPaymentAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "downPaymentPercent": {
+          "path": "ChargeSlicingOverrides.DownPaymentPercent"
+        },
+        "downPaymentSecondInstallment": {
+          "path": "ChargeSlicingOverrides.DownPaymentSecondInstallment",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "firstInstallmentAfter": {
+          "path": "ChargeSlicingOverrides.FirstInstallmentAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "id": {
+          "path": "ChargeSlicingOverrides.RestId"
+        },
+        "maximumNumberOfInstallments": {
+          "path": "ChargeSlicingOverrides.MaximumNumberOfInstallments"
+        },
+        "oneTimeChargeAfter": {
+          "path": "ChargeSlicingOverrides.OneTimeChargeAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "secondInstallmentAfter": {
+          "path": "ChargeSlicingOverrides.SecondInstallmentAfter",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "PlanBase": {
+      "schemaDefinition": "PlanBase",
+      "root": "entity.Plan",
+      "properties": {
+        "description": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "effectiveDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "expirationDate": {
+          "path": "null as Date",
+          "predicate": "false"
+        },
+        "id": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "inUse": {
+          "path": "null as Boolean",
+          "predicate": "false"
+        },
+        "name": {
+          "path": "null as String",
+          "predicate": "false"
+        },
+        "planOrder": {
+          "path": "null as Integer",
+          "predicate": "false"
+        }
+      }
+    },
+    "ReturnPremiumPlan": {
+      "schemaDefinition": "ReturnPremiumPlan",
+      "root": "entity.ReturnPremiumPlan",
+      "properties": {
+        "chargeQualification": {
+          "path": "ReturnPremiumPlan.ChargeQualification",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "description": {
+          "path": "ReturnPremiumPlan.Description"
+        },
+        "effectiveDate": {
+          "path": "ReturnPremiumPlan.EffectiveDate"
+        },
+        "expirationDate": {
+          "path": "ReturnPremiumPlan.ExpirationDate"
+        },
+        "id": {
+          "path": "ReturnPremiumPlan.RestId"
+        },
+        "inUse": {
+          "path": "ReturnPremiumPlan.InUse"
+        },
+        "listBillAccountExcessTreatment": {
+          "path": "ReturnPremiumPlan.ListBillAccountExcessTreatment",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "name": {
+          "path": "ReturnPremiumPlan.Name"
+        },
+        "planOrder": {
+          "path": "ReturnPremiumPlan.PlanOrder"
+        }
+      }
+    },
+    "User": {
+      "schemaDefinition": "User",
+      "root": "entity.User",
+      "properties": {
+        "authorityLimitProfile": {
+          "path": "User.AuthorityProfile.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        }
+      }
+    }
+  }
+}

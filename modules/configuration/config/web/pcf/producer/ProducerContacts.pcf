@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="perm.ProducerContact.edit"
+    canVisit="perm.System.prodtabview and perm.System.prodcontview"
+    id="ProducerContacts"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.ProducerContacts.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerContacts(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Screen
+      id="ProducerContactsScreen">
+      <Toolbar>
+        <EditButtons/>
+        <AddButton
+          hideIfReadOnly="true"
+          id="addNewContact"
+          label="DisplayKey.get(&quot;Button.Add&quot;)">
+          <AddMenuItem
+            id="addNewCompany"
+            iterator="producerContactIterator"
+            label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddNewCompany&quot;)"
+            pickLocation="NewProducerContactPopup.push(producer, Company)"/>
+          <AddMenuItem
+            id="addNewPerson"
+            iterator="producerContactIterator"
+            label="DisplayKey.get(&quot;Web.PolicyDetailContacts.AddNewPerson&quot;)"
+            pickLocation="NewProducerContactPopup.push(producer, Person)"/>
+        </AddButton>
+        <IteratorButtons
+          addVisible="false"
+          iterator="ProducerContactsLV"/>
+        <PickerToolbarButton
+          action="ContactSearchPopup.push(true)"
+          available="true"
+          hideIfReadOnly="true"
+          id="addExistingContact"
+          label="DisplayKey.get(&quot;Web.ProducerContacts.AddExistingContact&quot;)"
+          onPick="gw.contact.ContactConnection.connectContactToProducer(PickedValue, producer)"/>
+      </Toolbar>
+      <ListDetailPanel
+        id="DetailPanel"
+        selectionName="contact"
+        selectionType="ProducerContact">
+        <ListViewPanel
+          id="ProducerContactsLV">
+          <RowIterator
+            editable="true"
+            elementName="producerContact"
+            hideCheckBoxesIfReadOnly="true"
+            id="producerContactIterator"
+            toRemove="producer.removeFromContacts(producerContact)"
+            value="producer.Contacts"
+            valueType="entity.ProducerContact[]">
+            <Row>
+              <TextCell
+                id="ContactName"
+                label="DisplayKey.get(&quot;Web.ProducerContacts.Name&quot;)"
+                sortOrder="1"
+                value="producerContact"
+                valueType="entity.ProducerContact"/>
+              <TextCell
+                id="ContactAddress"
+                label="DisplayKey.get(&quot;Web.ProducerContacts.Address&quot;)"
+                value="producerContact.Contact.PrimaryAddress"
+                valueType="entity.Address"/>
+              <TextCell
+                id="ContactRoles"
+                label="DisplayKey.get(&quot;Web.ProducerContacts.Roles&quot;)"
+                value="gw.api.web.producer.ProducerUtil.getRolesForDisplay(producerContact)"
+                wrap="false"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+        <CardViewPanel>
+          <Card
+            id="ContactDetailCard"
+            title="DisplayKey.get(&quot;Web.ProducerContacts.ContactDetail&quot;, contact.Contact.Name != null ? contact.Contact.Name : DisplayKey.get(&quot;Web.ProducerContacts.NewContact&quot;))">
+            <PanelRef
+              def="ProducerContactDetailDV(contact, false)"/>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+  </Page>
+</PCF>

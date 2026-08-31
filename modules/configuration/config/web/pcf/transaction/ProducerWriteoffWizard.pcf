@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteoff.doWriteOff()"
+    canVisit="perm.System.agencywo"
+    cancelWarning="DisplayKey.get(&quot;Web.NewWriteoffWizard.CancelConfirmation&quot;)"
+    id="ProducerWriteoffWizard">
+    <LocationEntryPoint
+      signature="ProducerWriteoffWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="createUIWriteoff()"
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Label&quot;)"
+      onExit="onExitFromDetailsStep()"
+      screen="NewWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.ProducerWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Label&quot;)"
+      screen="NewWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.ProducerWriteoffWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[
+              function onExitFromDetailsStep() {
+                uiWriteoff.initiateApprovalActivityIfUserLacksAuthority()
+              }
+
+              function createUIWriteoff(): gw.api.web.accounting.UIWriteOffCreation {
+                var factory = new gw.api.web.accounting.WriteOffFactory(CurrentLocation)
+                var writeOff = factory.createProducerWriteOff(producer)
+                return new gw.api.web.accounting.UIWriteOffCreation(writeOff)
+              }
+      ]]></Code>
+  </Wizard>
+</PCF>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Nonpersistent entity for use in receiving a DBMR through the API.  Holds information about the amount,                payment method, check number, and other details associated with money."
+  entity="DirectBillMoneyDetails">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="PaymentReceipt"/>
+  <column
+    desc="The date that funds were physically received (e.g., the date the check arrived in the mail)."
+    name="ReceivedDate"
+    nullok="false"
+    type="datetime"/>
+  <column
+    name="Description"
+    nullok="true"
+    type="mediumtext"/>
+</nonPersistentEntity>

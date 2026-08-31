@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../pcf.xsd">
+  <TabBar
+    id="TabBar"
+    systemAlertBar="SystemAlertBar()">
+    <Tab
+      action="DesktopGroup.go()"
+      id="DesktopTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Desktop&quot;)"
+      shortcut="K"
+      visible="perm.System.viewdesktop"/>
+    <Tab
+      action="AccountForward.go()"
+      id="AccountsTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Accounts&quot;)"
+      shortcut="C"
+      visible="perm.System.accttabview">
+      <SearchItem
+        afterFailure="(searchCriteria as gw.search.AccountSearchCriteria).AccountNumber = searchText"
+        id="AccountNumberSearchItem"
+        label="DisplayKey.get(&quot;Web.TabBar.Accounts.AccountNumberSearch&quot;)"
+        onFailure="Accounts.go()"
+        onResult="AccountDetailForward.go(gw.api.web.search.SearchPopupUtil.getAccount(result as AccountSearchView))"
+        search="gw.search.AccountSearchCriteria.searchAccountsByNumber(searchText)"
+        validationError="DisplayKey.get(&quot;Java.TabBar.Account.AccountNumberSearch.Error&quot;, searchText)"/>
+      <MenuItemIterator
+        elementName="accountSessionItem"
+        id="RecentlyViewedAccountsId"
+        value="gw.api.web.account.AccountUtil.RecentAccounts"
+        valueType="java.util.List&lt;gw.api.web.controller.SessionItemInfo&lt;entity.Account&gt;&gt;">
+        <MenuItem
+          action="accountSessionItem.goToDestination()"
+          id="AccountSessionItemId"
+          label="DisplayKey.get(&quot;Java.AccountSessionItem.Label&quot;, accountSessionItem.Entity.AccountNumber, accountSessionItem.Entity.AccountNameLocalized)"/>
+      </MenuItemIterator>
+    </Tab>
+    <Tab
+      action="PolicyForward.go()"
+      id="PoliciesTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Policies&quot;)"
+      shortcut="P"
+      visible="perm.System.plcytabview">
+      <SearchItem
+        afterFailure="(searchCriteria as gw.search.PolicySearchCriteria).PolicyNumber = searchText"
+        id="PolicyNumberSearchItem"
+        label="DisplayKey.get(&quot;Web.TabBar.Policies.PolicyNumberSearch&quot;)"
+        onFailure="Policies.go()"
+        onResult="PolicyDetailForward.go(gw.api.web.search.SearchPopupUtil.getPolicyPeriod(result as PolicySearchView))"
+        search="gw.search.PolicySearchCriteria.searchPoliciesByNumber(searchText)"
+        validationError="DisplayKey.get(&quot;Java.TabBar.Policy.PolicyNumberSearch.Error&quot;, searchText)"/>
+      <MenuItemIterator
+        elementName="policyPeriodSessionItem"
+        id="RecentlyViewedPoliciesId"
+        value="gw.api.web.policy.PolicyPeriodUtil.RecentPolicyPeriods"
+        valueType="java.util.List&lt;gw.api.web.controller.SessionItemInfo&lt;entity.PolicyPeriod&gt;&gt;">
+        <MenuItem
+          action="policyPeriodSessionItem.goToDestination()"
+          id="PolicyPeriodSessionItemId"
+          label="DisplayKey.get(&quot;Java.PolicyPeriodSessionItem.Label&quot;, policyPeriodSessionItem.Entity.PolicyNumberLong)"/>
+      </MenuItemIterator>
+    </Tab>
+    <Tab
+      action="ProducerForward.go()"
+      id="ProducersTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Producers&quot;)"
+      shortcut="R"
+      visible="perm.System.prodtabview">
+      <SearchItem
+        afterFailure="(searchCriteria as gw.search.ProducerSearchCriteria).ProducerName = searchText"
+        id="ProducerNameSearchItem"
+        label="DisplayKey.get(&quot;Web.TabBar.Producers.ProducerNameSearch&quot;)"
+        onFailure="Producers.go()"
+        onResult="ProducerDetailForward.go(gw.api.web.search.SearchPopupUtil.getProducer(result as ProducerSearchView))"
+        search="gw.search.ProducerSearchCriteria.searchProducersByName(searchText)"
+        validationError="DisplayKey.get(&quot;Java.TabBar.Producer.ProducerNameSearch.Error&quot;, searchText)"/>
+      <MenuItemIterator
+        elementName="producerSessionItem"
+        id="RecentlyViewedProducersId"
+        value="gw.api.web.producer.ProducerUtil.RecentProducers"
+        valueType="java.util.List&lt;gw.api.web.controller.SessionItemInfo&lt;entity.Producer&gt;&gt;">
+        <MenuItem
+          action="producerSessionItem.goToDestination()"
+          id="ProducerSessionItemId"
+          label="DisplayKey.get(&quot;Java.ProducerSessionItem.Label&quot;, producerSessionItem.Entity.DisplayName)"/>
+      </MenuItemIterator>
+    </Tab>
+    <Tab
+      action="Reports.go()"
+      id="ReportTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Reporting&quot;)"
+      shortcut="T"
+      visible="perm.System.reporting_view and gw.api.util.BCPlugins.isStartablePluginStarted(gw.plugin.cognos.CognosPlugin)"/>
+    <Tab
+      action="SearchGroup.go()"
+      id="SearchTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Search&quot;)"
+      shortcut="S"
+      visible="perm.System.viewsearch"/>
+    <Tab
+      action="Admin.go()"
+      id="AdministrationTab"
+      label="DisplayKey.get(&quot;Web.TabBar.Administration&quot;)"
+      shortcut="M"
+      visible="perm.System.admintabview"/>
+    <TabBarUnsavedWork
+      id="UnsavedWorkTabBarLink"/>
+    <TabBarLink
+      id="LanguageTabBarLink"
+      label="DisplayKey.get(&quot;Regional.RegionalSettings&quot;)"
+      visible="gw.api.util.LocaleUtil.canSwitchLanguage() || gw.api.util.LocaleUtil.canSwitchLocale()">
+      <MenuItem
+        id="languageSwitcher"
+        label="DisplayKey.get(&quot;Regional.Languages&quot;)"
+        visible="gw.api.util.LocaleUtil.canSwitchLanguage()">
+        <MenuItemIterator
+          elementName="lang"
+          value="gw.api.util.LocaleUtil.getAllLanguages()?.toTypedArray()"
+          valueType="typekey.LanguageType[]">
+          <MenuItem
+            action="gw.api.admin.BaseAdminUtil.setCurrentUsersLanguage(lang)"
+            available="gw.api.util.LocaleUtil.getCurrentUserLanguage() != lang"
+            checked="gw.api.util.LocaleUtil.getCurrentLanguageType() == lang"
+            hideIfDisabled="false"
+            id="langs"
+            label="gw.api.util.LocaleUtil.getLanguageLabel(lang)"
+            visible="true"/>
+        </MenuItemIterator>
+      </MenuItem>
+      <MenuItem
+        id="localeSwitcher"
+        label="DisplayKey.get(&quot;Regional.Locales&quot;)"
+        visible="gw.api.util.LocaleUtil.canSwitchLocale()">
+        <MenuItemIterator
+          elementName="locale"
+          value="gw.api.util.LocaleUtil.getAllLocales()?.toTypedArray()"
+          valueType="typekey.LocaleType[]">
+          <MenuItem
+            action="gw.api.admin.BaseAdminUtil.setCurrentUsersLocale(locale)"
+            available="gw.api.util.LocaleUtil.getCurrentUserLocale() != locale"
+            checked="gw.api.util.LocaleUtil.getCurrentLocaleType() == locale"
+            hideIfDisabled="false"
+            id="locales"
+            label="gw.api.util.LocaleUtil.getLocaleLabel(locale)"
+            visible="true"/>
+        </MenuItemIterator>
+      </MenuItem>
+    </TabBarLink>
+    <TabBarLink
+      action="Help.push()"
+      id="HelpTabBarLink"
+      label="DisplayKey.get(&quot;Web.TabBar.Help&quot;)"
+      visible="false"/>
+    <TabBarLink
+      action="javascript:gwApp.popupAboutWindow();"
+      id="AboutTabBarLink"
+      label="DisplayKey.get(&quot;Web.TabBar.About&quot;)"/>
+    <TabBarLink
+      action="javascript:gw.globals.gwPrefPanel.open();"
+      id="OpenPreferencesTabBarLink"
+      label="DisplayKey.get(&quot;Web.Component.TabBar.Preferences&quot;)"/>
+    <TabBarLink
+      action="javascript:gw.globals.gwInternalTools.reloadPCF();"
+      id="ReloadPCFTabBarLink"
+      label="DisplayKey.get(&quot;Web.Component.TabBar.ReloadPCFs&quot;)"
+      visible="gw.api.tools.InternalTools.isEnabled()"/>
+    <TabBarLogout
+      action="logout:*"
+      id="LogoutTabBarLink"
+      label="DisplayKey.get(&quot;Web.TabBar.Logout&quot;, entity.User.util.CurrentUser)"
+      shortcut="Z"
+      visible="gw.auth.AuthHelper.displayLoginFields()"/>
+    <TabBarLogout
+      action="Logout.push(gw.auth.AuthHelper.LogoutUrl)"
+      id="LogoutOAuthTabBarLink"
+      label="DisplayKey.get(&quot;Web.TabBar.Logout&quot;, entity.User.util.CurrentUser)"
+      shortcut="Z"
+      visible="!gw.auth.AuthHelper.displayLoginFields()"/>
+    <HiddenLink
+      action="ProfilerPopup.push()"
+      id="ProfilerHiddenLink"
+      shortcut="ShiftP"/>
+    <HiddenLink
+      action="InternalTools.go()"
+      id="InternalToolsHiddenLink"
+      shortcut="ShiftT"/>
+  </TabBar>
+</PCF>

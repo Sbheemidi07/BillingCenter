@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ToolbarButtonSet
+    id="ActivityDetailToolbarButtonSet"
+    mode="default">
+    <Require
+      name="activity"
+      type="Activity"/>
+    <Require
+      name="assigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <ToolbarButton
+      action="assignIfNotShared(); CurrentLocation.commit()"
+      hideIfReadOnly="true"
+      id="ActivityDetailToolbarButtons_UpdateButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Update&quot;)"
+      visible="InEditMode"/>
+    <ToolbarButton
+      action="CurrentLocation.startEditing()"
+      id="ActivityDetailToolbarButtons_EditButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Edit&quot;)"
+      visible="activity.canEdit() and not InEditMode"/>
+    <ToolbarButton
+      action="if (not CurrentLocation.InEditMode) {CurrentLocation.startEditing()}; gw.api.web.activity.ActivityUtil.completeActivity(activity); CurrentLocation.commit();"
+      id="ActivityDetailToolbarButtons_CompleteButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Complete&quot;)"
+      visible="(activity.canComplete()) and (activity.canRecur() == false) and not InEditMode"/>
+    <ToolbarButton
+      action="CurrentLocation.cancel()"
+      id="ActivityDetailToolbarButtons_CancelButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Cancel&quot;)"
+      visible="InEditMode"/>
+    <ToolbarButton
+      action="CurrentLocation.cancel()"
+      id="ActivityDetailToolbarButtons_CloseButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Close&quot;)"
+      visible="not InEditMode"/>
+    <Code>function assignIfNotShared() {
+  if(!gw.api.web.activity.ActivityUtil.isShared(activity)) {
+    assigneeHolder[0].assignToThis(activity);
+  }
+}</Code>
+  </ToolbarButtonSet>
+</PCF>

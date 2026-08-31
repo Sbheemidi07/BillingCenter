@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  SuspensePaymentStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the states a suspense payment can be in"
+  final="true"
+  name="SuspensePaymentStatus">
+  <typecode
+    code="open"
+    desc="Suspense payment has been created but not yet applied"
+    name="Open"/>
+  <typecode
+    code="reversed"
+    desc="Suspense payment has been reversed"
+    name="Reversed"/>
+  <typecode
+    code="applied"
+    desc="Suspense payment has been applied"
+    name="Applied"/>
+  <typecode
+    code="disbursed"
+    desc="Suspense payment has been disbursed"
+    name="Disbursed"/>
+</typelist>

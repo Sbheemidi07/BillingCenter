@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A Collateral Requirement Effective work item"
+  entity="CollEffectiveWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="colleffectiveworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    desc="The collateralRequirement to become effective"
+    exportable="false"
+    fkentity="CollateralRequirement"
+    getterScriptability="doesNotExist"
+    name="CollateralRequirement"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

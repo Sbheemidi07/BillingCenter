@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="TAccountOwnersLV">
+    <Require
+      name="primaryTAccountOwner"
+      type="TAccountOwner"/>
+    <Require
+      name="relatedTAccountOwners"
+      type="TAccountOwner[]"/>
+    <RowIterator
+      editable="false"
+      elementName="tAccountOwner"
+      id="TAccountOwners"
+      value="AllTAccountOwners"
+      valueType="entity.TAccountOwner[]">
+      <Row>
+        <TextCell
+          enableSort="false"
+          id="TAccountOwner"
+          label="DisplayKey.get(&quot;Web.TAccountOwners.TAccountOwner&quot;)"
+          value="tAccountOwner"
+          valueType="entity.TAccountOwner"/>
+        <TextCell
+          enableSort="false"
+          id="Type"
+          label="DisplayKey.get(&quot;Web.TAccountOwners.Type&quot;)"
+          value="(typeof tAccountOwner).DisplayName"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[
+property get AllTAccountOwners() : TAccountOwner[] {
+        var result = new java.util.ArrayList();
+        result.add(primaryTAccountOwner);
+        for (relatedTAccountOwner in relatedTAccountOwners) {
+          result.add(relatedTAccountOwner);
+        }
+        return gw.api.upgrade.Coercions.makeArray<entity.TAccountOwner>(result);
+      }
+    ]]></Code>
+  </ListViewPanel>
+</PCF>

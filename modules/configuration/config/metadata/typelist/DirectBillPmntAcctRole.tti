@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Selections for the role of the specified account(s) in the direct bill payment UI."
+  name="DirectBillPmntAcctRole">
+  <typecode
+    code="owner"
+    desc="Owner"
+    name="Owner"/>
+  <typecode
+    code="payer"
+    desc="Payer"
+    name="Payer"/>
+  <typecode
+    code="either"
+    desc="Either Owner Or Payer"
+    name="Either Owner Or Payer"/>
+</typelist>

@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterCommit="Multicurrency_AccountCollateral.push(account.MainCurrencyAccount)"
+    beforeCommit="account.Collateral.transferDefaultUnappliedToCollateral( amount )"
+    canEdit="true"
+    id="Multicurrency_AccountToCollateralXFerTransaction"
+    parent="Multicurrency_AccountGroup(account.MainCurrencyAccount)"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountToCollateralXFerTransaction(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="amount"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_AccountToCollateralXFerTransactionHelper(account)"
+      name="xFerHelper"
+      type="gw.api.web.account.Multicurrency_AccountToCollateralXFerTransactionHelper"/>
+    <Screen
+      id="AccountToCollateralXferScreen">
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          updateLabel="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.Update&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel
+        id="AccountToCollateralXferDV">
+        <InputColumn>
+          <MonetaryAmountInput
+            currency="account.Currency"
+            formatType="currency"
+            id="amountInAccount"
+            label="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.AmountAvailable&quot;)"
+            value="account.UnappliedAmount"/>
+          <MonetaryAmountInput
+            currency="account.Currency"
+            editable="true"
+            id="transferAmount"
+            label="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.TransferAmount&quot;)"
+            required="true"
+            validationExpression="xFerHelper.validateTransferAmount(amount)"
+            value="amount"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Page>
+</PCF>

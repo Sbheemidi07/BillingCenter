@@ -1,0 +1,8 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.content.bc.common.v1.common_content-1.0",
+    "gw.core.bc.admin.v1.admin_core-1.0"
+  ],
+  "definitions": { }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DayOfMonthLogic  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the rules for picking the day of month."
+  final="true"
+  name="DayOfMonthLogic">
+  <typecode
+    code="exact"
+    desc="Pick the exact given day of month.  (Max out to the last day of month where necessary)"
+    name="Exact Day"/>
+  <typecode
+    code="nextbusinessday"
+    desc="Pick the first business day on or after the given day of month."
+    name="Next Business Day"/>
+  <typecode
+    code="prevbusinessday"
+    desc="Pick the first business day on or before the given day of month."
+    name="Previous Business Day"/>
+  <typecode
+    code="lastbusinessday"
+    desc="Pick the last business day of the month."
+    name="Last Business Day of Month"/>
+  <typecode
+    code="firstbusinessday"
+    desc="Pick the first business day of the month."
+    name="First Business Day of Month"/>
+</typelist>

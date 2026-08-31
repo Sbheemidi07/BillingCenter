@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_TransferPolicyNewScreen">
+    <Require
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_TransferProducerPoliciesHelper"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter()"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <Variable
+      initialValue="uiHelper.getSelectedPolicyPeriodsForTransfer().firstWhere( \ p -&gt; p.AgencyBill ) == null"
+      name="allDirectBillPolicyPeriods"
+      type="boolean"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="TransferPolicyNewDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.DestinationProducer&quot;)"/>
+        <TextInput
+          editable="true"
+          id="Producer"
+          inputConversion="producerSearchConverter.getProducer(VALUE)"
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.Producer&quot;)"
+          onPick="uiHelper.autoSelectSoleProducerCode()"
+          value="uiHelper.DestinationProducer"
+          valueType="entity.Producer">
+          <MenuItem
+            action="ProducerSearchPopup.push()"
+            icon="&quot;search&quot;"
+            iconType="svgFileName"
+            id="ProducerPicker"/>
+          <PostOnChange
+            onChange="uiHelper.autoSelectSoleProducerCode()"/>
+        </TextInput>
+        <RangeInput
+          editable="true"
+          id="ProducerCode"
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.Code&quot;)"
+          optionLabel="VALUE.Code"
+          required="not allDirectBillPolicyPeriods"
+          value="uiHelper.DestinationProducerCode"
+          valueRange="uiHelper.DestinationProducer.ActiveProducerCodes"
+          valueType="entity.ProducerCode"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.CommissionOptions&quot;)"/>
+        <RangeRadioInput
+          editable="true"
+          id="CommissionTransferOption"
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.CommissionOptions&quot;)"
+          optionLabel="VALUE.Description"
+          required="true"
+          stacked="true"
+          value="uiHelper.CommissionTransferOption"
+          valueRange="uiHelper.CommissionTransferOptions"
+          valueType="typekey.CommissionTransferOption"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

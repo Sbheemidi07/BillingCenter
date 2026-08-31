@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <AcceleratedMenuActions
+    id="PolicyDetailAcceleratedMenuActions">
+    <Require
+      name="period"
+      type="PolicyPeriod"/>
+    <Link
+      action="PolicyGroup.go(ArgValue)"
+      argInitialValue="period"
+      argOptionLabel="getCompactLabel(VALUE)"
+      argRange="gw.api.util.ArrayUtil.reverse(period.Policy.OrderedPolicyPeriods)"
+      argType="entity.PolicyPeriod"
+      id="PolicyGroup_EffectiveDate"
+      performActionOnArgChange="true"/>
+    <Code><![CDATA[function getCompactLabel(policyPeriod : PolicyPeriod) : String{
+  return DisplayKey.get("Web.PolicyDetail.PolicyPeriod.DateRange",
+      policyPeriod.TermNumber, policyPeriod.PolicyPerEffDate.AsUIStyle, policyPeriod.EndDate.AsUIStyle)
+}]]></Code>
+  </AcceleratedMenuActions>
+</PCF>

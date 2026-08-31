@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<entity
+  ignoreForEvents="true"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="InvoiceItemBreakdownItemCancellationSnapshot"
+  desc="Snapshot of an InvoiceItemBreakdownItem that specifies the amount of an InvoiceItem used for a particular set of categories"
+  table="invcitembrkcancelsnapshot"
+  type="keyable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.InvoiceItemBreakdownItemCancellationSnapshotPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemCancellationSnapshotImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemCancellationSnapshotInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemCancellationSnapshotImpl"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    desc="The amount attributed to the breakdown item"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="InvcItemCancellationSnapshot"
+    fkentity="InvoiceItemCancellationSnapshot"
+    getterScriptability="hidden"
+    importableagainstexistingobject="false"
+    name="InvoiceItemCancellationSnapshot"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="BreakdownSnapshotToCategoryJoinEntity"
+    desc="The categories for which the breakdown amount was used"
+    name="CategoryJoinEntities"
+    owner="true"
+    getterScriptability="hidden"
+    setterScriptability="hidden"/>
+</entity>

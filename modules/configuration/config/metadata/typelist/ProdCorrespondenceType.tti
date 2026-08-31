@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProdCorrespondenceType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Correspondence Type for Producer Contacts"
+  name="ProdCorrespondenceType"/>

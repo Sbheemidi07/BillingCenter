@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="DirectBillMoneyReceivedContext">
+  <index
+    desc="Covers the dbcc check buildCurrenciesMatchSqlForRegularForeignKey"
+    name="idx_txnid_cur">
+    <indexcol keyposition="1" name="TransactionID"/>
+    <indexcol keyposition="2" name="Currency"/>
+  </index>
+  <index
+    desc="To help improve performance for DirectBillPayment DBCC"
+    name="idx_dbrcvdtxnactid">
+    <indexcol keyposition="1" name="DirectBillMoneyRcvdID"/>
+    <indexcol keyposition="2" name="TransactionID"/>
+    <indexcol keyposition="3" name="AccountID"/>
+  </index>
+  <index
+    desc="For DBCC performance improvement "
+    name="idx_uk_id_actid"
+    unique="true">
+    <indexcol keyposition="1" name="ID"/>
+    <indexcol keyposition="2" name="AccountID"/>
+  </index>
+</extension>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="Multicurrency_Producers.go()"
+    afterFinish="ProducerDetailForward.go(producer) "
+    beforeCommit="multicurrencyProducerWizardHelper.createProducerSplinters()"
+    canEdit="true"
+    canVisit="true"
+    id="Multicurrency_NewProducerWizard"
+    parent="Multicurrency_Producers()"
+    showUpLink="true"
+    tabBar="TabBar()"
+    title="DisplayKey.get(&quot;Web.NewProducer.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_NewProducerWizard(currency : Currency)"/>
+    <Variable
+      initialValue="new Producer(CurrentLocation, currency)"
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <Variable
+      initialValue="new gw.web.producer.Multicurrency_NewProducerWizardHelper(producer)"
+      name="multicurrencyProducerWizardHelper"
+      type="gw.web.producer.Multicurrency_NewProducerWizardHelper"/>
+    <WizardStep
+      allowFinish="false"
+      id="MulticurrencyStep"
+      label="DisplayKey.get(&quot;Web.Multicurrency.NewProducerWizard.Currencies.Label&quot;)"
+      screen="Multicurrency_NewProducerWizardCurrenciesStepScreen(producer, multicurrencyProducerWizardHelper)"
+      title="DisplayKey.get(&quot;Web.Multicurrency.NewProducerWizard.Currencies.Title&quot;)"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.NewProducerWizard.Basics.Label&quot;)"
+      screen="NewProducerWizardBasicStepScreen(producer)"
+      title="DisplayKey.get(&quot;Web.Multicurrency.NewProducerWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="CodesStep"
+      label="DisplayKey.get(&quot;Web.NewProducerWizard.Codes.Label&quot;)"
+      screen="NewProducerWizardCodeStepScreen(producer)"
+      title="DisplayKey.get(&quot;Web.Multicurrency.NewProducerWizard.Codes.Title&quot;)"/>
+  </Wizard>
+</PCF>

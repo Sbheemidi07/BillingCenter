@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  SuspensePaymentApplyTo  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The type of entity to apply the suspense payment to"
+  final="true"
+  name="SuspensePaymentApplyTo">
+  <typecode
+    code="account"
+    desc="Apply the supense payment to an account."
+    name="Account"/>
+  <typecode
+    code="policy"
+    desc="Apply the supense payment to a policy."
+    name="Policy"/>
+  <typecode
+    code="producer"
+    desc="Apply the suspense payment to a producer."
+    name="Producer"/>
+</typelist>

@@ -1,0 +1,96 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.accttabview and perm.System.acctdocview"
+    id="AccountDetailDocuments"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailDocuments.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountDetailDocuments(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.document.DocumentsActionsUIHelper()"
+      name="documentsActionHelper"
+      type="gw.document.DocumentsActionsUIHelper"/>
+    <Screen
+      id="AccountDetailDocumentsScreen">
+      <AlertBar
+        id="DocumentStoreSuspendedWarning"
+        label="DisplayKey.get(&quot;Web.DocumentsLV.Button.Asynchronous.DocumentStoreDisabled&quot;)"
+        visible="documentsActionHelper.ShowDocumentStoreSuspendedWarning"/>
+      <AlertBar
+        id="IDCSDisabledAlert"
+        label="DisplayKey.get(&quot;Web.Documents.DocumentManagementSystem.ContentPlugin.Disabled&quot;)"
+        visible="not documentsActionHelper.ContentSourceEnabled"/>
+      <AlertBar
+        id="IDCSUnavailableAlert"
+        label="DisplayKey.get(&quot;Web.Documents.DocumentManagementSystem.ContentPlugin.Unavailable&quot;)"
+        visible="documentsActionHelper.ShowContentServerDownWarning"/>
+      <AlertBar
+        id="IDMSUnavailableAlert"
+        label="DisplayKey.get(&quot;Web.Documents.DocumentManagementSystem.MetadataPlugin.Unavailable&quot;)"
+        visible="documentsActionHelper.ShowMetadataServerDownWarning"/>
+      <SearchPanel
+        criteriaName="documentSearchCriteria"
+        resultsName="documentList"
+        search="return documentSearchCriteria.performSearch(true) as gw.api.database.IQueryBeanResult&lt;Document&gt;"
+        searchCriteria="var c = new DocumentSearchCriteria(); c.IncludeObsoletes = false; c.Account = account; return c;"
+        searchCriteriaType="entity.DocumentSearchCriteria"
+        searchOnEnter="true"
+        searchResultsType="gw.api.database.IQueryBeanResult&lt;Document&gt;">
+        <PanelRef
+          def="DocumentSearchDV(documentSearchCriteria)"/>
+        <PanelRef
+          def="DocumentsLV(documentList, documentSearchCriteria, true)">
+        <Toolbar>
+          <ToolbarDivider/>
+          <CheckedValuesToolbarButton
+            available="documentsActionHelper.DocumentMetadataActionsAvailable"
+            checkedRowAction=" CheckedValue.Obsolete = true"
+            flags="all EditableDocument,no Hidden"
+            id="AccountDocuments_ObsolesceButton"
+            iterator="DocumentsLV.DocumentsLV"
+            label="DisplayKey.get(&quot;Web.DocumentsLV.Button.Obsolesce&quot;)"
+            shortcut="O"/>
+          <CheckedValuesToolbarButton
+            available="documentsActionHelper.DocumentMetadataActionsAvailable"
+            checkedRowAction=" CheckedValue.Obsolete = false"
+            flags="all EditableDocument,all Hidden"
+            id="AccountDocuments_DeobsolesceButton"
+            iterator="DocumentsLV.DocumentsLV"
+            label="DisplayKey.get(&quot;Web.DocumentsLV.Button.Deobsolesce&quot;)"
+            shortcut="O"
+            visible="documentSearchCriteria.IncludeObsoletes"/>
+          <ToolbarButton
+            available="documentsActionHelper.ContentSourceEnabled"
+            id="AddDocuments"
+            label="DisplayKey.get(&quot;Web.AccountDetailMenuActions.NewDocument&quot;)"
+            visible="perm.Document.create">
+            <MenuItemSetRef
+              def="NewDocumentMenuItemSet(account)"/>
+          </ToolbarButton>
+          <CheckedValuesToolbarButton
+            checkedRowAction="gw.api.web.document.DocumentsHelper.deleteDocument(CheckedValue)"
+            confirmMessage="DisplayKey.get(&quot;Web.DocumentsLV.Button.Delete.Confirm&quot;)"
+            flags="all CanDeleteDocument"
+            id="RemoveDocuments"
+            iterator="DocumentsLV.DocumentsLV"
+            label="DisplayKey.get(&quot;Web.DocumentsLV.Button.DeleteSelected&quot;)"
+            tooltip="DisplayKey.get(&quot;Web.DocumentsLV.Button.DeleteSelected.Tooltip&quot;)"/>
+          <ToolbarButton
+            action="null"
+            available="documentsActionHelper.DocumentContentServerAvailable"
+            id="RefreshAsyncContent"
+            label="DisplayKey.get(&quot;Web.DocumentsLV.Button.AsynchronousRefresh&quot;)"
+            tooltip="DisplayKey.get(&quot;Web.DocumentsLV.Button.AsynchronousRefresh.Tooltip&quot;)"
+            visible="documentsActionHelper.isShowAsynchronousRefreshAction(documentList.toTypedArray())"/>
+          </Toolbar>
+        </PanelRef>
+      </SearchPanel>
+    </Screen>
+  </Page>
+</PCF>

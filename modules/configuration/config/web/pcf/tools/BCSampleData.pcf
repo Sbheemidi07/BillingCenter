@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../platform/config/web/schema/pcf.xsd">
+  <Page
+    countsAsWork="false"
+    id="BCSampleData"
+    parent="UnsupportedTools()"
+    title="DisplayKey.get(&quot;Web.InternalTools.SampleData&quot;)">
+    <Variable
+      initialValue="&quot;&quot;"
+      name="result"
+      type="java.lang.String"/>
+    <Screen
+      id="SampleDataScreen">
+      <Verbatim
+        label="result"/>
+      <PanelRef
+        def="UnsupportedToolsDisclaimerDV()">
+        <Toolbar>
+          <ToolbarButton
+            action="loadSampleDataSet()"
+            id="ImportSampleDataAction"
+            label="DisplayKey.get(&quot;Web.InternalTools.SampleData.ImportSampleData&quot;)"
+            shortcut="S"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[function loadSampleDataSet() {
+      result = ""
+      gw.api.util.SampleDataGenerator.generateDefaultSampleData()
+      result = DisplayKey.get("Web.InternalTools.SampleData.SampleDataImported")
+    }]]></Code>
+  </Page>
+</PCF>

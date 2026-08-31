@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Forward
+    id="AccountInvoiceForward">
+    <LocationEntryPoint
+      signature="AccountInvoiceForward(invoiceID: String)"/>
+    <Variable
+      name="invoiceID"
+      type="String"/>
+    <Variable
+      initialValue="gw.api.database.Query.make(AccountInvoice).compare(AccountInvoice#PublicID, Equals, invoiceID).select().AtMostOneRow"
+      name="invoice"
+      type="AccountInvoice"/>
+    <ForwardCondition
+      action="AccountDetailInvoices.go(invoice.Account, invoice)"
+      condition="invoice != null"/>
+    <ForwardCondition
+      action="InvoiceSearch.go()"
+      condition="invoice == null"/>
+  </Forward>
+</PCF>

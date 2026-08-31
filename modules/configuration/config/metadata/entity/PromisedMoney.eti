@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PromisedMoney  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Money promised as payment for a statement from a producer."
+  entity="PromisedMoney"
+  final="false"
+  supertype="BaseMoneyReceived">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.payment.impl.PromisedMoneyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.PromisedMoneyPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.PromisedMoneyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.PromisedMoneyImpl"/>
+  <foreignkey
+    columnName="PromisingProducerID"
+    desc="Reference to the promising Agency."
+    fkentity="Producer"
+    loadable="false"
+    name="PromisingProducer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    amountRange="nonnegative"
+    desc="The total amount of the promise"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"/>
+</subtype>

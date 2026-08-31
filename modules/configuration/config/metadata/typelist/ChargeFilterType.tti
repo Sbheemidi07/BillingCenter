@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ChargeFilterType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Valid types of filters on Charges in the ChargesLV."
+  final="true"
+  name="ChargeFilterType">
+  <typecode
+    code="all"
+    desc="Default view.  Does not filter at all."
+    name="All"/>
+  <typecode
+    code="owned"
+    desc="All charges with at least one owned invoice item"
+    name="Only Owned"/>
+  <typecode
+    code="payer"
+    desc="All charges with at least one paid invoice item"
+    name="Only Payer"/>
+  <typecode
+    code="ownandpay"
+    desc="All charges with at least one owned and paid invoice item"
+    name="Only Own and Pay"/>
+</typelist>

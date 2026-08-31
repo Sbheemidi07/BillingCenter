@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different ways of showing the amounts on invoice item view."
+  name="InvoiceItemViewOption">
+  <typecode
+    code="billed"
+    desc="Amount Billed"
+    name="Amount Billed"/>
+  <typecode
+    code="unpaid"
+    desc="Amount Unpaid"
+    name="Amount Unpaid"/>
+  <typecode
+    code="unpromised"
+    desc="Amount Unpaid And Unpromised"
+    name="Amount Unpaid And Unpromised"/>
+</typelist>

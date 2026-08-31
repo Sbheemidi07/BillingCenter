@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<typelist
+  final="true"
+  xmlns="http://guidewire.com/typelists"
+  desc="The status for batch payment entry"
+  name="BatchPaymentsStatus">
+  <typecode
+    code="notbalanced"
+    desc="Indicates the batch payment entry is not balanced"
+    name="Not Balanced"
+    priority="20"/>
+  <typecode
+    code="readytopost"
+    desc="Indicates the batch payment entry is ready to post"
+    name="Ready to Post"
+    priority="40"/>
+  <typecode
+    code="posting"
+    desc="The batch payment is being or will be processed by the batch payment post work queue"
+    name="Posting"
+    priority="50"/>
+  <typecode
+    code="posted"
+    desc="Indicates the batch payment has been processed"
+    name="Posted"
+    priority="60"/>
+  <typecode
+    code="reversing"
+    desc="The batch payment is being or will be reversed by the batch payment reverse work queue"
+    name="Reversing"
+    priority="70"/>
+  <typecode
+    code="reversed"
+    desc="Batch Payment has been Reversed"
+    name="Reversed"
+    priority="80"/>
+</typelist>

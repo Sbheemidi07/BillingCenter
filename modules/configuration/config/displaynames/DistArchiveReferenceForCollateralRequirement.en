@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="DistArchiveReferenceForCollateralRequirement">
+  <Columns>
+    <Column
+      beanPath="DistArchiveReferenceForCollateralRequirement.DistArchiveReference.BaseDist"
+      displayName="true"
+      name="dist"/>
+    <Column
+      beanPath="DistArchiveReferenceForCollateralRequirement.CollateralRequirement"
+      displayName="true"
+      name="collateralRequirement"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get(
+    "DisplayName.BaseDistArchiveReferenceByChargeOwner",
+    dist,
+    CollateralRequirement.Type.DisplayName,
+    collateralRequirement)</DisplayName>
+</Entity>

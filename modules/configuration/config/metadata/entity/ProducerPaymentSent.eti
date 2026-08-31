@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when money is sent to a producer. Subtracts funds from the producer's CommissionPayable and the carrier's Cash T-Accounts."
+  displayName="Producer Payment Sent"
+  entity="ProducerPaymentSent"
+  supertype="ProducerPaymentTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerPaymentTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPaymentSentImpl"/>
+</subtype>

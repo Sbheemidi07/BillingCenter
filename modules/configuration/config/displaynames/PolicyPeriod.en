@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<Entity
+  name="PolicyPeriod">
+  <Columns>
+    <Column
+      beanPath="PolicyPeriod.PolicyNumber"
+      name="PolicyNumber"
+      sortOrder="0"/>
+    <Column
+      beanPath="PolicyPeriod.TermNumber"
+      name="TermNumber"
+      sortOrder="1"/>
+    <Column
+      beanPath="PolicyPeriod.Policy.Account"
+      displayName="true"
+      name="Account"
+      sortOrder="2"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.PolicyNumber.WithSuffix", PolicyNumber, TermNumber)]]></DisplayName>
+  <DisplayName
+    type="AgencyView"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.PolicyNumber.WithSuffix", PolicyNumber, TermNumber) ]]></DisplayName>
+</Entity>

@@ -1,0 +1,249 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <PanelSet
+    id="Multicurrency_InvoiceItemSearchPanelSet">
+    <ExposeIterator
+      flags="Row"
+      valueType="entity.InvoiceItem"
+      widget="InvoiceItemsLV"/>
+    <Require
+      name="baseDist"
+      type="BaseDist"/>
+    <Require
+      name="initialPayerAccount"
+      type="Account"/>
+    <Require
+      name="initialPayerProducer"
+      type="Producer"/>
+    <Variable
+      initialValue="new gw.search.Multicurrency_InvoiceItemSearchPanelSetHelper()"
+      name="screenHelper"
+      type="gw.search.Multicurrency_InvoiceItemSearchPanelSetHelper"/>
+    <Variable
+      initialValue="new gw.api.web.invoice.Multicurrency_InvoiceItemPayerHelper()"
+      name="payerHelper"
+      type="gw.api.web.invoice.Multicurrency_InvoiceItemPayerHelper"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter(StringCriterionMode.TC_STARTSWITH)"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter(StringCriterionMode.TC_STARTSWITH)"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <SearchPanel
+      cachingEnabled="false"
+      criteriaName="searchCriteria"
+      resultCachingEnabled="false"
+      resultsName="invoiceItemSearchViews"
+      search="gw.search.SearchMethods.validateAndSearch(searchCriteria, baseDist)"
+      searchCriteria="screenHelper.createNewSearchCriteria(initialPayerAccount, initialPayerProducer, baseDist.Currency)"
+      searchCriteriaType="gw.search.Multicurrency_InvoiceItemSearchCriteria"
+      searchResultsType="gw.api.database.IQueryBeanResult&lt;InvoiceItem&gt;">
+      <DetailViewPanel
+        id="InvoiceItemSearchDV">
+        <Variable
+          initialValue="gw.api.web.admin.Multicurrency_AdminHelper.AllChargePatterns"
+          name="allChargePatterns"
+          type="gw.api.database.IQueryBeanResult&lt;ChargePattern&gt;"/>
+        <InputColumn>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.AccountOrProducerPayer.Producer&quot;)"
+            id="AccountOrProducerPayer"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.AccountOrProducerPayer&quot;)"
+            required="true"
+            trueLabel="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.AccountOrProducerPayer.Account&quot;)"
+            value="searchCriteria.PayerIsAnAccount">
+            <PostOnChange/>
+          </BooleanRadioInput>
+          <PickerInput
+            editable="true"
+            id="PayerAccount"
+            inputConversion="accountSearchConverter.getAccount(VALUE, baseDist.Currency)"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.PayerAccount&quot;)"
+            outputConversion="accountSearchConverter.getAccount(VALUE, baseDist.Currency).MainCurrencyAccount.AccountNumber"
+            pickLocation="AccountSearchPopup.push()"
+            value="searchCriteria.PayingAccount.AccountNumber"
+            valueType="java.lang.String"
+            visible="searchCriteria.PayerIsAnAccount"/>
+          <PickerInput
+            editable="baseDist typeis DirectBillPayment"
+            id="PayerProducer"
+            inputConversion="producerSearchConverter.getProducer(VALUE, baseDist.Currency)"
+            label="gw.api.util.LocaleUtil.CurrentLocaleType == LocaleType.TC_JA_JP ? DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.PayerProducerPhonetic&quot;) : DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.PayerProducer&quot;)"
+            outputConversion="producerSearchConverter.getProducer(VALUE, baseDist.Currency).MainProducer.Name"
+            pickLocation="ProducerSearchPopup.push()"
+            value="searchCriteria.PayerProducerName"
+            valueType="java.lang.String"
+            visible="!searchCriteria.PayerIsAnAccount"/>
+          <PickerInput
+            editable="baseDist typeis DirectBillPayment"
+            id="PayerProducerKanji"
+            inputConversion="producerSearchConverter.getProducer(VALUE, baseDist.Currency)"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.PayerProducer&quot;)"
+            outputConversion="producerSearchConverter.getProducer(VALUE, baseDist.Currency).MainProducer.NameKanji"
+            pickLocation="ProducerSearchPopup.push()"
+            value="searchCriteria.PayerProducerNameKanji"
+            valueType="java.lang.String"
+            visible="gw.api.util.LocaleUtil.CurrentLocaleType == LocaleType.TC_JA_JP and !searchCriteria.PayerIsAnAccount"/>
+          <PickerInput
+            editable="true"
+            id="OwnerAccount"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.OwnerAccount&quot;)"
+            pickLocation="AccountSearchPopup.push()"
+            value="searchCriteria.OwnerAccount"
+            valueType="java.lang.String"/>
+          <PickerInput
+            editable="true"
+            id="PolicyPeriod"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.PolicyPeriod&quot;)"
+            pickLocation="PolicySearchPopup.push()"
+            value="searchCriteria.PolicyPeriod"
+            valueType="java.lang.String"/>
+        </InputColumn>
+        <InputColumn>
+          <TextInput
+            editable="true"
+            id="ChargeGroup"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.ChargeGroup&quot;)"
+            value="searchCriteria.ChargeGroup"/>
+          <RangeInput
+            editable="true"
+            id="ChargePattern"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.ChargePattern&quot;)"
+            value="searchCriteria.ChargePattern"
+            valueRange="allChargePatterns"
+            valueType="entity.ChargePattern"/>
+          <TypeKeyInput
+            editable="true"
+            filter="screenHelper.getFilterBilledStatus(baseDist, VALUE)"
+            id="InvoiceStatus"
+            label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceStatus&quot;)"
+            value="searchCriteria.BilledStatus"
+            valueType="typekey.InvoiceStatus"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <DetailViewPanel>
+        <InputFooterSection>
+          <InputSetRef
+            def="SearchAndResetInputSet()"/>
+        </InputFooterSection>
+      </DetailViewPanel>
+      <ListViewPanel
+        id="InvoiceItemsLV">
+        <RowIterator
+          editable="false"
+          elementName="invoiceItemSearchView"
+          hasCheckBoxes="true"
+          pageSize="30"
+          value="invoiceItemSearchViews"
+          valueType="gw.api.database.IQueryBeanResult&lt;entity.InvoiceItem&gt;">
+          <ToolbarFlag
+            name="Row"/>
+          <Row>
+            <TextCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="Item"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.Item&quot;)"
+              value="invoiceItemSearchView.DisplayNameAsItemType"/>
+            <TextCell
+              hasCheckBox="true"
+              id="ItemContext"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.Context&quot;)"
+              value="invoiceItemSearchView.Charge.BillingInstruction"
+              valueType="entity.BillingInstruction"
+              visible="baseDist typeis AgencyCycleDist"/>
+            <TextCell
+              action="Multicurrency_PolicySummary.push(invoiceItemSearchView.PolicyPeriod.MainPolicyPeriodForCurrencyGroup)"
+              actionAvailable="invoiceItemSearchView.PolicyPeriod != null"
+              hasCheckBox="true"
+              id="PolicyPeriod"
+              label="screenHelper.getPolicyPeriodLabel(baseDist)"
+              sortOrder="1"
+              value="invoiceItemSearchView.PolicyPeriod.MainPolicyPeriodForCurrencyGroup"
+              valueType="entity.PolicyPeriod"/>
+            <TextCell
+              action="Multicurrency_AccountSummaryPopup.push(invoiceItemSearchView.Owner.MainCurrencyAccount)"
+              enableSort="false"
+              hasCheckBox="true"
+              id="Owner"
+              label="screenHelper.getOwnerLabel(baseDist)"
+              value="invoiceItemSearchView.Owner.MainCurrencyAccount"
+              valueType="entity.Account"/>
+            <TextCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="Payer"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.Payer&quot;)"
+              value="payerHelper.getMainPayer(invoiceItemSearchView.Payer)"
+              valueType="gw.api.domain.invoice.InvoicePayer"
+              visible="baseDist typeis DirectBillPayment"/>
+            <TextCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="Producer"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.Producer&quot;)"
+              value="screenHelper.getProducerCode(baseDist, invoiceItemSearchView).Producer.DisplayName"
+              visible="baseDist typeis AgencyCycleDist"/>
+            <TextCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="ProducerCode"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.ProducerCode&quot;)"
+              value="screenHelper.getProducerCode(baseDist, invoiceItemSearchView).Code"
+              visible="baseDist typeis AgencyCycleDist"/>
+            <TextCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="InvoiceStatus"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.InvoiceStatus&quot;)"
+              value="invoiceItemSearchView.Invoice.StatusForUI"/>
+            <DateCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="InvoiceDate"
+              label="screenHelper.getInvoiceDateLabel(baseDist)"
+              sortOrder="2"
+              value="invoiceItemSearchView.Invoice.EventDate"/>
+            <DateCell
+              enableSort="false"
+              hasCheckBox="true"
+              id="DueDate"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.DueDate&quot;)"
+              value="invoiceItemSearchView.Invoice.DueDate"/>
+            <MonetaryAmountCell
+              currency="invoiceItemSearchView.Invoice.Currency"
+              hasCheckBox="true"
+              id="GrossAmount"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.GrossAmount&quot;)"
+              value="invoiceItemSearchView.Amount"/>
+            <MonetaryAmountCell
+              currency="invoiceItemSearchView.Invoice.Currency"
+              enableSort="false"
+              hasCheckBox="true"
+              id="NetAmount"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.NetAmount&quot;)"
+              value="invoiceItemSearchView.NetAmount"/>
+            <MonetaryAmountCell
+              currency="invoiceItemSearchView.Invoice.Currency"
+              hasCheckBox="true"
+              id="CommissionAmount"
+              label="screenHelper.getCommissionLabel(baseDist)"
+              value="invoiceItemSearchView.PrimaryCommissionAmount"/>
+            <MonetaryAmountCell
+              currency="invoiceItemSearchView.Invoice.Currency"
+              enableSort="false"
+              hasCheckBox="true"
+              id="AmountPaid"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.InvoiceItemsLV.NetOwed&quot;)"
+              value="invoiceItemSearchView.Amount - (baseDist typeis AgencyCyclePayment ? invoiceItemSearchView.PaidAmount : invoiceItemSearchView.PromisedAndPaidAmount) - invoiceItemSearchView.GrossAmountWrittenOff - invoiceItemSearchView.UnsettledCommission"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </SearchPanel>
+  </PanelSet>
+</PCF>

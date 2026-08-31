@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CollateralDisbursementSearchView  ==================================================================== -->
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports efficient creation of CollateralDisbursement lists in BillingCenter's views."
+  entity="CollDisbSearchView"
+  exportable="false"
+  primaryEntity="CollateralDisbursement"
+  supertypeEntity="DisbursementSearchView">
+  <viewEntityLink
+    name="Account"
+    path="Collateral.Account"/>
+  <viewEntityColumn
+    name="AccountNumber"
+    path="Collateral.Account.AccountNumber"/>
+</viewEntity>

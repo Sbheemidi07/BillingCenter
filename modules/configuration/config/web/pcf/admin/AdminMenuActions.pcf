@@ -1,0 +1,110 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <MenuActions
+    id="AdminMenuActions">
+    <MenuItem
+      action="NewBillingPlan.go(getCurrency())"
+      id="AdminMenuActions_NewBillingPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewBillingPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.billplancreate"/>
+    <MenuItem
+      action="NewPaymentPlanWizard.go(getCurrency())"
+      id="AdminMenuActions_NewPaymentPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewPaymentPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.pmntplancreate"></MenuItem>
+    <MenuItem
+      action="NewCommissionPlan.go(getCurrency())"
+      id="AdminMenuActions_NewCommissionPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewCommissionPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.commplancreate"></MenuItem>
+    <MenuItem
+      action="NewDelinquencyPlan.go(getCurrency())"
+      id="AdminMenuActions_NewDelinquencyPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewDelinquencyPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.delplancreate"></MenuItem>
+    <MenuItem
+      action="NewAgencyBillPlan.go(getCurrency())"
+      id="AdminMenuActions_NewAgencyBillPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewAgencyBillPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.agencybillplancreate"></MenuItem>
+    <MenuItem
+      action="NewReturnPremiumPlan.go()"
+      id="AdminMenuActions_NewReturnPremiumPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewReturnPremiumPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.retpremplancreate"/>
+    <MenuItem
+      action="NewPaymentAllocationPlan.go()"
+      id="AdminMenuActions_NewPaymentAllocationPlan"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewPaymentAllocationPlan&quot;)"
+      visible="perm.System.admintabview and perm.System.payallocplancreate"/>
+    <MenuItem
+      action="NewChargeBreakdownCategoryType.go()"
+      id="AdminMenuActions_NewChargeBreakdownCategoryType"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewChargeBreakdownCategoryType&quot;)"
+      visible="perm.System.admintabview and perm.System.chargebreakdowncategorytypecreate"/>
+    <MenuItem
+      action="NewCollectionAgency.go()"
+      id="AdminMenuActions_NewCollectionAgency"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewCollectionAgency&quot;)"
+      visible="perm.System.admintabview and perm.System.colagencycreate"/>
+    <MenuItem
+      id="AdminMenuActions_NewChargePattern"
+      label="DisplayKey.get(&quot;Web.ChargePatternsScreen.NewChargePattern&quot;)">
+      <MenuItem
+        action="NewChargePattern.go(&quot;ImmediateCharge&quot;)"
+        id="NewImmediateCharge"
+        label="DisplayKey.get(&quot;Web.ChargePatternsScreen.NewImmediateCharge&quot;)"
+        visible="perm.System.admintabview and perm.System.chargepatterncreate"/>
+      <MenuItem
+        action="NewChargePattern.go(&quot;PassThroughCharge&quot;)"
+        id="NewPassThroughCharge"
+        label="DisplayKey.get(&quot;Web.ChargePatternsScreen.NewPassThroughCharge&quot;)"
+        visible="perm.System.admintabview and perm.System.chargepatterncreate"/>
+      <MenuItem
+        action="NewChargePattern.go(&quot;ProRataCharge&quot;)"
+        id="NewProRataCharge"
+        label="DisplayKey.get(&quot;Web.ChargePatternsScreen.NewProRataCharge&quot;)"
+        visible="perm.System.admintabview and perm.System.chargepatterncreate"/>
+      <MenuItem
+        action="NewChargePattern.go(&quot;RecaptureCharge&quot;)"
+        id="NewRecaptureCharge"
+        label="DisplayKey.get(&quot;Web.ChargePatternsScreen.NewRecaptureCharge&quot;)"
+        visible="perm.System.admintabview and perm.System.chargepatterncreate"/>
+    </MenuItem>
+    <MenuItem
+      action="NewUserWizard.go()"
+      id="AdminMenuActions_NewUser"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewUser&quot;)"
+      visible="perm.User.create and perm.System.useradmin"/>
+    <MenuItem
+      action="NewRole.go()"
+      id="AdminMenuActions_NewRole"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewRole&quot;)"
+      visible="perm.Role.create"/>
+    <MenuItem
+      action="NewGroup.go()"
+      id="AdminMenuActions_NewGroup"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.NewGroup&quot;)"
+      visible="perm.Group.create"/>
+    <MenuItem
+      action="NewAuthorityLimitProfile.go()"
+      id="AdminMenuActions_NewAuthorityLimitProfile"
+      label="DisplayKey.get(&quot;Web.Admin.Menu.AuthorityLimitProfile&quot;)"
+      visible="perm.System.alpmanage"/>
+    <Code><![CDATA[uses gw.api.util.CurrencyUtil
+function getCurrency() : Currency {
+  if(!CurrencyUtil.isMultiCurrencyMode()){
+    return CurrencyUtil.getDefaultCurrency()
+  } else if (Currency.getTypeKeys(true).Count == 1){
+    return Currency.getTypeKeys(true)[0]
+  } 
+  return null
+}
+
+function isMultiCurrencyMode(): boolean {
+  return CurrencyUtil.isMultiCurrencyMode() and Currency.getTypeKeys(true).Count > 1
+}]]></Code>
+  </MenuActions>
+</PCF>

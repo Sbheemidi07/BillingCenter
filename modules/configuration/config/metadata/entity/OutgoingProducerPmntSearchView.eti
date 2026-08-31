@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of OutgoingProducerPmnt lists in BillingCenter's views."
+  entity="OutgoingProducerPmntSearchView"
+  exportable="false"
+  primaryEntity="OutgoingProducerPmnt">
+  <viewEntityLink
+    name="OutgoingPayment"
+    path="ID"/>
+  <viewEntityLink
+    name="Producer"
+    path="ProducerPayment.Producer"/>
+  <viewEntityColumn
+    name="IssueDate"
+    path="IssueDate"/>
+  <viewEntityColumn
+    name="Amount"
+    path="Amount_amt"/>
+  <viewEntityColumn
+    name="PayTo"
+    path="PayTo"/>
+  <viewEntityTypekey
+    name="Status"
+    path="Status"/>
+  <viewEntityTypekey
+    name="PaymentMethod"
+    path="PaymentInstrument.PaymentMethod"/>
+  <viewEntityColumn
+    name="CheckNumber"
+    path="RefNumber"/>
+  <viewEntityTypekey
+    name="Currency"
+    path="ProducerPayment.Producer.Currency"/>
+</viewEntity>

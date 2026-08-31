@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="DBPmntGroupingCriteria"
+  name="DBPmntGroupingCriteria">
+  <typecode
+    code="invoice"
+    desc="Group By Invoice"
+    name="Invoice"/>
+  <typecode
+    code="taccountowner"
+    desc="Group By Policy, Account and Collateral"
+    name="Policy, Account and Collateral"/>
+  <typecode
+    code="customgroup"
+    desc="Group By Custom Payment Group"
+    name="Custom Group"/>
+</typelist>

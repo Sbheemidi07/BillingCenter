@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="collateralDrawdown.createDrawdownAndCharge()"
+    cancelWarning="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.CancelConfirmation&quot;)"
+    id="CollateralManualDrawdownWizard">
+    <LocationEntryPoint
+      signature="CollateralManualDrawdownWizard(collateral : Collateral)"/>
+    <Variable
+      name="collateral"
+      type="Collateral"/>
+    <Variable
+      initialValue="new gw.api.web.collateral.CollateralDrawdownUtil(collateral)"
+      name="collateralDrawdown"
+      type="gw.api.web.collateral.CollateralDrawdownUtil"/>
+    <WizardStep
+      allowNext="collateralDrawdown.getAmount().IsNotZero"
+      id="amountStep"
+      label="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.AmountStepLabel&quot;)"
+      refreshStepsOnExit="true"
+      screen="CollateralManualDrawdownAmountScreen(collateralDrawdown)"
+      title="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.AmountStepTitle&quot;)"/>
+    <WizardStep
+      allowNext="collateralDrawdown.isChargeAmountValid()"
+      available="collateralDrawdown.isCheckboxVisible()"
+      id="chargeStep"
+      label="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.ChargeStepLabel&quot;)"
+      refreshStepsOnExit="true"
+      screen="CollateralManualDrawdownChargeScreen(collateralDrawdown)"
+      title="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.ChargeStepTitle&quot;)"/>
+    <WizardStep
+      id="confirmStep"
+      label="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.ConfirmStepLabel&quot;)"
+      screen="CollateralManualDrawdownConfirmScreen(collateralDrawdown)"
+      title="DisplayKey.get(&quot;Web.CollateralManualDrawdownWizard.ConfirmStepTitle&quot;)"/>
+  </Wizard>
+</PCF>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_TAccountOwnersLV">
+    <Require
+      name="primaryTAccountOwner"
+      type="TAccountOwner"/>
+    <Require
+      name="relatedTAccountOwners"
+      type="TAccountOwner[]"/>
+    <RowIterator
+      editable="false"
+      elementName="tAccountOwner"
+      id="TAccountOwnersIterator"
+      value="relatedTAccountOwners"
+      valueType="entity.TAccountOwner[]">
+      <ToolbarFilter
+        id="selectedCurrencyFilter"
+        label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+        name="selectedCurrency">
+        <ToolbarFilterOptionGroup
+          filterType="gw.api.filters.IBeanFilter"
+          filters="gw.pcf.currencyfilters.CurrencyFilters.getTAccountOwnerCurrencyFilters(primaryTAccountOwner)"/>
+      </ToolbarFilter>
+      <Row>
+        <TextCell
+          enableSort="false"
+          id="TAccountOwner"
+          label="DisplayKey.get(&quot;Web.TAccountOwners.TAccountOwner&quot;)"
+          value="tAccountOwner.MainTAccountOwnerForCurrencyGroup"
+          valueType="entity.TAccountOwner"/>
+        <TextCell
+          enableSort="false"
+          id="Type"
+          label="DisplayKey.get(&quot;Web.TAccountOwners.Type&quot;)"
+          value="(typeof tAccountOwner).DisplayName"/>
+        <TypeKeyCell
+          id="Currency"
+          label="DisplayKey.get(&quot;Web.TAccountOwners.Currency&quot;)"
+          value="tAccountOwner.Currency"
+          valueType="typekey.Currency"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

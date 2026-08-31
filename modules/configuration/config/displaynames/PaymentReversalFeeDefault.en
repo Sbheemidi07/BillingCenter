@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="PaymentReversalFeeDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.PaymentReversalFeeDefault") </DisplayName>
+</Entity>

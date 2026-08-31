@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ActivitySearchDV">
+    <Require
+      name="searchCriteria"
+      type="gw.search.ActivitySearchCriteria"/>
+    <Variable
+      name="user"
+      type="entity.User"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.ActivitySearchDV.SearchCriteria&quot;)"/>
+      <RangeInput
+        editable="true"
+        id="ActivityPatternCriterion"
+        label="DisplayKey.get(&quot;Web.ActivitySearchDV.ActivityPattern&quot;)"
+        value="searchCriteria.ActivityPattern"
+        valueRange="gw.api.web.admin.ActivityPatternsUtil.getAllActivityPatterns()"
+        valueType="entity.ActivityPattern"/>
+      <AltUserInput
+        editable="true"
+        id="AssignedToUserCriterion"
+        label="DisplayKey.get(&quot;Web.ActivitySearchDV.AssignedToUser&quot;)"
+        value="searchCriteria.AssignedToUser"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

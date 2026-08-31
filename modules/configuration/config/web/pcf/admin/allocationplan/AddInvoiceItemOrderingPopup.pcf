@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="AddInvoiceItemOrderingPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AddInvoiceItemOrderingPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AddInvoiceItemOrderingPopup(paymentAllocationPlan : PaymentAllocationPlan)"/>
+    <Variable
+      name="paymentAllocationPlan"
+      type="PaymentAllocationPlan"/>
+    <Screen>
+      <Toolbar>
+        <CheckedValuesToolbarButton
+          allCheckedRowsAction="CheckedValues.each(\ ordering -&gt; paymentAllocationPlan.addInvoiceItemOrderingFor(ordering)); CurrentLocation.commit()"
+          id="AddSelectedInvoiceItemOrderings"
+          iterator="InvoiceItemOrderingLV"
+          label="DisplayKey.get(&quot;Web.AddInvoiceItemOrderingPopup.Add&quot;)"/>
+      </Toolbar>
+      <ListViewPanel
+        id="InvoiceItemOrderingLV">
+        <RowIterator
+          checkBoxVisible="CurrentLocation.InEditMode"
+          editable="true"
+          elementName="invoiceItemOrdering"
+          hasCheckBoxes="true"
+          id="InvoiceItemOrderings"
+          value="OrderingsNotOnPlan"
+          valueType="java.util.List&lt;typekey.InvoiceItemOrderingType&gt;">
+          <Row>
+            <TextCell
+              id="InvoiceItemOrderingName"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemOrderingPopup.Name&quot;)"
+              value="invoiceItemOrdering.DisplayName"/>
+            <TextCell
+              id="DistributionFilterDescription"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemOrderingPopup.Description&quot;)"
+              value="invoiceItemOrdering.Description"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+    <Code><![CDATA[property get OrderingsNotOnPlan(): java.util.List<InvoiceItemOrderingType> {
+    return InvoiceItemOrderingType.getTypeKeys(false).where(\ ordering -> paymentAllocationPlan.getInvoiceItemOrderingFor(ordering) == null)
+}]]></Code>
+  </Popup>
+</PCF>

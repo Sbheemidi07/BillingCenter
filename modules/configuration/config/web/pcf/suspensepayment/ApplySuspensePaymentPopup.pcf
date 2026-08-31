@@ -1,0 +1,186 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="applySuspensePaymentToTarget()"
+    canEdit="true"
+    id="ApplySuspensePaymentPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.ApplySuspensePaymentPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="ApplySuspensePaymentPopup(suspensePayment : SuspensePayment)"/>
+    <Variable
+      name="suspensePayment"
+      type="SuspensePayment"/>
+    <Variable
+      initialValue="new gw.api.web.payment.SuspensePaymentUtil()"
+      name="suspensePaymentUtil"
+      type="gw.api.web.payment.SuspensePaymentUtil"/>
+    <Variable
+      initialValue="gw.plugin.Plugins.get(gw.plugin.payment.ISuspensePayment)"
+      name="suspensePaymentPlugin"
+      type="gw.plugin.payment.ISuspensePayment"/>
+    <Variable
+      initialValue="suspensePayment.CurrentApplyTo"
+      name="applyTo"
+      type="SuspensePaymentApplyTo"/>
+    <Variable
+      initialValue="suspensePayment.AccountNumber "
+      name="accountNumber"
+      type="java.lang.String"/>
+    <Variable
+      initialValue="suspensePayment.PolicyNumber"
+      name="policyNumber"
+      type="java.lang.String"/>
+    <Variable
+      initialValue="suspensePayment.ProducerName"
+      name="producerName"
+      type="java.lang.String"/>
+    <Variable
+      name="targetAccount"
+      type="Account"/>
+    <Variable
+      name="targetPolicyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      name="targetProducer"
+      type="Producer"/>
+    <Screen
+      id="ApplySuspensePaymentScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="CurrentLocation.commit();AgencyBillExecutedPayments.push(targetProducer);"
+          id="ProducerUpdate"
+          label="DisplayKey.get(&quot;Button.Update&quot;)"
+          shortcut="S"
+          visible="applyTo == SuspensePaymentApplyTo.TC_PRODUCER"/>
+        <EditButtons
+          updateVisible="applyTo != SuspensePaymentApplyTo.TC_PRODUCER"/>
+      </Toolbar>
+      <DetailViewPanel
+        id="ApplySuspensePaymentDV">
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.ApplySuspensePaymentPopup.Target&quot;)"/>
+          <Choice
+            id="AccountChoice"
+            option="SuspensePaymentApplyTo.TC_ACCOUNT.Code"
+            value="applyTo"
+            valueType="typekey.SuspensePaymentApplyTo">
+            <TextInput
+              conversionExpression="(PickedValue as Account).AccountNumber"
+              editable="true"
+              id="AccountNumber"
+              label="DisplayKey.get(&quot;Web.ApplySuspensePaymentPopup.AccountNumber&quot;)"
+              validationExpression="updateAndValidateAccount()"
+              value="accountNumber">
+              <MenuItem
+                action="AccountSearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="AccountPicker"/>
+            </TextInput>
+          </Choice>
+          <Choice
+            id="PolicyChoice"
+            option="SuspensePaymentApplyTo.TC_POLICY.Code"
+            value="applyTo"
+            valueType="typekey.SuspensePaymentApplyTo">
+            <TextInput
+              conversionExpression="(PickedValue as PolicyPeriod).PolicyNumber"
+              editable="true"
+              id="PolicyNumber"
+              label="DisplayKey.get(&quot;Web.ApplySuspensePaymentPopup.PolicyNumber&quot;)"
+              validationExpression="updateAndValidatePolicy()"
+              value="policyNumber">
+              <MenuItem
+                action="PolicySearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="PolicyPicker"/>
+            </TextInput>
+          </Choice>
+          <Choice
+            id="ProducerChoice"
+            option="SuspensePaymentApplyTo.TC_PRODUCER.Code"
+            value="applyTo"
+            valueType="typekey.SuspensePaymentApplyTo">
+            <TextInput
+              conversionExpression="(PickedValue as Producer).Name"
+              editable="true"
+              id="ProducerName"
+              label="DisplayKey.get(&quot;Web.ApplySuspensePaymentPopup.ProducerName&quot;)"
+              validationExpression="updateAndValidateProducer()"
+              value="producerName">
+              <MenuItem
+                action="ProducerSearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="ProducerPicker"/>
+              <PostOnChange/>
+            </TextInput>
+          </Choice>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="SuspensePaymentTransactionsLV(suspensePayment)"/>
+    </Screen>
+    <Code><![CDATA[uses gw.api.util.DisplayableException
+
+// validationExpression expects an error string or null for success
+function updateAndValidateAccount() : String {
+  targetAccount = suspensePaymentPlugin.findAccountToApply(accountNumber)
+  if (applyTo == SuspensePaymentApplyTo.TC_ACCOUNT and (targetAccount == null)) {
+    return DisplayKey.get("Web.ApplySuspensePaymentPopup.Error.AccountNotFound")
+  } else {
+    return null
+  }
+}
+
+function updateAndValidatePolicy() : String {
+  targetPolicyPeriod = suspensePaymentPlugin.findPolicyPeriodToApply(policyNumber)
+  if (applyTo == SuspensePaymentApplyTo.TC_POLICY and (targetPolicyPeriod == null)) {
+    return DisplayKey.get("Web.ApplySuspensePaymentPopup.Error.PolicyNotFound")
+  } else {
+    return null
+  }
+}
+
+function updateAndValidateProducer() : String {
+  targetProducer = suspensePaymentPlugin.findProducerToApply(producerName)
+  if (applyTo == SuspensePaymentApplyTo.TC_PRODUCER and (targetProducer == null)) {
+    return DisplayKey.get("Web.ApplySuspensePaymentPopup.Error.ProducerNotFound")
+  } else {
+    return null
+  }
+}
+
+function applySuspensePaymentToTarget() {
+  switch(applyTo) {
+    case SuspensePaymentApplyTo.TC_ACCOUNT:
+        if (suspensePayment.Currency != targetAccount.Currency) {
+          throw new DisplayableException(DisplayKey.get("Web.ApplySuspensePaymentPopup.Error.AccountCurrencyMismatch"))
+        }
+        suspensePayment.applyTo(targetAccount)
+        break
+    case SuspensePaymentApplyTo.TC_POLICY:
+        if (suspensePayment.Currency != targetPolicyPeriod.Currency) {
+          throw new DisplayableException(DisplayKey.get("Web.ApplySuspensePaymentPopup.Error.PolicyCurrencyMismatch"))
+        }
+        suspensePayment.applyTo(targetPolicyPeriod)
+        break
+    case SuspensePaymentApplyTo.TC_PRODUCER:
+        if (suspensePayment.Currency != targetProducer.Currency) {
+          throw new DisplayableException(DisplayKey.get("Web.ApplySuspensePaymentPopup.Error.ProducerCurrencyMismatch"))
+        }
+        suspensePayment.applyTo(targetProducer)
+        break
+    default:
+        throw new DisplayableException(DisplayKey.get("Java.Validation.MissingRequired", DisplayKey.get("Web.ApplySuspensePaymentPopup.AccountNumber")
+            + ", " + DisplayKey.get("Web.ApplySuspensePaymentPopup.PolicyNumber")
+            + ", " + DisplayKey.get("Web.ApplySuspensePaymentPopup.ProducerName")))
+  }
+}]]></Code>
+  </Popup>
+</PCF>

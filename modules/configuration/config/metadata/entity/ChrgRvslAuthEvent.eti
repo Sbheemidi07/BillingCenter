@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains a foreign key to the Charge Reversal bean"
+  entity="ChrgRvslAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="ChargeReversalID"
+    desc="The associated approvable bean."
+    fkentity="ChargeReversal"
+    name="ChargeReversal"
+    nullok="false"/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

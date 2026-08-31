@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    canVisit="perm.Account.chrgcmsnrateoverride"
+    id="CommissionRatesPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.CommissionRatesPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="CommissionRatesPopup(charges : Charge[])"/>
+    <Variable
+      name="charges"
+      type="Charge[]"/>
+    <Variable
+      name="isAgencyBillCharge"
+      type="Boolean"/>
+    <Screen
+      id="CommissionRatesScreen">
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"/>
+      </Toolbar>
+      <!-- List of Charges that have been selected to be held -->
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.CommissionRatesPopup.Info&quot;)"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="ChargesLV(charges, false, 2, true, false, false)"/>
+    </Screen>
+  </Popup>
+</PCF>

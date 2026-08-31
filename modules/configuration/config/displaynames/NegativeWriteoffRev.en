@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Entity
+  name="NegativeWriteoffRev">
+  <Columns>
+    <Column
+      beanPath="NegativeWriteoffRev.NegativeWriteoff"
+      name="NegativeWriteOff"/>
+  </Columns>
+  <DisplayName><![CDATA[
+      gw.api.locale.DisplayKey.get("Java.NegativeWriteoffRev.DisplayName", NegativeWriteOff)]]></DisplayName>
+</Entity>

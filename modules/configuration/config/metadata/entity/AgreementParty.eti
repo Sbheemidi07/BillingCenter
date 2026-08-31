@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="AgreementParty"
+  extendable="true">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.coinsurance.impl.AgreementPartyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.coinsurance.impl.AgreementPartyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.coinsurance.AgreementPartyPublicMethods"
+    impl="com.guidewire.bc.domain.coinsurance.impl.AgreementPartyImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The FixedID from PolicyCenter for this party"
+    name="FixedID"
+    nullok="false"
+    type="publicid"/>
+  <column
+    desc="The percentage taken by this party for the given coinsurance agreement"
+    name="CoinsuranceShare"
+    nullok="false"
+    type="decimal">
+    <columnParam
+      name="precision"
+      value="5"/>
+    <columnParam
+      name="scale"
+      value="2"/>
+  </column>
+  <typekey
+    desc="Identifies this party's role on the coinsurance agreement"
+    name="CoinsuranceRole"
+    nullok="false"
+    typelist="CoinsuranceRole"/>
+  <foreignkey
+    desc="The producer ID of the party that is the participant"
+    fkentity="Producer"
+    name="Party"
+    nullok="false"/>
+  <foreignkey
+    desc="The producer code ID of the party that is the participant"
+    fkentity="ProducerCode"
+    name="PartyCode"
+    nullok="false"/>
+  <column
+    default="false"
+    desc="Whether this agreement party represents our share of the agreement. There can be only one of these per agreement"
+    name="OurParty"
+    nullok="false"
+    type="bit"/>
+  <foreignkey
+    desc="If specified, this producer code and its producer should be set as the overriding payer for any charges associated with this agreement party"
+    fkentity="ProducerCode"
+    name="OverridingPayerCode"
+    nullok="true"/>
+</delegate>

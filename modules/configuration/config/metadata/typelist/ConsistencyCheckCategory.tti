@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines categories for the BillingCenter ConsistencyCheckTypes."
+  name="ConsistencyCheckCategory">
+  <typecode
+    code="Accounting"
+    desc="The consistency check category for Accounting including transactions, line items, and T-Accounts."
+    name="Accounting"/>
+  <typecode
+    code="AgencyBill"
+    desc="The consistency check category for Agency Bill."
+    name="Agency Bill"/>
+  <typecode
+    code="Base"
+    desc="The consistency check category for base features of BillingCenter such as payments and invoices."
+    name="Base"/>
+  <typecode
+    code="Collateral"
+    desc="The consistency check category for Collateral."
+    name="Collateral"/>
+  <typecode
+    code="Commission"
+    desc="The consistency check category for Commission."
+    name="Commission"/>
+  <typecode
+    code="Contacts"
+    desc="The consistency check category for Contacts."
+    name="Contacts"/>
+  <typecode
+    code="FundsTracking"
+    desc="The consistency check category for Funds Tracking."
+    name="Funds Tracking"/>
+  <typecode
+    code="Holds"
+    desc="The consistency check category for Holds."
+    name="Holds"/>
+  <typecode
+    code="ListBill"
+    desc="The consistency check category for List Bill."
+    name="List Bill"/>
+  <typecode
+    code="Multicurrency"
+    desc="The consistency check category for Multicurrency."
+    name="Multicurrency"/>
+</typelist>

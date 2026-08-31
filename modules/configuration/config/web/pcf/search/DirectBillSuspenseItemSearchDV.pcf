@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="DirectBillSuspenseItemSearchDV">
+    <Require
+      name="searchCriteria"
+      type="gw.search.DirectSuspPmntItemSearchCriteria"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchDV.SearchCriteria&quot;)"/>
+      <DateInput
+        editable="true"
+        id="EarliestDateCriterion"
+        label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchDV.EarliestDate&quot;)"
+        value="searchCriteria.EarliestDate"/>
+      <DateInput
+        editable="true"
+        id="LatestDateCriterion"
+        label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchDV.LatestDate&quot;)"
+        value="searchCriteria.LatestDate"/>
+      <TypeKeyInput
+        editable="true"
+        id="CurrencyCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentSearchDV.Currency&quot;)"
+        value="searchCriteria.Currency"
+        valueType="typekey.Currency"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+        <PostOnChange
+          onChange="blankMinimumAndMaximumFields()"/>
+      </TypeKeyInput>
+      <MonetaryAmountInput
+        available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+        editable="true"
+        id="MinAmountCriterion"
+        label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchDV.MinAmount&quot;)"
+        value="searchCriteria.MinAmount"/>
+      <MonetaryAmountInput
+        available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+        editable="true"
+        id="MaxAmountCriterion"
+        label="DisplayKey.get(&quot;Web.DirectBillSuspenseItemSearchDV.MaxAmount&quot;)"
+        value="searchCriteria.MaxAmount"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+    <Code><![CDATA[function blankMinimumAndMaximumFields() {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

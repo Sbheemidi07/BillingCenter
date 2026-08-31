@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="TransferPolicyRoleScreen">
+    <Require
+      name="policyTransfer"
+      type="PolTransferByRole"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="TransferPolicyRoleDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.TransferPolicyProducer.SourceProducerCode&quot;)"/>
+        <TypeKeyInput
+          editable="true"
+          filter="VALUES.toList().where(\key -&gt; not policyTransfer.PolicyPeriod.AgencyBill or PolicyRole.TC_PRIMARY != null)"
+          id="Role"
+          label="DisplayKey.get(&quot;Web.TransferPolicyProducer.Role&quot;)"
+          value="policyTransfer.RoleToTransfer"
+          valueType="typekey.PolicyRole">
+          <PostOnChange
+            deferUpdate="false"/>
+        </TypeKeyInput>
+        <TextInput
+          id="Producer"
+          label="DisplayKey.get(&quot;Web.TransferPolicyProducer.Producer&quot;)"
+          value="getCurrentProducer(policyTransfer.RoleToTransfer)"/>
+        <TextInput
+          id="Code"
+          label="DisplayKey.get(&quot;Web.TransferPolicyProducer.Code&quot;)"
+          value="getCurrentCode(policyTransfer.RoleToTransfer)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[function getCurrentProducer(role : PolicyRole) : String {
+  var currentProducer = policyTransfer.PolicyPeriod.getDefaultProducerCodeForRole(role)
+  return (currentProducer == null) ? DisplayKey.get("Web.TransferPolicyProducer.None") : currentProducer.Producer.DisplayName
+}
+
+function getCurrentCode(role : PolicyRole) : String {
+  var currentProducer = policyTransfer.PolicyPeriod.getDefaultProducerCodeForRole(role)
+  return (currentProducer == null) ? DisplayKey.get("Web.TransferPolicyProducer.None") : currentProducer.Code
+}]]></Code>
+  </Screen>
+</PCF>

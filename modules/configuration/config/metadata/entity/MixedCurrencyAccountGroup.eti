@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Groups a set of mixed currency BillingCenter splinter accounts that correspond to one mixed currency PolicyCenter account. The group can contain at most one splinter account per currency."
+  entity="MixedCurrencyAccountGroup"
+  exportable="false"
+  extendable="true"
+  table="accountgroup"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.MixedCurrencyAccountGroupPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.MixedCurrencyAccountGroupImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="MainAccountID"
+    desc="The central (initial) account for the group. (This is the PolicyCenter account.)"
+    exportasid="true"
+    fkentity="Account"
+    name="MainAccount"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="AccountCurrencyGroup"
+    desc="All of the account currency groups associated to this mixed currency account group"
+    name="AccountCurrencyGroups"
+    setterScriptability="doesNotExist"/>
+</entity>

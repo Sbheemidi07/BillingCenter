@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This screen is one of the steps in the New Reversal wizard.  It is where the user will search for the
+  transaction to reverse -->
+  <Screen
+    id="Multicurrency_NewChargeReversalAccountChargesScreen">
+    <Require
+      name="reversal"
+      type="ChargeReversal"/>
+    <Require
+      name="accountID"
+      type="gw.pl.persistence.core.Key"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="ChargeSourceDV">
+      <InputColumn>
+        <TextInput
+          boldLabel="true"
+          id="Charge"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalAccountChargesScreen.Charge&quot;)"
+          value="reversal.Charge"
+          valueType="entity.Charge"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <CardViewPanel>
+      <Card
+        id="Charge"
+        title="DisplayKey.get(&quot;Web.NewChargeReversalChargeSearchScreen.ChargeCard&quot;)">
+        <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls whether to clear the bundle before querying. -->
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="charges"
+          search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+          searchCriteria="gw.search.Multicurrency_ReversibleChargeSearchCriteria.initializeSearchCriteria(accountID)"
+          searchCriteriaType="gw.search.Multicurrency_ReversibleChargeSearchCriteria"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;Charge&gt;">
+          <PanelRef
+            def="Multicurrency_ChargeSearchDV(searchCriteria, false)">
+            <Toolbar/>
+          </PanelRef>
+          <PanelRef
+            def="Multicurrency_NewChargeReversalChargesLV(reversal, charges)"/>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

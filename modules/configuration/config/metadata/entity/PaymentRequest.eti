@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents a payment request for non-responsive payments"
+  entity="PaymentRequest"
+  platform="false"
+  table="paymentrequest"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.PaymentRequestInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.PaymentRequestImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.PaymentRequestPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.PaymentRequestImpl"/>
+  <implementsEntity
+    name="Validatable"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="PaymentInstrumentID"
+    desc="The PaymentInstrument associated with this payment request."
+    fkentity="PaymentInstrument"
+    loadable="true"
+    name="PaymentInstrument"
+    nullok="false"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    amountRange="nonnegative"
+    desc="The amount to be charged"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <column
+    desc="The date a Payment is drafted"
+    name="DraftDate"
+    nullok="false"
+    type="dateonly"/>
+  <column
+    desc="The date a Payment Request is created"
+    name="RequestDate"
+    nullok="false"
+    type="dateonly"/>
+  <column
+    desc="The next date at which the PaymentRequest should be picked up by the batch process to have its Status updated to the next state"
+    name="StatusDate"
+    nullok="false"
+    type="dateonly"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account associated with this payment request"
+    fkentity="Account"
+    name="Account"
+    nullok="false"/>
+  <foreignkey
+    columnName="InvoiceID"
+    desc="The invoice associated with this payment request"
+    fkentity="AccountInvoice"
+    name="Invoice"
+    nullok="true"/>
+  <typekey
+    desc="Status of the payment request."
+    name="Status"
+    nullok="false"
+    typelist="PaymentRequestStatus"/>
+  <events/>
+  <column
+    desc="Stores the due date of the payment request, used when no invoice is associated with it"
+    name="DueDate"
+    nullok="true"
+    type="dateonly"/>
+  <index
+    desc="Index on invoice id and status for payment request batch process"
+    name="invoicebystatus">
+    <indexcol
+      keyposition="1"
+      name="InvoiceID"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+    <indexcol
+      keyposition="3"
+      name="Status"/>
+  </index>
+</entity>

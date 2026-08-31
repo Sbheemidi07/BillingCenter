@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <CardViewPanel
+    id="AccountContactCV">
+    <Require
+      name="contact"
+      type="AccountContact"/>
+    <Card
+      id="ContactDetailCard"
+      title="DisplayKey.get(&quot;Web.AccountContactCV.ContactInfo&quot;)">
+      <PanelRef
+        def="AccountContactDetailDV(contact, true)"/>
+    </Card>
+    <Card
+      id="CorrespondenceDetailCard"
+      title="DisplayKey.get(&quot;Web.AccountContactCV.Correspondence&quot;)">
+      <PanelRef
+        def="AccountContactCorrespondenceDV(contact)"/>
+    </Card>
+  </CardViewPanel>
+</PCF>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodjournalview"
+    id="Multicurrency_ProducerDetailJournal"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.ProducerDetailJournal.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_ProducerDetailJournal(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <ScreenRef
+      def="Multicurrency_JournalScreen(producer, producer.findRelatedTAccountOwnersForAllCurrencies())"/>
+  </Page>
+</PCF>

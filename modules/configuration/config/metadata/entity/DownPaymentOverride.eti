@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="DownPaymentOverride modifies a PaymentPlan by overriding the down payment percent"
+  entity="DownPaymentOverride"
+  supertype="PaymentPlanModifier">
+  <implementsInterface
+    iface="gw.api.domain.invoice.PaymentPlanModifierMethods"
+    impl="gw.paymentplanmodifier.DownPaymentOverrideMethodsImpl"/>
+  <column
+    default="0"
+    name="DownPaymentPercent"
+    nullok="false"
+    type="percentagedec"/>
+</subtype>

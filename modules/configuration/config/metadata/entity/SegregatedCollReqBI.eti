@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used with collateral"
+  displayName="Collateral Requirement Billing Instruction"
+  entity="SegregatedCollReqBI"
+  supertype="CltlBillingInstruction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.BillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.SegregatedCollReqBIImpl"/>
+  <foreignkey
+    columnName="SegregatedCollReqID"
+    desc="The segregated collateral requirement that owns this"
+    fkentity="CollateralRequirement"
+    name="SegregatedCollReq"
+    nullok="true"/>
+</subtype>

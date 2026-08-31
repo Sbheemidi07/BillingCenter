@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="ChargeBreakdownItem"
+  desc="A ChargeBreakdownItem specifies the amount of a Charge used for a particular set of ChargeBreakdownCategories"
+  supertype="BreakdownItem">
+  <implementsInterface
+      iface="com.guidewire.bc.domain.accounting.ChargeBreakdownItemPublicMethods"
+      impl="com.guidewire.bc.domain.accounting.impl.ChargeBreakdownItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ChargeBreakdownItemInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeBreakdownItemImpl"/>
+  <foreignkey
+    columnName="ChargeID"
+    desc="The charge that this breakdown item itemizes"
+    fkentity="Charge"
+    name="Charge"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <column
+    desc="Optional description"
+    name="Description"
+    nullok="true"
+    type="shorttext"/>
+  <column
+    default="true"
+    desc="Whether charges earn commission on the amount of this breakdown item"
+    name="Commissionable"
+    nullok="false"
+    type="bit"/>
+  <array
+    arrayentity="BreakdownItemToCategoryJoinEntity"
+    arrayfield="BreakdownItem"
+    desc="The categories for which the charge amount was used"
+    name="CategoryJoinEntities"
+    owner="true"
+    getterScriptability="hidden"
+    setterScriptability="hidden"/>
+  <dbcheckbuilder
+      className="com.guidewire.bc.system.database.dbchecks.accounting.ChargeBreakdownItemDBCheckBuilder"/>  
+</subtype>

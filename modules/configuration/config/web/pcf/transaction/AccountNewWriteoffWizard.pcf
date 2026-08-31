@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteoff.WriteOff.doWriteOffWithApproval()"
+    cancelWarning="DisplayKey.get(&quot;Web.NewWriteoffWizard.CancelConfirmation&quot;)"
+    id="AccountNewWriteoffWizard">
+    <LocationEntryPoint
+      signature="AccountNewWriteoffWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="createTargetOfWriteOff()"
+      name="targetOfWriteoff"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      allowNext="targetOfWriteoff != null"
+      available="!account.isListBill()"
+      id="TargetStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Target.Label&quot;)"
+      screen="AccountNewWriteoffWizardTargetStepScreen(account, targetOfWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Target.Title&quot;)"
+      visible="!account.isListBill()"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Label&quot;)"
+      onEnter="createUIWriteOff()"
+      onExit="onExitFromDetailsStep()"
+      screen="NewWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Label&quot;)"
+      screen="NewWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[
+              function onExitFromDetailsStep() {
+                uiWriteoff.initiateApprovalActivityIfUserLacksAuthority()
+              }
+
+              function createUIWriteOff() {
+                if (uiWriteoff == null || uiWriteoff.WriteOff.TAccountOwner != targetOfWriteoff.TAccountOwner) {
+                  if (uiWriteoff != null) {
+                    uiWriteoff.cleanupBeforeDiscard()
+                  }
+                  var writeOff = new gw.api.web.accounting.WriteOffFactory(CurrentLocation).createChargeGrossWriteOff(targetOfWriteoff.TAccountOwner)
+                  uiWriteoff = new gw.api.web.accounting.UIWriteOffCreation(writeOff)
+                }
+              }
+
+              function createTargetOfWriteOff() : gw.api.web.accounting.TAccountOwnerReference {
+                var reference = new gw.api.web.accounting.TAccountOwnerReference()
+                reference.TAccountOwner = account
+                return reference
+              }
+      ]]></Code>
+  </Wizard>
+</PCF>

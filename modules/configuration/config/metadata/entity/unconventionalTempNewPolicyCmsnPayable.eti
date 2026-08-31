@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="unconventionalTempNewPolicyCmsnPayable"
+  desc="Temporary table to hold details about new PolicyCmsnPayables during upgrade"
+  table="unctmpnewplcycmsnpayable"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  extendable="false"
+  temporary="true"
+  type="nonkeyable"
+  replicable="false">
+  <column
+    name="NewTransactionID"
+    nullok="false"
+    type="softentityreference"/>
+  <column
+    name="OldTransactionID"
+    nullok="false"
+    type="softentityreference"/>
+  <column
+    name="amount"
+    type="money"
+    nullok="false"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+</entity>

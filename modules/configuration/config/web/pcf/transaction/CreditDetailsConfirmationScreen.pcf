@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CreditDetailsConfirmationScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="credit"
+      type="Credit"/>
+    <Variable
+      initialValue="credit.getOpenApprovalActivity()"
+      name="approvalActivity"
+      type="entity.CreditApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="ConfirmDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.ClickFinish&quot;)"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.Credit.Confirmation&quot;, gw.api.financials.MonetaryAmounts.render(credit.Amount), account)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"/>
+  </Screen>
+</PCF>

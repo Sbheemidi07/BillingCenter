@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PlcyCorrespondenceEntry  ==================================================================== -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents an entry in an PolicyPeriodContact's CorrespondenceTypes array."
+  entity="PlcyCorrespondenceEntry"
+  table="plcycorrespondenceentry"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="PolicyPeriodContactID"
+    desc="FK to container"
+    fkentity="PolicyPeriodContact"
+    getterScriptability="hidden"
+    name="PolicyPeriodContact"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    name="PlcyCorrespondenceType"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PlcyCorrespondenceType"/>
+</entity>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="A record of when a user tries to perform an action that draws down on that user's authority limit. Useful for the implementation of aggregate authority limits by user."
+  entity="AuthorityEvent"
+  final="false"
+  loadable="false"
+  table="authorityevent"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="UserID"
+    desc="The user attempting to perform this action."
+    fkentity="User"
+    name="User"
+    nullok="false"/>
+</entity>

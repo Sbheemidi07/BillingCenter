@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="Multicurrency_UseOfFundsPopup"
+    title="DisplayKey.get(&quot;Web.UseOfFundsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_UseOfFundsPopup(fundsUseTracker :  FundsUseTracker)"/>
+    <Variable
+      name="fundsUseTracker"
+      type="FundsUseTracker"/>
+    <Screen>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextInput
+            action="fundsUseTracker.openTrackableDetailsForAllCurrencies()"
+            actionAvailable="fundsUseTracker.TypeBeingTracked != FundsUseType.TC_UNAPPLIEDFUND"
+            boldValue="true"
+            id="source"
+            value="DisplayKey.get(&quot;Web.FundsUse.LongDescription&quot;, fundsUseTracker.Description, fundsUseTracker.EventDate.format(&quot;short&quot;), fundsUseTracker.TotalAmount.render())"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="Multicurrency_FundsAllotmentLV(fundsUseTracker)">
+        <Toolbar/>
+      </PanelRef>
+    </Screen>
+  </Popup>
+</PCF>

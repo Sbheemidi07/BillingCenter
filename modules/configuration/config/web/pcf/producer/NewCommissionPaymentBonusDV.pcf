@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="canEdit"
+    id="NewCommissionPaymentBonusDV">
+    <Require
+      name="bonusPayment"
+      type="BonusCmsnPayment"/>
+    <Require
+      name="producer"
+      type="Producer"/>
+    <Require
+      name="canEdit"
+      type="Boolean"/>
+    <Variable
+      name="selectedPolicyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new gw.api.web.policy.PolicySearchConverter()"
+      name="policySearchConverter"
+      type="gw.api.web.policy.PolicySearchConverter"/>
+    <InputColumn>
+      <Label
+        id="BonusDetails"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusDV.Details&quot;)"/>
+      <MonetaryAmountInput
+        currency="bonusPayment.Currency"
+        editable="true"
+        id="Amount"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusDV.Amount&quot;)"
+        required="true"
+        value="bonusPayment.Amount"/>
+      <RangeInput
+        editable="true"
+        id="ProducerCode"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusDV.ProducerCode&quot;)"
+        value="bonusPayment.ProducerCode"
+        valueRange="producer.ProducerCodes"
+        valueType="entity.ProducerCode"/>
+      <TextInput
+        editable="true"
+        id="Policy"
+        inputConversion="policySearchConverter.getPolicyPeriod(VALUE)"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusDV.PolicyPeriod&quot;)"
+        value="selectedPolicyPeriod"
+        valueType="entity.PolicyPeriod">
+        <MenuItem
+          action="PolicySearchPopup.push()"
+          icon="&quot;search&quot;"
+          iconType="svgFileName"
+          id="PolicyPicker"/>
+        <PostOnChange/>
+      </TextInput>
+      <RangeInput
+        editable="true"
+        id="PolicyCommission"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentBonusDV.PolicyCommission&quot;)"
+        value="bonusPayment.PolicyCommission"
+        valueRange="PolicyCommissionsForThisProducer"
+        valueType="entity.PolicyCommission">
+        <PostOnChange/>
+      </RangeInput>
+    </InputColumn>
+    <Code><![CDATA[property get PolicyCommissionsForThisProducer() : PolicyCommission[] {
+  if (selectedPolicyPeriod != null) {
+    return selectedPolicyPeriod.PolicyCommissions.where( \ elt -> elt.ProducerCode.Producer.equals(producer))
+  }
+  
+  return null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

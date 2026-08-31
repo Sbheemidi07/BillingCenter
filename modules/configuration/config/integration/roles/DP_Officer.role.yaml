@@ -1,0 +1,11 @@
+name: "DP Officer"
+# This role does not grant any access to the System REST APIs
+endpoints: []
+accessibleFields:
+  "*":
+    edit:
+    - "*public"
+    - "*internal"
+    view:
+    - "*public"
+    - "*internal"

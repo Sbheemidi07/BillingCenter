@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="invoiceDayChangeHelper.updateInvoiceDay()"
+    canEdit="true"
+    id="InvoiceDayChangerPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.InvoiceDays&quot;)">
+    <LocationEntryPoint
+      signature="InvoiceDayChangerPopup(invoiceStream: entity.InvoiceStream)"/>
+    <Variable
+      name="invoiceStream"
+      type="InvoiceStream"/>
+    <Variable
+      initialValue="new gw.api.web.invoice.InvoiceDayChangeHelper(invoiceStream)"
+      name="invoiceDayChangeHelper"
+      type="gw.api.web.invoice.InvoiceDayChangeHelper"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <InputSetRef
+            def="InvoiceStreamAnchorDateInputSet(invoiceDayChangeHelper, true)"
+            mode="invoiceStream.Periodicity"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

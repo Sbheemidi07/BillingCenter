@@ -1,0 +1,76 @@
+<?xml version="1.0"?>
+<entity
+  final="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolicyPeriodLayer"
+  desc="A policy period layer of risk within a policy tower, which may or may not be coinsured"
+  table="policyperiodlayer"
+  type="retireable">
+  <implementsEntity
+    name="PolicyPeriodAgreement"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    desc="The tower to which the owning entity (policy period) and its risk layer belongs"
+    fkentity="PolicyPeriodTower"
+    name="ForeignEntity"
+    nullok="false"/>
+  <column
+    desc="The fixed ID of the policy layer, from PolicyCenter"
+    name="LayerFixedID"
+    nullok="false"
+    type="publicid"/>
+  <monetaryamount
+    amountColumnName="LimitAmount"
+    amountRange="nonnegative"
+    desc="The maximum value of the risk layer"
+    name="LimitAmount"
+    nullok="true"
+    scaleToCurrency="true">
+    <tag
+      name="ExcludeFromSilo"/>
+  </monetaryamount>
+  <monetaryamount
+    amountColumnName="ExcessAmount"
+    amountRange="nonnegative"
+    desc="The starting, or attachment, point of the risk layer"
+    name="ExcessAmount"
+    nullok="false"
+    scaleToCurrency="true">
+    <tag
+      name="ExcludeFromSilo"/>
+  </monetaryamount>
+  <column
+    default="false"
+    desc="Whether this layer is coinsured"
+    name="Coinsured"
+    nullok="false"
+    type="bit"/>
+  <array
+    desc="The parties participating in this coinsurance agreement"
+    arrayentity="LayerParty"
+    name="Parties"/>
+  <index
+    desc="Uniqueness index"
+    name="ForUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="OwnerID"/>
+    <indexcol
+      keyposition="2"
+      name="LayerFixedID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+  <array
+    arrayentity="LayerCommissionOverride"
+    cascadeDelete="true"
+    desc="Any commissions overridden"
+    name="LayerCommissionOverrides"
+    owner="true"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.coinsurance.PolicyPeriodLayerPublicMethods"
+    impl="com.guidewire.bc.domain.coinsurance.impl.PolicyPeriodLayerImpl"/>
+</entity>

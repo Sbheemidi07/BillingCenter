@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AccountContactRole  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different roles a contact can have on an account"
+  name="AccountRole">
+  <typecode
+    code="insured"
+    desc="Insured"
+    name="Insured"/>
+</typelist>

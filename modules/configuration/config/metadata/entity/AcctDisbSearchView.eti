@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AccountDisbursementSearchView  ==================================================================== -->
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports efficient creation of AccountDisbursement lists in BillingCenter's views."
+  entity="AcctDisbSearchView"
+  exportable="false"
+  primaryEntity="AccountDisbursement"
+  supertypeEntity="DisbursementSearchView">
+  <viewEntityLink
+    name="Account"
+    path="Account"/>
+  <viewEntityColumn
+    name="AccountNumber"
+    path="Account.AccountNumber"/>
+</viewEntity>

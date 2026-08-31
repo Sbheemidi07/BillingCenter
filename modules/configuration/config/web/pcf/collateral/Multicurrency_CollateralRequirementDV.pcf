@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="Multicurrency_CollateralRequirementDV">
+    <Require
+      name="requirement"
+      type="CollateralRequirement"/>
+    <Require
+      name="effectiveDateEditable"
+      type="Boolean"/>
+    <Variable
+      initialValue="new gw.api.web.account.CollateralUtil()"
+      name="collateralUtil"
+      type="gw.api.web.account.CollateralUtil"/>
+    <Variable
+      initialValue="collateralUtil.initialLevel(requirement)"
+      name="level"
+      type="CollateralLevel"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.EditValues&quot;)"/>
+      <TextInput
+        editable="true"
+        id="name"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.CollateralName&quot;)"
+        required="true"
+        value="requirement.RequirementName"/>
+      <MonetaryAmountInput
+        currency="requirement.Currency"
+        editable="true"
+        formatType="currency"
+        id="required"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.Requirement&quot;)"
+        required="true"
+        validationExpression="requirement.Required.IsZero ? DisplayKey.get(&quot;Web.NewCollateralDV.AmountNotZero&quot;) : null"
+        value="requirement.Required">
+        <PostOnChange
+          onChange="collateralUtil.setEffectiveDateIfEditable(requirement, effectiveDateEditable)"/>
+      </MonetaryAmountInput>
+      <TypeKeyInput
+        editable="true"
+        id="type"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.Type&quot;)"
+        required="true"
+        value="requirement.RequirementType"
+        valueType="typekey.CollateralRequirementType">
+        <PostOnChange
+          onChange="collateralUtil.setEffectiveDateIfEditable(requirement, effectiveDateEditable)"/>
+      </TypeKeyInput>
+      <RangeInput
+        editable="true"
+        id="levelRange"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.Level&quot;)"
+        required="true"
+        value="level"
+        valueRange="collateralUtil.getLevels()"
+        valueType="typekey.CollateralLevel">
+        <PostOnChange
+          onChange="collateralUtil.resetPolicyPeriod(level, requirement)"/>
+      </RangeInput>
+      <RangeInput
+        editable="true"
+        id="policyPeriod"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.PolicyPeriod&quot;)"
+        optionLabel="VALUE.MainPolicyPeriodForCurrencyGroup.toString()"
+        required="level ==CollateralLevel.TC_POLICYPERIOD"
+        value="requirement.PolicyPeriod"
+        valueRange="requirement.Collateral.Account.OpenPolicyPeriods"
+        valueType="entity.PolicyPeriod"
+        visible="level == CollateralLevel.TC_POLICYPERIOD">
+        <PostOnChange
+          onChange="collateralUtil.setEffectiveDateIfEditable(requirement, effectiveDateEditable)"/>
+      </RangeInput>
+      <RangeInput
+        editable="true"
+        id="Policy"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.Policy&quot;)"
+        required="level == CollateralLevel.TC_POLICY "
+        value="requirement.Policy"
+        valueRange="requirement.Collateral.Account.Policies"
+        valueType="entity.Policy"
+        visible="level == CollateralLevel.TC_POLICY"/>
+      <DateInput
+        editable="effectiveDateEditable"
+        id="effectiveDate"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.EffectiveDate&quot;)"
+        required="true"
+        validationExpression="gw.api.util.DateUtil.verifyDateOnOrAfterToday(requirement.EffectiveDate) ? null : DisplayKey.get(&quot;Web.NewCollateralDV.EffectiveDateError&quot;)"
+        value="requirement.EffectiveDate">
+        <PostOnChange
+          deferUpdate="false"/>
+      </DateInput>
+      <DateInput
+        editable="true"
+        id="expirationDate"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.ExpirationDate&quot;)"
+        validationExpression="collateralUtil.verifyExpirationDate(requirement)"
+        value="requirement.ExpirationDate">
+        <PostOnChange
+          deferUpdate="false"/>
+      </DateInput>
+      <CheckBoxInput
+        editable="true"
+        id="segregate"
+        label="DisplayKey.get(&quot;Web.NewCollateralDV.Segregate&quot;)"
+        required="false"
+        value="requirement.Segregated"
+        visible="requirement.RequirementType == TC_CASH"/>
+      <CheckBoxInput
+        editable="true"
+        id="createChargeCheckbox"
+        label="DisplayKey.get(&quot;Web.NewCollateralRequirement.CreateCharge&quot;)"
+        value="requirement.CreateCharge"
+        visible="requirement.RequirementType == TC_CASH and requirement.isNewChargeCreatedIfRequired()">
+        <PostOnChange/>
+      </CheckBoxInput>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

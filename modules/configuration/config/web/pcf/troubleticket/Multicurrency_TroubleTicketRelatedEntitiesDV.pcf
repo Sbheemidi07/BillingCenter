@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="!troubleTicket.IsClosed"
+    id="Multicurrency_TroubleTicketRelatedEntitiesDV">
+    <Require
+      name="troubleTicket"
+      type="TroubleTicket"/>
+    <Require
+      name="createTroubleTicketHelper"
+      type="CreateTroubleTicketHelper"/>
+    <Variable
+      initialValue="gw.api.web.troubleticket.TroubleTicketUtil.getTroubleTicketCurrencies(troubleTicket)"
+      name="currencies"
+      type="Currency[]"/>
+    <InputColumn>
+      <ListViewInput
+        editable="true"
+        labelAbove="true">
+        <Toolbar>
+          <ToolbarButton
+            action="Multicurrency_TroubleTicketRelatedEntitiesPopup.push(troubleTicket, createTroubleTicketHelper)"
+            available="!troubleTicket.IsClosed"
+            hideIfEditable="true"
+            id="relatedEntities"
+            label="DisplayKey.get(&quot;Web.TroubleTicketDetailsPopup.RelatedEntities&quot;)"/>
+          <PickerToolbarButton
+            action="SelectMultipleAccountsPopup.push()"
+            available="!troubleTicket.IsClosed"
+            hideIfReadOnly="true"
+            id="TroubleTicketRelatedEntitiesDV_AddAccountsButton"
+            label="DisplayKey.get(&quot;Web.TroubleTicketTabbedDetailDV.AddAccounts&quot;)"
+            onPick="createTroubleTicketHelper.linkTroubleTicketWithAccounts(troubleTicket, PickedValue)"/>
+          <PickerToolbarButton
+            action="SelectMultiplePoliciesPopup.push()"
+            available="!troubleTicket.IsClosed"
+            hideIfReadOnly="true"
+            id="TroubleTicketRelatedEntitiesDV_AddPoliciesButton"
+            label="DisplayKey.get(&quot;Web.TroubleTicketTabbedDetailDV.AddPolicies&quot;)"
+            onPick="createTroubleTicketHelper.linkTroubleTicketWithPolicies(troubleTicket, PickedValue)"/>
+          <PickerToolbarButton
+            action="SelectMultiplePolicyPeriodsPopup.push(new gw.search.PolicySearchCriteria())"
+            available="!troubleTicket.IsClosed"
+            hideIfReadOnly="true"
+            id="TroubleTicketRelatedEntitiesDV_AddPolicyPeriodsButton"
+            label="DisplayKey.get(&quot;Web.TroubleTicketTabbedDetailDV.AddPolicyPeriods&quot;)"
+            onPick="createTroubleTicketHelper.linkTroubleTicketWithPolicyPeriods(troubleTicket, PickedValue)"/>
+          <PickerToolbarButton
+            action="SelectMultipleProducersPopup.push()"
+            available="!troubleTicket.IsClosed"
+            hideIfReadOnly="true"
+            id="TroubleTicketRelatedEntitiesDV_AddProducersButton"
+            label="DisplayKey.get(&quot;Web.TroubleTicketTabbedDetailDV.AddProducers&quot;)"
+            onPick="createTroubleTicketHelper.linkTroubleTicketWithProducers(troubleTicket, PickedValue)"/>
+          <IteratorButtons
+            addVisible="!troubleTicket.IsClosed"
+            iterator="TroubleTicketRelatedEntitiesLV"/>
+        </Toolbar>
+        <ListViewPanel
+          id="TroubleTicketRelatedEntitiesLV">
+          <RowIterator
+            editable="true"
+            elementName="ticketRelatedEntity"
+            hideCheckBoxesIfReadOnly="true"
+            toRemove="troubleTicket.removeFromTicketRelatedEntities(ticketRelatedEntity)"
+            value="troubleTicket.TicketRelatedEntities"
+            valueType="gw.pl.persistence.core.Bean[]">
+            <ToolbarFilter
+              label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;) "
+              name="relatedEntityCurrency">
+              <ToolbarFilterOptionGroup
+                filters="new gw.api.filters.TypeKeyFilterSet( Account.Type.TypeInfo.getProperty( &quot;Currency&quot; ) ).getFilterOptions(currencies.toList(), true)"
+                visible="currencies.Count &gt; 1"/>
+            </ToolbarFilter>
+            <Row>
+              <TextCell
+                desc="Display name of the TYPE of entity - for example, Account"
+                id="EntityTypeDisplayName"
+                label="DisplayKey.get(&quot;Web.TroubleTicketRelatedEntitiesDV.EntityType&quot;)"
+                value="gw.api.web.troubleticket.TroubleTicketUtil.getRelatedEntityTypeDisplayName(ticketRelatedEntity)"/>
+              <TextCell
+                id="currency"
+                label="DisplayKey.get(&quot;Web.TroubleTicketRelatedEntitiesDV.Currency&quot;)"
+                value="gw.api.web.troubleticket.TroubleTicketUtil.getRelatedEntityCurrency(ticketRelatedEntity)"
+                valueType="Currency"/>
+              <TextCell
+                action="gw.troubleticket.Multicurrency_TroubleTicketScreenHelper.multicurrency_goToDetailPageForRelatedEntity(ticketRelatedEntity)"
+                actionAvailable="typeof ticketRelatedEntity != Policy || not (ticketRelatedEntity as Policy).PolicyPeriods.IsEmpty"
+                desc="Display name for the ENTITY itself - for example My Casualty Policy"
+                id="EntityDisplayName"
+                label="DisplayKey.get(&quot;Web.TroubleTicketRelatedEntitiesDV.Name&quot;)"
+                value="gw.api.web.troubleticket.TroubleTicketUtil.getRelatedEntityDisplayName(ticketRelatedEntity)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </ListViewInput>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

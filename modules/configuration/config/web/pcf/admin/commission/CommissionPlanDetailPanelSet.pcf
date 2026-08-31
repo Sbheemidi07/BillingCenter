@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <PanelSet
+    id="CommissionPlanDetailPanelSet">
+    <Require
+      name="commissionPlan"
+      type="CommissionPlan"/>
+    <Variable
+      initialValue="not commissionPlan.InUse"
+      name="planNotInUse"
+      type="Boolean"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <DetailViewPanel>
+      <InputColumn>
+        <Label
+          id="PlanDetails"
+          label="DisplayKey.get(&quot;Web.CommissionPlan.PlanDetails&quot;)"/>
+        <TextInput
+          editable="planNotInUse"
+          id="Name"
+          label="DisplayKey.get(&quot;Web.CommissionPlan.Name&quot;)"
+          required="true"
+          value="commissionPlan.Name"/>
+        <DateInput
+          editable="planNotInUse"
+          id="EffectiveDate"
+          label="DisplayKey.get(&quot;Web.CommissionPlan.EffectiveDate&quot;)"
+          required="true"
+          value="commissionPlan.EffectiveDate"/>
+        <DateInput
+          editable="true"
+          id="ExpirationDate"
+          label="DisplayKey.get(&quot;Web.CommissionPlan.ExpirationDate&quot;)"
+          validationExpression="commissionPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+          value="commissionPlan.ExpirationDate"/>
+        <InputSetRef
+          def="PlanMultiCurrencyInputSet(commissionPlan)"/>
+      </InputColumn>
+      <InputColumn>
+        <Label
+          id="AllowedTiers"
+          label="DisplayKey.get(&quot;Web.CommissionPlan.AllowedTiers&quot;)"/>
+        <InputIterator
+          elementName="producerTier"
+          id="Tiers"
+          validationExpression="commissionPlan.hasAllowedTier() ? null : DisplayKey.get(&quot;Web.CommissionPlan.NoAllowedTiersFound&quot;)"
+          validationLabel="DisplayKey.get(&quot;Web.CommissionPlan.AllowedTiers&quot;)"
+          value="commissionPlan.getProducerTiers()"
+          valueType="gw.api.domain.commission.AllowedProducerTier[]">
+          <CheckBoxInput
+            editable="true"
+            id="Tier"
+            label="producerTier"
+            value="producerTier.Allowed"/>
+        </InputIterator>
+      </InputColumn>
+      <InputFooterSection>
+        <InputDivider/>
+      </InputFooterSection>
+    </DetailViewPanel>
+    <PanelRef
+      def="LocalizedValuesDV(commissionPlan, { &quot;Name&quot;}, { DisplayKey.get(&quot;Web.CommissionPlan.Name&quot;) })"
+      editable="not commissionPlan.InUse"/>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.Title&quot;)"/>
+      <Toolbar>
+        <IteratorButtons
+          iterator="SubPlansLV"
+          removeFlags="all Removable"/>
+      </Toolbar>
+      <ListDetailPanel
+        selectionName="selectedSubPlan"
+        selectionType="CommissionSubPlan">
+        <ListViewPanel
+          id="SubPlansLV"
+          stretch="true">
+          <RowIterator
+            editable="true"
+            elementName="commissionSubPlan"
+            hideCheckBoxesIfReadOnly="true"
+            toCreateAndAdd="addSubPlan()"
+            toRemove="commissionPlan.removeSubPlan(commissionSubPlan as CondCmsnSubPlan)"
+            value="commissionPlan.SubPlans"
+            valueType="entity.CommissionSubPlan[]">
+            <ToolbarFlag
+              condition="commissionSubPlan typeis CondCmsnSubPlan and (planNotInUse or commissionSubPlan.New)"
+              name="Removable"/>
+            <Row>
+              <TextCell
+                id="SubPlansLV_Priority"
+                label="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.Priority&quot;)"
+                sortOrder="1"
+                value="commissionSubPlan.Priority"
+                valueType="java.lang.Integer"
+                wrap="false"/>
+              <TextCell
+                grow="true"
+                id="SubPlansLV_SubplanName"
+                label="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.SubplanName&quot;)"
+                value="commissionSubPlan.Name"/>
+              <LinkCell
+                id="MovePriority"
+                label="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.MovePriority&quot;)">
+                <Link
+                  action="(commissionSubPlan as CondCmsnSubPlan).changePriority(-1)"
+                  hideIfReadOnly="true"
+                  icon="&quot;arrow_up&quot;"
+                  iconType="svgFileName"
+                  id="SubPlansLV_MoveUp"
+                  label="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.MoveUp&quot;)"
+                  tooltip="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.MoveUp&quot;)"
+                  visible="commissionSubPlan typeis CondCmsnSubPlan and commissionSubPlan.Priority &gt; 1"/>
+                <Link
+                  action="(commissionSubPlan as CondCmsnSubPlan).changePriority(1)"
+                  hideIfReadOnly="true"
+                  icon="&quot;arrow_down&quot;"
+                  iconType="svgFileName"
+                  id="SubPlansLV_MoveDown"
+                  label="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.MoveDown&quot;)"
+                  tooltip="DisplayKey.get(&quot;Web.CommissionPlan.SubPlans.MoveUp&quot;)"
+                  visible="commissionSubPlan typeis CondCmsnSubPlan and commissionSubPlan.Priority &lt; commissionPlan.SubPlans.length - 1"/>
+              </LinkCell>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+        <PanelRef
+          def="CommissionSubPlanDetailCV(selectedSubPlan)"/>
+      </ListDetailPanel>
+    </PanelRef>
+    <Code><![CDATA[function addSubPlan() : CondCmsnSubPlan {
+        var subPlan = commissionPlan.addSubPlan()
+        // Init defaults
+        subPlan.AllLOBCodes = true
+        subPlan.AllTerms = true
+        subPlan.getRenewalRange(0, -1).Covered = true
+        subPlan.AssignedRisk = AssignedRiskRestriction.TC_ALL
+        subPlan.AllSegments = true
+        subPlan.AllEvaluations = true
+        subPlan.AllJurisdictions = true
+        subPlan.AllUWCompanies = true
+        return subPlan
+      }]]></Code>
+  </PanelSet>
+</PCF>

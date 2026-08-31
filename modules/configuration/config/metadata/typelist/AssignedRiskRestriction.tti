@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AssignedRiskRestriction  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the set of commission sub-plan restrictions on assigned risk."
+  final="true"
+  name="AssignedRiskRestriction">
+  <typecode
+    code="all"
+    desc="Assigned risk is not restricted."
+    name="All"
+    priority="1"/>
+  <typecode
+    code="exclude"
+    desc="Assigned risk policies are excluded."
+    name="Exclude Assigned Risk"
+    priority="2"/>
+  <typecode
+    code="only"
+    desc="Only assigned risk policies are allowed."
+    name="Only Assigned Risk"
+    priority="3"/>
+</typelist>

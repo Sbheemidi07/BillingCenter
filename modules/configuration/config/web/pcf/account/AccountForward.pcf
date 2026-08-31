@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Forward
+    canVisit="perm.System.accttabview"
+    id="AccountForward">
+    <LocationEntryPoint
+      signature="AccountForward()"/>
+    <!-- Set gotoMostRecentAccount variable to true to have this forward go to the most recently viewed account,
+         false to have this forward go to the Accounts search page -->
+    <Variable
+      initialValue="false"
+      name="gotoMostRecentAccount"
+      type="Boolean"/>
+    <ForwardCondition
+      action="gw.api.web.account.AccountUtil.getMostRecentlyViewedAccountInfo().goToDestination()"
+      condition="gotoMostRecentAccount and (gw.api.web.account.AccountUtil.getMostRecentlyViewedAccountInfo() != null)"/>
+    <ForwardCondition
+      action="Multicurrency_AccountsGroup.go()"
+      condition="gw.api.util.CurrencyUtil.isMulticurrencyDedicatedUIEnabled() and gw.api.util.CurrencyUtil.isMultiCurrencyMode()"/>
+    <ForwardCondition
+      action="AccountsGroup.go()"/>
+  </Forward>
+</PCF>

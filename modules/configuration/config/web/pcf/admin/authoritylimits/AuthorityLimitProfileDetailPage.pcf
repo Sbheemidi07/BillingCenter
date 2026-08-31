@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="AuthorityLimitProfiles.go()"
+    afterCommit="AuthorityLimitProfileDetailPage.go(authorityLimitProfile)"
+    canEdit="perm.System.alpmanage"
+    canVisit="perm.System.alpmanage"
+    id="AuthorityLimitProfileDetailPage"
+    parent="AuthorityLimitProfiles()"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfileDetail&quot;, authorityLimitProfile.Name)">
+    <LocationEntryPoint
+      signature="AuthorityLimitProfileDetailPage(authorityLimitProfile : AuthorityLimitProfile)"/>
+    <Variable
+      name="authorityLimitProfile"
+      type="AuthorityLimitProfile"/>
+    <ScreenRef
+      def="AuthorityLimitProfileDetailScreen(authorityLimitProfile)"/>
+  </Page>
+</PCF>

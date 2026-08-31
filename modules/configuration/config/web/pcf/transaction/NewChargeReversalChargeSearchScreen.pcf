@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This screen is one of the steps in the New Reversal wizard.  It is where the user will search for the
+  charge to reverse -->
+  <Screen
+    id="NewChargeReversalChargeSearchScreen">
+    <Require
+      name="reversal"
+      type="ChargeReversal"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <CardViewPanel>
+      <Card
+        id="Charge"
+        title="DisplayKey.get(&quot;Web.NewChargeReversalChargeSearchScreen.ChargeCard&quot;)">
+        <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls whether to clear the bundle before querying. -->
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="charges"
+          search="gw.search.SearchMethods.validateAndSearch(searchCriteria)"
+          searchCriteria="new gw.search.ReversibleChargeSearchCriteria()"
+          searchCriteriaType="gw.search.ReversibleChargeSearchCriteria"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;Charge&gt;">
+          <PanelRef
+            def="ChargeSearchDV(searchCriteria, true)">
+            <Toolbar/>
+          </PanelRef>
+          <PanelRef
+            def="NewChargeReversalChargesLV(reversal, charges)"/>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

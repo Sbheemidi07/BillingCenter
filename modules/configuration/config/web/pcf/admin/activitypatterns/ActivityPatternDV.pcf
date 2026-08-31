@@ -1,0 +1,171 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ActivityPatternDV">
+    <Require
+      name="activityPattern"
+      type="ActivityPattern"/>
+    <Require
+      name="isNew"
+      type="boolean"/>
+    <Variable
+      name="symbolProvider"
+      type="gw.document.SymbolProvider"
+      initialValue="createSymbolProvider()"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.ActivityPattern&quot;)"/>
+      <TextInput
+        editable="true"
+        id="Subject"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Subject&quot;)"
+        required="true"
+        value="activityPattern.Subject"/>
+      <TextInput
+        editable="true"
+        id="ShortSubject"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.ShortSubject&quot;)"
+        value="activityPattern.ShortSubject"/>
+      <TypeKeyInput
+        id="Type"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Type&quot;)"
+        value="activityPattern.Type"
+        valueType="typekey.ActivityType"/>
+      <TypeKeyInput
+        editable="!activityPattern.SystemPattern"
+        id="Category"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Category&quot;)"
+        value="activityPattern.Category"
+        valueType="typekey.ActivityCategory"/>
+      <TextInput
+        editable="isNew"
+        id="Code"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Code&quot;)"
+        required="true"
+        value="activityPattern.Code"/>
+      <TypeKeyInput
+        editable="true"
+        id="Priority"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Priority&quot;)"
+        required="true"
+        value="activityPattern.Priority"
+        valueType="typekey.Priority"/>
+      <BooleanRadioInput
+        editable="true"
+        id="Mandatory"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Mandatory&quot;)"
+        required="true"
+        value="activityPattern.Mandatory"/>
+      <TextAreaInput
+        editable="true"
+        id="Description"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Description&quot;)"
+        numRows="3"
+        value="activityPattern.Description"
+        valueSectionWidth="15em"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.ActivityPatternDatesForTarget&quot;)"/>
+      <TextInput
+        editable="true"
+        id="TargetDays"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.TargetDays&quot;)"
+        value="activityPattern.TargetDays"
+        valueType="java.lang.Integer"
+        visible="activityPattern.ActivityClass == TC_TASK"/>
+      <TextInput
+        editable="true"
+        id="TargetHours"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.TargetHours&quot;)"
+        value="activityPattern.TargetHours"
+        valueType="java.lang.Integer"
+        visible="activityPattern.ActivityClass == TC_TASK"/>
+      <TypeKeyInput
+        editable="true"
+        id="TargetStartPoint"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.TargetStartPoint&quot;)"
+        value="activityPattern.TargetStartPoint"
+        valueType="typekey.StartPointType"
+        visible="activityPattern.ActivityClass == TC_TASK"/>
+      <TypeKeyInput
+        editable="true"
+        id="TargetIncludeDays"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.TargetIncludeDays&quot;)"
+        value="activityPattern.TargetIncludeDays"
+        valueType="typekey.IncludeDaysType"
+        visible="activityPattern.ActivityClass == TC_TASK"/>
+      <Label
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.ActivityPatternDatesForEscalation&quot;)"/>
+      <TextInput
+        editable="true"
+        id="EscalationDays"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.EscalationDays&quot;)"
+        value="activityPattern.EscalationDays"
+        valueType="java.lang.Integer"/>
+      <TextInput
+        editable="true"
+        id="EscalationHours"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.EscalationHours&quot;)"
+        value="activityPattern.EscalationHours"
+        valueType="java.lang.Integer"/>
+      <TypeKeyInput
+        editable="true"
+        id="EscalationStartPoint"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.EscalationStartPoint&quot;)"
+        value="activityPattern.EscalationStartPt"
+        valueType="typekey.StartPointType"/>
+      <TypeKeyInput
+        editable="true"
+        id="EscalationIncludeDays"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.EscalationIncludeDays&quot;)"
+        value="activityPattern.EscalationInclDays"
+        valueType="typekey.IncludeDaysType"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.Templates&quot;)"/>
+      <DocumentTemplateInput
+        conversionExpression="PickedValue.TemplateId"
+        editable="true"
+        freeInputEnabled="false"
+        id="DocumentTemplate"
+        label="DisplayKey.get(&quot;Admin.AdminActivityPattern.DocumentTemplate&quot;)"
+        pickLocation="DocumentTemplateSearchPopup.push( symbolProvider )"
+        value="activityPattern.DocumentTemplate"
+        valueType="java.lang.String"/>
+      <PickerInput
+        conversionExpression="PickedValue.Filename"
+        editable="true"
+        freeInputEnabled="false"
+        id="EmailTemplate"
+        label="DisplayKey.get(&quot;Web.Admin.ActivityPatternDV.EmailTemplate&quot;)"
+        outputConversion="getDisplayName(VALUE)"
+        pickLocation="PickEmailTemplatePopup.push(new gw.api.email.EmailTemplateSearchCriteria({&quot;activity&quot;}))"
+        value="activityPattern.EmailTemplate"
+        valueType="java.lang.String"/>
+    </InputColumn>
+    <Code><![CDATA[
+    uses gw.document.SymbolProvider
+    uses gw.document.SimpleSymbol
+    uses gw.document.GosuCaseInsensitiveBackwardsCompatibleSymbolProvider
+
+    function createSymbolProvider(): SymbolProvider {
+      return new GosuCaseInsensitiveBackwardsCompatibleSymbolProvider({
+         "Activity"->SimpleSymbol.PLACEHOLDER
+      })
+    }
+
+    function getDisplayName(templateFilename : String) : String {
+    if (templateFilename == null) {
+      return null
+    }
+    var ets = gw.plugin.Plugins.get(gw.plugin.email.IEmailTemplateSource)
+    return ets.getEmailTemplate(templateFilename).getName();
+  }
+      
+    ]]></Code>
+  </DetailViewPanel>
+</PCF>

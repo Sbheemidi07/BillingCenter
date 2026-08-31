@@ -1,0 +1,1510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow
+  subtype="StdDelinquency"
+  version="1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="workflow.xsd">
+  <Context>
+    <Symbol
+      name="dlnqProcess"
+      type="DelinquencyProcess"
+      value="Workflow.DelinquencyProcess"/>
+    <Symbol
+      name="acct"
+      type="Account"
+      value="Workflow.DelinquencyProcess.Account"/>
+  </Context>
+  <Start
+    firstStep="GracePeriod"/>
+  <ManualStep
+    desc="Grace Period"
+    id="GracePeriod"
+    layoutid="756265224">
+    <Timeout
+      desc=""
+      id="Inception"
+      layoutid="322977463"
+      nextStep="Inception"
+      timeAbsolute="dlnqProcess.GracePeriodEndDate"/>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="27583299"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="宽限期"/>
+    <StepLocalization
+      locale="de"
+      name="Toleranzfrist"/>
+    <StepLocalization
+      locale="es"
+      name="Período de gracia"/>
+    <StepLocalization
+      locale="pt"
+      name="Período de carência"/>
+    <StepLocalization
+      locale="fr"
+      name="Délai de paiement"/>
+    <StepLocalization
+      locale="ru"
+      name="Льготный период"/>
+    <StepLocalization
+      locale="ja"
+      name="猶予期間"/>
+    <StepLocalization
+      locale="it"
+      name="Periodo di tolleranza"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitsteltermijn"/>
+  </ManualStep>
+  <ManualStep
+    desc="Inception"
+    id="Inception"
+    layoutid="1741396822">
+    <Enter><![CDATA[// Set the process inception date and fire off history events
+    dlnqProcess.onInception();]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="221429860"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc=""
+      id="FirstDunningLetter"
+      layoutid="2129980416"
+      nextStep="FirstDunningLetter"
+      timeAbsolute="dlnqProcess.getApprovalDate(typekey.DelinquencyEventName.TC_DUNNINGLETTER1)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="启动"/>
+    <StepLocalization
+      locale="de"
+      name="Inkrafttreten"/>
+    <StepLocalization
+      locale="es"
+      name="Inicio"/>
+    <StepLocalization
+      locale="pt"
+      name="Início"/>
+    <StepLocalization
+      locale="fr"
+      name="Date d'effet"/>
+    <StepLocalization
+      locale="ru"
+      name="Начало"/>
+    <StepLocalization
+      locale="ja"
+      name="開始"/>
+    <StepLocalization
+      locale="it"
+      name="Inizio"/>
+    <StepLocalization
+      locale="nl"
+      name="Begin"/>
+  </ManualStep>
+  <!-- Note that here the "Dunning Letter 1" and "Late Fee" events occur at the same time, and the "Late Fee"
+    time configured in the descriptor file is not used in this case.
+   ====================================================================
+       First Dunning Letter
+       ==================================================================== -->
+  <ManualStep
+    desc="First Dunning Letter"
+    id="FirstDunningLetter"
+    layoutid="1749246038">
+    <Enter><![CDATA[// send first dunning letter
+    dlnqProcess.Target.sendDunningLetter()
+      dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_DUNNINGLETTER1)
+
+      // charge policy late fee
+      dlnqProcess.chargeLateFee()
+      dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_LATEFEE)]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="28456222"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc=""
+      id="SecondDunningLetter"
+      layoutid="1522353520"
+      nextStep="SecondDunningLetter"
+      timeAbsolute="dlnqProcess.getTargetDate(typekey.DelinquencyEventName.TC_DUNNINGLETTER2)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="第一次催款函"/>
+    <StepLocalization
+      locale="de"
+      name="Erstes Mahnschreiben"/>
+    <StepLocalization
+      locale="es"
+      name="Primera carta de cobranza"/>
+    <StepLocalization
+      locale="pt"
+      name="Primeira carta de cobrança"/>
+    <StepLocalization
+      locale="fr"
+      name="Première demande de paiement"/>
+    <StepLocalization
+      locale="ru"
+      name="Первое письмо-напоминание"/>
+    <StepLocalization
+      locale="ja"
+      name="1 通目の催促状"/>
+    <StepLocalization
+      locale="it"
+      name="Prima comunicazione di messa in mora"/>
+    <StepLocalization
+      locale="nl"
+      name="Eerste betalingsherinnering"/>
+  </ManualStep>
+  <!-- ====================================================================
+       Second Dunning Letter
+       ==================================================================== -->
+  <ManualStep
+    desc="Second Dunning Letter"
+    id="SecondDunningLetter"
+    layoutid="527033236">
+    <Enter><![CDATA[var actvty = new Activity(dlnqProcess.Bundle)
+      actvty.ActivityPattern = gw.api.web.admin.ActivityPatternsUtil.getActivityPattern("general")
+      actvty.Subject = "Sent Dunning Letter"
+      actvty.Description = "Sent Dunning Letter"
+      actvty.Priority = typekey.Priority.TC_NORMAL
+      gw.api.assignment.AutoAssignAssignee.INSTANCE.assignToThis(actvty) // Assign by Assignment rules
+      dlnqProcess.addToActivities(actvty)
+      dlnqProcess.Target.sendDunningLetter()
+      dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_DUNNINGLETTER2)]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1075440282"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc=""
+      id="CancellationApproval"
+      layoutid="1702446422"
+      nextStep="CancellationApproval"
+      timeAbsolute="dlnqProcess.getApprovalDate(typekey.DelinquencyEventName.TC_CANCELLATION)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="第二次催款函"/>
+    <StepLocalization
+      locale="de"
+      name="Zweites Mahnschreiben"/>
+    <StepLocalization
+      locale="es"
+      name="Segunda carta de cobranza"/>
+    <StepLocalization
+      locale="pt"
+      name="Segunda carta de cobrança"/>
+    <StepLocalization
+      locale="fr"
+      name="Seconde demande de paiement"/>
+    <StepLocalization
+      locale="ru"
+      name="Второе письмо-напоминание"/>
+    <StepLocalization
+      locale="ja"
+      name="2 通目の催促状"/>
+    <StepLocalization
+      locale="it"
+      name="Seconda comunicazione di messa in mora"/>
+    <StepLocalization
+      locale="nl"
+      name="Tweede betalingsherinnering"/>
+  </ManualStep>
+  <!-- ====================================================================
+       Cancellation
+       ==================================================================== -->
+  <AutoStep
+    desc="Cancellation Approval"
+    id="CancellationApproval"
+    layoutid="1625037224">
+    <Enter><![CDATA[dlnqProcess.createApprovalActivity(typekey.DelinquencyEventName.TC_CANCELLATION, gw.api.locale.DisplayKey.get("Java.PolicyActivity.CancellationApproval.Subject"))]]></Enter>
+    <Go
+      desc=""
+      id="WaitForCancellation"
+      if="dlnqProcess.getProcessEventById(typekey.DelinquencyEventName.TC_CANCELLATION).Approved"
+      layoutid="2092385573"
+      nextStep="WaitForCancellation"/>
+    <Go
+      desc=""
+      id="CancellationApproval_Wait"
+      layoutid="1679605786"
+      nextStep="CancellationApproval_Wait"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="取消批准"/>
+    <StepLocalization
+      locale="de"
+      name="Stornierungsgenehmigung"/>
+    <StepLocalization
+      locale="es"
+      name="Aprobación de cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Aprovação de cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Approbation de l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Одобрение аннулирования"/>
+    <StepLocalization
+      locale="ja"
+      name="解約の承認"/>
+    <StepLocalization
+      locale="it"
+      name="Approvazione cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Goedkeuring beëindiging"/>
+  </AutoStep>
+  <ManualStep
+    desc="Cancellation Approval Wait"
+    id="CancellationApproval_Wait"
+    layoutid="303601222">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="461905487"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Timeout
+      desc=""
+      id="CancellationApproval"
+      layoutid="92136104"
+      nextStep="CancellationApproval"
+      timeDelta="3600s"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="取消批准等待"/>
+    <StepLocalization
+      locale="de"
+      name="Wartezeit für Stornierungsgenehmigung"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar aprobación de cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Espera até aprovação de cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Attente d'approbation de l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидание одобрения аннулирования"/>
+    <StepLocalization
+      locale="ja"
+      name="解約の承認まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Attesa approvazione cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op beëindigen goedkeuring"/>
+  </ManualStep>
+  <ManualStep
+    desc="Wait For Cancellation"
+    id="WaitForCancellation"
+    layoutid="204592882">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="195790441"
+      nextStep="ExitDelinquencyBeforeCancellation"/>
+    <Trigger
+      desc=""
+      id="CanceledInPAS"
+      layoutid="195790441"
+      nextStep="Cancellation"/>
+    <Timeout
+      desc=""
+      id="Cancellation"
+      layoutid="704994683"
+      nextStep="Cancellation"
+      timeAbsolute="dlnqProcess.getTargetDate(typekey.DelinquencyEventName.TC_CANCELLATION)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="等待取消"/>
+    <StepLocalization
+      locale="de"
+      name="Auf Stornierung warten"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar la cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Attendre pour l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидать аннулирование"/>
+    <StepLocalization
+      locale="ja"
+      name="解約まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Attendi cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op beëindiging"/>
+  </ManualStep>
+  <ManualStep
+    desc="Cancellation"
+    id="Cancellation"
+    layoutid="471248927">
+    <Enter><![CDATA[// cancel target
+    dlnqProcess.cancelTarget()
+      dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_CANCELLATION)]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1178356682"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="CollectionsApproval"
+      layoutid="546561740"
+      nextStep="CollectionsApproval"
+      timeAbsolute="dlnqProcess.getApprovalDate(typekey.DelinquencyEventName.TC_COLLECTIONS)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="取消"/>
+    <StepLocalization
+      locale="de"
+      name="Kündigung"/>
+    <StepLocalization
+      locale="es"
+      name="Cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Расторжение"/>
+    <StepLocalization
+      locale="ja"
+      name="解約"/>
+    <StepLocalization
+      locale="it"
+      name="Cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Annulering"/>
+  </ManualStep>
+  <!-- ====================================================================
+       Collections
+       ==================================================================== -->
+  <AutoStep
+    desc="Collections Approval"
+    id="CollectionsApproval"
+    layoutid="361025953">
+    <Enter><![CDATA[dlnqProcess.createApprovalActivity(typekey.DelinquencyEventName.TC_COLLECTIONS, gw.api.locale.DisplayKey.get("Java.PolicyActivity.CollectionsApproval.Subject"))]]></Enter>
+    <Go
+      desc=""
+      id="CollectionsAssignment"
+      if="dlnqProcess.getProcessEventById(typekey.DelinquencyEventName.TC_COLLECTIONS).Approved"
+      layoutid="1275605961"
+      nextStep="CollectionsAssignment"/>
+    <Go
+      desc=""
+      id="CollectionsApproval_Wait"
+      layoutid="780138526"
+      nextStep="CollectionsApproval_Wait"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="托收批准"/>
+    <StepLocalization
+      locale="de"
+      name="Inkassogenehmigung"/>
+    <StepLocalization
+      locale="es"
+      name="Aprobación de recolecciones"/>
+    <StepLocalization
+      locale="pt"
+      name="Aprovação de cobranças"/>
+    <StepLocalization
+      locale="fr"
+      name="Approbation du recouvrement"/>
+    <StepLocalization
+      locale="ru"
+      name="Одобрение денежных сборов"/>
+    <StepLocalization
+      locale="ja"
+      name="集金の承認"/>
+    <StepLocalization
+      locale="it"
+      name="Approvazione recupero crediti"/>
+    <StepLocalization
+      locale="nl"
+      name="Goedkeuring incasso's"/>
+  </AutoStep>
+  <ManualStep
+    desc="Collections Approval Wait"
+    id="CollectionsApproval_Wait"
+    layoutid="1121889296">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1400541547"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="CollectionsApproval"
+      layoutid="333525662"
+      nextStep="CollectionsApproval"
+      timeDelta="3600s"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="托收批准等待"/>
+    <StepLocalization
+      locale="de"
+      name="Wartezeit für Inkassogenehmigung"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar la aprobación de recolecciones"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar aprovação de cobranças"/>
+    <StepLocalization
+      locale="fr"
+      name="Attente de l'approbation du recouvrement"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидание одобрения денежных сборов"/>
+    <StepLocalization
+      locale="ja"
+      name="集金の承認まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Attesa approvazione recupero crediti"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op goedkeuring incasso's"/>
+  </ManualStep>
+  <AutoStep
+    desc="Collections Assignment"
+    id="CollectionsAssignment"
+    layoutid="686977212">
+    <Event
+      entity="dlnqProcess"
+      name="ConnectCollectionAgency"/>
+    <Go
+      desc=""
+      id="WaitForCollections"
+      if="acct.Collecting"
+      layoutid="633482564"
+      nextStep="WaitForCollections"/>
+    <Go
+      desc=""
+      id="ConnectCollections_Wait"
+      if="! acct.Collecting"
+      layoutid="1865014969"
+      nextStep="ConnectCollections_Wait"/>
+    <Go
+      desc=""
+      id="CollectionsAssignment_Wait"
+      layoutid="635272371"
+      nextStep="CollectionsAssignment_Wait"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="托收分配"/>
+    <StepLocalization
+      locale="de"
+      name="Inkassozuweisung"/>
+    <StepLocalization
+      locale="es"
+      name="Asignación de recolecciones"/>
+    <StepLocalization
+      locale="pt"
+      name="Atribuição de cobranças"/>
+    <StepLocalization
+      locale="fr"
+      name="Attribution du recouvrement"/>
+    <StepLocalization
+      locale="ru"
+      name="Переуступка денежных сборов"/>
+    <StepLocalization
+      locale="ja"
+      name="集金のアサイン"/>
+    <StepLocalization
+      locale="it"
+      name="Assegnazione recupero crediti"/>
+    <StepLocalization
+      locale="nl"
+      name="Toewijzing incasso's"/>
+  </AutoStep>
+  <ManualStep
+    desc="Collections Assignment Wait"
+    id="CollectionsAssignment_Wait"
+    layoutid="1153915812">
+    <Enter><![CDATA[dlnqProcess.createAssignCAActivity(typekey.DelinquencyEventName.TC_COLLECTIONS, gw.api.locale.DisplayKey.get("Java.PolicyActivity.CollectionsAssignment.Subject"), gw.api.locale.DisplayKey.get("Java.PolicyActivity.CollectionsAssignment.Description"))]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1881530160"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="CollectionsAssignment"
+      layoutid="1180697045"
+      nextStep="CollectionsAssignment"
+      timeDelta="3600s"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="托收分配等待"/>
+    <StepLocalization
+      locale="de"
+      name="Wartezeit für Inkassozuweisung"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar asignación de recolecciones"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar atribuição de cobranças"/>
+    <StepLocalization
+      locale="fr"
+      name="Attente de l'attribution du recouvrement"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидание переуступки денежных сборов"/>
+    <StepLocalization
+      locale="ja"
+      name="集金のアサインまで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Attesa assegnazione recupero crediti"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op toewijzing incasso's"/>
+  </ManualStep>
+  <ManualStep
+    desc="Connect Collections Wait"
+    id="ConnectCollections_Wait"
+    layoutid="2085719874">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1226337035"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="CollectionsAssignment"
+      layoutid="1645986986"
+      nextStep="CollectionsAssignment"
+      timeDelta="60s"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="联系托收等待"/>
+    <StepLocalization
+      locale="de"
+      name="Wartezeit für Inkassoverbindung"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar conexión de recolecciones"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar conexão com cobranças"/>
+    <StepLocalization
+      locale="fr"
+      name="Connecter En attente de recouvrement"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидание присоединения денежных сборов"/>
+    <StepLocalization
+      locale="ja"
+      name="接続の回収まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Connetti attesa recupero crediti"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op verbinding maken met incasso's"/>
+  </ManualStep>
+  <ManualStep
+    desc="Wait For Collections"
+    id="WaitForCollections"
+    layoutid="1318352337">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="218933048"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="Collections"
+      layoutid="968250425"
+      nextStep="Collections"
+      timeAbsolute="dlnqProcess.getTargetDate(typekey.DelinquencyEventName.TC_COLLECTIONS)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="等待托收"/>
+    <StepLocalization
+      locale="de"
+      name="Auf Inkasso warten"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar recolecciones"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar cobranças"/>
+    <StepLocalization
+      locale="fr"
+      name="Attendre pour le recouvrement"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидать денежные сборы"/>
+    <StepLocalization
+      locale="ja"
+      name="集金まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Attendi recupero crediti"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op incasso's"/>
+  </ManualStep>
+  <ManualStep
+    desc="Collections"
+    id="Collections"
+    layoutid="1958941860">
+    <Enter><![CDATA[var actvty = new Activity(dlnqProcess.Bundle)
+      actvty.ActivityPattern = gw.api.web.admin.ActivityPatternsUtil.getActivityPattern("general")
+      actvty.Subject = gw.api.locale.DisplayKey.get("Java.PolicyActivity.Collections.Subject")
+      actvty.Description = gw.api.locale.DisplayKey.get("Java.PolicyActivity.Collections.Description")
+      actvty.Priority = typekey.Priority.TC_NORMAL
+      gw.api.assignment.AutoAssignAssignee.INSTANCE.assignToThis(actvty) // Assign by Assignment rules
+      dlnqProcess.addToActivities(actvty)
+      dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_COLLECTIONS)]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1901299656"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="WriteoffApproval"
+      layoutid="586651032"
+      nextStep="WriteoffApproval"
+      timeAbsolute="dlnqProcess.getApprovalDate(typekey.DelinquencyEventName.TC_WRITEOFF)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="托收"/>
+    <StepLocalization
+      locale="de"
+      name="Inkasso"/>
+    <StepLocalization
+      locale="es"
+      name="Cobros"/>
+    <StepLocalization
+      locale="pt"
+      name="Coletas"/>
+    <StepLocalization
+      locale="fr"
+      name="Recouvrements"/>
+    <StepLocalization
+      locale="ru"
+      name="Взимание средств"/>
+    <StepLocalization
+      locale="ja"
+      name="集金"/>
+    <StepLocalization
+      locale="it"
+      name="Recuperi"/>
+    <StepLocalization
+      locale="nl"
+      name="Incasso's"/>
+  </ManualStep>
+  <!-- ====================================================================
+       Writeoff
+       ==================================================================== -->
+  <AutoStep
+    desc="Writeoff Approval"
+    id="WriteoffApproval"
+    layoutid="864048863">
+    <Enter><![CDATA[dlnqProcess.createApprovalActivity(typekey.DelinquencyEventName.TC_WRITEOFF, gw.api.locale.DisplayKey.get("Java.PolicyActivity.WriteoffApproval.Subject"));]]></Enter>
+    <Go
+      desc=""
+      id="WaitForWriteoff"
+      if="dlnqProcess.getProcessEventById(typekey.DelinquencyEventName.TC_WRITEOFF).Approved"
+      layoutid="746471447"
+      nextStep="WaitForWriteoff"/>
+    <Go
+      desc=""
+      id="WriteoffApproval_Wait"
+      layoutid="346143955"
+      nextStep="WriteoffApproval_Wait"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="销账批准"/>
+    <StepLocalization
+      locale="de"
+      name="Abschreibungsgenehmigung"/>
+    <StepLocalization
+      locale="es"
+      name="Aprobación de anulación"/>
+    <StepLocalization
+      locale="pt"
+      name="Aprovação de baixa"/>
+    <StepLocalization
+      locale="fr"
+      name="Approbation de la radiation"/>
+    <StepLocalization
+      locale="ru"
+      name="Одобрение списания"/>
+    <StepLocalization
+      locale="ja"
+      name="損金処理の承認"/>
+    <StepLocalization
+      locale="it"
+      name="Approvazione storno"/>
+    <StepLocalization
+      locale="nl"
+      name="Goedkeuring afschrijving"/>
+  </AutoStep>
+  <ManualStep
+    desc="Writeoff Approval_ Wait"
+    id="WriteoffApproval_Wait"
+    layoutid="784819427">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="108251962"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="WriteoffApproval"
+      layoutid="472076325"
+      nextStep="WriteoffApproval"
+      timeDelta="3600s"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="销账批准_ 等待"/>
+    <StepLocalization
+      locale="de"
+      name="Wartezeit für Abschreibungsgenehmigung"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar aprobación_ de anulación"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar aprovação de baixa"/>
+    <StepLocalization
+      locale="fr"
+      name="Approbation de la radiation_Attendre"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидание одобрения списания"/>
+    <StepLocalization
+      locale="ja"
+      name="損金処理の承認まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Writeoff Approval_ Attesa"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op goedkeuring afschrijving_"/>
+  </ManualStep>
+  <ManualStep
+    desc="Wait For Writeoff"
+    id="WaitForWriteoff"
+    layoutid="615549715">
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="1382202257"
+      nextStep="ExitDelinquencyAfterCancellation"/>
+    <Timeout
+      desc=""
+      id="Writeoff"
+      layoutid="1342723800"
+      nextStep="Writeoff"
+      timeAbsolute="dlnqProcess.getTargetDate(typekey.DelinquencyEventName.TC_WRITEOFF)"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="等待销账"/>
+    <StepLocalization
+      locale="de"
+      name="Auf Abschreibung warten"/>
+    <StepLocalization
+      locale="es"
+      name="Esperar anulación"/>
+    <StepLocalization
+      locale="pt"
+      name="Aguardar baixa"/>
+    <StepLocalization
+      locale="fr"
+      name="Attendre pour la radiation"/>
+    <StepLocalization
+      locale="ru"
+      name="Ожидать списание"/>
+    <StepLocalization
+      locale="ja"
+      name="損金処理まで待機する"/>
+    <StepLocalization
+      locale="it"
+      name="Attendi storno"/>
+    <StepLocalization
+      locale="nl"
+      name="Wachten op afschrijving"/>
+  </ManualStep>
+  <!-- ====================================================================
+       End Delinquency Process
+       ==================================================================== -->
+  <Outcome
+    desc="Outcome after the policy goes through cancellation, collections, and writeoff"
+    id="CancellationFinished"
+    layoutid="1115332406">
+    <Enter><![CDATA[acct.Collecting = false;]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="保单经过取消、托收和销账后输出结果"/>
+    <StepLocalization
+      locale="de"
+      name="Ergebnis nachdem die Police Stornierung, Inkasso und Abschreibung durchlaufen hat"/>
+    <StepLocalization
+      locale="es"
+      name="Resultado después de que la política pasa por la cancelación, recolección y anulación"/>
+    <StepLocalization
+      locale="pt"
+      name="Resultado depois que a apólice passa por cancelamento, cobranças e baixa"/>
+    <StepLocalization
+      locale="fr"
+      name="Résultat une fois que la police est passée par l'annulation, le recouvrement et la radiation"/>
+    <StepLocalization
+      locale="ru"
+      name="Результат после выполнения для договора процедуры аннулирования, денежных сборов и списания"/>
+    <StepLocalization
+      locale="ja"
+      name="保険契約の解約、集金、損金処理の完了後の結果"/>
+    <StepLocalization
+      locale="it"
+      name="Risultato dopo che la polizza è oggetto di cancellazione, recupero crediti e storno"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitkomst nadat de polis beëindiging, incasso's en afschrijving heeft doorlopen"/>
+  </Outcome>
+  <Outcome
+    desc="Outcome when the policy returns to good standing before cancellation"
+    id="ExitDelinquencyBeforeCancellation"
+    layoutid="6992979">
+    <Enter><![CDATA[acct.Collecting = false;]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="保单在取消前恢复良好状态时输出结果"/>
+    <StepLocalization
+      locale="de"
+      name="Ergebnis, wenn Police vor Stornierung wieder „In Ordnung“ ist"/>
+    <StepLocalization
+      locale="es"
+      name="Resultado una vez que la política vuelve a una buena situación antes de la cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Resultado quando a apólice retorna a adimplência antes do cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Résultat lorsque la police est de nouveau en règle avant l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Результат, когда договору возвращается надлежащий статус перед аннулированием"/>
+    <StepLocalization
+      locale="ja"
+      name="保険契約が解約前の健全な状態に戻った場合の結果"/>
+    <StepLocalization
+      locale="it"
+      name="Risultato quando la polizza torna in regola prima della cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitkomst wanneer de polis terugkeert naar goede staat voorafgaand aan beëindiging"/>
+  </Outcome>
+  <Outcome
+    desc="Outcome when the policy returns to good standing after cancellation"
+    id="ExitDelinquencyAfterCancellation"
+    layoutid="1566881115">
+    <Enter><![CDATA[//rescind/reinstate
+    dlnqProcess.rescindOrReinstateTarget()
+      acct.Collecting = false
+      dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_RESCINDREINSTATE)]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="保单在取消后恢复良好状态时输出结果"/>
+    <StepLocalization
+      locale="de"
+      name="Ergebnis, wenn Police nach Stornierung wieder „In Ordnung“ ist"/>
+    <StepLocalization
+      locale="es"
+      name="Resultado una vez que la política vuelve a una buena situación después de la cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Resultado quando a apólice retorna a adimplência depois do cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Résultat lorsque la police est de nouveau en règle après l'annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Результат, когда договору возвращается надлежащий статус после аннулирования"/>
+    <StepLocalization
+      locale="ja"
+      name="保険契約が解約後に健全な状態に戻った場合の結果"/>
+    <StepLocalization
+      locale="it"
+      name="Risultato quando la polizza torna in regola prima dopo la cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitkomst wanneer de polis terugkeert naar goede staat na beëindiging"/>
+  </Outcome>
+  <Outcome
+    desc="Writeoff"
+    id="Writeoff"
+    layoutid="2126420291">
+    <Enter><![CDATA[
+    dlnqProcess.Target.writeoff()
+    if (!(dlnqProcess.Target typeis Account)) {
+      var writeoff = new gw.api.web.accounting.WriteOffFactory(acct.Bundle).createChargeGrossWriteOff(acct)
+      var setup = new gw.api.web.accounting.UIWriteOffCreation(writeoff)
+      setup.setAmount(acct.RemainingBalance)
+      setup.setReason(typekey.WriteoffReason.TC_UNCOLLECTABLE)
+      setup.doWriteOff()
+    }
+    acct.Collecting = false
+    dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_WRITEOFF)]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="销账"/>
+    <StepLocalization
+      locale="de"
+      name="Abschreibung"/>
+    <StepLocalization
+      locale="es"
+      name="Anulación"/>
+    <StepLocalization
+      locale="pt"
+      name="Baixa"/>
+    <StepLocalization
+      locale="fr"
+      name="Radiation"/>
+    <StepLocalization
+      locale="ru"
+      name="Списание"/>
+    <StepLocalization
+      locale="ja"
+      name="損金処理"/>
+    <StepLocalization
+      locale="it"
+      name="Storno"/>
+    <StepLocalization
+      locale="nl"
+      name="Afschrijving"/>
+  </Outcome>
+  <Finish/>
+  <Layout>
+    <BoxUI
+      height="5"
+      layoutid="361025953"
+      width="20"
+      x="28"
+      y="70"/>
+    <BoxUI
+      height="5"
+      layoutid="6992979"
+      width="20"
+      x="28"
+      y="22"/>
+    <BoxUI
+      height="4"
+      layoutid="1318352337"
+      width="20"
+      x="28"
+      y="99"/>
+    <BoxUI
+      height="4"
+      layoutid="1741396822"
+      width="20"
+      x="-3"
+      y="12"/>
+    <BoxUI
+      height="7"
+      layoutid="1115332406"
+      width="12"
+      x="84"
+      y="41"/>
+    <BoxUI
+      height="5"
+      layoutid="303601222"
+      width="20"
+      x="28"
+      y="46"/>
+    <BoxUI
+      height="4"
+      layoutid="615549715"
+      width="20"
+      x="59"
+      y="126"/>
+    <BoxUI
+      height="6"
+      layoutid="1625037224"
+      width="20"
+      x="-3"
+      y="45"/>
+    <BoxUI
+      height="4"
+      layoutid="1958941860"
+      width="20"
+      x="28"
+      y="110"/>
+    <BoxUI
+      height="5"
+      layoutid="204592882"
+      width="20"
+      x="-3"
+      y="58"/>
+    <BoxUI
+      height="5"
+      layoutid="2085719874"
+      width="20"
+      x="59"
+      y="80"/>
+    <BoxUI
+      height="4"
+      layoutid="2126420291"
+      width="20"
+      x="86"
+      y="126"/>
+    <BoxUI
+      height="6"
+      layoutid="1566881115"
+      width="20"
+      x="87"
+      y="81"/>
+    <BoxUI
+      height="8"
+      layoutid="864048863"
+      width="20"
+      x="28"
+      y="121"/>
+    <BoxUI
+      height="4"
+      layoutid="756265224"
+      width="20"
+      x="-3"
+      y="1"/>
+    <BoxUI
+      height="4"
+      layoutid="527033236"
+      width="20"
+      x="-3"
+      y="34"/>
+    <BoxUI
+      height="4"
+      layoutid="1749246038"
+      width="20"
+      x="-3"
+      y="23"/>
+    <BoxUI
+      height="10"
+      layoutid="686977212"
+      width="20"
+      x="28"
+      y="82"/>
+    <BoxUI
+      height="5"
+      layoutid="784819427"
+      width="20"
+      x="59"
+      y="119"/>
+    <BoxUI
+      height="5"
+      layoutid="1121889296"
+      width="20"
+      x="59"
+      y="70"/>
+    <BoxUI
+      height="5"
+      layoutid="1153915812"
+      width="20"
+      x="59"
+      y="89"/>
+    <BoxUI
+      height="4"
+      layoutid="471248927"
+      width="20"
+      x="28"
+      y="59"/>
+    <ArrowUI
+      layoutid="108251962"
+      visible="true">
+      <PointUI
+        x="79"
+        y="122"/>
+      <PointUI
+        x="89"
+        y="87"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="633482564"
+      visible="true">
+      <PointUI
+        x="38"
+        y="92"/>
+      <PointUI
+        x="38"
+        y="99"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="92136104"
+      visible="true">
+      <PointUI
+        x="28"
+        y="50"/>
+      <PointUI
+        x="17"
+        y="50"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1178356682"
+      visible="true">
+      <PointUI
+        x="48"
+        y="61"/>
+      <PointUI
+        x="87"
+        y="83"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="28456222"
+      visible="true">
+      <PointUI
+        x="17"
+        y="25"/>
+      <PointUI
+        x="28"
+        y="25"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="635272371"
+      visible="true">
+      <PointUI
+        x="48"
+        y="88"/>
+      <PointUI
+        x="59"
+        y="90"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1881530160"
+      visible="true">
+      <PointUI
+        x="79"
+        y="91"/>
+      <PointUI
+        x="87"
+        y="86"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1180697045"
+      visible="true">
+      <PointUI
+        x="59"
+        y="93"/>
+      <PointUI
+        x="48"
+        y="91"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1645986986"
+      visible="true">
+      <PointUI
+        x="59"
+        y="84"/>
+      <PointUI
+        x="48"
+        y="87"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1342723800"
+      visible="true">
+      <PointUI
+        x="79"
+        y="128"/>
+      <PointUI
+        x="86"
+        y="128"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1382202257"
+      visible="true">
+      <PointUI
+        x="79"
+        y="127"/>
+      <PointUI
+        x="90"
+        y="87"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="461905487"
+      visible="true">
+      <PointUI
+        x="38"
+        y="46"/>
+      <PointUI
+        x="38"
+        y="27"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1702446422"
+      visible="true">
+      <PointUI
+        x="7"
+        y="38"/>
+      <PointUI
+        x="7"
+        y="45"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="704994683"
+      visible="true">
+      <PointUI
+        x="17"
+        y="62"/>
+      <PointUI
+        x="28"
+        y="62"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1275605961"
+      visible="true">
+      <PointUI
+        x="38"
+        y="75"/>
+      <PointUI
+        x="38"
+        y="82"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="333525662"
+      visible="true">
+      <PointUI
+        x="59"
+        y="74"/>
+      <PointUI
+        x="48"
+        y="74"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="346143955"
+      visible="true">
+      <PointUI
+        x="48"
+        y="122"/>
+      <PointUI
+        x="59"
+        y="120"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="221429860"
+      visible="true">
+      <PointUI
+        x="17"
+        y="13"/>
+      <PointUI
+        x="28"
+        y="24"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="780138526"
+      visible="true">
+      <PointUI
+        x="48"
+        y="71"/>
+      <PointUI
+        x="59"
+        y="71"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="968250425"
+      visible="true">
+      <PointUI
+        x="38"
+        y="103"/>
+      <PointUI
+        x="38"
+        y="110"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1075440282"
+      visible="true">
+      <PointUI
+        x="17"
+        y="36"/>
+      <PointUI
+        x="28"
+        y="26"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1865014969"
+      visible="true">
+      <PointUI
+        x="48"
+        y="84"/>
+      <PointUI
+        x="59"
+        y="81"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="472076325"
+      visible="true">
+      <PointUI
+        x="59"
+        y="123"/>
+      <PointUI
+        x="48"
+        y="125"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1226337035"
+      visible="true">
+      <PointUI
+        x="79"
+        y="83"/>
+      <PointUI
+        x="87"
+        y="84"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="2092385573"
+      visible="true">
+      <PointUI
+        x="7"
+        y="51"/>
+      <PointUI
+        x="7"
+        y="58"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="586651032"
+      visible="true">
+      <PointUI
+        x="38"
+        y="114"/>
+      <PointUI
+        x="38"
+        y="121"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="195790441"
+      visible="true">
+      <PointUI
+        x="17"
+        y="60"/>
+      <PointUI
+        x="28"
+        y="59"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1522353520"
+      visible="true">
+      <PointUI
+        x="7"
+        y="27"/>
+      <PointUI
+        x="7"
+        y="34"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="2129980416"
+      visible="true">
+      <PointUI
+        x="7"
+        y="16"/>
+      <PointUI
+        x="7"
+        y="23"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="322977463"
+      visible="true">
+      <PointUI
+        x="7"
+        y="5"/>
+      <PointUI
+        x="7"
+        y="12"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="746471447"
+      visible="true">
+      <PointUI
+        x="48"
+        y="128"/>
+      <PointUI
+        x="59"
+        y="128"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="218933048"
+      visible="true">
+      <PointUI
+        x="48"
+        y="100"/>
+      <PointUI
+        x="87"
+        y="85"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1901299656"
+      visible="true">
+      <PointUI
+        x="48"
+        y="112"/>
+      <PointUI
+        x="88"
+        y="87"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="546561740"
+      visible="true">
+      <PointUI
+        x="38"
+        y="63"/>
+      <PointUI
+        x="38"
+        y="70"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1400541547"
+      visible="true">
+      <PointUI
+        x="79"
+        y="73"/>
+      <PointUI
+        x="87"
+        y="82"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="1679605786"
+      visible="true">
+      <PointUI
+        x="17"
+        y="47"/>
+      <PointUI
+        x="28"
+        y="47"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="27583299"
+      visible="true">
+      <PointUI
+        x="17"
+        y="3"/>
+      <PointUI
+        x="28"
+        y="22"/>
+    </ArrowUI>
+  </Layout>
+</Workflow>

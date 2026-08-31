@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="ActivityDetailScreen">
+    <Require
+      name="activity"
+      type="Activity"/>
+    <Require
+      name="assigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <Variable
+      initialValue="activity.DocumentContainer"
+      name="documentContainer"
+      type="DocumentContainer"/>
+    <Variable
+      initialValue="new gw.document.DocumentsActionsUIHelper()"
+      name="documentsActionsHelper"
+      type="gw.document.DocumentsActionsUIHelper"/>
+    <Toolbar>
+      <ToolbarButtonSetRef
+        mode="getMode()"
+        toolbarButtonSet="ActivityDetailToolbarButtonSet(activity, assigneeHolder)"/>
+      <ToolbarButton
+        action="SampleEmailWorksheet.goInWorkspace(activity, documentContainer, activity.EmailTemplate)"
+        id="ActivityDetailToolbarButtons_CreateEmail"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Button.CreateEmail&quot;)"
+        visible="not InEditMode"/>
+      <ToolbarButton
+        action="NewDocumentFromTemplateWorksheet.goInWorkspace(documentContainer, activity.DocumentTemplate) "
+        available="documentsActionsHelper.DocumentTemplateActionsAvailable"
+        id="ActivityDetailToolbarButtons_DocumentButton"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Button.CreateDocument&quot;)"
+        visible="documentContainer != null and activity.canEdit() and perm.System.doccreate and not InEditMode"/>
+      <PickerToolbarButton
+        action="PickExistingDocumentPopup.push(documentContainer)"
+        available="documentsActionsHelper.DocumentLinkActionsAvailable"
+        id="ActivityDetailToolbarButtons_LinkDocumentButton"
+        label="DisplayKey.get(&quot;Web.ActivityDetail.Button.LinkDocument&quot;)"
+        onPick="activity.DocumentContainer.addDocument(PickedValue)"
+        visible="false"/>
+    </Toolbar>
+    <Verbatim
+      label="DisplayKey.get(&quot;Web.ActivityDetail.ActivityCanceled&quot;)"
+      visible="activity.Status == TC_CANCELED"/>
+    <PanelRow>
+      <PanelColumn>
+        <PanelRef
+          def="ActivityDetailDV(activity, assigneeHolder)"
+          mode="activity.Subtype"/>
+      </PanelColumn>
+      <PanelColumn
+        available="documentContainer != null"
+        visible="documentContainer != null">
+        <DetailViewPanel>
+          <InputColumn>
+            <ListViewInput
+              boldLabel="true"
+              def="DocumentsLV(activity.DocumentSearchResult, activity.DocumentSearchCriteria, not InEditMode)"
+              label="DisplayKey.get(&quot;Web.ActivityDetail.Documents&quot;)"
+              labelAbove="true">
+              <Toolbar>
+                <CheckedValuesToolbarButton
+                  checkedRowAction="CheckedValue.Obsolete = true"
+                  flags="all EditableDocument,no Hidden"
+                  id="AccountDocuments_ObsolesceButton"
+                  iterator="DocumentsLV.DocumentsLV"
+                  label="DisplayKey.get(&quot;Web.DocumentsLV.Button.Obsolesce&quot;)"
+                  shortcut="O"
+                  visible="not InEditMode"/>
+                <CheckedValuesToolbarButton
+                  checkedRowAction=" CheckedValue.Obsolete = false"
+                  flags="all EditableDocument,all Hidden"
+                  id="AccountDocuments_DeobsolesceButton"
+                  iterator="DocumentsLV.DocumentsLV"
+                  label="DisplayKey.get(&quot;Web.DocumentsLV.Button.Deobsolesce&quot;)"
+                  shortcut="O"
+                  visible="activity.DocumentSearchCriteria.IncludeObsoletes and not InEditMode"/>
+                <CheckedValuesToolbarButton
+                  checkedRowAction="gw.api.web.document.DocumentsHelper.deleteDocument(CheckedValue)"
+                  confirmMessage="DisplayKey.get(&quot;Web.DocumentsLV.Button.Delete.Confirm&quot;)"
+                  flags="all CanDeleteDocument"
+                  id="RemoveDocuments"
+                  iterator="DocumentsLV.DocumentsLV"
+                  label="DisplayKey.get(&quot;Web.DocumentsLV.Button.DeleteSelected&quot;)"
+                  tooltip="DisplayKey.get(&quot;Web.DocumentsLV.Button.DeleteSelected.Tooltip&quot;)"
+                  visible="not InEditMode"/>
+              </Toolbar>
+            </ListViewInput>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelColumn>
+    </PanelRow>
+    <Code><![CDATA[function getMode(): String {
+  if (activity typeis DisbApprActivity) {
+    return "disbursementapproval"
+  }
+  return activity.ActivityPattern.Code
+}
+
+function createSearchCriteria(): NoteTemplateSearchCriteria {
+  var rtn = new NoteTemplateSearchCriteria()
+  // rtn.Language = Account.AccountHolder.Language
+  rtn.AvailableSymbols = "policyperiod,policy,account"
+  return rtn
+}]]></Code>
+  </Screen>
+</PCF>

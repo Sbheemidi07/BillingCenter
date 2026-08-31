@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteoff.doWriteOff()"
+    canVisit="perm.System.agencywo"
+    id="Multicurrency_ProducerNegativeWriteoffWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_ProducerNegativeWriteoffWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="new gw.api.web.producer.Multicurrency_ProducerWriteOffsHelper(producer)"
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_ProducerWriteOffsHelper"/>
+    <Variable
+      initialValue="uiHelper.createUINegWriteoff(CurrentLocation.Bundle)"
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      id="DetailsStep"
+      onExit="uiHelper.onExitFromDetailsStep(uiWriteoff)"
+      screen="Multicurrency_NewNegativeWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.ProducerNegativeWriteoffWizard.DetailsStep.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      id="ConfirmationStep"
+      screen="NewNegativeWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.ProducerNegativeWriteoffWizard.ConfirmationStep.Title&quot;)"/>
+  </Wizard>
+</PCF>

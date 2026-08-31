@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Worksheet
+    beforeCommit="gw.document.DocumentContainerMethods.addHistoryIfDCIsAccount(documentContainer)"
+    canEdit="true"
+    canVisit="true"
+    id="NewDocumentFromTemplateWorksheet"
+    startInEditMode="true"
+    tabLabel="DisplayKey.get(&quot;Web.NewDocumentFromTemplateWorksheet.NewDocument&quot;)"
+    title="DisplayKey.get(&quot;Web.NewDocumentFromTemplateWorksheet.NewDocument&quot;)">
+    <LocationEntryPoint
+      signature="NewDocumentFromTemplateWorksheet(documentContainer : DocumentContainer)"/>
+    <LocationEntryPoint
+      signature="NewDocumentFromTemplateWorksheet(documentContainer : DocumentContainer, templateName : String)"/>
+    <Scope
+      location="*"/>
+    <Variable
+      name="documentContainer"
+      type="DocumentContainer"/>
+    <Variable
+      name="templateName"
+      type="String"/>
+    <Variable
+      initialValue="gw.api.web.document.DocumentsHelper.createDocumentCreationInfo(documentContainer, templateName, currentLanguage)"
+      name="documentCreationInfo"
+      type="gw.document.DocumentCreationInfo"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.toLanguage(gw.api.util.LocaleUtil.CurrentLanguageType)"
+      name="currentLanguage"
+      recalculateOnRefresh="true"
+      type="gw.i18n.ILocale"/>
+    <ScreenRef
+      def="NewDocumentFromTemplateScreen(documentCreationInfo, documentContainer)"/>
+  </Worksheet>
+</PCF>

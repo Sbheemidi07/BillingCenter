@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A pattern for a t-account that should only appear once per t-account owner"
+  entity="SingleTAccountPattern"
+  supertype="TAccountPattern">
+  <column
+    default="true"
+    desc="Whether or not the t-account is added lazily to t-account owners"
+    name="TAccountLazyLoaded"
+    nullok="false"
+    type="bit"/>
+</subtype>

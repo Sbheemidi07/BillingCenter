@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="PolicyChangeWizardChargesStepScreen">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="policyChange"
+      type="PolicyChange"/>
+    <Require
+      name="chargeToInvoicingOverridesMap"
+      type="java.util.HashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;"/>
+    <Require
+      name="view"
+      type="gw.web.policy.PolicyWizardChargeStepScreenView"/>
+    <PanelRef
+      def="PolicyAddChargesListDetailPanel(policyChange, policyPeriod, chargeToInvoicingOverridesMap)"/>
+  </Screen>
+</PCF>

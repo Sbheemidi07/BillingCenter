@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<internalExtension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="User">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.community.impl.UserCoreExtInternalMethods"
+    impl="com.guidewire.bc.domain.community.impl.UserCoreExtMethodsImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.community.impl.UserCoreExtMethods"
+    impl="com.guidewire.bc.domain.community.impl.UserCoreExtMethodsImpl"/>
+  <description><![CDATA[The User entity]]></description>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="HistoryEventContainer"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.impl.HistoryEventContainerInternalMethods"
+    impl="com.guidewire.bc.domain.community.impl.UserCoreExtMethodsImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.impl.HistoryEventContainerImplCallback"
+    impl="com.guidewire.bc.domain.community.impl.UserCoreExtMethodsImpl"/>
+  <foreignkey
+    columnName="AuthorityProfileID"
+    desc="Authority limit profile for this user"
+    fkentity="AuthorityLimitProfile"
+    name="AuthorityProfile"
+    nullok="true"/>
+  <array
+    arrayentity="UserHistory"
+    arrayfield="HistoryUser"
+    desc="History events for this User"
+    exportable="false"
+    name="History"/>
+  <events/>
+</internalExtension>

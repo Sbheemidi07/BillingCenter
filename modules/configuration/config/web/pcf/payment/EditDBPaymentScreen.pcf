@@ -1,0 +1,1039 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="EditDBPaymentScreen">
+    <Require
+      name="paymentView"
+      type="gw.api.web.payment.DirectBillPaymentView"/>
+    <Variable
+      initialValue="false"
+      name="isInOverrideMode"
+      type="Boolean"/>
+    <Variable
+      initialValue="initializeShouldUseUnappliedFund()"
+      name="shouldUseUnappliedFund"
+      type="boolean"/>
+    <Variable
+      initialValue="paymentView.Groups"
+      name="itemGroups"
+      recalculateOnRefresh="true"
+      type="List&lt;gw.api.web.payment.DBPaymentDistItemGroup&gt;"/>
+    <Variable
+      initialValue="DirectBillPmntAcctRole.TC_PAYER"
+      name="accountRole"
+      type="DirectBillPmntAcctRole"/>
+    <Variable
+      initialValue="DirectBillPmntAccts.TC_ACCOUNT"
+      name="accountsSelected"
+      type="DirectBillPmntAccts"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter()"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="new gw.payment.PaymentInstrumentRange((paymentView.TargetAccount.PaymentInstruments))"
+      name="paymentInstrumentRange"
+      type="gw.payment.PaymentInstrumentRange"/>
+    <Variable
+      initialValue="new gw.payment.web.EditDBPaymentHelper()"
+      name="uiHelper"
+      type="gw.payment.web.EditDBPaymentHelper"/>
+    <Toolbar>
+      <EditButtons
+        updateLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Execute&quot;)"
+        updateVisible="(paymentView.Payment.DistItems.HasElements or paymentView.Payment.SuspDistItemsThatHaveNotBeenReleased.HasElements or paymentView.Payment.NonReversedCollateralItems.HasElements) and paymentView.TargetAccount != null"/>
+      <ToolbarButton
+        action="paymentView.setIsExecuteWithoutDistribution(); CurrentLocation.commit()"
+        confirmMessage="DisplayKey.get(&quot;Web.NewDirectBillPayment.ThrowOutOverridesWarning&quot;)"
+        id="ExecuteWithoutDistribution"
+        label="DisplayKey.get(&quot;Web.NewDirectBillPayment.ExecuteWithoutDistribution&quot;)"
+        showConfirmMessage="paymentView.OneOrMoreItemsHaveOverrides or paymentView.Payment.SuspDistItemsThatHaveNotBeenReleased.HasElements"
+        visible="paymentView.CanExecuteWithoutDistribution and paymentView.TargetAccount != null"/>
+    </Toolbar>
+    <AlertBar
+      dismissed="paymentView._dismissedAlertBar"
+      id="FrozenInvoiceItemAlert"
+      label="DisplayKey.get(&quot;Web.ModifyDirectBillPayment.FrozenAlert&quot;)"
+      visible="paymentView.AggregateBySummary &amp;&amp; paymentView.hasFrozenItems()"/>
+    <DetailViewPanel
+      id="PaymentDetailsDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Account&quot;)"/>
+        <TextInput
+          id="OriginatingAccountName"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.OriginatingAccountNumber&quot;)"
+          value="paymentView.OriginatingAccount"
+          valueType="entity.Account"
+          visible="paymentView.isMove()"/>
+        <TextInput
+          id="OriginatingUnappliedFunds"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.OriginatingUnappliedFund&quot;)"
+          value="paymentView.OriginatingUnappliedFund"
+          valueType="entity.UnappliedFund"
+          visible="paymentView.isMove() and paymentView.OriginatingUnappliedFund.Account.HasDesignatedUnappliedFund"/>
+        <TextInput
+          editable="paymentView.isMove()"
+          id="AccountNumber"
+          inputConversion="accountSearchConverter.getAccount(VALUE)"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AccountNumber&quot;)"
+          onPick="resetIncludeOnlyCriteria()"
+          required="true"
+          validationExpression="return !paymentView.Payment.Account.HasDesignatedUnappliedFund ? validateAccountNumber() : null;"
+          value="paymentView.TargetAccount"
+          valueType="entity.Account">
+          <MenuItem
+            action="AccountSearchPopup.push()"
+            icon="&quot;search&quot;"
+            iconType="svgFileName"
+            id="AccountPicker"/>
+          <PostOnChange
+            onChange="resetIncludeOnlyCriteria()"/>
+        </TextInput>
+        <TextInput
+          id="AccountName"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AccountName&quot;)"
+          value="paymentView.TargetAccount.AccountNameLocalized"/>
+        <Label
+          label=" (paymentView.isCreditDistribution()) ? DisplayKey.get(&quot;Web.NewDirectBillPayment.CreditDistributionData.Label&quot;) : DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.Label&quot;)"/>
+        <DateInput
+          id="PaymentDate"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.Date&quot;)"
+          required="true"
+          value="paymentView.MoneyReceived.ReceivedDate"/>
+        <MonetaryAmountInput
+          currency="paymentView.TargetAccount.Currency"
+          editable="!paymentView.isMove()"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.Amount&quot;)"
+          required="true"
+          validationExpression="paymentView.MoneyReceived.Amount.IsZero &amp;&amp; !paymentView.isCreditDistribution() ?  DisplayKey.get(&quot;Web.NewDirectBillPayment.Error.InvalidAmount&quot;) : null"
+          value="paymentView.MoneyReceived.Amount"
+          visible="!paymentView.isCreditDistribution()">
+          <PostOnChange
+            onChange="if (!paymentView.DoNotEditDistribution) { if (isInOverrideMode) recalculateDistribution() else reallocatePayment() }; "/>
+        </MonetaryAmountInput>
+        <RangeInput
+          available="paymentView.CreditDistribution ? anyUnappliedFundHasMoney() : true"
+          editable="paymentView.CanChangeUnapplied"
+          id="UnappliedFunds"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.UnappliedFund&quot;)"
+          required="true"
+          validationExpression="validateDesignatedUnapplied()"
+          value="paymentView.TargetUnappliedFund"
+          valueRange="paymentView.Payment.Account.UnappliedFundsSortedByDisplayName"
+          valueType="entity.UnappliedFund"
+          visible="paymentView.Payment.Account.HasDesignatedUnappliedFund">
+          <PostOnChange
+            onChange="shouldUseUnappliedFund = false; recalculateDistribution();"/>
+        </RangeInput>
+        <CheckBoxInput
+          available="UnappliedAmountAvailable.IsPositive"
+          editable="true"
+          id="UseUnappliedFunds"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.UseUnappliedFundAmount&quot;, UnappliedAmountAvailable.render())"
+          value="shouldUseUnappliedFund"
+          visible="!paymentView.DoNotEditDistribution and !paymentView.isMove()">
+          <PostOnChange
+            onChange="if (isInOverrideMode) recalculateDistribution() else reallocatePayment()"/>
+        </CheckBoxInput>
+        <TextInput
+          editable="true"
+          id="CreditDistDescription"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.Description&quot;)"
+          value="paymentView.MoneyReceived.Description"
+          visible="paymentView.CreditDistribution"/>
+      </InputColumn>
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentDetails&quot;)"
+          visible="!paymentView.CreditDistribution"/>
+        <RangeInput
+          editable="!paymentView.isCreditDistribution() and !paymentView.isMove()"
+          id="PaymentInstrument"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentInstrument&quot;)"
+          onPick="paymentInstrumentRange.addPaymentInstrument(paymentView.MoneyReceived.PaymentInstrument)"
+          optionLabel="uiHelper.createOptionalLabel(VALUE)"
+          required="true"
+          value="paymentView.MoneyReceived.PaymentInstrument"
+          valueRange="gw.payment.PaymentInstrumentFilters.applyFilter(paymentInstrumentRange, gw.payment.PaymentInstrumentFilters.directBillPaymentInstrumentFilter)"
+          valueType="entity.PaymentInstrument"
+          visible="!paymentView.CreditDistribution">
+          <MenuItem
+            action="NewPaymentInstrumentPopup.push(gw.payment.PaymentInstrumentFilters.directBillPaymentInstrumentOptions, paymentView.TargetAccount,true)"
+            id="CreateNewPaymentInstrument"
+            label="DisplayKey.get(&quot;Web.NewPaymentInstrument.CreateNewPaymentInstrument&quot;)"/>
+          <PostOnChange/>
+        </RangeInput>
+        <TextInput
+          editable="true"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaymentData.Description&quot;)"
+          value="paymentView.MoneyReceived.Description"
+          visible="!paymentView.CreditDistribution"/>
+        <InputSetRef
+          def="PaymentReceiptInputSet(paymentView.MoneyReceived)"
+          editable="!paymentView.isCreditDistribution() and !paymentView.isMove()"
+          mode="paymentView.MoneyReceived.PaymentInstrument.PaymentMethod"/>
+      </InputColumn>
+      <InputColumn>
+        <Label
+          label="(paymentView.isCreditDistribution()) ? DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisCreditDistribution.Label&quot;) : DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisPayment.Label&quot;) "/>
+        <MonetaryAmountInput
+          align="right"
+          currency="paymentView.TargetAccount.Currency"
+          formatType="currency"
+          id="AmountAvailableToDistribute"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisPayment.Available&quot;)"
+          value="AmountAvailableToDistribute"
+          visible="!paymentView.DoNotEditDistribution and !paymentView.isMove()"/>
+        <MonetaryAmountInput
+          align="right"
+          currency="paymentView.TargetAccount.Currency"
+          formatType="currency"
+          id="DistributedAmount"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisPayment.Distributed&quot;)"
+          value="DistributedAmount"/>
+        <MonetaryAmountInput
+          align="right"
+          currency="paymentView.TargetAccount.Currency"
+          formatType="currency"
+          id="SuspenseAmount"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisPayment.Suspense&quot;)"
+          value="SuspenseAmount"/>
+        <MonetaryAmountInput
+          align="right"
+          currency="paymentView.TargetAccount.Currency"
+          formatType="currency"
+          id="CollateralAmount"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisPayment.Collateral&quot;)"
+          value="CollateralAmount"/>
+        <MonetaryAmountInput
+          align="right"
+          currency="paymentView.TargetAccount.Currency"
+          formatType="currency"
+          id="RemainingAmount"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.ThisPayment.Remaining&quot;)"
+          value="RemainingAmount"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      id="DistributionOverridePanel">
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.NewDirectBillPayment.PreviewDistributionTitle&quot;)"/>
+      <Toolbar
+        id="OverrideToolbar"
+        visible="!paymentView.DoNotEditDistribution">
+        <ToolbarButton
+          action="isInOverrideMode = !isInOverrideMode; resetDistItemsWithNewCriteria()"
+          id="OverrideModeButton"
+          label="DisplayKey.get(&quot;Web.NewDirectBillPayment.OverrideDistribution&quot;)"
+          showConfirmMessage="false"
+          visible="!isInOverrideMode"/>
+      </Toolbar>
+      <CardViewPanel>
+        <Card
+          id="distributionCard"
+          title="DisplayKey.get(&quot;Web.NewDirectBillPayment.DistributionCard&quot;)">
+          <PanelRef
+            id="SelectItemsPanel"
+            visible="!paymentView.DoNotEditDistribution and paymentView.TargetAccount != null">
+            <Toolbar
+              visible="isInOverrideMode">
+              <ToolbarRangeInput
+                editable="true"
+                id="selectItemsWhere"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.SelectItemsWhereThe&quot;)"
+                required="true"
+                value="accountRole"
+                valueRange="DirectBillPmntAcctRole.getTypeKeys(false)"
+                valueType="typekey.DirectBillPmntAcctRole">
+                <PostOnChange
+                  onChange="resetDistItemsWithNewCriteria()"/>
+              </ToolbarRangeInput>
+              <ToolbarRangeInput
+                editable="true"
+                id="selectItemsIs"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Is&quot;)"
+                required="true"
+                value="accountsSelected"
+                valueRange="DirectBillPmntAccts.getTypeKeys(false)"
+                valueType="typekey.DirectBillPmntAccts">
+                <PostOnChange
+                  onChange="resetDistItemsWithNewCriteria()"/>
+              </ToolbarRangeInput>
+              <ToolbarRangeInput
+                id="includeOnly"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.IncludeOnly&quot;)"
+                required="true"
+                value="paymentView.IncludeOnlyCriteria"
+                valueRange="DistributionLimitType.getTypeKeys(false)"
+                valueType="typekey.DistributionLimitType">
+                <PostOnChange
+                  onChange="resetDistItemsWithNewCriteria()"/>
+              </ToolbarRangeInput>
+              <ToolbarDivider/>
+              <ToolbarButton
+                action="DirectBillAddInvoiceItemsPopup.push( paymentView, AmountAvailableToDistributeLessNonReceivableAmount )"
+                id="AddItems"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AddItems&quot;)"/>
+            </Toolbar>
+            <DetailViewPanel
+              visible="false">
+              <InputColumn/>
+            </DetailViewPanel>
+          </PanelRef>
+          <PanelRef
+            id="DistributionItemsPanel"
+            visible="!paymentView.DoNotEditDistribution and paymentView.TargetAccount != null">
+            <Toolbar>
+              <ToolbarRangeInput
+                id="GroupBy"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.GroupBy&quot;)"
+                required="true"
+                sortValueRange="false"
+                value="paymentView.GroupByOption"
+                valueRange="DBPmntGroupingCriteria.getTypeKeys(false)"
+                valueType="typekey.DBPmntGroupingCriteria">
+                <PostOnChange/>
+              </ToolbarRangeInput>
+              <ToolbarRangeInput
+                id="Aggregate"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Aggregate&quot;)"
+                required="true"
+                value="paymentView.AggregateOption"
+                valueRange="DBPmntAggregateCriteria.getTypeKeys(false)"
+                valueType="typekey.DBPmntAggregateCriteria"
+                visible="!paymentView.GroupByCustom">
+                <PostOnChange
+                  onChange="paymentView.setDismissedAlertBar(paymentView.AggregateBySummary ? false : true)"/>
+              </ToolbarRangeInput>
+              <ToolbarRangeInput
+                id="InvoiceSortBy"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.SortBy&quot;)"
+                required="true"
+                value="paymentView.InvoiceSortOption"
+                valueRange="typekey.DBPmntInvoiceSort.getTypeKeys(false)"
+                valueType="typekey.DBPmntInvoiceSort"
+                visible="paymentView.isAggregateByItem() &amp;&amp; paymentView.isGroupByInvoice()">
+                <PostOnChange/>
+              </ToolbarRangeInput>
+              <ToolbarRangeInput
+                id="TAccountOwnerSortBy"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.SortBy&quot;)"
+                required="true"
+                value="paymentView.TAccountOwnerSortOption"
+                valueRange="typekey.TAccountOwnerSort.getTypeKeys(false)"
+                valueType="typekey.TAccountOwnerSort"
+                visible="paymentView.isAggregateByItem() &amp;&amp; paymentView.isGroupByTAccountOwner()">
+                <PostOnChange/>
+              </ToolbarRangeInput>
+              <ToolbarDivider/>
+              <ToolbarInput
+                editable="true"
+                id="GoTo"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.GoTo&quot;)"
+                value="paymentView.GoToNumber"
+                valueType="java.lang.String"/>
+              <ToolbarButton
+                action="null"
+                id="GoButton"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Go&quot;)"/>
+              <ToolbarButton
+                action="paymentView.GoToNumber = null"
+                id="ClearButton"
+                label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Clear&quot;)"/>
+            </Toolbar>
+            <ListViewPanel
+              id="DistributionAmountsLV"
+              validationExpression="validateItems()">
+              <Row
+                renderAsSmartHeader="true"
+                visible="paymentView.isAggregateByItem()">
+                <EmptyCell
+                  id="manuallyAddedHeader"/>
+                <TextCell
+                  id="typeHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.InvoiceItemTypeColumnLabel&quot;)"/>
+                <TextCell
+                  id="invoiceItemPolicyNumberHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.PolicyPeriodNumber&quot;)"/>
+                <TextCell
+                  id="invoiceNumberHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.InvoiceNumber&quot;)"/>
+                <TextCell
+                  id="invoiceDateHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.Invoice&quot;)"/>
+                <TextCell
+                  id="invoiceDueDateHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.DueDate&quot;)"/>
+                <TextCell
+                  id="ownerHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.Owner&quot;)"/>
+                <TextCell
+                  id="payerHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.Payer&quot;)"/>
+                <TextCell
+                  id="amountHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.ItemAmount&quot;)"/>
+                <TextCell
+                  id="unpaidAmountHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.UnPaidAmount&quot;)"/>
+                <TextCell
+                  id="amountToApplyHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.AmountToApply&quot;)"/>
+                <TextCell
+                  id="overrideAmountHeader"
+                  value="DisplayKey.get(&quot;Web.NewDirectBillPayment.OverrideAmount&quot;)"
+                  visible="isInOverrideMode"/>
+              </Row>
+              <RowIterator
+                editable="isInOverrideMode"
+                elementName="group"
+                forceRefreshDespiteChangedEntries="true"
+                id="groups"
+                pageSize="0"
+                value="itemGroups"
+                valueType="java.util.List&lt;gw.api.web.payment.DBPaymentDistItemGroup&gt;"
+                visible="paymentView.isAggregateByItem()">
+                <Row>
+                  <TextCell
+                    align="left"
+                    colspan="11"
+                    id="invoiceDescription"
+                    value="group.DisplayName"/>
+                  <TextCell
+                    id="invoiceDescriptionSpacer"
+                    visible="isInOverrideMode"/>
+                </Row>
+                <RowIterator
+                  editable="true"
+                  elementName="distItem"
+                  forceRefreshDespiteChangedEntries="true"
+                  id="distItems"
+                  pageSize="0"
+                  value="group.DistItems"
+                  valueType="java.util.List&lt;entity.BaseDistItem&gt;">
+                  <Variable
+                    initialValue="distItem.InvoiceItem"
+                    name="invoiceItem"
+                    type="InvoiceItem"/>
+                  <Variable
+                    initialValue="invoiceItem.Invoice"
+                    name="invoice"
+                    type="Invoice"/>
+                  <Variable
+                    initialValue="paymentView.OverrideItemsAndAmount.get(distItem.InvoiceItem)"
+                    name="overrideAmount"
+                    recalculateOnRefresh="true"
+                    type="gw.pl.currency.MonetaryAmount"/>
+                  <Variable
+                    initialValue="paymentView.isManuallyAddedItem(distItem.InvoiceItem)"
+                    name="isManuallyAddedItem"
+                    type="boolean"/>
+                  <Row>
+                    <BooleanRadioCell
+                      icon="&quot;add&quot;"
+                      iconType="svgFileName"
+                      iconLabel="isManuallyAddedItem ? DisplayKey.get(&quot;DirectBillDistItem.ManuallyAdded&quot;) : null"
+                      id="ManuallyAdded"
+                      showHeaderIcon="false"
+                      value="isManuallyAddedItem"/>
+                    <RangeCell
+                      footerLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Subtotal&quot;)"
+                      id="Description"
+                      value="invoiceItem.DisplayNameAsItemType"
+                      valueRange="gw.api.web.invoice.InvoiceUtil.getUserVisibleInvoiceItemTypes().map(\ t -&gt; t.Code)"
+                      valueType="java.lang.String"/>
+                    <TextCell
+                      action="PolicySummary.push(invoiceItem.PolicyPeriod)"
+                      id="InvoiceItemPolicyNumber"
+                      value="invoiceItem.PolicyPeriod"
+                      valueType="entity.PolicyPeriod"
+                      valueVisible="invoiceItem.PolicyPeriod != null"
+                      wrap="false"/>
+                    <TextCell
+                      align="right"
+                      id="InstallmentNumber"
+                      value="invoiceItem.Invoice.InvoiceNumber"/>
+                    <TextCell
+                      id="Invoice"
+                      sortOrder="1"
+                      value="invoiceItem.Invoice"
+                      valueType="entity.Invoice"/>
+                    <DateCell
+                      id="DueDate"
+                      value="invoiceItem.InvoiceDueDate"/>
+                    <TextCell
+                      action="AccountSummaryPopup.push(invoiceItem.Owner)"
+                      enableSort="false"
+                      id="itemOwner"
+                      value="invoiceItem.Owner"
+                      valueType="entity.Account"/>
+                    <TextCell
+                      action="if ( invoiceItem.Payer typeis Account ) { AccountSummaryPopup.push(invoiceItem.Payer) } else { ProducerDetailPopup.push(invoiceItem.Payer as Producer) }"
+                      enableSort="false"
+                      id="itemPayer"
+                      value="invoiceItem.Payer"
+                      valueType="gw.api.domain.invoice.InvoicePayer"/>
+                    <MonetaryAmountCell
+                      currency="distItem.Currency"
+                      footerSumValue="distItem.InvoiceItem.Amount"
+                      formatType="currency"
+                      id="Amount"
+                      required="true"
+                      value="invoiceItem.Amount">
+                      <PostOnChange/>
+                    </MonetaryAmountCell>
+                    <MonetaryAmountCell
+                      currency="distItem.Currency"
+                      footerSumValue="distItem.InvoiceItem.GrossUnsettledAmount"
+                      formatType="currency"
+                      id="UnpaidAmount"
+                      required="true"
+                      value="invoiceItem.GrossUnsettledAmount"/>
+                    <MonetaryAmountCell
+                      currency="distItem.Currency"
+                      footerSumValue="distItem.GrossAmountToApply"
+                      formatType="currency"
+                      id="DistributionAmount"
+                      value="distItem.GrossAmountToApply"/>
+                    <MonetaryAmountCell
+                      currency="distItem.Currency"
+                      editable="isInOverrideMode and !invoiceItem.Frozen"
+                      enableSort="false"
+                      formatType="currency"
+                      id="OverrideAmount"
+                      value="overrideAmount"
+                      visible="isInOverrideMode">
+                      <PostOnChange
+                        onChange="paymentView.onOverrideChange(distItem, overrideAmount); recalculateDistribution();"/>
+                    </MonetaryAmountCell>
+                  </Row>
+                </RowIterator>
+              </RowIterator>
+              <RowIterator
+                editable="isInOverrideMode"
+                elementName="group"
+                forceRefreshDespiteChangedEntries="true"
+                id="groupsAggInvoice"
+                pageSize="0"
+                value="itemGroups"
+                valueType="java.util.List&lt;gw.api.web.payment.DBPaymentDistItemGroup&gt;"
+                visible="paymentView.isAggregateBySummary() &amp;&amp; paymentView.isGroupByInvoice()">
+                <Variable
+                  initialValue="paymentView.isGroupByInvoice() ? (group as gw.api.web.payment.DBPaymentDistItemsForInvoice).Invoice as AccountInvoice : null"
+                  name="invoice"
+                  type="AccountInvoice"/>
+                <Row
+                  id="invoiceAggregation">
+                  <TextCell
+                    id="InvoiceNumber"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.InvoiceNumber&quot;)"
+                    value="invoice.InvoiceNumber"/>
+                  <TextCell
+                    action="AccountSummary.push(invoice.Account)"
+                    footerLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Subtotal&quot;)"
+                    id="AccountNumber"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AccountNumber&quot;)"
+                    value="invoice.Account"
+                    valueType="entity.Account"/>
+                  <DateCell
+                    id="InvoiceDate"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.EventDate&quot;)"
+                    value="invoice.EventDate"/>
+                  <DateCell
+                    id="InvoiceDueDate"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.DueDate&quot;)"
+                    value="invoice.DueDate"/>
+                  <TextCell
+                    id="InvoiceStatus"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Status&quot;)"
+                    value="invoice.StatusForUI"/>
+                  <MonetaryAmountCell
+                    currency="invoice.Currency"
+                    footerSumValue="group.UnpaidAmount"
+                    formatType="currency"
+                    id="InvoiceUnpaidAmount"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.UnPaidAmount&quot;)"
+                    value="group.UnpaidAmount"/>
+                  <MonetaryAmountCell
+                    currency="invoice.Currency"
+                    footerSumValue="group.Allocation"
+                    formatType="currency"
+                    id="DistributionAmount"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AmountToApply&quot;)"
+                    value="group.Allocation"/>
+                  <MonetaryAmountCell
+                    currency="invoice.Currency"
+                    editable="isInOverrideMode and !invoice.Frozen"
+                    enableSort="false"
+                    formatType="currency"
+                    id="OverrideAmount"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.OverrideAmount&quot;)"
+                    value="group.OverrideAmount"
+                    visible="isInOverrideMode">
+                    <PostOnChange
+                      deferUpdate="false"
+                      onChange="recalculateDistribution()"/>
+                  </MonetaryAmountCell>
+                  <EmptyCell
+                    id="emptyCell"/>
+                  <EmptyCell
+                    id="emptyCell2"/>
+                  <EmptyCell
+                    id="emptyCell3"/>
+                  <EmptyCell
+                    id="emptyCell4"/>
+                </Row>
+              </RowIterator>
+              <RowIterator
+                editable="isInOverrideMode"
+                elementName="group"
+                forceRefreshDespiteChangedEntries="true"
+                id="groupsAggTAccountOwner"
+                pageSize="0"
+                value="itemGroups"
+                valueType="java.util.List&lt;gw.api.web.payment.DBPaymentDistItemGroup&gt;"
+                visible="paymentView.isAggregateBySummary() &amp;&amp; paymentView.isGroupByTAccountOwner()">
+                <Variable
+                  initialValue="paymentView.isGroupByTAccountOwner() ? (group as gw.api.web.payment.DBPaymentDistItemsForTAccountOwner).TAccountOwner : null"
+                  name="tAccountOwner"
+                  type="TAccountOwner"/>
+                <Row
+                  id="tAccountOwnerAggregation">
+                  <TextCell
+                    id="TAccountType"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Type&quot;)"
+                    sortOrder="1"
+                    value="(group as gw.api.web.payment.DBPaymentDistItemsForTAccountOwner).TAccountOwnerType"/>
+                  <TextCell
+                    action="AccountSummary.push(getAccount(tAccountOwner))"
+                    footerLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Subtotal&quot;)"
+                    id="AggAccountNumber"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AccountNumber&quot;)"
+                    sortOrder="2"
+                    value="getAccount(tAccountOwner)"
+                    valueType="entity.Account"/>
+                  <TextCell
+                    action="PolicySummary.push(getPolicyPeriod(tAccountOwner))"
+                    id="AggPolicyNumber"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PolicyPeriodNumber&quot;)"
+                    value="getPolicyPeriod(tAccountOwner)"
+                    valueType="entity.PolicyPeriod"
+                    valueVisible="getPolicyPeriod(tAccountOwner) != null"
+                    wrap="false"/>
+                  <DateCell
+                    id="PolicyEffectiveDate"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.EffectiveDate&quot;)"
+                    sortOrder="3"
+                    value="tAccountOwner typeis PolicyPeriod ? tAccountOwner.PolicyPerEffDate : null"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.UnbilledAmount"
+                    formatType="currency"
+                    id="UnbilledBalance"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Unbilled&quot;)"
+                    value="group.UnbilledAmount"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.BilledAmount"
+                    formatType="currency"
+                    id="CurrentBalance"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Billed&quot;)"
+                    value="group.BilledAmount"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.DueAmount"
+                    formatType="currency"
+                    id="PastDueBalance"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PastDue&quot;)"
+                    value="group.DueAmount"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.Amount"
+                    formatType="currency"
+                    id="TotalBalance"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Total&quot;)"
+                    value="group.Amount"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.PaidAmount"
+                    formatType="currency"
+                    id="PaidBalance"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PaidAmount&quot;)"
+                    value="group.PaidAmount"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.UnpaidAmount"
+                    formatType="currency"
+                    id="UnpaidBalance"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.UnPaidAmount&quot;)"
+                    value="group.UnpaidAmount"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    footerSumValue="group.Allocation"
+                    formatType="currency"
+                    id="AggDistributionAmount"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.AmountToApply&quot;)"
+                    value="group.Allocation"/>
+                  <MonetaryAmountCell
+                    currency="tAccountOwner.Currency"
+                    editable="isInOverrideMode and !group.hasfrozenDistItem()"
+                    enableSort="false"
+                    formatType="currency"
+                    id="OverrideAmount"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.OverrideAmount&quot;)"
+                    onPick="recalculateDistribution()"
+                    value="group.OverrideAmount"
+                    visible="isInOverrideMode">
+                    <PostOnChange
+                      deferUpdate="false"
+                      onChange="recalculateDistribution()"/>
+                  </MonetaryAmountCell>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </Card>
+        <Card
+          id="SuspenseItemCard"
+          title="DisplayKey.get(&quot;Web.NewDirectBillPayment.SuspenseItemCard&quot;)"
+          visible="isInOverrideMode or (paymentView.Modifying and paymentView.Payment.SuspDistItemsThatHaveNotBeenReleased.HasElements)">
+          <PanelRef
+            id="SuspenseItemPanel">
+            <Toolbar>
+              <IteratorButtons
+                id="suspenseButtons"
+                iterator="SuspenseItems"
+                removeLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Release&quot;)"/>
+            </Toolbar>
+            <ListViewPanel
+              id="SuspenseItemsLV">
+              <RowIterator
+                editable="isInOverrideMode"
+                elementName="item"
+                hideCheckBoxesIfReadOnly="true"
+                id="SuspenseItems"
+                pageSize="0"
+                toCreateAndAdd="var item = paymentView.MoneyReceived.BaseDist.createAndAddSuspDistItem(); recalculateDistribution(); return item;"
+                toRemove="item.release(); recalculateDistribution();"
+                value="paymentView.MoneyReceived.BaseDist.SuspDistItemsThatHaveNotBeenReleased"
+                valueType="entity.BaseSuspDistItem[]">
+                <ToolbarFlag
+                  name="SubRow"/>
+                <Row>
+                  <TextCell
+                    editable="!item.Executed"
+                    footerLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Total&quot;)"
+                    id="PolicyNumber"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.PolicyNumber&quot;)"
+                    required="true"
+                    value="item.PolicyNumber"
+                    wrap="false"/>
+                  <MonetaryAmountCell
+                    currency="paymentView.OriginatingAccount.Currency"
+                    editable="!item.Executed"
+                    enableSort="false"
+                    footerSumValue="item.GrossAmountToApply"
+                    formatType="currency"
+                    id="GrossAmountToApply"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.GrossAmount&quot;)"
+                    required="true"
+                    validationExpression="!item.GrossAmountToApply.IsPositive ? DisplayKey.get(&quot;Web.NewDirectBillPayment.SuspenseGrossNegative&quot;) : null"
+                    value="item.GrossAmountToApply">
+                    <PostOnChange
+                      onChange="recalculateDistribution()"/>
+                  </MonetaryAmountCell>
+                  <TextCell
+                    editable="true"
+                    id="Comments"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Comments&quot;)"
+                    value="item.PaymentComments"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </Card>
+        <Card
+          id="CollateralItemCard"
+          title="DisplayKey.get(&quot;Web.NewDirectBillPayment.CollateralItemCard&quot;)"
+          visible="(isInOverrideMode  or (paymentView.Modifying and paymentView.Payment.NonReversedCollateralItems.HasElements)) and !paymentView.TargetAccount.isListBill()">
+          <PanelRef
+            id="CollateralItemPanel">
+            <Toolbar>
+              <IteratorButtons
+                addVisible=" paymentView.Payment.NonReversedCollateralItems.Count &lt; 1"
+                id="collateralButtons"
+                iterator="CollateralItemLV"/>
+            </Toolbar>
+            <ListViewPanel
+              id="CollateralItemLV">
+              <RowIterator
+                editable="isInOverrideMode"
+                elementName="item"
+                hideCheckBoxesIfReadOnly="true"
+                id="CollateralItems"
+                pageSize="0"
+                toCreateAndAdd="var item =  paymentView.Payment.createAndAddCollateralPaymentItem(); recalculateDistribution(); return item;"
+                toRemove="item.removeFromPayment(); recalculateDistribution();"
+                value="(paymentView.MoneyReceived.BaseDist as DirectBillPayment).NonReversedCollateralItems"
+                valueType="java.util.List&lt;entity.CollateralPaymentItem&gt;">
+                <ToolbarFlag
+                  name="SubRow"/>
+                <Row>
+                  <TextCell
+                    footerLabel="DisplayKey.get(&quot;Web.NewDirectBillPayment.Total&quot;)"
+                    id="Collateral"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Collateral&quot;)"
+                    required="true"
+                    value="paymentView.TargetAccount.Collateral"
+                    valueType="entity.Collateral"/>
+                  <MonetaryAmountCell
+                    currency="paymentView.OriginatingAccount.Currency"
+                    editable="!item.Executed"
+                    enableSort="false"
+                    footerSumValue="item.GrossAmountToApply"
+                    formatType="currency"
+                    id="GrossAmountToApply"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.GrossAmount&quot;)"
+                    required="true"
+                    validationExpression="!item.GrossAmountToApply.IsPositive ? DisplayKey.get(&quot;Web.NewDirectBillPayment.CollateralGrossNegative&quot;) : null"
+                    value="item.GrossAmountToApply">
+                    <PostOnChange
+                      onChange="recalculateDistribution()"/>
+                  </MonetaryAmountCell>
+                  <TextCell
+                    editable="true"
+                    id="Comments"
+                    label="DisplayKey.get(&quot;Web.NewDirectBillPayment.Comments&quot;)"
+                    value="item.PaymentComments"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </Card>
+      </CardViewPanel>
+    </PanelRef>
+    <Code><![CDATA[uses gw.pl.currency.MonetaryAmount
+
+function validateItems(): String {
+
+  if(paymentView.Payment.DistItems.hasMatch( \distItem -> distItem.InvoiceItem.Retired )){
+    resetDistItemsWithNewCriteria()
+    return DisplayKey.get("Web.NewDirectBillPayment.InvoiceItemRetiredConcurrently")
+  }
+
+  if (!paymentView.isExecuteWithoutDistribution()){
+    if (isEmptyPayment()){
+      return DisplayKey.get("Web.NewDirectBillPayment.AtLeastOneItemMustHaveAnAllocation")
+    }
+
+    if (paymentView.Payment.DistItems.sum(paymentView.Currency, \b -> b.GrossAmountToApply).add(paymentView.Payment.SuspDistItemsThatHaveNotBeenReleased.sum(paymentView.Currency, \b -> b.GrossAmountToApply)).add(paymentView.Payment.NonReversedCollateralItems.sum(paymentView.Currency, \b -> b.GrossAmountToApply))
+            > AmountAvailableToDistribute) {
+      return DisplayKey.get("Web.NewDirectBillPayment.SumOfPaymentItemsIsHigherThanAmountAvailable")
+    }
+
+    if (isInOverrideMode){
+      return paymentView.isModifying() ? verifyModifiedItems() : verifyNewlyAddedItems()
+    }
+  }
+  if(paymentView.isOriginalMoneyDistributed() && isEmptyPayment()){
+    return DisplayKey.get("Web.NewDirectBillPayment.CannotExecuteEmptyPayment")
+  }
+  return null
+}
+
+  private function isEmptyPayment() : boolean{
+    return !paymentView.Payment.DistItems.hasMatch(\b -> !b.GrossAmountToApply.IsZero)
+        and !paymentView.Payment.SuspDistItemsThatHaveNotBeenReleased.HasElements
+        and !paymentView.Payment.NonReversedCollateralItems.HasElements
+  }
+
+function validateAccountNumber(): String {
+  if (paymentView.TargetAccount == null) {
+    return DisplayKey.get("Java.Error.InsufficientInformation")
+  } else if (paymentView.MovedToSelf){
+    if (paymentView.TargetAccount.PolicyLevelBillingWithDesignatedUnapplied) {
+      return DisplayKey.get("Web.MoveDirectBillPayment.CannotMoveToSamePolicy")
+    } else {
+      return DisplayKey.get("Web.NewDirectBillPayment.CannotMoveToSelf")
+    }
+  }
+  return null
+}
+
+function validateDesignatedUnapplied(): String {
+  if (paymentView.MovedToSelf){
+    return DisplayKey.get("Web.MoveDirectBillPayment.CannotMoveToSamePolicy")
+  }
+  return null
+}
+
+function verifyModifiedItems(): String {
+  var modifiedItems = (paymentView as gw.api.web.payment.ModifyingDirectBillPaymentView).PotentiallyModifiedItems
+  for (modifiedItem in modifiedItems) {
+    if (modifiedItem.DifferentFromModifiedItem){
+      if (modifiedItem.GrossAmountOwed < modifiedItem.GrossAmountToApply and modifiedItem.InvoiceItem.Amount.IsPositive){
+          return DisplayKey.get("Web.NewDirectBillPayment.AmountAllocatedIsTooHigh")
+      }
+      if (modifiedItem.GrossAmountOwed > modifiedItem.GrossAmountToApply and modifiedItem.InvoiceItem.Amount.IsNegative){
+          return DisplayKey.get("Web.NewDirectBillPayment.NegativeItemAllocatedTooMuch")
+      }
+      if ((modifiedItem.GrossAmountOwed.Amount > 0 and modifiedItem.GrossAmountToApply.Amount < 0) or
+        (modifiedItem.GrossAmountOwed.Amount < 0 and modifiedItem.GrossAmountToApply.Amount > 0)) {
+        return DisplayKey.get("Web.NewDirectBillPayment.DifferentSigns")
+      }
+    }
+  }
+  return null
+}
+
+function verifyNewlyAddedItems(): String {
+  var newlyAddedItems = paymentView.NewlyAddedItems
+  if (newlyAddedItems.hasMatch(\b -> b.GrossAmountToApply > b.InvoiceItem.GrossUnsettledAmount and b.InvoiceItem.GrossUnsettledAmount.IsPositive)){
+    return DisplayKey.get("Web.NewDirectBillPayment.AmountAllocatedIsTooHigh")
+  }
+  if (newlyAddedItems.hasMatch(\b -> b.GrossAmountToApply < b.InvoiceItem.GrossUnsettledAmount and b.InvoiceItem.GrossUnsettledAmount.IsNegative)){
+    return DisplayKey.get("Web.NewDirectBillPayment.NegativeItemAllocatedTooMuch")
+  }
+  if (paymentView.Payment.DistItems.hasMatch(\b -> not (
+          (b.InvoiceItem.GrossUnsettledAmount.Amount > 0 and b.GrossAmountToApply.Amount >= 0) or
+                  (b.InvoiceItem.GrossUnsettledAmount.Amount < 0 and b.GrossAmountToApply.Amount <= 0)))){
+      //correct if the unpaid amount is positive the gross amount to apply has to be zero or positive,  if the unpaid amount is negative the gross amount to apply has to be negative or zero (ie not positive)
+    return DisplayKey.get("Web.NewDirectBillPayment.DifferentSigns")
+  }
+  return null
+}
+
+property get AmountAvailableToDistribute(): gw.pl.currency.MonetaryAmount {
+  if (paymentView.MoneyReceived.Amount == null) {
+    return 0bd.ofCurrency(paymentView.Currency)
+  }
+  return shouldUseUnappliedFund
+          ? paymentView.MoneyReceived.Amount.add(UnappliedAmountAvailable)
+          : paymentView.MoneyReceived.Amount
+}
+
+property get AmountAvailableToDistributeLessNonReceivableAmount(): gw.pl.currency.MonetaryAmount {
+  return AmountAvailableToDistribute.subtract(SuspenseAmount).subtract(CollateralAmount)
+}
+
+property get DistributedAmount(): gw.pl.currency.MonetaryAmount {
+  return itemGroups.sum(paymentView.Currency, \group -> group.DistItems.sum(paymentView.Currency, \distItem -> distItem.GrossAmountToApply))
+}
+
+property get SuspenseAmount(): gw.pl.currency.MonetaryAmount {
+  return paymentView.Payment.SuspDistItemsThatHaveNotBeenReleased.sum(paymentView.Currency, \b -> b.GrossAmountToApply)
+}
+
+property get CollateralAmount(): gw.pl.currency.MonetaryAmount {
+  return paymentView.Payment.NonReversedCollateralItems.sum(paymentView.Currency, \b -> b.GrossAmountToApply)
+}
+
+property get RemainingAmount(): gw.pl.currency.MonetaryAmount {
+  return AmountAvailableToDistribute.subtract(DistributedAmount).subtract(CollateralAmount).subtract(SuspenseAmount)
+}
+
+property get UnappliedAmountAvailable(): gw.pl.currency.MonetaryAmount {
+  if (!paymentView.Modifying) {
+    return paymentView.TargetUnappliedFund.Balance
+  }
+  var modifiedMoney = (paymentView as gw.api.web.payment.ModifyingDirectBillPaymentView).MoneyBeingModified
+  var maximumAmountAvailable = paymentView.TargetUnappliedFund.Balance - modifiedMoney.UndistributedAmount
+  if (modifiedMoney.DistributedDenorm){
+    maximumAmountAvailable = maximumAmountAvailable + modifiedMoney.AmountDistributedFromUnapplied
+  }
+  return maximumAmountAvailable.IsPositive ? maximumAmountAvailable : 0bd.ofCurrency(maximumAmountAvailable.Currency)
+}
+
+function initializeShouldUseUnappliedFund(): boolean {
+  //note: moneyReceived hasn't been initialized Yet when this is called so have to call through the payment view
+  return (paymentView typeis gw.api.web.payment.ModifyingDirectBillPaymentView )
+          and paymentView.MoneyBeingModified.AmountDistributedFromUnapplied.IsPositive
+}
+
+function getAccount(tAccountOwner: TAccountOwner): Account {
+  if (tAccountOwner typeis Account) {
+    return tAccountOwner
+  } else if (tAccountOwner typeis Collateral) {
+    return tAccountOwner.Account
+  } else if (tAccountOwner typeis CollateralRequirement) {
+    return tAccountOwner.Collateral.Account
+  } else if (tAccountOwner typeis PolicyPeriod) {
+    return tAccountOwner.Account
+  }
+  return null
+}
+
+function getPolicyPeriod(tAccountOwner: TAccountOwner): PolicyPeriod {
+  if (tAccountOwner typeis PolicyPeriod) {
+    return tAccountOwner
+  }
+  return null
+}
+
+    function resetIncludeOnlyCriteria(){
+      if (paymentView.TargetAccount.ListBill) {
+        paymentView.IncludeOnlyCriteria = DistributionLimitType.TC_OUTSTANDING
+      } else {
+        paymentView.IncludeOnlyCriteria = paymentView.TargetAccount.DistributionLimitTypeFromPlan;
+      }
+      resetDistItemsWithNewCriteria()
+
+    }
+function resetDistItemsWithNewCriteria() {
+  paymentView.repopulatePaymentItems(accountRole, accountsSelected, paymentView.IncludeOnlyCriteria)
+  recalculateDistribution()
+}
+
+function reallocatePayment() {
+  resetNonOverriddenOrFrozenItems()
+  
+  var frozenItemsTotal = paymentView.AggregateBySummary ? 
+      itemGroups.where( \ b -> b.hasfrozenDistItem()).sum(paymentView.Currency, \ b -> b.Allocation) : 
+      paymentView.Payment.DistItemsList.where(\ b -> b.Frozen).sum(paymentView.Currency, \ b -> b.GrossAmountToApply)
+  
+  var amountAvailableToDistributeLessNonRecievableAmountAndLessFrozenAmount = AmountAvailableToDistributeLessNonReceivableAmount.subtract(frozenItemsTotal)
+  
+  if(amountAvailableToDistributeLessNonRecievableAmountAndLessFrozenAmount.IsPositive) {
+    paymentView.Plugin.allocatePayment(paymentView.Payment, amountAvailableToDistributeLessNonRecievableAmountAndLessFrozenAmount)
+  }
+}
+
+function getNonOverriddenOrFrozenItems() : List<BaseDistItem> {
+  var baseDistItems = paymentView.Payment.DistItemsList    
+  var overrideInvoiceItems = paymentView.OverrideItemsAndAmount.keySet()
+  
+  return baseDistItems.where(\ b -> !overrideInvoiceItems.contains(b.InvoiceItem) && !b.Frozen)
+}
+
+function getNonOverriddenOrFrozenGroups() : List<BaseDistItem> {  
+  var itemGroupsWithFrozenItem = itemGroups.where(\ b -> b.hasfrozenDistItem())  
+  var overrideInvoiceItems = paymentView.OverrideItemsAndAmount.keySet()
+  
+  return paymentView.Payment.DistItems.where(\ b -> 
+      not overrideInvoiceItems.contains(b.InvoiceItem) and itemGroupsWithFrozenItem.where(\ c -> c.DistItems.contains(b)).Empty).toList()
+}
+
+  function recalculateDistribution() {
+  if (paymentView.MoneyReceived.Amount == null) return;
+  resetNonOverriddenOrFrozenItems()
+  paymentView.recalculateDistribution(AmountAvailableToDistributeLessNonReceivableAmount)
+}
+
+function resetNonOverriddenOrFrozenItems() {
+  var notOverriddenOrFrozenItems = paymentView.AggregateBySummary ? getNonOverriddenOrFrozenGroups() : getNonOverriddenOrFrozenItems()
+  notOverriddenOrFrozenItems.each( \ item -> {item.GrossAmountToApply = 0bd.ofCurrency(item.Currency)})
+}
+
+function anyUnappliedFundHasMoney(): boolean {
+  var account = paymentView.Payment.Account
+  return account.getDefaultUnappliedFund().Balance.IsPositive ||
+      account.DesignatedUnappliedFunds.hasMatch(\unappliedFund -> unappliedFund.Balance.IsPositive);
+}]]></Code>
+  </Screen>
+</PCF>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.viewsearch and perm.System.pmntsearch"
+    id="PaymentSearch"
+    title="DisplayKey.get(&quot;Web.Search.Payments.Title&quot;)">
+    <ScreenRef
+      def="PaymentSearchScreen()"/>
+  </Page>
+</PCF>

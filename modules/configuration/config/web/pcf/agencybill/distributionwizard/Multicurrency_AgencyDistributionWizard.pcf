@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="Multicurrency_ProducerDetail.go(producer.getMainProducerForCurrencyGroup())"
+    afterFinish="Multicurrency_ProducerDetail.go(producer.getMainProducerForCurrencyGroup())"
+    beforeCommit="wizardState.beforeCommit()"
+    cancelWarning="DisplayKey.get(&quot;Web.AgencyDistributionWizard.CancelWarning&quot;, moneySetup.DistributionTypeName)"
+    id="Multicurrency_AgencyDistributionWizard"
+    infoBar="ProducerInfoBar(producer)"
+    parent="Multicurrency_ProducerDetailGroup(producer.MainProducerForCurrencyGroup)">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyDistributionWizard(producer : Producer, distributionType : gw.agencybill.AgencyDistributionWizardHelper.DistributionTypeEnum)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyDistributionWizard(producer : Producer, moneyToEdit : BaseMoneyReceived)"/>
+    <Variable
+      initialValue="gw.agencybill.AgencyDistributionWizardHelper.createMoneySetup(producer, CurrentLocation, distributionType, moneyToEdit)"
+      name="moneySetup"
+      type="gw.api.web.producer.agencybill.AgencyBillMoneyReceivedSetup"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="distributionType"
+      type="gw.agencybill.AgencyDistributionWizardHelper.DistributionTypeEnum"/>
+    <Variable
+      name="moneyToEdit"
+      type="BaseMoneyReceived"/>
+    <Variable
+      initialValue="new gw.agencybill.Multicurrency_AgencyDistributionWizardHelper(moneySetup)"
+      name="wizardState"
+      type="gw.agencybill.Multicurrency_AgencyDistributionWizardHelper"/>
+    <WizardStep
+      id="MoneyDetails"
+      label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.MoneyDetails.Label&quot;, moneySetup.DistributionTypeName)"
+      onExit="wizardState.onExitMoneyDetailsScreen()"
+      screen="Multicurrency_AgencyDistributionWizard_MoneyDetailsScreen(wizardState)"
+      title="wizardState.MoneyDetailsTitle"/>
+    <WizardStep
+      allowFinish="true"
+      allowNext="false"
+      available="wizardState.DoNotDistributeNow"
+      id="ReceivePaymentConfirmation"
+      screen="AgencyDistributionWizard_ReceivePaymentConfirmationScreen(wizardState.PaymentMoneySetup.Money)"
+      title="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.ReceivePaymentConfirmation.Title&quot;)"
+      visible="wizardState.DoNotDistributeNow"/>
+    <WizardStep
+      id="Distribution"
+      label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.Label&quot;)"
+      onExit="wizardState.validateFinishDistributionStep()"
+      screen="Multicurrency_AgencyDistributionWizard_DistributionScreen(wizardState)"
+      title="wizardState.DistributionTitle"
+      visible="!wizardState.DoNotDistributeNow &amp;&amp; !wizardState.SelectedDistributeNetOwedAmountsAutomatically"/>
+    <WizardStep
+      allowFinish="true"
+      allowNext="false"
+      id="Dispositions"
+      label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Dispositions.Label&quot;)"
+      screen="Multicurrency_AgencyDistributionWizard_DispositionsScreen(wizardState)"
+      title="wizardState.DispositionsTitle"
+      visible="!wizardState.DoNotDistributeNow"/>
+  </Wizard>
+</PCF>

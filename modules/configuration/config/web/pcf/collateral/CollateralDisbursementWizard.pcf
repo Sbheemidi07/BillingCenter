@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="disbursement.executeDisbursementOrCreateApprovalActivityIfNeeded()"
+    canVisit="perm.Transaction.disbcreate"
+    cancelWarning="DisplayKey.get(&quot;Web.CollateralDisbursementWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="CollateralDisbursementWizard">
+    <LocationEntryPoint
+      signature="CollateralDisbursementWizard(collateral : Collateral)"/>
+    <Variable
+      name="collateral"
+      type="Collateral"/>
+    <Variable
+      initialValue="newDisbursement()"
+      name="disbursement"
+      type="CollateralDisbursement"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.CollateralDisbursementWizard.DetailStepLabel&quot;)"
+      onExit="disbursement.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="CollateralDisbursementDetailScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.CollateralDisbursementWizard.DetailStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.CollateralDisbursementWizard.ConfirmStepLabel&quot;)"
+      screen="CollateralDisbursementConfirmScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.CollateralDisbursementWizard.ConfirmStepTitle&quot;)"/>
+    <Code><![CDATA[function newDisbursement() : CollateralDisbursement{
+        var disb = new CollateralDisbursement(collateral.Currency)
+        disb.setCollateralAndFields(collateral);
+        return disb;
+      }]]></Code>
+  </Wizard>
+</PCF>

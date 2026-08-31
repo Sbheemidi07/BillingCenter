@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="BillingPlanFeeHandlingInputSet"
+    mode="default">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Require
+      name="planNotInUse"
+      type="boolean"/>
+    <InputSetRef
+      def="PlanMultiCurrencyFeeThresholdInputSet(billingPlan, BillingPlan#InvoiceFeeDefaults.PropertyInfo, DisplayKey.get(&quot;Web.BillingPlanDetailDV.InvoiceFeeAmount&quot;), false, false, null)"
+      id="InvoiceFeeDefaults"/>
+    <InputSetRef
+      def="PlanMultiCurrencyFeeThresholdInputSet(billingPlan, BillingPlan#PaymentReversalFeeDefaults.PropertyInfo, DisplayKey.get(&quot;Web.BillingPlanDetailDV.PaymentReversalFeeAmount&quot;), false, false, null)"
+      id="PaymentReversalFeeDefaults"/>
+    <BooleanRadioInput
+      editable="planNotInUse"
+      id="SkipInstallmentFees"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.SkipInstallmentFees&quot;)"
+      required="true"
+      value="billingPlan.SkipInstallmentFees"/>
+  </InputSet>
+</PCF>

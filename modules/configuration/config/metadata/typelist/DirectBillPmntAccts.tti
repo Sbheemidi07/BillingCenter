@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Selections for the accounts associated with the items in the direct bill payment UI.."
+  name="DirectBillPmntAccts">
+  <typecode
+    code="account"
+    desc="This Account"
+    name="Account"/>
+  <typecode
+    code="children"
+    desc="Direct sub-accounts (i.e., only one level deep)"
+    name="Direct Sub-Accounts"/>
+  <typecode
+    code="either"
+    desc="Either This Account Or Direct Children"
+    name="Either This Account Or Direct Sub-Accounts"/>
+</typelist>

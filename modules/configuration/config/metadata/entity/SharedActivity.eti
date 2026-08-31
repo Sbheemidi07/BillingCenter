@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Activity that is not owned by a particular user but is viewable"
+  entity="SharedActivity"
+  supertype="Activity">
+  <implementsInterface
+    iface="com.guidewire.pl.domain.activity.ActivityPublicMethods"
+    impl="com.guidewire.bc.domain.activity.impl.SharedActivityImpl"/>
+</subtype>

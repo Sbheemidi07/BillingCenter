@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents a request to retrieve a PolicyPeriod from the archive."
+  entity="PolicyPeriodRetrieveRequest"
+  exportable="true"
+  loadable="false"
+  table="PolicyPeriodRetrieveReq"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <!-- Tag as source to not include in archive -->
+  <foreignkey
+    archivingOwner="source"
+    columnName="PolicyPeriodID"
+    desc="The PolicyPeriod for which this retrieve request was made."
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <column
+    desc="Reason that this user requested the PolicyPeriod be retrieved from the archive."
+    name="Reason"
+    nullok="true"
+    type="shorttext"/>
+  <column
+    default="true"
+    desc="Flag to indicate whether an activity should be created when this request is processed."
+    name="ShouldCreateActivity"
+    nullok="false"
+    type="bit"/>
+  <foreignkey
+    desc="The user that initiated this request to retrieve from the archive."
+    fkentity="User"
+    name="RequestingUser"
+    nullok="false"/>
+</entity>

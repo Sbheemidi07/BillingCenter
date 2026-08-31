@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An event occuring in the delinquency process workflow."
+  entity="DelinquencyProcessEvent"
+  extendable="false"
+  table="delinquencyprocessevent"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.DelinquencyProcessEventPublicMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.DelinquencyProcessEventImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.impl.DelinquencyProcessEventInternalMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.DelinquencyProcessEventImpl"/>
+  <implementsEntity
+    name="DelinquencyEvent"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.impl.DelinquencyEventInternalMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.DelinquencyProcessEventImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <column
+    desc="Exact target date set after the workflow begins"
+    name="ExactTargetDate"
+    nullok="true"
+    type="dateonly"/>
+  <foreignkey
+    columnName="CurrentDelinquencyProcessID"
+    desc="The associated delinquency process for which this event is the current event. (other end of onetoone)"
+    fkentity="DelinquencyProcess"
+    name="CurrentDelinquencyProcess"
+    nullok="true"/>
+  <foreignkey
+    columnName="DelinquencyProcessID"
+    desc="The associated delinquency process"
+    fkentity="DelinquencyProcess"
+    importableagainstexistingobject="false"
+    name="DelinquencyProcess"
+    nullok="true"/>
+  <foreignkey
+    desc="Activity approving the event; will be null if the event is automatic"
+    fkentity="Activity"
+    name="ApprovalActivity"
+    nullok="true"/>
+  <!-- Set by DelinquencyProcess -->
+  <column
+    name="CompletionTime"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="pastdatetime"/>
+  <checkconstraint
+    predicate="(ExactTargetDate is null or OffsetDays is null)"/>
+</entity>

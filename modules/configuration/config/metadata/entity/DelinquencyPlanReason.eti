@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="Contain per delinquency reason specific information"
+  entity="DelinquencyPlanReason"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  table="delinquencyplanreason"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.DelinquencyPlanReasonPublicMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.DelinquencyPlanReasonImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="DelinquencyPlanID"
+    desc="The delinquency plan this reason belongs to."
+    fkentity="DelinquencyPlan"
+    name="DelinquencyPlan"
+    nullok="false"/>
+  <typekey
+    default="PastDue"
+    desc="The delinquency reason, such as past due, failure to report, etc."
+    name="DelinquencyReason"
+    nullok="false"
+    typelist="DelinquencyReason"/>
+  <typekey
+    desc="The workflow to use for the delinquency reason."
+    name="WorkflowType"
+    nullok="false"
+    typelist="Workflow"/>
+  <array
+    arrayentity="DelinquencyPlanEvent"
+    desc="The delinquency plan events for this reason."
+    name="PlanEvents"
+    owner="true"/>
+</entity>

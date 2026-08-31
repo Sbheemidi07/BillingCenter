@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<servlets
+  xmlns="http://guidewire.com/servlet">
+  <servlet
+    class="gw.database.ReportViewServlet"/>
+  <servlet
+    class="gw.api.logging.LogViewerServlet"/>
+  <servlet
+    class="gw.api.about.AboutServlet"/>
+  <servlet
+    class="com.guidewire.pl.system.servlet.InfoServlet"
+    info-description="This servlet will dump the information about its state and its servlets it presents. If ExposeDetails it will also dump the parameters"
+    info-path="info">
+    <param
+      name="ExposeDetails"
+      value="false"/>
+    <param
+      name="ExposeInProduction"
+      value="false"/>
+  </servlet>
+  <servlet
+    class="gw.api.web.DisplayKeyValuesServlet"/>
+  <servlet
+    class="gw.servlet.CustomAuthServlet"/>
+  <!-- GAR START: config/servlet/servlets.xml [/opt/teamcity/agent/work/45c3a2f1b8ee4237/gpm-generator/downloads/edge/backend/xcenter-config/xcenter-utils/bc-utils/../../../Platform/src/main] -->
+  <servlet
+    class="edge.servlet.jsonrpc.JsonRpcServlet"/>
+  <servlet
+    class="edge.servlet.jsonrpc.JsonRpcUnauthenticatedServlet"/>
+  <servlet
+    class="edge.di.servlet.HandlerStatusServlet"/>
+  <servlet
+    class="edge.di.servlet.DIConfigReloadServlet"/>
+  <!-- GAR END -->
+</servlets>

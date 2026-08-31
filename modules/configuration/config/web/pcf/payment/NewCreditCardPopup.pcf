@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    canVisit="gw.api.system.BCConfigParameters.InboundPaymentIntegrationEnabled.Value"
+    id="NewCreditCardPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewCreditCard.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewCreditCardPopup(paymentInstrument : PaymentInstrument, account : Account)"/>
+    <Variable
+      name="paymentInstrument"
+      type="PaymentInstrument"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.payment.web.NewCreditCardPopupHelper()"
+      name="popUpHelper"
+      type="gw.payment.web.NewCreditCardPopupHelper"/>
+    <Variable
+      initialValue="popUpHelper.PaymentGatewayPostURL"
+      name="appUrl"
+      type="String"/>
+    <Variable
+      initialValue="popUpHelper.createBillingInfo(account)"
+      name="billingInfo"
+      type="String"/>
+    <Variable
+      initialValue="new gw.payment.web.InboundPaymentIntegrationUpdateHandler(account, paymentInstrument)"
+      name="updateHandler"
+      type="gw.payment.web.InboundPaymentIntegrationUpdateHandler"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <HiddenInput
+            id="billingInfo"
+            label="DisplayKey.get(&quot;Web.AccountDetailDV.BillingInfo&quot;)"
+            value="billingInfo"
+            valueType="java.lang.String"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <EmbeddedPanel
+        actionHandler="new gw.payment.web.InboundPaymentIntegrationActionHandler()"
+        appUrl="appUrl"
+        appOrigin="popUpHelper.originOf(appUrl)"
+        contextProvider="popUpHelper.getContextProvider()"
+        height="900px"
+        id="embeddedPanel"
+        requestType="GET"
+        updateHandler="updateHandler">
+        <EmbeddedWidgetRef
+          name="billingInfo"
+          widget="billingInfo"/>
+      </EmbeddedPanel>
+    </Screen>
+  </Popup>
+</PCF>

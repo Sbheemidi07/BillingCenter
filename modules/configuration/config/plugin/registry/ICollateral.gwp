@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<plugin
+  name="ICollateral">
+  <plugin-gosu
+    gosuclass="gw.plugin.account.impl.Collateral"/>
+</plugin>

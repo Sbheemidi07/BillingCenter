@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiHelper.disburse(payCommissionReference[0], fromCreditItems, CurrentLocation.Bundle, invoiceItems, disbursement )"
+    canVisit="perm.Transaction.disbcreate"
+    cancelWarning="DisplayKey.get(&quot;Web.CreateDisbursementWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="Multicurrency_AgencyDisbursementWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyDisbursementWizard(producer : Producer, fromCreditItems : boolean)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="fromCreditItems"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.api.web.producer.agencybill.Multicurrency_AgencyDisbursementWizardHelper(producer)"
+      name="uiHelper"
+      type="gw.api.web.producer.agencybill.Multicurrency_AgencyDisbursementWizardHelper"/>
+    <Variable
+      initialValue="uiHelper.createNewDisbursement()"
+      name="disbursement"
+      type="AgencyDisbursement"/>
+    <Variable
+      initialValue="new java.util.ArrayList&lt;InvoiceItem&gt;()"
+      name="invoiceItems"
+      type="java.util.ArrayList&lt;InvoiceItem&gt;"/>
+    <Variable
+      initialValue="new boolean[]{true}"
+      name="payCommissionReference"
+      type="boolean[]"/>
+    <WizardStep
+      available="fromCreditItems"
+      id="SelectCreditItems"
+      label="DisplayKey.get(&quot;Web.AgencyDisbursementWizard.CreditItemsStepLabel&quot;)"
+      onExit="disbursement.Amount = disbursement.computeDisbursementAmount(invoiceItems, payCommissionReference[0])"
+      screen="SelectCreditItemsScreen(producer, invoiceItems, disbursement, payCommissionReference)"
+      title="DisplayKey.get(&quot;Web.AgencyDisbursementWizard.SelectCreditItems&quot;)"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.AgencyDisbursementWizard.DetailsStepLabel&quot;)"
+      onExit="disbursement.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="AgencyDisbursementDetailScreen(disbursement, payCommissionReference, invoiceItems, fromCreditItems)"
+      title="DisplayKey.get(&quot;Web.AgencyDisbursementWizard.DetailsStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.AgencyDisbursementWizard.ConfirmStepLabel&quot;)"
+      screen="Multicurrency_CreateDisbursementConfirmScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.AgencyDisbursementWizard.ConfirmStepTitle&quot;)"/>
+  </Wizard>
+</PCF>

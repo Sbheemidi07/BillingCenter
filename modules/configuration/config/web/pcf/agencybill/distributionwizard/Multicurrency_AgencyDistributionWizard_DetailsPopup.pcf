@@ -1,0 +1,270 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="Multicurrency_AgencyDistributionWizard_DetailsPopup"
+    startInEditMode="true"
+    title="wizardState.getWizardTitleForAgencyDistribution(chargeOwnerView)">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyDistributionWizard_DetailsPopup(chargeOwnerView : gw.api.web.producer.agencybill.distributionwizard.AgencyCycleDistChargeOwnerView, availableAmount : gw.pl.currency.MonetaryAmount, wizardState : gw.agencybill.Multicurrency_AgencyDistributionWizardHelper)"/>
+    <Variable
+      name="chargeOwnerView"
+      type="gw.api.web.producer.agencybill.distributionwizard.AgencyCycleDistChargeOwnerView"/>
+    <Variable
+      name="availableAmount"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Variable
+      name="wizardState"
+      type="gw.agencybill.Multicurrency_AgencyDistributionWizardHelper"/>
+    <Variable
+      initialValue="new gw.api.web.producer.Multicurrency_AgencyDistWizard_DetailsPopupHelper()"
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_AgencyDistWizard_DetailsPopupHelper"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          updateShortcut="O"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistributionInfo&quot;, wizardState.MoneySetup.DistributionTypeName)"/>
+          <TextInput
+            id="PolicyNumber"
+            label="chargeOwnerView.ChargeOwner typeis PolicyPeriod ? DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.PolicyNumber&quot;) : DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.ChargeOwner&quot;)"
+            value="chargeOwnerView.ChargeOwner typeis PolicyPeriod ? chargeOwnerView.ChargeOwner : chargeOwnerView.DisplayName"
+            valueType="java.lang.Comparable&lt;java.lang.Object&gt;"
+            visible="!(chargeOwnerView.ChargeOwner typeis Account)"/>
+          <TextInput
+            id="OwnerAccount"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.OwnerAccount&quot;)"
+            value="chargeOwnerView.Account"
+            valueType="entity.Account"
+            visible="chargeOwnerView.ChargeOwner typeis PolicyPeriod || chargeOwnerView.ChargeOwner typeis Account"/>
+        </InputColumn>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.ThisChargeOwner&quot;, chargeOwnerView.ChargeOwnerTypeName)"/>
+          <MonetaryAmountInput
+            currency="chargeOwnerView.Account.Currency"
+            formatType="currency"
+            id="Available"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.Available&quot;)"
+            value="availableAmount"/>
+          <MonetaryAmountInput
+            currency="chargeOwnerView.Account.Currency"
+            formatType="currency"
+            id="Distributed"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.Distributed&quot;)"
+            value="chargeOwnerView.TotalNetAmountToDistribute"/>
+          <MonetaryAmountInput
+            currency="chargeOwnerView.Account.Currency"
+            formatType="currency"
+            id="Remaining"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.Remaining&quot;)"
+            value="wizardState.remainingAmount(availableAmount, chargeOwnerView)"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef>
+        <Toolbar>
+          <ToolbarButton
+            action="gw.plugin.Plugins.get(gw.plugin.agencybill.IAgencyCycleDist).distributeNetAmount(wizardState.distItemsExcludingFrozen(chargeOwnerView), wizardState.amountAvailableToDistributeExcludingFrozen(availableAmount, chargeOwnerView))"
+            id="Autodistribute"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.Autodistribute&quot;)"/>
+          <ToolbarButton
+            action="uiHelper.clearAllAmountsOnCharges(chargeOwnerView)"
+            available="!wizardState.hasFrozenDistItem(chargeOwnerView)"
+            id="ClearAllAmounts"
+            label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.ClearAllAmounts&quot;)"/>
+        </Toolbar>
+        <ListViewPanel
+          id="DistItemsLV">
+          <RowIterator
+            canPick="false"
+            editable="true"
+            elementName="agencyDistItem"
+            value="chargeOwnerView.AgencyDistItems"
+            valueType="java.util.List&lt;entity.BaseDistItem&gt;">
+            <Variable
+              initialValue="agencyDistItem.InvoiceItem"
+              name="invoiceItem"
+              type="entity.InvoiceItem"/>
+            <Variable
+              initialValue="agencyDistItem.NetAmountToApply"
+              name="netToApply"
+              recalculateOnRefresh="true"
+              type="gw.pl.currency.MonetaryAmount"/>
+            <Variable
+              initialValue="gw.agencybill.CommissionCalculator.getCommissionPercentToApply(agencyDistItem)"
+              name="percentToApply"
+              recalculateOnRefresh="true"
+              type="java.math.BigDecimal"/>
+            <Row
+              editable="!invoiceItem.Frozen &amp;&amp; invoiceItem.Type != InvoiceItemType.TC_COMMISSIONREMAINDER">
+              <TextCell
+                id="LineItemNumber"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.LineItemNumber&quot;)"
+                value="invoiceItem.LineItemNumber"
+                valueType="java.lang.Integer"/>
+              <TextCell
+                action="invoiceItem.StatementInvoiceDetailViewActionForAllCurrencies()"
+                actionAvailable="invoiceItem.AgencyBill"
+                id="StatementNumber"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.StatementNumber&quot;)"
+                value="invoiceItem.Invoice.InvoiceNumber"/>
+              <DateCell
+                id="StatementDate"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.StatementDate&quot;)"
+                value="invoiceItem.Invoice.EventDate"/>
+              <TextCell
+                action="Multicurrency_InvoiceItemHistoryPopup.push(invoiceItem)"
+                id="ItemDescription"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Item&quot;)"
+                value="invoiceItem.DisplayNameAsItemType"
+                wrap="false"/>
+              <TextCell
+                id="Context"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Context&quot;)"
+                value="invoiceItem.Charge.BillingInstruction"
+                valueType="entity.BillingInstruction"/>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                footerSumValue="agencyDistItem.GrossAmountOwed"
+                formatType="currency"
+                id="GrossOwed"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.GrossOwed&quot;)"
+                value="agencyDistItem.GrossAmountOwed"/>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                footerSumValue="gw.agencybill.CommissionCalculator.getCommissionablePortionOf(agencyDistItem, agencyDistItem.GrossAmountOwed)"
+                formatType="currency"
+                id="CommissionBasisOfGrossOwed"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.CommissionBasisOfGrossOwed&quot;)"
+                value="gw.agencybill.CommissionCalculator.getCommissionablePortionOf(agencyDistItem, agencyDistItem.GrossAmountOwed)"/>              
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                footerSumValue="agencyDistItem.CommissionAmountOwed"
+                formatType="currency"
+                id="CommissionOwed"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.CommissionOwed&quot;)"
+                value="agencyDistItem.CommissionAmountOwed"/>
+              <TextCell
+                align="left"
+                formatType="percentagePoints"
+                id="PercentOwed"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.PercentOwed&quot;)"
+                validationExpression="agencyDistItem.GrossAmountOwed.IsNotZero &amp;&amp; (percentToApply &lt; 0 || percentToApply &gt; 100)? DisplayKey.get(&quot;Java.Error.AgencyCycleDistChargeOwnerView.InvalidCommissionAmount&quot;): null"
+                value="gw.agencybill.CommissionCalculator.getCommissionPercent(agencyDistItem)"
+                valueType="java.math.BigDecimal"/>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                footerSumValue="agencyDistItem.NetAmountOwed"
+                formatType="currency"
+                id="NetOwed"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.NetOwed&quot;)"
+                value="agencyDistItem.NetAmountOwed"/>
+              <LinkCell
+                align="center"
+                id="FillDefaultsButtonCell"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Copy&quot;)"
+                tooltip="">
+                <Link
+                  action="agencyDistItem.fillUnpaidAmounts()"
+                  icon="&quot;copy_over&quot;"
+                  iconType="svgFileName"
+                  id="FillDefaultsButton"
+                  styleClass="none"
+                  tooltip="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.AgencyDistItemsLV.FillDefaultsButtonInfo&quot;)"
+                  visible="invoiceItem.Type != InvoiceItemType.TC_COMMISSIONREMAINDER &amp;&amp; agencyDistItem.CommissionModifiable"/>
+              </LinkCell>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                editable="true"
+                footerSumValue="agencyDistItem.GrossAmountToApply"
+                formatType="currency"
+                id="GrossToApply"
+                inputConversion="new java.math.BigDecimal(VALUE ?: &quot;0&quot;).ofCurrency(availableAmount.Currency)"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Gross&quot;)"
+                validationExpression="return wizardState.isGrossAmountToApplyInvalid(agencyDistItem) ?  DisplayKey.get(&quot;Java.Error.BaseDist.InvalidGrossDistributionAmount&quot;) : null"
+                value="agencyDistItem.GrossAmountToApply">
+                <PostOnChange
+                  deferUpdate="false"
+                  onChange="if (agencyDistItem.GrossAmountToApply == null) agencyDistItem.GrossAmountToApply = 0bd.ofCurrency(availableAmount.Currency); gw.agencybill.CommissionCalculator.convertGrossToApplyToGrossAndCommissionToApply(agencyDistItem)"/>
+              </MonetaryAmountCell>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                editable="false"
+                footerSumValue="gw.agencybill.CommissionCalculator.getCommissionablePortionOf(agencyDistItem, agencyDistItem.GrossAmountToApply)"
+                formatType="currency"
+                id="CommissionBasisOfGrossToApply"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.CommissionBasisOfGross&quot;)"
+                value="gw.agencybill.CommissionCalculator.getCommissionablePortionOf(agencyDistItem, agencyDistItem.GrossAmountToApply)"/>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                editable="agencyDistItem.InvoiceItem.PolicyPeriodItem &amp;&amp; agencyDistItem.CommissionModifiable"
+                footerSumValue="agencyDistItem.CommissionAmountToApply"
+                formatType="currency"
+                id="CommissionToApply"
+                inputConversion="new java.math.BigDecimal(VALUE ?: &quot;0&quot;).ofCurrency(availableAmount.Currency)"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Commission&quot;)"
+                validationExpression="return wizardState.isCommissionAmountToApplyInvalid(agencyDistItem)?  DisplayKey.get(&quot;Java.Error.BaseDist.InvalidCommissionDistributionAmount&quot;) : null"
+                value="agencyDistItem.CommissionAmountToApply">
+                <PostOnChange
+                  deferUpdate="false"
+                  onChange="if (agencyDistItem.CommissionAmountToApply == null) agencyDistItem.CommissionAmountToApply = 0bd.ofCurrency(availableAmount.Currency)"/>
+              </MonetaryAmountCell>
+              <TextCell
+                editable="agencyDistItem.InvoiceItem.PolicyPeriodItem &amp;&amp; agencyDistItem.CommissionModifiable"
+                formatType="percentagePoints"
+                id="PercentToApply"
+                inputConversion="new java.math.BigDecimal(VALUE == null ? &quot;0&quot; : VALUE)"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Percent&quot;)"
+                value="percentToApply"
+                valueType="java.math.BigDecimal">
+                <PostOnChange
+                  deferUpdate="false"
+                  onChange="gw.agencybill.CommissionCalculator.convertPercentToApplyToGrossAndCommissionToApply(percentToApply, agencyDistItem)"/>
+              </TextCell>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                editable="agencyDistItem.CommissionModifiable"
+                footerSumValue="agencyDistItem.NetAmountToApply"
+                formatType="currency"
+                id="NetToApply"
+                inputConversion="new java.math.BigDecimal(VALUE ?: &quot;0&quot;).ofCurrency(availableAmount.Currency)"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Net&quot;)"
+                value="netToApply">
+                <PostOnChange
+                  deferUpdate="false"
+                  onChange="gw.agencybill.CommissionCalculator.convertNetToApplyToGrossAndCommissionToApply(netToApply, agencyDistItem)"/>
+              </MonetaryAmountCell>
+              <MonetaryAmountCell
+                currency="agencyDistItem.Currency"
+                footerSumValue="agencyDistItem.NetAmountOwed - agencyDistItem.NetAmountToApply"
+                formatType="currency"
+                id="Difference"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Difference&quot;)"
+                value="agencyDistItem.NetAmountOwed - agencyDistItem.NetAmountToApply"/>
+              <RangeCell
+                editable="true"
+                id="Disposition"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Disposition&quot;)"
+                required="true"
+                value="agencyDistItem.Disposition"
+                valueRange="DistItemDisposition.getTypeKeys( false )"
+                valueType="typekey.DistItemDisposition"
+                valueVisible="invoiceItem.Type != InvoiceItemType.TC_COMMISSIONREMAINDER"/>
+              <TextCell
+                editable="true"
+                id="Comments"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.DetailsPopup.DistItemsLV.Comments&quot;)"
+                value="agencyDistItem.PaymentComments"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Popup>
+</PCF>

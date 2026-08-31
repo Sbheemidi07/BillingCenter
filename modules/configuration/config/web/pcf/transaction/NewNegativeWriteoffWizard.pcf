@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteOff.doWriteOff()"
+    cancelWarning="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.CancelConfirmation&quot;)"
+    id="NewNegativeWriteoffWizard">
+    <LocationEntryPoint
+      signature="NewNegativeWriteoffWizard()"/>
+    <LocationEntryPoint
+      signature="NewNegativeWriteoffWizard(passedInTarget : entity.TAccountOwner)"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.TAccountOwnerReference()"
+      name="targetOfWriteOff"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      initialValue="createNewUIWriteOff( )"
+      name="uiWriteOff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Variable
+      initialValue="uiWriteOff != null ? uiWriteOff.WriteOff.TAccountOwner : null"
+      name="passedInTarget"
+      recalculateOnRefresh="true"
+      type="entity.TAccountOwner"/>
+    <WizardStep
+      allowNext="targetOfWriteOff.TAccountOwner != null"
+      id="TargetStep"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Target.Label&quot;)"
+      onExit="onTargetStepExit()"
+      screen="NewNegativeWriteoffWizardAccountSelectStepScreen(targetOfWriteOff)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Target.Title&quot;)"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Details.Label&quot;)"
+      onExit="onDetailsStepExit()"
+      screen="NewNegativeWriteoffWizardDetailsStepScreen(uiWriteOff)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteOff != null &amp;&amp; uiWriteOff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Confirmation.Label&quot;)"
+      screen="NewNegativeWriteoffWizardConfirmationStepScreen(uiWriteOff)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[
+              function createNewUIWriteOff(): gw.api.web.accounting.UIWriteOffCreation {
+                discardOldWriteOff();
+                if (targetOfWriteOff.TAccountOwner typeis Account) {
+                  var factory = new gw.api.web.accounting.WriteOffFactory(CurrentLocation)
+                  var writeOff = factory.createAccountNegativeWriteOff(targetOfWriteOff.TAccountOwner)
+                  return new gw.api.web.accounting.UIWriteOffCreation(writeOff);
+                } else {
+                  return null;
+                }
+              }
+
+              public function onTargetStepExit() {
+                if (targetOfWriteOff == null) {
+                  discardOldWriteOff();
+                  uiWriteOff = null;
+                }
+                else if (uiWriteOff == null || uiWriteOff.WriteOff.TAccountOwner != targetOfWriteOff.TAccountOwner) {
+                  uiWriteOff = createNewUIWriteOff()
+                }
+              }
+
+              public function onDetailsStepExit() {
+                uiWriteOff.initiateApprovalActivityIfUserLacksAuthority()
+              }
+
+              private function discardOldWriteOff() {
+                if (uiWriteOff != null) {
+                  uiWriteOff.cleanupBeforeDiscard();
+                }
+              }
+      ]]></Code>
+  </Wizard>
+</PCF>

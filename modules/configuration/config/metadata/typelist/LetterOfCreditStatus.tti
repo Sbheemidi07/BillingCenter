@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  LOC Status  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the status of the LOC"
+  final="true"
+  name="LetterOfCreditStatus">
+  <typecode
+    code="current"
+    desc="Current LOC"
+    name="Current"/>
+  <typecode
+    code="expired"
+    desc="Expired LOC"
+    name="Expired"/>
+  <typecode
+    code="removed"
+    desc="Removed LOC"
+    name="Removed"/>
+</typelist>

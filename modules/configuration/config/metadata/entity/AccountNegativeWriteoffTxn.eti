@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Performs a negative writeoff, which moves funds from the Account's &quot;Unapplied&quot; T-account to the Policy's &quot;Negative Writeoff&quot; T-account."
+  displayName="Account Negative Write-Off"
+  entity="AccountNegativeWriteoffTxn"
+  supertype="AccountTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.AccountNegativeWriteoffTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountNegativeWriteoffTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.AccountNegativeWriteoffTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountNegativeWriteoffTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsUse"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountNegativeWriteoffTxnImpl"/>
+  <typekey
+    desc="The channel used to create this negative writeoff"
+    exportable="false"
+    name="WriteoffChannel"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="WriteoffChannel"/>
+</subtype>

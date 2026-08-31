@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="PolicyChangeWizardBasicsStepScreen">
+    <Require
+      name="policyChange"
+      type="PolicyChange"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="ChangePolicyBasicsDV">
+      <InputColumn>
+        <DateInput
+          editable="true"
+          id="PolicyChangeDate"
+          label="DisplayKey.get(&quot;Web.ChangePolicyBasicsDV.RevisionEffectiveDate&quot;)"
+          required="true"
+          value="policyChange.ModificationDate"/>
+        <TextInput
+          editable="true"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.ChangePolicyBasicsDV.Description&quot;)"
+          value="policyChange.Description"/>
+        <TypeKeyInput
+          editable="true"
+          id="SpecialHandling"
+          label="DisplayKey.get(&quot;Web.ChangePolicyBasicsDV.SpecialHandling&quot;)"
+          value="policyChange.SpecialHandling"
+          valueType="typekey.SpecialHandling"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

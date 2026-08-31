@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodabexceptionsview"
+    id="Multicurrency_AgencyBillExceptions"
+    title="DisplayKey.get(&quot;Web.AgencyBillExceptions.Title&quot;, producer)">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyBillExceptions(producer : Producer)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyBillExceptions(producer : Producer, tabToSelect : int)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="tabToSelect"
+      type="int"/>
+    <Variable
+      initialValue="new gw.api.web.producer.agencybill.Multicurrency_AgencyBillExceptionsHelper()"
+      name="uiHelper"
+      type="gw.api.web.producer.agencybill.Multicurrency_AgencyBillExceptionsHelper"/>
+    <Variable
+      initialValue="uiHelper.findPaymentExceptions(producer)"
+      name="paymentExceptions"
+      recalculateOnRefresh="true"
+      type="gw.api.web.invoice.ExceptionItemView[]"/>
+    <Variable
+      initialValue="uiHelper.findPromiseExceptions(producer)"
+      name="promiseExceptions"
+      recalculateOnRefresh="true"
+      type="gw.api.web.invoice.ExceptionItemView[]"/>
+    <Variable
+      initialValue="producer.findAgencyCyclesWithLatePaymentExceptionForAllRelatedCurrencies()"
+      name="agencyCyclesWithLatePaymentException"
+      recalculateOnRefresh="true"
+      type="AgencyCycleProcess[]"/>
+    <Variable
+      initialValue="producer.findAgencyCyclesWithLatePromiseExceptionForAllRelatedCurrencies()"
+      name="agencyCyclesWithLatePromiseException"
+      recalculateOnRefresh="true"
+      type="AgencyCycleProcess[]"/>
+    <Screen
+      editable="false"
+      id="AgencyBillExceptionsScreen">
+      <CardViewPanel>
+        <Card
+          id="PaymentMismatchExceptions"
+          selectOnEnter="tabToSelect == 0"
+          title="DisplayKey.get(&quot;Web.AgencyBillExceptions.PaymentExceptions&quot;, paymentExceptions.length)">
+          <PanelRef
+            def="Multicurrency_AgencyBillExceptionsLV(paymentExceptions, true, false, producer)"
+            id="PaymentExceptionsPanel">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                checkedRowAction="InvoiceItemHistoryPopup.push(CheckedValue.ExceptionItem.InvoiceItem)"
+                flags="one Row"
+                id="EditItem"
+                iterator="PaymentExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.EditItem&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                id="Writeoff"
+                iterator="PaymentExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.WriteOff&quot;)">
+                <CheckedValuesMenuItem
+                  allCheckedRowsAction="AgencyBillExceptionsConfirmationPopup.push(CheckedValues, AgencyWriteoffType.TC_BOTH)"
+                  id="Both"
+                  label="AgencyWriteoffType.TC_BOTH"/>
+                <CheckedValuesMenuItem
+                  allCheckedRowsAction="AgencyBillExceptionsConfirmationPopup.push(CheckedValues, AgencyWriteoffType.TC_GROSS)"
+                  id="Gross"
+                  label="AgencyWriteoffType.TC_GROSS"/>
+                <CheckedValuesMenuItem
+                  allCheckedRowsAction="AgencyBillExceptionsConfirmationPopup.push(CheckedValues, AgencyWriteoffType.TC_COMMISSION)"
+                  id="Commission"
+                  label="AgencyWriteoffType.TC_COMMISSION"/>
+              </CheckedValuesToolbarButton>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="StartDelinquencyProcessPopup.push(gw.api.web.producer.agencybill.ExceptionItemUtil.getPolicyPeriodsAssociatedWithSelectedExceptionItemViews( CheckedValues.map(\cv -&gt; cv.ExceptionItem)))"
+                flags="all notHeld"
+                id="StartDelinquency"
+                iterator="PaymentExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.StartDelinquency&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="gw.api.web.producer.agencybill.ExceptionItemUtil.carryForwardPaymentExceptions( CheckedValues, CurrentLocation )"
+                id="CarryForward"
+                iterator="PaymentExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.CarryForward&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                checkedRowAction="CommissionRatesPopup.push(gw.api.domain.accounting.ChargeUtil.createChargeArray(CheckedValue.ExceptionItem, CurrentLocation));"
+                flags="one Row"
+                id="OverrideCommission"
+                iterator="PaymentExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AccountDetailCharges.OverrideCommissionButton&quot;)"/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="AgencyExceptionItemCommentsPopup.push(CheckedValues)"
+                id="EditComments"
+                iterator="PaymentExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.EditComments&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="PromiseMismatchExceptions"
+          selectOnEnter="tabToSelect == 1"
+          title="DisplayKey.get(&quot;Web.AgencyBillExceptions.PromiseExceptions&quot;, promiseExceptions.length, producer)">
+          <PanelRef
+            def="Multicurrency_AgencyBillExceptionsLV(promiseExceptions, true, false, producer)"
+            id="PromiseExceptionsPanel">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                checkedRowAction="InvoiceItemHistoryPopup.push(CheckedValue.ExceptionItem.InvoiceItem)"
+                flags="one Row"
+                id="EditItem"
+                iterator="PromiseExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.EditItem&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="gw.api.web.producer.agencybill.ExceptionItemUtil.carryForwardPromiseExceptions( CheckedValues, CurrentLocation )"
+                id="CarryForward"
+                iterator="PromiseExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.CarryForward&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                checkedRowAction="CommissionRatesPopup.push(gw.api.domain.accounting.ChargeUtil.createChargeArray(CheckedValue.ExceptionItem, CurrentLocation));"
+                flags="one Row"
+                id="OverrideCommission"
+                iterator="PromiseExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AccountDetailCharges.OverrideCommissionButton&quot;)"/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="AgencyExceptionItemCommentsPopup.push(CheckedValues)"
+                id="EditComments"
+                iterator="PromiseExceptionsPanel.Multicurrency_AgencyBillExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.Toolbar.EditComments&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="LatePayments"
+          selectOnEnter="tabToSelect == 2"
+          title="DisplayKey.get(&quot;Web.AgencyBillExceptions.LatePayments&quot;, agencyCyclesWithLatePaymentException.Count)">
+          <PanelRef
+            def="Multicurrency_CycleExceptionsLV(agencyCyclesWithLatePaymentException, true, producer)"
+            id="MissingPaymentsPanel">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="gw.transaction.Transaction.runWithNewBundle(\b -> uiHelper.dismissExceptions(CheckedValues, true))"
+                flags="all CycleException"
+                id="Dismiss"
+                iterator="MissingPaymentsPanel.Multicurrency_CycleExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.Toolbar.Dismiss&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="AgencyCycleExceptionCommentsPopup.push(CheckedValues, true)"
+                id="EditComments"
+                iterator="MissingPaymentsPanel.Multicurrency_CycleExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.Toolbar.EditComments&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+        <Card
+          id="LatePromises"
+          selectOnEnter="tabToSelect == 3"
+          title="DisplayKey.get(&quot;Web.AgencyBillExceptions.LatePromises&quot;, agencyCyclesWithLatePromiseException.Count)">
+          <PanelRef
+            def="Multicurrency_CycleExceptionsLV(agencyCyclesWithLatePromiseException, false, producer)"
+            id="MissingPromisesPanel">
+            <Toolbar>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="gw.transaction.Transaction.runWithNewBundle(\b -> uiHelper.dismissExceptions(CheckedValues, false))"
+                flags="all CycleException"
+                id="Dismiss"
+                iterator="MissingPromisesPanel.Multicurrency_CycleExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.Toolbar.Dismiss&quot;)"/>
+              <ToolbarDivider/>
+              <CheckedValuesToolbarButton
+                allCheckedRowsAction="AgencyCycleExceptionCommentsPopup.push(CheckedValues, false)"
+                id="EditComments"
+                iterator="MissingPromisesPanel.Multicurrency_CycleExceptionsLV"
+                label="DisplayKey.get(&quot;Web.AgencyBillExceptions.OtherExceptions.Toolbar.EditComments&quot;)"/>
+            </Toolbar>
+          </PanelRef>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+  </Page>
+</PCF>

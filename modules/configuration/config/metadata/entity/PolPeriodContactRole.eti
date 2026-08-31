@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyPeriodContactRole  ==================================================================== -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A role for a particular policy period contact"
+  displayName="Policy Period Contact Role"
+  entity="PolPeriodContactRole"
+  exportable="true"
+  table="polperiodcontactrole"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.PolPeriodContactRolePublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolPeriodContactRoleImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.impl.PolPeriodContactRoleInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolPeriodContactRoleImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <typekey
+    desc="The role"
+    name="Role"
+    nullok="false"
+    typelist="PolicyPeriodRole"/>
+  <foreignkey
+    columnName="PolicyPeriodContactID"
+    desc="The related policy period contact"
+    fkentity="PolicyPeriodContact"
+    importableagainstexistingobject="false"
+    name="PolicyPeriodContact"
+    nullok="false"/>
+</entity>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for a suspense payment disbursement"
+  entity="SuspPymntDisbPdContext"
+  supertype="SuspPymtContext">
+  <foreignkey
+    columnName="DisbursementID"
+    fkentity="Disbursement"
+    ignoreforevents="true"
+    name="Disbursement"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

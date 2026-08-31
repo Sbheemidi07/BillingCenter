@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<entity
+  typelistTableName="distarchrefbychrgowner"
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Summary info about the distribution items that belonged to the linked policy period/collateral requirement/collateral/account on the associated distribution. These distribution items are probably either currently archived or soon to be archived, so this summary info give the replacement information for the archived data"
+  entity="DistArchiveReferenceByChargeOwner"
+  final="false"
+  loadable="false"
+  table="distarchrefbychrgowner"
+  type="editable">
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="DistArchiveReferenceID"
+    desc="The dist level archive reference for the frozen dist. The foreign key to this instead of the dist itself is intentional."
+    fkentity="DistArchiveReference"
+    name="DistArchiveReference"
+    nullok="false"/>
+  <monetaryamount
+    amountColumnName="GrossApplied"
+    desc="The sum of the gross amount to apply amount across all of the distribution items this archive reference is replacing"
+    name="GrossApplied"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <monetaryamount
+    amountColumnName="CommissionApplied"
+    desc="The sum of the commission amount to apply across all of the distribution items this archive reference is replacing."
+    name="CommissionApplied"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <implementsInterface
+    iface="gw.archiving.ArchiveReferenceByChargeOwner"/>
+</entity>

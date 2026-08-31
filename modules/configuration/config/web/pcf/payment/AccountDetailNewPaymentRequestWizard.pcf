@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="finalDataSet()"
+    id="AccountDetailNewPaymentRequestWizard">
+    <LocationEntryPoint
+      signature="AccountDetailNewPaymentRequestWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="initNewPaymentRequest()"
+      name="paymentRequest"
+      type="PaymentRequest"/>
+    <WizardStep
+      allowFinish="false"
+      id="newPaymentRequest"
+      label="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.NewPaymentRequest.Label&quot;)"
+      screen="NewPaymentRequestScreen(paymentRequest)"
+      title="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.NewPaymentRequest.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="newPaymentRequestConfirmation"
+      label="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.Confirmation.Label&quot;)"
+      screen="NewPaymentRequestConfirmationScreen(paymentRequest)"
+      title="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function initNewPaymentRequest() : PaymentRequest {
+        var npr = new PaymentRequest(account.Currency)
+        npr.Account = account
+        npr.RequestDate = gw.api.util.DateUtil.currentDate()
+        npr.Status = TC_REQUESTED
+        npr.DraftDate = account.BillingPlan.DraftInterval.addTo(npr.RequestDate)
+        npr.DueDate = account.BillingPlan.DraftInterval.addTo(npr.DraftDate)
+        if (gw.payment.PaymentInstrumentFilters.paymentRequestPaymentInstrumentFilter.contains(account.DefaultPaymentInstrument.PaymentMethod)) {
+          npr.PaymentInstrument = account.DefaultPaymentInstrument
+        }
+        return npr
+      }
+
+      function finalDataSet() {
+        paymentRequest.StatusDate = paymentRequest.ChangeDeadlineDate
+      }]]></Code>
+  </Wizard>
+</PCF>

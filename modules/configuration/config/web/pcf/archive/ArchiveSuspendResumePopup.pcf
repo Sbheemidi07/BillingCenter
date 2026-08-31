@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="PolicyDoNotArchiveHelper.toggleDoNotArchive(true, null)"
+    canEdit="true"
+    desc="Popup for enabling or disabling DoNotArchive for a Policy."
+    id="ArchiveSuspendResumePopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.Archive.Title&quot;)">
+    <LocationEntryPoint
+      signature="ArchiveSuspendResumePopup(policy : Policy)"/>
+    <Variable
+      name="policy"
+      type="Policy"/>
+    <Variable
+      initialValue="false"
+      name="ChangeDoNotArchive"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.web.archive.PolicyDoNotArchiveHelper(policy)"
+      name="PolicyDoNotArchiveHelper"
+      type="gw.web.archive.PolicyDoNotArchiveHelper"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          id="EditButtons"
+          updateVisible="ChangeDoNotArchive"/>
+      </Toolbar>
+      <AlertBar
+        available="true"
+        id="CurrentlyArchivedPeriodsWarning"
+        label="DisplayKey.get(&quot;Web.Archive.CurrentArchivedPeriodsWarning&quot;)"
+        visible="policy.PolicyPeriods.hasMatch(\ p -&gt; p.ArchiveState == ArchiveState.TC_ARCHIVED) and (not policy.DoNotArchive) and ChangeDoNotArchive"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="PolicyDoNotArchiveHelper.DoNotArchiveLabel"
+            visible="true"/>
+          <CheckBoxInput
+            available="PolicyDoNotArchiveHelper.ToggleAvailable"
+            editable="true"
+            id="ToggleDoNotArchive"
+            label="PolicyDoNotArchiveHelper.ChangeDoNotArchiveLabel"
+            value="ChangeDoNotArchive">
+            <PostOnChange/>
+          </CheckBoxInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

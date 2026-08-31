@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  entity="PaymentEntry">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.PaymentEntryInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.PaymentEntryImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.PaymentEntryPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.PaymentEntryImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="PaymentReceipt"/>
+  <column
+    name="Description"
+    nullok="true"
+    type="mediumtext"/>
+  <column
+    desc="The date of the payment"
+    name="PaymentDate"
+    nullok="false"
+    type="datetime"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The related account"
+    fkentity="Account"
+    name="Account"
+    nullok="true"/>
+  <foreignkey
+    columnName="InvoiceID"
+    desc="The related invoice"
+    fkentity="Invoice"
+    name="Invoice"
+    nullok="true"/>
+  <typekey
+    default="Payment"
+    desc="Is this payment entry a normal or suspense payment?"
+    name="SuspensePayment"
+    nullok="false"
+    typelist="MultiPaymentType"/>
+  <column
+    desc="Future account number for suspense payment"
+    name="AccountNumber"
+    nullok="true"
+    type="shorttext"/>
+  <column
+    desc="Future policy number for suspense payment"
+    name="PolicyNumber"
+    nullok="true"
+    type="shorttext"/>
+  <foreignkey
+    columnName="NewMultiPaymentID"
+    desc="The related multi-payment"
+    fkentity="NewMultiPayment"
+    name="NewMultiPayment"
+    nullok="true"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="The related policy period"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="true"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The producer that the payment is coming from."
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"/>
+  <foreignkey
+    columnName="UnappliedFundID"
+    desc="The Unapplied T-Account associated with this payment"
+    exportable="false"
+    fkentity="UnappliedFund"
+    importableagainstexistingobject="false"
+    loadable="false"
+    name="UnappliedFund"
+    nullok="true"/>
+</nonPersistentEntity>

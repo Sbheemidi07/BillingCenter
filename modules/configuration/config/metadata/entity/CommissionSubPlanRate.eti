@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="Represents an entry in the CommissionSubPlan's Rates table. Each entry maps a policy role to a                 commission rate."
+  entity="CommissionSubPlanRate"
+  loadable="false"
+  platform="false"
+  table="commissionsubplanrate"
+  type="versionable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="CommissionSubPlanID"
+    desc="FK to container."
+    fkentity="CommissionSubPlan"
+    getterScriptability="doesNotExist"
+    name="CommissionSubPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <column
+    desc="Base commission rate for this policy role."
+    getterScriptability="hidden"
+    name="Rate"
+    nullok="false"
+    setterScriptability="hidden"
+    type="percentagedec"/>
+  <typekey
+    desc="The role."
+    name="Role"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PolicyRole"/>
+  <index
+    desc="Legacy"
+    name="commsubplanrate"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CommissionSubPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="Role"/>
+  </index>
+</entity>

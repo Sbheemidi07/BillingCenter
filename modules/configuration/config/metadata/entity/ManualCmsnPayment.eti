@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="ManualCmsnPayment"
+  supertype="DelayedCmsnPayment">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.commission.impl.ManualCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.ManualCmsnPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.ManualCmsnPaymentImpl"/>
+  <foreignkey
+    columnName="ProducerCodeID"
+    desc="The producer code against which the payment is to be made."
+    fkentity="ProducerCode"
+    importableagainstexistingobject="false"
+    name="ProducerCode"
+    nullok="false"/>
+  <foreignkey
+    archivingOwner="none"
+    columnName="PolicyCommissionID"
+    desc="The policy producer code against which the payment is to be made."
+    fkentity="PolicyCommission"
+    importableagainstexistingobject="false"
+    name="PolicyCommission"
+    nullok="true">
+    <tag
+      name="CrossDomainPublicID"
+      value="ArchivedPolicyCommissionPublicID"/>
+  </foreignkey>
+  <column
+    columnName="ArchivedPlcyCommissionPublicID"
+    exportable="false"
+    loadable="false"
+    name="ArchivedPolicyCommissionPublicID"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="publicid"/>
+</subtype>

@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="OutgoingProducerPaymentSearchDV">
+    <Require
+      name="searchCriteria"
+      type="gw.search.OutgoingProducerPmntSearchCriteria"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.SearchCriteria&quot;)"/>
+      <RangeInput
+        editable="true"
+        id="StatusCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.Status&quot;)"
+        value="searchCriteria.Status"
+        valueRange="StatusRange"
+        valueType="typekey.OutgoingPaymentStatus"/>
+      <DateInput
+        editable="true"
+        id="EarliestIssueDateCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.EarliestIssueDate&quot;)"
+        value="searchCriteria.EarliestIssueDate"/>
+      <DateInput
+        editable="true"
+        id="LatestIssueDateCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.LatestIssueDate&quot;)"
+        value="searchCriteria.LatestIssueDate"/>
+      <TextInput
+        editable="true"
+        id="CheckNumberCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.CheckNumber&quot;)"
+        value="searchCriteria.CheckNumber"/>
+      <TypeKeyInput
+        editable="true"
+        id="CurrencyCriterion"
+        label="DisplayKey.get(&quot;Web.ProducerSearchDV.Currency&quot;)"
+        value="searchCriteria.Currency"
+        valueType="typekey.Currency"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+        <PostOnChange
+          onChange="blankMinimumAndMaximumFields()"/>
+      </TypeKeyInput>
+      <MonetaryAmountInput
+        available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+        editable="true"
+        id="MinAmountCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.MinAmount&quot;)"
+        value="searchCriteria.MinAmount"/>
+      <MonetaryAmountInput
+        available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+        editable="true"
+        id="MaxAmountCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.MaxAmount&quot;)"
+        value="searchCriteria.MaxAmount"/>
+      <PickerInput
+        conversionExpression="PickedValue.Name"
+        editable="true"
+        id="PayeeCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.Payee&quot;)"
+        pickLocation="ProducerSearchPopup.push()"
+        value="searchCriteria.Payee"
+        valueType="java.lang.String"/>
+      <RangeInput
+        editable="true"
+        id="MethodCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.Method&quot;)"
+        value="searchCriteria.Method"
+        valueRange="PaymentMethodRange"
+        valueType="typekey.PaymentMethod"/>
+      <TextInput
+        editable="true"
+        id="TokenCriterion"
+        label="DisplayKey.get(&quot;Web.OutgoingProducerPaymentSearchDV.PaymentInstrumentToken&quot;)"
+        value="searchCriteria.Token"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+    <Code><![CDATA[property get StatusRange() : java.util.List<OutgoingPaymentStatus> {
+  return {TC_ISSUED, TC_VOIDED, TC_CLEARED}
+}
+
+property get PaymentMethodRange() : java.util.List<PaymentMethod> {
+  return {TC_RESPONSIVE, TC_ACH, TC_CHECK}
+}
+
+function blankMinimumAndMaximumFields() {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

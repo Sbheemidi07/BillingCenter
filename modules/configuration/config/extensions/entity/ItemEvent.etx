@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="ItemEvent">
+  <index
+    desc="Better performance for DBCC"
+    name="idx_invitmid_cur">
+    <indexcol keyposition="1" name="InvoiceItemID"/>
+    <indexcol keyposition="2" name="Currency"/>
+  </index>
+</extension>

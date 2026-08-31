@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Reason why the policy is considered delinquent"
+  name="DelinquencyCause">
+  <typecode
+    code="OverduePremium"
+    desc="The insured did not fully pay their premium"
+    name="Overdue Premium"/>
+  <typecode
+    code="OverduePayrollReport"
+    desc="The insured did not send in a payroll report on time"
+    name="Overdue Payroll Report"/>
+</typelist>

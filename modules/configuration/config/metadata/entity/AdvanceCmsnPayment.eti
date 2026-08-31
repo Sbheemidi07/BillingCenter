@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="AdvanceCmsnPayment"
+  supertype="DelayedCmsnPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.AdvanceCmsnPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.AdvanceCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.impl.AdvanceCmsnPaymentInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.AdvanceCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.commission.impl.AdvanceCmsnPaymentImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.AdvanceCmsnPaymentImpl"/>
+  <column
+    default="false"
+    desc="Indicates whether or not the advance has been expired."
+    getterScriptability="hidden"
+    name="Expired"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <column
+    desc="The date on which the advance expires."
+    name="MaintainUntil"
+    nullok="false"
+    type="datetime"/>
+  <array
+    arrayentity="AdvcCmsnApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.commission.AdvanceCmsnPaymentDBCheckBuilder"/>
+</subtype>

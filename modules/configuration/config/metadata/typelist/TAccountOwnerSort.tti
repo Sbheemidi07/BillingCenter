@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="TAccountOwnerSort criteria"
+  name="TAccountOwnerSort">
+  <typecode
+    code="policynumber"
+    desc="Sort by the policy period number"
+    name="Policy Number"/>
+  <typecode
+    code="insuredname"
+    desc="Sort by the name of the policy period's primary insured contact."
+    name="Insured Name"/>
+  <typecode
+    code="policynumberdescending"
+    desc="Sort by the policy period number, descending"
+    name="Policy Number Descending"/>
+  <typecode
+    code="insurednamedescending"
+    desc="Sort by the name of the policy period's primary insured contact, descending"
+    name="Insured Name Descending"/>
+</typelist>

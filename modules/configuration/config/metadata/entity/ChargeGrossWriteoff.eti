@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A writeoff against a specific invoice item."
+  entity="ChargeGrossWriteoff"
+  supertype="GrossWriteoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.ChargeGrossWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeGrossWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.GrossWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeGrossWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ChargeGrossWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeGrossWriteoffImpl"/>
+  <foreignkey
+    columnName="ChargePatternID"
+    fkentity="ChargePattern"
+    ignoreforevents="true"
+    name="ChargePattern"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

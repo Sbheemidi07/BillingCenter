@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="A set of charges"
+  entity="BillingInstruction"
+  final="false"
+  table="billinginstruction"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.BillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.BillingInstructionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.impl.BillingInstructionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.BillingInstructionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.BillingInstructionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.ChargeEntryUnusedInvoiceRemover"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.BillingInstructionImpl"/>
+  <implementsEntity
+    name="Validatable"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <implementsInterface
+    iface="com.guidewire.bc.system.entity.BCNonRemovable"
+    impl="com.guidewire.bc.system.entity.BCNonRemovableImpl"/>
+  <column
+    default="false"
+    desc="Whether or not the billing instruction has been executed"
+    exportable="false"
+    getterScriptability="hidden"
+    name="Executed"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+  <column
+    desc="A description of the billing instruction"
+    name="Description"
+    nullok="true"
+    type="shorttext"/>
+  <array
+    arrayentity="Charge"
+    desc="Contained charges"
+    name="Charges"
+    setterScriptability="hidden"/>
+  <checkconstraint
+    desc="A BillingInstruction must be executed both when being staged or when stored."
+    predicate="Executed = 1"
+    stagingtablepredicate="Executed = 1"/>
+  <checkconstraint
+    desc="Found BillingInstruction with subtype that cannot be loaded from staging tables.  OffsetChargeBI and OnsetChargeBI cannot be loaded."
+    stagingtablepredicate="Subtype NOT IN ('OffsetChargeBI', 'OnsetChargeBI')"/>
+</entity>

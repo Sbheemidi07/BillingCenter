@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="PaymentRequestSearchDV">
+    <Require
+      name="searchCriteria"
+      type="gw.search.PaymentRequestSearchCriteria"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.SearchCriteria&quot;)"/>
+      <PickerInput
+        conversionExpression="PickedValue.DisplayName"
+        editable="true"
+        id="AccountNumberCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.AccountNumber&quot;)"
+        pickLocation="AccountSearchPopup.push()"
+        value="searchCriteria.AccountNumber"
+        valueType="java.lang.String"/>
+      <TypeKeyInput
+        editable="true"
+        id="StatusCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.Status&quot;)"
+        value="searchCriteria.Status"
+        valueType="typekey.PaymentRequestStatus"/>
+      <RangeInput
+        editable="true"
+        id="MethodCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.PaymentMethod&quot;)"
+        value="searchCriteria.Method"
+        valueRange="getPaymentMethodRange()"
+        valueType="typekey.PaymentMethod"/>
+      <TextInput
+        editable="true"
+        id="TokenCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.PaymentInstrumentToken&quot;)"
+        value="searchCriteria.Token"/>
+      <TypeKeyInput
+        editable="true"
+        id="CurrencyCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentSearchDV.Currency&quot;)"
+        value="searchCriteria.Currency"
+        valueType="typekey.Currency"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+        <PostOnChange
+          onChange="blankMinimumAndMaximumFields()"/>
+      </TypeKeyInput>
+      <MonetaryAmountInput
+        available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+        editable="true"
+        id="MinAmountCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.MinAmount&quot;)"
+        value="searchCriteria.MinAmount"/>
+      <MonetaryAmountInput
+        available="(searchCriteria.Currency != null or gw.api.util.CurrencyUtil.isSingleCurrencyMode())"
+        currency="gw.search.SearchHelper.getDefaultCurrencyIfNull(searchCriteria.Currency)"
+        editable="true"
+        id="MaxAmountCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.MaxAmount&quot;)"
+        value="searchCriteria.MaxAmount"/>
+    </InputColumn>
+    <InputColumn>
+      <DateInput
+        editable="true"
+        id="EarliestDraftDateCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.EarliestDraftDate&quot;)"
+        value="searchCriteria.EarliestDraftDate"/>
+      <DateInput
+        editable="true"
+        id="LatestDraftDateCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.LatestDraftDate&quot;)"
+        value="searchCriteria.LatestDraftDate"/>
+      <DateInput
+        editable="true"
+        id="EarliestRequestDateCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.EarliestRequestDate&quot;)"
+        value="searchCriteria.EarliestRequestDate"/>
+      <DateInput
+        editable="true"
+        id="LatestRequestDateCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.LatestRequestDate&quot;)"
+        value="searchCriteria.LatestRequestDate"/>
+      <DateInput
+        editable="true"
+        id="EarliestStatusDateCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.EarliestStatusDate&quot;)"
+        value="searchCriteria.EarliestStatusDate"/>
+      <DateInput
+        editable="true"
+        id="LatestStatusDateCriterion"
+        label="DisplayKey.get(&quot;Web.PaymentRequestSearchDV.LatestStatusDate&quot;)"
+        value="searchCriteria.LatestStatusDate"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+    <Code><![CDATA[function getPaymentMethodRange() : java.util.List<PaymentMethod> {
+  var paymentMethodRange = new java.util.ArrayList<PaymentMethod>();
+  paymentMethodRange.add( PaymentMethod.TC_ACH );
+  paymentMethodRange.add( PaymentMethod.TC_CREDITCARD );
+  return paymentMethodRange;
+}
+
+function blankMinimumAndMaximumFields() {
+  searchCriteria.MinAmount = null
+  searchCriteria.MaxAmount = null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

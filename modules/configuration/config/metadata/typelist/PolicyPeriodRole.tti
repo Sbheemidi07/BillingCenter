@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyContactRole  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different roles a contact can have on a policy period"
+  name="PolicyPeriodRole">
+  <typecode
+    code="primaryinsured"
+    desc="The primary insured on the policy period. A policy period may have at most one primary insured."
+    name="Primary Insured"/>
+</typelist>

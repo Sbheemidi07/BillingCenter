@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="AccountOverview.go(account)"
+    afterFinish="AccountOverview.go(account)"
+    beforeCommit="reversal.reverse()"
+    cancelWarning="DisplayKey.get(&quot;Web.AccountLateFeeReversalWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    desc="A wizard to reverse a late fee for an account invoked from the Account Overview."
+    id="AccountLateFeeReversalWizard"
+    showUpLink="true">
+    <LocationEntryPoint
+      signature="AccountLateFeeReversalWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new ChargeReversal()"
+      name="reversal"
+      type="ChargeReversal"/>
+    <WizardStep
+      allowNext="reversal.Charge != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.AccountLateFeeReversalWizard.ChargeSelect.Label&quot;)"
+      onExit="reversal.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewChargeReversalChargeSelectScreen(reversal, account.ReversibleLateFeeSearchCriteria)"
+      title="DisplayKey.get(&quot;Web.AccountLateFeeReversalWizard.ChargeSelect.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.AccountLateFeeReversalWizard.Confirmation.Label&quot;)"
+      screen="NewChargeReversalConfirmationScreen(reversal)"
+      title="DisplayKey.get(&quot;Web.AccountLateFeeReversalWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

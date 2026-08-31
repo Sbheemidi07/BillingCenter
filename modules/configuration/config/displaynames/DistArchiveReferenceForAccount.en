@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="DistArchiveReferenceForAccount">
+  <Columns>
+    <Column
+      beanPath="DistArchiveReferenceForAccount.DistArchiveReference.BaseDist"
+      displayName="true"
+      name="dist"/>
+    <Column
+      beanPath="DistArchiveReferenceForAccount.Account"
+      displayName="true"
+      name="account"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get(
+    "DisplayName.BaseDistArchiveReferenceByChargeOwner",
+    dist,
+    Account.Type.DisplayName,
+    account)</DisplayName>
+</Entity>

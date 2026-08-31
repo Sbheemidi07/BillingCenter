@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Reinstatement Billing Instruction                                    =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to reinstate a policy"
+  displayName="Reinstatement"
+  entity="Reinstatement"
+  supertype="ExistingPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.ExistingPlcyPeriodBIPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.ReinstatementImpl"/>
+</subtype>

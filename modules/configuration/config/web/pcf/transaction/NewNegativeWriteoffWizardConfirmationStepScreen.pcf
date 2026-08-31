@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Confirmation screen step in the New Negative Writeoff wizard. It is where the user confirms the negative write-off -->
+  <Screen
+    desc="Confirmation screen step of the New Negative Writeoff wizard, which allows a user to confirm the negative write-off."
+    id="NewNegativeWriteoffWizardConfirmationStepScreen">
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Variable
+      initialValue="uiWriteoff.WriteOff.OpenApprovalActivity"
+      name="approvalActivity"
+      type="entity.ActivityCreatedByAppr"/>
+    <Variable
+      initialValue="(uiWriteoff.WriteOff typeis AcctNegativeWriteoff) ? uiWriteoff.WriteOff.UnappliedFund.DisplayName : uiWriteoff.WriteOff.TAccountOwner.DisplayName"
+      name="targetForWriteoff"
+      type="String"/>
+    <Variable
+      initialValue="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      name="hasAmount"
+      type="boolean"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="NullAmountAlertBar"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizardConfirmationStepScreen.NullAmountErrorMessage&quot;)"
+      visible="!hasAmount"/>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="ConfirmDV"
+      visible="hasAmount">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Confirmation&quot;, uiWriteoff.Amount.render(), targetForWriteoff)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"
+      visible="hasAmount"/>
+  </Screen>
+</PCF>

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="true"
+    id="Multicurrency_PaymentRequestDetailPage"
+    parent="AccountGroup(oldPaymentRequest.Account)"
+    startInEditMode="shouldStartInEditMode"
+    title="DisplayKey.get(&quot;Web.PaymentRequestDetailPage.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_PaymentRequestDetailPage(oldPaymentRequest : PaymentRequest, shouldStartInEditMode : Boolean)"/>
+    <Variable
+      name="oldPaymentRequest"
+      type="PaymentRequest"/>
+    <Variable
+      name="shouldStartInEditMode"
+      type="Boolean"/>
+    <Variable
+      initialValue="oldPaymentRequest.editPaymentRequest()"
+      name="newPaymentRequest"
+      type="PaymentRequest"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="Multicurrency_PaymentRequestDV(newPaymentRequest)"
+        editable="true">
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

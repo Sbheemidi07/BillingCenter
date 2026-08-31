@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="CommissionPlanSearchPopup"
+    returnType="CommissionPlan"
+    title="tier == null ?                   DisplayKey.get(&quot;Web.Search.CommissionPlan.Title.SearchForActiveCommissionPlans&quot;) :                   DisplayKey.get(&quot;Web.Search.CommissionPlan.Title.SearchForActiveCommissionPlansWithTier&quot;, tier)">
+    <LocationEntryPoint
+      signature="CommissionPlanSearchPopup()"/>
+    <LocationEntryPoint
+      signature="CommissionPlanSearchPopup(tier : ProducerTier)"/>
+    <Variable
+      name="tier"
+      type="ProducerTier"/>
+    <ScreenRef
+      def="CommissionPlanSearchScreen(tier, false)"/>
+  </Popup>
+</PCF>

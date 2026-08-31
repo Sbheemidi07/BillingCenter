@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<entity
+  desc="the invoice archive reference for a frozen invoice where the invoice specific values may be persisted to at archiving time "
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="InvoiceArchiveReference"
+  table="invoicearchivereference"
+  type="editable">
+  <foreignkey
+    columnName="InvoiceID"
+    desc="The invoice that the invoice items that the summary data is for belonged to"
+    fkentity="Invoice"
+    loadable="false"
+    name="Invoice"
+    nullok="false"/>
+  <array
+    arrayentity="InvoiceArchiveReferenceByChargeOwner"
+    arrayfield="InvoiceArchiveReference"
+    desc="The invoice archive references by charge owner that have been created for invoice items on the associated invoice. This is what should be consulted rather than the invoice item array as soon as the invoice has had any of its invoice items archived, as the invoice item array is no longer guaranteed to be complete."
+    name="ArchiveReferencesByChargeOwner"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+</entity>

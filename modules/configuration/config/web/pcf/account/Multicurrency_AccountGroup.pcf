@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- LocationGroup for the "Account" tab pages -->
+  <LocationGroup
+    afterEnter="gw.api.web.account.AccountUtil.addToRecentlyViewedAccounts(account)"
+    canVisit="account.ViewableByCurrentUser"
+    id="Multicurrency_AccountGroup"
+    infoBar="Multicurrency_AccountInfoBar(account)"
+    menuActions="Multicurrency_AccountDetailMenuActions(account)"
+    parent="AccountForward()"
+    tabBar="TabBar()"
+    title="account.AccountNumber">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountGroup(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <LocationRef
+      location="Multicurrency_AccountOverview(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailContacts(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailFundsTracking(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailPayments(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailCharges(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailDisbursements(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailTransactions(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountCollateral(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailPolicies(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailHistory(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailEvaluation(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailInvoices(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailInvoiceStreams(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailTroubleTickets(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailDocuments(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailNotes(account, true)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailLedger(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailJournal(account)"/>
+    <LocationRef
+      location="Multicurrency_AccountDetailDelinquencies(account)"/>
+  </LocationGroup>
+</PCF>

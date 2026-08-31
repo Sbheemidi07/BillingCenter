@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A negative writeoff against a producer"
+  entity="ProdNegativeWriteoff"
+  supertype="NegativeWriteoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.NegativeWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ProdNegativeWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ProdNegativeWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ProdNegativeWriteoffImpl"/>
+  <foreignkey
+    columnName="ProducerID"
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

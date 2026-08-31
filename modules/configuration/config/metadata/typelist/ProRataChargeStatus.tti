@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProRataChargeStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the status of a single ProRataChargeTx"
+  final="true"
+  name="ProRataChargeStatus">
+  <typecode
+    code="planned"
+    desc="Planned"
+    name="Planned"/>
+  <typecode
+    code="earned"
+    desc="Earned"
+    name="Earned"/>
+</typelist>

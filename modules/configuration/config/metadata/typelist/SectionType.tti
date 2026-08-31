@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<typelist xmlns="http://guidewire.com/typelists" name="SectionType" desc="Typelist referencing the various section types for a policy period. Duplicated from PolicyCenter">
+  <typecode
+    code="AH"
+    desc="Accident and Health"
+    name="Accident and Health"/>
+  <typecode
+    code="AG"
+    desc="Agriculture"
+    name="Agriculture"/>
+  <typecode
+    code="AV"
+    desc="Aviation"
+    name="Aviation"/>
+  <typecode
+    code="CG"
+    desc="Cargo"
+    name="Cargo"/>
+  <typecode
+    code="CS"
+    desc="Casualty"
+    name="Casualty"/>
+  <typecode
+    code="CN"
+    desc="Construction"
+    name="Construction"/>
+  <typecode
+    code="CY"
+    desc="Contingency"
+    name="Contingency"/>
+  <typecode
+    code="EF"
+    desc="Energy Offshore"
+    name="Energy Offshore"/>
+  <typecode
+    code="EO"
+    desc="Energy Onshore"
+    name="Energy Onshore"/>
+  <typecode
+    code="EN"
+    desc="Environmental"
+    name="Environmental"/>
+  <typecode
+    code="FI"
+    desc="Financial Institutions"
+    name="Financial Institutions"/>
+  <typecode
+    code="MN"
+    desc="Marine"
+    name="Marine"/>
+  <typecode
+    code="MO"
+    desc="Motor"
+    name="Motor"/>
+  <typecode
+    code="PR"
+    desc="Political Risks"
+    name="Political Risks"/>
+  <typecode
+    code="PL"
+    desc="Professional Lines"
+    name="Professional Lines"/>
+  <typecode
+    code="PP"
+    desc="Property"
+    name="Property"/>
+  <typecode
+    code="SU"
+    desc="Surety"
+    name="Surety"/>
+  <typecode
+    code="WT"
+    desc="War and Terrorism"
+    name="War and Terrorism"/>
+  <typecode
+    code="HE"
+    desc="Health"
+    name="Health"/>
+  <typecode
+    code="PC"
+    desc="Property Cat"
+    name="Property Cat"/>
+  <typecode
+    code="LI"
+    desc="Liability"
+    name="Liability"/>
+  <typecode
+    code="ER"
+    desc="Energy Renewables"
+    name="Energy Renewables"/>
+  <typecode
+    code="CR"
+    desc="Credit"
+    name="Credit"/>
+  <typecode
+    code="HO"
+    desc="Home insurance (Personal)"
+    name="Home"/>
+  <typecode
+    code="TR"
+    desc="Travel insurance (Personal)"
+    name="Travel"/>
+  <typecode
+    code="EG"
+    desc="Engineering"
+    name="Engineering"/>
+  <typecode
+    code="PT"
+    desc="Pet insurance (Personal)"
+    name="Pet"/>
+</typelist>

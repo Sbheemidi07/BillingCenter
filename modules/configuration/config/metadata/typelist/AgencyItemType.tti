@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyItemType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Valid subtypes for an AgencyItem."
+  final="true"
+  name="AgencyItemType">
+  <typecode
+    code="payment"
+    desc="Payment"
+    name="Payment"/>
+  <typecode
+    code="exceptions"
+    desc="Exceptions"
+    name="Exceptions"/>
+</typelist>

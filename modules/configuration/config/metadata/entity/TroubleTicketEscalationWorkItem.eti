@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A trouble ticket escalation work item"
+  entity="TroubleTicketEscalationWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="ttescalationworkitem"
+  type="keyable"
+  typelistTableName="troubleticketworkitemtype">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="TroubleTicketID"
+    desc="The trouble ticket to escalate."
+    exportable="false"
+    fkentity="TroubleTicket"
+    getterScriptability="doesNotExist"
+    name="TroubleTicket"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

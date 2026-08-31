@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A writeoff staging work item"
+  entity="WriteoffStagingWorkItem"
+  loadable="false"
+  platform="false"
+  table="writeoffstagingworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="ChargeWriteoffID"
+    desc="The Charge Writeoff to process"
+    exportable="false"
+    fkentity="GrossWriteoff"
+    getterScriptability="doesNotExist"
+    name="ChargeWriteoff"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

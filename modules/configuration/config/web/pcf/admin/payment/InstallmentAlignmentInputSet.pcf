@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="InstallmentAlignmentInputSet">
+    <Require
+      name="paymentPlan"
+      type="PaymentPlan"/>
+    <Label
+      label="DisplayKey.get(&quot;Web.InstallmentAlignmentSet.Label&quot;)"/>
+    <BooleanRadioInput
+      editable="true"
+      falseLabel="DisplayKey.get(&quot;Web.InstallmentAlignmentSet.NoAlignmentForInstallmentDates&quot;)"
+      id="AlignInstallmentsToInvoicesInput"
+      stacked="true"
+      trueLabel="DisplayKey.get(&quot;Web.InstallmentAlignmentSet.AlignInstallmentDatesToInvoiceDates&quot;)"
+      value="paymentPlan.AlignInstallmentsToInvoices"/>
+  </InputSet>
+</PCF>

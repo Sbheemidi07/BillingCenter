@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<entity
+  desc="Implements lead time overrides related to invoicing"
+  xmlns="http://guidewire.com/datamodel"
+  entity="InvoiceLeadTimeOverride"
+  table="invoiceleadtimeoverride"
+  type="retireable">
+  <implementsEntity
+    name="LeadTimeOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.InvoiceLeadTimeOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.InvoiceLeadTimeOverrideImpl"/>
+  <events/>
+</entity>

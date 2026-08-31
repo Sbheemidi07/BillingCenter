@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  InvoiceTreatment  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the ways in which an charge can be invoiced"
+  final="true"
+  name="InvoiceTreatment">
+  <typecode
+    code="depositandinstallments"
+    desc="Use payment plan settings to break charge up into down payment and installments"
+    name="Down Payment and Installments"/>
+  <typecode
+    code="singledeposit"
+    desc="Use payment plan deposit treatment to schedule a single invoice item for the charge"
+    name="Single Down Payment"/>
+  <typecode
+    code="singleinstallment"
+    desc="Use payment plan installment treatment to schedule a single invoice item for the charge"
+    name="Single Installment"/>
+  <typecode
+    code="onetime"
+    desc="Add single invoice item using the date of the charge as the date of the invoice item"
+    name="One-time Charge"/>
+</typelist>

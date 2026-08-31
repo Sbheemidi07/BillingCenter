@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterReturnFromPopup="if (popupCommitted) CurrentLocation.commit()"
+    canEdit="true"
+    canVisit="perm.System.accttabview and perm.System.acctdisbview"
+    id="AccountDetailDisbursements"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailDisbursements.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountDetailDisbursements(account : Account)"/>
+    <LocationEntryPoint
+      signature="AccountDetailDisbursements(account : Account, initialSelectedDisbursement : Disbursement)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.api.web.disbursement.DisbursementUtil()"
+      name="disbursementUtil"
+      type="gw.api.web.disbursement.DisbursementUtil"/>
+    <Variable
+      initialValue="disbursementUtil.getAccountAndCollateralDisbursements(account)"
+      name="disbursements"
+      recalculateOnRefresh="true"
+      type="java.util.List&lt;entity.Disbursement&gt;"/>
+    <Variable
+      name="initialSelectedDisbursement"
+      recalculateOnRefresh="true"
+      type="Disbursement"/>
+    <Screen
+      id="AccountDetailDisbursementsScreen">
+      <PanelRef
+        def="DisbursementsLV(disbursements, initialSelectedDisbursement)">
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

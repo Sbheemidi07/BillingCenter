@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    editable="true"
+    id="ContactSearchScreen">
+    <Require
+      name="isProducerContact"
+      type="boolean"/>
+    <SearchPanel
+      cachingEnabled="false"
+      criteriaName="searchCriteria"
+      resultsName="contactSearchResult"
+      search="isProducerContact? doProducerContactInternalSearch(searchCriteria) : doSearch(searchCriteria)"
+      searchCriteria="createSearchCriteria()"
+      searchCriteriaType="entity.ContactSearchCriteria"
+      searchResultsType="gw.plugin.contact.impl.ContactResultWrapper">
+      <PanelRef
+        def="ContactSearchDV(searchCriteria)">
+        <Toolbar/>
+      </PanelRef>
+      <PanelRef>
+        <ListViewPanel
+          id="ContactSearchResultsLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="contactSearchResultEntry"
+            pickValue="contactSearchResultEntry"
+            value="contactSearchResult.contactResults"
+            valueType="gw.plugin.contact.ContactResult[]">
+            <Row>
+              <TextCell
+                grow="true"
+                id="Name"
+                label="DisplayKey.get(&quot;Web.ContactSearchResultLV.Name&quot;)"
+                sortBy="contactSearchResultEntry.SortByName"
+                value="contactSearchResultEntry.DisplayName"/>
+              <TextCell
+                grow="true"
+                id="Address"
+                label="DisplayKey.get(&quot;Web.ContactSearchResultLV.Address&quot;)"
+                value="contactSearchResultEntry.DisplayAddress"/>
+              <TextCell
+                id="Phone"
+                label="DisplayKey.get(&quot;Web.ContactSearchResultLV.Phone&quot;)"
+                value="contactSearchResultEntry.PrimaryPhoneValue"
+                wrap="false"/>
+              <TextCell
+                id="Email"
+                label="DisplayKey.get(&quot;Web.ContactSearchResultLV.Email&quot;)"
+                value="contactSearchResultEntry.EmailAddress1"
+                wrap="false"/>
+              <BooleanRadioCell
+                id="External"
+                label="DisplayKey.get(&quot;Web.ContactSearchResultLV.External&quot;)"
+                value="contactSearchResultEntry.External"/>
+              <TypeKeyCell
+                id="ContactType"
+                label="DisplayKey.get(&quot;Web.ContactSearchResultLV.ContactType&quot;)"
+                value="contactSearchResultEntry.ContactType"
+                valueType="typekey.Contact"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </SearchPanel>
+    <Code><![CDATA[function createSearchCriteria() : ContactSearchCriteria{
+  var c = new ContactSearchCriteria()
+  c.ContactSubtype = TC_COMPANY
+  return c
+}
+
+function doSearch(criteria : ContactSearchCriteria) : gw.plugin.contact.impl.ContactResultWrapper {
+  var result = criteria.performSearch()
+  if (result.warningMessage.HasContent ) {
+    gw.api.util.LocationUtil.addRequestScopedWarningMessage(result.warningMessage)
+  } else if (result.contactResults == null or result.contactResults.IsEmpty) {
+    gw.api.util.LocationUtil.addRequestScopedWarningMessage(DisplayKey.get("Java.Search.NoResults"))
+  }
+  return result
+}
+
+/*Read: if you are implementing external ProducerContact from CM. Simply do 2 steps: 
+ 1. take this function out.
+ 2. remove the isProducerContact boolean from: ContactSearchScreen, ContactSearchPopup, AccountDetailContacts, PolicyDetailContacts
+    and ProducerContacts pcfs.
+  This temp function is added only to in-line with PC since they are not implementing external ProducerContact for 7.x version now.
+*/
+function doProducerContactInternalSearch(criteria : ContactSearchCriteria) : gw.plugin.contact.impl.ContactResultWrapper {
+  var result = criteria.performProducerContactInternalSearch()
+  if (result.contactResults == null or result.contactResults.IsEmpty) {
+    gw.api.util.LocationUtil.addRequestScopedWarningMessage(DisplayKey.get("Java.Search.NoResults"))
+  }
+  return result
+}]]></Code>
+  </Screen>
+</PCF>

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="ChargeDetailsScreen">
+    <Require
+      name="helper"
+      type="gw.accounting.NewGeneralSingleChargeHelper"/>
+    <Variable
+      initialValue="helper.ChargeInitializer.ChargePattern.Category == ChargeCategory.TC_GENERAL"
+      name="isGeneral"
+      type="Boolean"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel>
+      <InputColumn>
+        <TextInput
+          id="Target"
+          label="DisplayKey.get(&quot;Web.ChargeDetailsScreen.Target&quot;)"
+          value="helper.getDisplayName()"/>
+        <RangeInput
+          editable="true"
+          id="Type"
+          label="DisplayKey.get(&quot;Web.ChargeDetailsScreen.Type&quot;)"
+          required="true"
+          value="helper.ChargeInitializer.ChargePattern"
+          valueRange="helper.ChargePatternValues"
+          valueType="entity.ChargePattern"/>
+        <MonetaryAmountInput
+          currency="helper.ChargeInitializer.Amount.Currency"
+          editable="true"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.ChargeDetailsScreen.Amount&quot;)"
+          validationExpression="helper.ChargeInitializer.Amount.IsZero ? DisplayKey.get(&quot;Web.Charge.ChargeAmountCannotBeZero&quot;) : null"
+          value="helper.ChargeInitializer.Amount"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  desc="the dist archive reference for a frozen dist where the dist specific values may be persisted at archiving time "
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="DistArchiveReference"
+  table="distarchivereference"
+  type="editable">
+  <array
+    arrayentity="DistArchiveReferenceByChargeOwner"
+    arrayfield="DistArchiveReference"
+    desc="The distribution archive references  by charge owner that have been created for distribution items on this distribution. This is what should be consulted rather than the distribution item array as soon as the distribution has had any of its distribution items archived, as the distribution item array is no longer guaranteed to be complete."
+    name="ArchiveReferencesByChargeOwner"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="BaseDistID"
+    fkentity="BaseDist"
+    name="BaseDist"
+    nullok="false"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+</entity>

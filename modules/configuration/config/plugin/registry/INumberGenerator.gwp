@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<plugin
+  name="INumberGenerator">
+  <plugin-gosu
+    gosuclass="gw.plugin.numbergenerator.impl.SequenceNumberGenerator"/>
+</plugin>

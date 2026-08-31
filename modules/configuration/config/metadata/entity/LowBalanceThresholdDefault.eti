@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<entity
+  admin="true"
+  desc="The default LowBalanceThreshold value in a given currency for the BillingPlan it is linked with"
+  extendable="false"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="LowBalanceThresholdDefault"
+  table="lowbalthresholddefault"
+  type="retireable">
+  <implementsEntity
+    name="FeeThresholdDefault"/>
+  <implementsEntity
+    name="RequiredDefaultZeroFeeThresholdDefault"/>
+  <foreignkey
+    columnName="BillingPlanID"
+    desc="The billing plan this threshold is associated with"
+    fkentity="BillingPlan"
+    name="BillingPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

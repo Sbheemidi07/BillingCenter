@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains a Writeoff Reversal foreign key bean"
+  entity="WtoffRevAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="WriteoffReversalID"
+    desc="The associated approvable bean."
+    fkentity="WriteoffReversal"
+    name="WriteoffReversal"
+    nullok="false"/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

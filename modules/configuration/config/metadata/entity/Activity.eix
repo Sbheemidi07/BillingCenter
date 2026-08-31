@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<internalExtension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="Activity">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ActivityCoreExtMethods"
+    impl="com.guidewire.bc.domain.activity.impl.ActivityCoreExtMethodsImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.activity.ActivityPublicMethods"
+    impl="com.guidewire.bc.domain.activity.impl.ActivityCoreExtMethodsImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.activity.impl.ActivityInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.ActivityCoreExtMethodsImpl"/>
+  <edgeForeignKey-override
+    desc="For assignment review activities, points to the activity to be assigned.  Otherwise, this is null."
+    extractable="true"
+    name="RelatedActivity"
+    overlapTable="true"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="BCAssignable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.assignment.impl.AssignableInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.ActivityCoreExtMethodsImpl"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="DelinquencyProcessID"
+    desc="The process on which this activity was created"
+    fkentity="DelinquencyProcess"
+    name="DelinquencyProcess"
+    nullok="true"/>
+  <foreignkey
+    columnName="TroubleTicketID"
+    desc="The trouble ticket on which this activity was created"
+    fkentity="TroubleTicket"
+    name="TroubleTicket"
+    nullok="true"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="The associated policy period, if applicable"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="true"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account (if any) that is associated with this activity"
+    fkentity="Account"
+    name="Account"
+    nullok="true"/>
+  <foreignkey
+    columnName="AccountContactID"
+    desc="AccountContact this activity is associated with."
+    exportasid="true"
+    fkentity="AccountContact"
+    loadable="false"
+    name="AccountContact"
+    nullok="true"/>
+  <index
+    desc="Compound index to speed ActivitySearchAssignedToMeXXX"
+    name="activityu1"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="AssignedUserId"/>
+    <indexcol
+      keyposition="2"
+      name="Status"/>
+    <indexcol
+      keyposition="3"
+      name="AssignmentStatus"/>
+    <indexcol
+      keyposition="4"
+      name="Retired"/>
+    <indexcol
+      keyposition="5"
+      name="TargetDate"/>
+    <indexcol
+      keyposition="6"
+      name="Type"/>
+    <indexcol
+      keyposition="7"
+      name="ID"/>
+  </index>
+  <index
+    desc="Index for ActivityFinder used by DesktopActivities.pcf"
+    name="desktopactivity">
+    <indexcol
+      keyposition="1"
+      name="subtype"/>
+    <indexcol
+      keyposition="2"
+      name="status"/>
+    <indexcol
+      keyposition="3"
+      name="retired"/>
+  </index>
+  <events/>
+  <dbcheckbuilder
+    className="com.guidewire.pl.domain.activity.dbchecks.ActivityDBCheckBuilder"/>
+  <foreignkey
+    columnName="ContactID"
+    desc="The Contact this activity is associated with"
+    fkentity="Contact"
+    name="Contact"
+    nullok="true"/>
+</internalExtension>

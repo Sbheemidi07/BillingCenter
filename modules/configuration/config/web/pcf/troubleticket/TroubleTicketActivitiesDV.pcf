@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Displays a list of the activities associated with a specific trouble ticket.  Also displays toolbar with
+       buttons available to add/remove activities. -->
+  <DetailViewPanel
+    editable="!troubleTicket.IsClosed"
+    id="TroubleTicketActivitiesDV">
+    <Require
+      name="troubleTicket"
+      type="TroubleTicket"/>
+    <InputColumn>
+      <ListViewInput
+        editable="true"
+        labelAbove="true">
+        <!-- Toolbar Buttons -->
+        <Toolbar>
+          <ToolbarButton
+            available="!troubleTicket.IsClosed"
+            id="NewActivityButton"
+            label="DisplayKey.get(&quot;Web.TroubleTicketDetailsPopup.Activities&quot;)">
+            <MenuItemSetRef
+              def="NewActivityMenuItemSet(false, troubleTicket)"/>
+          </ToolbarButton>
+          <ToolbarButton
+            available="!troubleTicket.IsClosed"
+            id="NewSharedActivityButton"
+            label="DisplayKey.get(&quot;Web.TroubleTicketDetailsPopup.SharedActivities&quot;)">
+            <MenuItemSetRef
+              def="NewActivityMenuItemSet(true, troubleTicket)"/>
+          </ToolbarButton>
+        </Toolbar>
+        <!-- List of Activities on this Trouble Ticket -->
+        <ListViewPanel
+          id="TroubleTicketActivitiesLV">
+          <RowIterator
+            editable="true"
+            elementName="activity"
+            hideCheckBoxesIfReadOnly="true"
+            toRemove="troubleTicket.removeFromActivities(activity)"
+            value="troubleTicket.Activities"
+            valueType="entity.Activity[]">
+            <Row>
+              <BooleanRadioCell
+                icon="&quot;escalated&quot;"
+                iconColor="gw.api.web.color.GWColor.THEME_URGENCY_HIGH"
+                iconType="svgFileName"
+                iconLabel="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.EscalatedIconLabel&quot;)"
+                id="Escalated"
+                tooltip="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.EscalatedIconLabel&quot;)"
+                value="activity.Escalated"/>
+              <DateCell
+                fontColor="activity.Overdue == true ? gw.api.web.color.GWColor.THEME_URGENCY_HIGH : null"
+                id="DueDate"
+                label="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.DueDate&quot;)"
+                sortOrder="1"
+                value="activity.TargetDate"/>
+              <TypeKeyCell
+                id="Priority"
+                label="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.Priority&quot;)"
+                value="activity.Priority"
+                valueType="typekey.Priority"/>
+              <TextCell
+                id="Status"
+                label="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.Status&quot;)"
+                value="activity.ActivityStatus"/>
+              <TextCell
+                id="Subject"
+                label="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.Subject&quot;)"
+                value="activity.Subject"/>
+              <TextCell
+                id="AssignedTo"
+                label="DisplayKey.get(&quot;Web.ActivityDetail.AssignedTo&quot;)"
+                value="gw.api.web.activity.ActivityUtil.isShared(activity) ? DisplayKey.get(&quot;Web.ActivityDetail.AssignedToShared&quot;) : activity.AssignedTo"
+                valueType="java.lang.Object"/>
+              <TextCell
+                action="ActivityDetailForward.goInWorkspace(activity)"
+                helpText="DisplayKey.get(&quot;Web.TroubleTicketActivitiesDV.DetailsButtonHelpText&quot;)"
+                id="ViewDetails"
+                styleClass="miniButton"
+                value="DisplayKey.get(&quot;Button.Details&quot;)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </ListViewInput>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

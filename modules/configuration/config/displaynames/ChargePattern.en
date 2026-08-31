@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<Entity
+  name="ChargePattern">
+  <Columns>
+    <Column
+      beanPath="ChargePattern.ChargeName"
+      name="Type"
+      sortBeanPath="ChargePattern.ChargeName"
+      sortOrder="1"/>
+  </Columns>
+  <DisplayName><![CDATA[Type]]></DisplayName>
+</Entity>

@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A FundsSourceTracker tracks allotments from a FundsSource to FundsUses."
+  displayName="Funds Source Tracker"
+  entity="FundsSourceTracker"
+  supertype="FundsTracker">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsUse"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsSourceTrackerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.FundsSourceTrackerPublicMethods"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsSourceTrackerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsSourceTrackerInternalMethods"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsSourceTrackerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.FundsTrackerSharedMethods"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsSourceTrackerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsTrackerSharedInternalMethods"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsSourceTrackerImpl"/>
+  <typekey
+    desc="Type of source"
+    getterScriptability="hidden"
+    name="TrackableSourceType"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="FundsSourceType"/>
+  <array
+    arrayentity="FundsAllotment"
+    arrayfield="FundsSourceTracker"
+    desc="Allotments for this source.  This is an owned array to allow removal and insertion of funds allotments in the same bundle transaction"
+    name="FundsUseAllotments"
+    owner="true"
+    setterScriptability="hidden"/>
+</subtype>

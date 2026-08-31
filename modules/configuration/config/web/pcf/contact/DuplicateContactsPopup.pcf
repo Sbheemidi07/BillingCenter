@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    afterCancel="displayWarningIfUserCanceledOutOfPageWithoutSelectingAnything()"
+    id="DuplicateContactsPopup"
+    title="DisplayKey.get(&quot;Web.DuplicateContactsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="DuplicateContactsPopup(duplicateContactsPopupNavigator : gw.pcf.duplicatecontacts.DuplicateContactsPopupNavigator)"/>
+    <Variable
+      name="duplicateContactsPopupNavigator"
+      type="gw.pcf.duplicatecontacts.DuplicateContactsPopupNavigator"/>
+    <Variable
+      initialValue="duplicateContactsPopupNavigator.ContactBeingCreatedThroughUI"
+      name="originalContact"
+      type="Contact"/>
+    <Variable
+      initialValue="new gw.pcf.duplicatecontacts.PotentialMatchChecker(duplicateContactsPopupNavigator.DuplicateResultsContainer)"
+      name="potentialMatchChecker"
+      type="gw.pcf.duplicatecontacts.PotentialMatchChecker"/>
+    <Variable
+      initialValue="false"
+      name="selectionWarningAlreadyIssued"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.api.address.ContactAddressOwner(originalContact)"
+      name="addressOwner"
+      type="gw.api.address.AddressOwner"/>
+    <Screen
+      id="DuplicateContactsScreen">
+      <Toolbar/>
+      <Verbatim
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.SearchCriteria&quot;)"/>
+      <DetailViewPanel
+        editable="false">
+        <InputColumn>
+          <InputSetRef
+            def="ContactNameInputSet(originalContact)"
+            mode="originalContact.Subtype.Code"/>
+        </InputColumn>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.Address&quot;)"/>
+          <InputSetRef
+            def="GlobalAddressInputSet(addressOwner)"
+            id="globalAddressContainer"
+            mode="gw.api.address.AddressCountrySettings.getSettings(addressOwner.SelectedCountry).PCFMode"
+            widgets="globalAddressContainer"/>
+          <TypeKeyInput
+            editable="true"
+            id="AddressType"
+            label="DisplayKey.get(&quot;Web.AddressDetail.AddressType&quot;)"
+            required="true"
+            value="originalContact.PrimaryAddress.AddressType"
+            valueType="typekey.AddressType"/>
+          <TextInput
+            editable="true"
+            id="AddressDescription"
+            label="DisplayKey.get(&quot;Web.AddressDetail.Description&quot;)"
+            value="originalContact.PrimaryAddress.Description"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelDivider/>
+      <PanelSet>
+        <Verbatim
+          label="getInstructionsText()"/>
+      </PanelSet>
+      <PanelSet>
+        <Verbatim
+          label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.Warning.Overwrite&quot;)"
+          warning="true"/>
+      </PanelSet>
+      <ListViewPanel
+        id="ResultsLV">
+        <RowIterator
+          editable="false"
+          elementName="duplicateResult"
+          id="ResultsList"
+          value="duplicateContactsPopupNavigator.DuplicateResultsContainer.Results"
+          valueType="java.util.List&lt;gw.plugin.contact.DuplicateContactResult&gt;">
+          <Row>
+            <TextCell
+              action="importContactData(duplicateResult)"
+              id="Select"
+              sortOrder="1"
+              value="DisplayKey.get(&quot;Web.DuplicateContactsPopup.Select&quot;)"/>
+            <TextCell
+              id="Name"
+              label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.Name&quot;)"
+              sortOrder="3"
+              value="duplicateResult.DisplayName"/>
+            <TextCell
+              align="center"
+              id="Exact"
+              label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.MatchType.Title&quot;)"
+              sortOrder="2"
+              value="duplicateResult.MatchType"/>
+            <TextCell
+              id="Address"
+              label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.PrimaryAddress&quot;)"
+              value="duplicateResult.DisplayAddress"/>
+            <TextCell
+              id="PrimaryPhone"
+              label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.PrimaryPhoneNumber&quot;)"
+              value="duplicateResult.PrimaryPhoneValue"/>
+            <DateCell
+              id="DOB"
+              label="DisplayKey.get(&quot;Web.DuplicateContactsPopup.DateOfBirth&quot;)"
+              value="duplicateResult.DateOfBirth"
+              visible="typeof(originalContact) == Person"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+    <Code><![CDATA[uses gw.api.util.LocationUtil
+uses gw.plugin.contact.DuplicateContactResult
+uses java.lang.Throwable
+
+
+function importContactData(duplicate : DuplicateContactResult) {
+  
+  if (duplicateContactsPopupNavigator.selectedDuplicateContactMatchesContactThatAlreadyExistsOnAccountOrPolicy(duplicate)) {
+    displayErrorInformingUserTheyAttemptedToAddContactThatWasAlreadyOnThePolicyOrAccount()
+    return
+  }
+  
+  if (not selectionWarningAlreadyIssued and potentialMatchChecker.userSelectedNonExactMatchEvenThoughExactMatchesWereAvailable(duplicate)) {
+    warnUserTheySelectedNonExactMatchEvenThoughExactMatchWasAvailable()
+    return
+  }
+  
+  try {
+    duplicateContactsPopupNavigator.copyDataFromDuplicateABContactToBCContact(duplicate)
+  } catch (e : Throwable) {
+    LocationUtil.addRequestScopedErrorMessage(e.Message)
+  }
+  
+  CurrentLocation.commit() // have to do this to roll the change up to the parent page and close this popup
+}
+
+function displayWarningIfUserCanceledOutOfPageWithoutSelectingAnything() {
+  if (originalContact.AddressBookUID == null) {
+    LocationUtil.addRequestScopedWarningMessage(DisplayKey.get("Web.DuplicateContactsPopup.Warning.NoSelection"))
+  }
+}
+
+function warnUserTheySelectedNonExactMatchEvenThoughExactMatchWasAvailable() {
+  LocationUtil.addRequestScopedWarningMessage(DisplayKey.get("Web.DuplicateContactsPopup.Warning.ExactNotSelected"))
+  selectionWarningAlreadyIssued = true
+}
+
+function displayErrorInformingUserTheyAttemptedToAddContactThatWasAlreadyOnThePolicyOrAccount() {
+  LocationUtil.addRequestScopedWarningMessage(DisplayKey.get("Web.DuplicateContactsPopup.ErrorContactAlreadyExistsOnContactHolder", originalContact, duplicateContactsPopupNavigator.ContactHolderType))
+}
+
+function getInstructionsText() : String {
+  if (duplicateContactsPopupNavigator.ContactHolderType == Account) {
+    return DisplayKey.get("Web.DuplicateContactsPopup.InstructionsForAccountContact")
+  } else if (duplicateContactsPopupNavigator.ContactHolderType == PolicyPeriod) {
+    return DisplayKey.get("Web.DuplicateContactsPopup.InstructionsForPolicyPeriodContact")
+  } else {
+    throw DisplayKey.get("Web.DuplicateContactsPopup.ErrorUnsupportedContactHolderType")
+  }
+}]]></Code>
+  </Popup>
+</PCF>

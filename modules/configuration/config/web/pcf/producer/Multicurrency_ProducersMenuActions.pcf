@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <MenuActions
+    id="Multicurrency_ProducersMenuActions">
+    <MenuItem
+      action="Multicurrency_NewProducerWizard.go(gw.api.util.CurrencyUtil.getDefaultCurrency())"
+      id="ProducersMenuActions_NewProducer"
+      label="DisplayKey.get(&quot;Web.ProducersMenuActions.NewProducer&quot;)"
+      visible="perm.Producer.create">
+      <MenuItemIterator
+        elementName="currency"
+        value="Currency.getTypeKeys(false)"
+        valueType="java.util.List&lt;typekey.Currency&gt;"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+        <MenuItem
+          action="Multicurrency_NewProducerWizard.go(currency)"
+          id="ProducerCurrencyItem"
+          label="currency"/>
+      </MenuItemIterator>
+    </MenuItem>
+  </MenuActions>
+</PCF>

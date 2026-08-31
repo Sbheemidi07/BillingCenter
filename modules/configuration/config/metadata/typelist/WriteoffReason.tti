@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  WriteoffReason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Reason for the writeoff"
+  name="WriteoffReason">
+  <typecode
+    code="MinorAdjustment"
+    desc="Minor Adjustment"
+    name="Minor Adjustment"/>
+  <typecode
+    code="LowBalanceInvoice"
+    desc="Low Balance Invoice"
+    name="LowBalanceInvoice"/>
+  <typecode
+    code="AgencyPmntDisposition"
+    desc="Writeoff on Cash Application"
+    name="Writeoff on Cash Application"/>
+  <typecode
+    code="CommissionRemainder"
+    desc="Commission Remainder"
+    name="Commission Remainder"/>
+</typelist>

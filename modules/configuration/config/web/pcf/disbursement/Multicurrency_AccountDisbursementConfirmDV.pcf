@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <DetailViewPanel
+    id="Multicurrency_AccountDisbursementConfirmDV">
+    <Require
+      name="accountDisbursement"
+      type="AccountDisbursement"/>
+    <InputColumn>
+      <TextInput
+        id="Account"
+        label="DisplayKey.get(&quot;Web.AccountDisbursementConfirmDV.Account&quot;)"
+        value="accountDisbursement.Account.AccountNameLocalized"/>
+      <TextInput
+        id="AccountNumber"
+        label="DisplayKey.get(&quot;Web.AccountDisbursementConfirmDV.AccountNumber&quot;)"
+        value="accountDisbursement.Account.MainCurrencyAccount.AccountNumber"/>
+      <TextInput
+        id="UnappliedFund"
+        label="DisplayKey.get(&quot;Web.AccountDisbursementConfirmDV.UnappliedFund&quot;)"
+        value="accountDisbursement.UnappliedFund"
+        valueType="entity.UnappliedFund"
+        visible="accountDisbursement.Account.HasDesignatedUnappliedFund"/>
+      <MonetaryAmountInput
+        currency="accountDisbursement.Currency"
+        id="DisbursementAmount"
+        label="DisplayKey.get(&quot;Web.AccountDisbursementConfirmDV.DisbursementAmount&quot;)"
+        value="accountDisbursement.Amount"/>
+      <DateInput
+        id="DueDate"
+        label="DisplayKey.get(&quot;Web.AccountDisbursementConfirmDV.DueDate&quot;)"
+        value="accountDisbursement.DueDate"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

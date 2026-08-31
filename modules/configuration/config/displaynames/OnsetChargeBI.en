@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<Entity
+  name="OnsetChargeBI">
+  <Columns>
+    <Column
+      beanPath="OnsetChargeBI.BIThatWasOnset"
+      name="OriginalBI"/>
+  </Columns>
+  <DisplayName><![CDATA[OriginalBI]]></DisplayName>
+</Entity>

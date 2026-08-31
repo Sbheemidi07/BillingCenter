@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  displayName="Immediate Charge"
+  entity="ImmediateCharge"
+  supertype="ChargePattern">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.config.ChargePatternPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.config.impl.ImmediateChargeImpl"/>
+</subtype>

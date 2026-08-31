@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="DelinquencyPlanDetailScreen">
+    <Require
+      name="dlnqPlan"
+      type="DelinquencyPlan"/>
+    <Variable
+      initialValue="not dlnqPlan.InUse"
+      name="planNotInUse"
+      recalculateOnRefresh="true"
+      type="boolean"/>
+    <Toolbar>
+      <EditButtons/>
+      <ToolbarButtonSetRef
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"
+        toolbarButtonSet="DelinquencyPlanCloneToolbarButtonSet(dlnqPlan)"/>
+    </Toolbar>
+    <AlertBar
+      hideIfReadOnly="true"
+      id="DelinquencyPlanDetailScreen_DelinquencyPlanInUse"
+      label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailScreen.DelinquencyPlanInUse&quot;, dlnqPlan.Name)"
+      visible="! planNotInUse"/>
+    <CardViewPanel>
+      <Card
+        id="GeneralDetails"
+        title="DisplayKey.get(&quot;Web.NewDelinquencyPlan.General&quot;)">
+        <PanelRef
+          def="DelinquencyPlanDetailDV(dlnqPlan)"/>
+        <PanelRef
+          def="LocalizedValuesDV(dlnqPlan, { &quot;Name&quot;}, { DisplayKey.get(&quot;Java.DelinquencyPlan.Field.Name&quot;) })"
+          editable="not dlnqPlan.InUse"/>
+      </Card>
+      <Card
+        id="PlanReasons"
+        title="DisplayKey.get(&quot;Web.NewDelinquencyPlan.DelinquencyPlanReasons&quot;)">
+        <PanelRef
+          def="DelinquencyPlanReasonsDV(dlnqPlan)"/>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

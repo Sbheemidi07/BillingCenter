@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="false"
+    id="MinimalTAccountOwnerDetailsDV"
+    mode="policy">
+    <Require
+      name="tAccountOwner"
+      type="TAccountOwner"/>
+    <Require
+      name="unapplied"
+      type="UnappliedFund"/>
+    <Variable
+      initialValue="(unapplied == null) ? tAccountOwner as PolicyPeriod : null"
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new gw.web.policy.PolicySummaryFinancialsHelper(policyPeriod)"
+      name="financialsHelper"
+      type="gw.web.policy.PolicySummaryFinancialsHelper"/>
+    <InputColumn>
+      <InputSet
+        visible="policyPeriod != null">
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.TargetDetails&quot;)"/>
+        <TextInput
+          action="pcf.PolicySummary.push(policyPeriod)"
+          id="PolicyPeriod"
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Policy&quot;)"
+          value="policyPeriod"
+          valueType="entity.PolicyPeriod"/>
+        <InputDivider/>
+      </InputSet>
+      <TextInput
+        action="pcf.AccountSummaryPopup.push(unapplied.Account)"
+        id="Account"
+        label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Account&quot;)"
+        value="unapplied.Account"
+        valueType="entity.Account"
+        visible="unapplied != null"/>
+      <TextInput
+        id="Insured"
+        label="DisplayKey.get(&quot;Web.NewWriteoffWizardDetailsStepScreen.Name&quot;)"
+        value="unapplied.Account.AccountNameLocalized"
+        visible="unapplied != null"/>
+      <InputSet
+        visible="policyPeriod != null">
+        <Label
+          label="DisplayKey.get(&quot;Web.MinimalPolicyPeriodDetailsDV.Balances&quot;)"/>
+        <MonetaryAmountInput
+          align="left"
+          currency="policyPeriod.Currency"
+          formatType="currency"
+          id="BilledAmount"
+          label="DisplayKey.get(&quot;Web.MinimalPolicyPeriodDetailsDV.BilledAmount&quot;)"
+          value="financialsHelper.BilledAmount"/>
+        <MonetaryAmountInput
+          align="left"
+          currency="policyPeriod.Currency"
+          formatType="currency"
+          id="PastDueAmount"
+          label="DisplayKey.get(&quot;Web.MinimalPolicyPeriodDetailsDV.PastDueAmount&quot;)"
+          value="financialsHelper.DelinquentAmount"/>
+        <MonetaryAmountInput
+          align="left"
+          currency="policyPeriod.Currency"
+          formatType="currency"
+          id="OutstandingAmount"
+          label="DisplayKey.get(&quot;Web.MinimalPolicyPeriodDetailsDV.OutstandingAmount&quot;)"
+          value="financialsHelper.OutstandingAmount"/>
+        <MonetaryAmountInput
+          align="left"
+          currency="policyPeriod.Currency"
+          formatType="currency"
+          id="UnbilledAmount"
+          label="DisplayKey.get(&quot;Web.MinimalPolicyPeriodDetailsDV.UnbilledAmount&quot;)"
+          value="financialsHelper.UnbilledAmount"/>
+        <MonetaryAmountInput
+          align="left"
+          currency="policyPeriod.Currency"
+          formatType="currency"
+          id="UnpaidAmount"
+          label="DisplayKey.get(&quot;Web.MinimalPolicyPeriodDetailsDV.UnpaidAmount&quot;)"
+          value="financialsHelper.UnpaidAmount"/>
+      </InputSet>
+      <MonetaryAmountInput
+        align="left"
+        boldLabel="true"
+        currency="unapplied.Currency"
+        formatType="currency"
+        id="UnappliedAmount"
+        label="DisplayKey.get(&quot;Web.MinimalAccountDetailsDV.UnappliedAmount&quot;)"
+        value="unapplied.Balance"
+        visible="unapplied != null"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

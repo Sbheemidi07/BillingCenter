@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiWriteoff.doWriteOff()"
+    cancelWarning="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.CancelConfirmation&quot;)"
+    id="Multicurrency_AccountNewNegativeWriteoffWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountNewNegativeWriteoffWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_WriteoffWizardHelper()"
+      name="wizardHelper"
+      type="gw.api.web.account.Multicurrency_WriteoffWizardHelper"/>
+    <Variable
+      initialValue="wizardHelper.createUIWriteoff(CurrentLocation.Bundle, account)"
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <WizardStep
+      allowNext="uiWriteoff != null"
+      id="TargetStep"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Target.Label&quot;)"
+      screen="Multicurrency_AccountNewNegativeWriteoffWizardTargetStepScreen(account, uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Target.Title&quot;)"/>
+    <WizardStep
+      id="DetailsStep"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Details.Label&quot;)"
+      onExit="wizardHelper.onExitFromDetailsStep(uiWriteoff)"
+      screen="Multicurrency_NewNegativeWriteoffWizardDetailsStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Details.Title&quot;)"/>
+    <WizardStep
+      allowFinish="uiWriteoff != null &amp;&amp; uiWriteoff.Amount != null"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Confirmation.Label&quot;)"
+      screen="Multicurrency_NewNegativeWriteoffWizardConfirmationStepScreen(uiWriteoff)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

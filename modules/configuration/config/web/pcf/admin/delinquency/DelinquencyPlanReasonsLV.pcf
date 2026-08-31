@@ -1,0 +1,73 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    editable="true"
+    id="DelinquencyPlanReasonsLV"
+    stretch="true">
+    <ExposeIterator
+      flags="checkedReasons"
+      valueType="entity.DelinquencyPlanReason"
+      widget="DelinquencyPlanReasonsLV"/>
+    <Require
+      name="dlnqPlan"
+      type="DelinquencyPlan"/>
+    <Require
+      name="planNotInUse"
+      type="boolean"/>
+    <RowIterator
+      autoAdd="!planNotInUse and (dlnqPlan.DelinquencyPlanReasons.length == 0)"
+      canPick="false"
+      checkBoxVisible="isFieldEditable(planReason)"
+      editable="true"
+      elementName="planReason"
+      hasCheckBoxes="true"
+      hideCheckBoxesIfReadOnly="true"
+      toAdd="dlnqPlan.addToDelinquencyPlanReasons(planReason)"
+      toRemove="dlnqPlan.removeFromDelinquencyPlanReasons(planReason)"
+      value="dlnqPlan.DelinquencyPlanReasons"
+      valueType="entity.DelinquencyPlanReason[]">
+      <ToolbarFlag
+        condition=""
+        name="checkedReasons"/>
+      <Row
+        editable="true">
+        <TypeKeyCell
+          id="DelinquencyReason"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanReasonsDV.DelinquencyReason&quot;)"
+          required="true"
+          unique="true"
+          value="planReason.DelinquencyReason"
+          valueType="typekey.DelinquencyReason"
+          wrap="false"/>
+        <RangeCell
+          id="WorkflowType"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanReasonsDV.WorkflowType&quot;)"
+          required="true"
+          value="planReason.WorkflowType"
+          valueRange="gw.api.web.delinquency.DelinquencyPlanUtil.getDelinquencyWorkflows()"
+          valueType="typekey.Workflow"
+          wrap="false"/>
+        <TextCell
+          grow="true"
+          id="DelinquencyPlanEvents"
+          label="DisplayKey.get(&quot;Web.DelinquencyPlanReasonsLV.DelinquencyPlanEvents&quot;)"
+          value="listPlanEventsForReason(planReason)"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function isFieldEditable(planReason: DelinquencyPlanReason): Boolean {
+  if (planReason.New) {
+    return true;
+  }
+  return planNotInUse;
+}
+
+function listPlanEventsForReason(planReason: DelinquencyPlanReason): String {
+  var delinquencyPlanEvents = planReason.OrderedEvents
+  return delinquencyPlanEvents == null ? "" : delinquencyPlanEvents.reduce(null as String,
+      \q, d -> ( q == null ? "" : q + ", " ) + d.EventName.DisplayName)
+}
+]]></Code>
+  </ListViewPanel>
+</PCF>

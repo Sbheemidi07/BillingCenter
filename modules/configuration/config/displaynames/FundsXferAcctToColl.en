@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Entity
+  name="FundsXferAcctToColl">
+  <Columns>
+    <Column
+      beanPath="Transaction.Subtype"
+      name="Subtype"/>
+    <Column
+      beanPath="Transaction.ReversedTransaction.TransactionNumber"
+      name="ReversedTransactionNumber"/>
+    <Column
+      beanPath="FundsXferAcctToColl.CollateralContext.Collateral.Account"
+      displayName="true"
+      name="Account"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(Subtype.DisplayName, ReversedTransactionNumber)]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.FundsXferAcctToColl.Short"), ReversedTransactionNumber)]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.FundsXferAcctToColl.Long", Account), ReversedTransactionNumber)]]></DisplayName>
+  <DisplayName
+    type="FundsUsePredatesFundsTracking"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.FundsXferAcctToColl.FundsUse.PredatesFundsTracking")]]></DisplayName>
+  <DisplayName
+    type="FundsUseReversal"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.FundsXferAcctToColl.FundsUseReversal")]]></DisplayName>
+</Entity>

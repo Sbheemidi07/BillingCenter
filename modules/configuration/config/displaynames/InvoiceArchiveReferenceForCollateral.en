@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="InvoiceArchiveReferenceForCollateral">
+  <Columns>
+    <Column
+      beanPath="InvoiceArchiveReferenceForCollateral.InvoiceArchiveReference.Invoice"
+      displayName="true"
+      name="invoice"/>
+    <Column
+      beanPath="InvoiceArchiveReferenceForCollateral.Collateral"
+      displayName="true"
+      name="collateral"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get(
+    "DisplayName.InvoiceArchiveReferenceByChargeOwner",
+    invoice,
+    Collateral.Type.DisplayName,
+    collateral)</DisplayName>
+</Entity>

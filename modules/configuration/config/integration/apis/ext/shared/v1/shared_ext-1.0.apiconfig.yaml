@@ -1,0 +1,292 @@
+combine:
+- gw.content.bc.shared.v1.shared_content-1.0
+resources:
+  Account:
+    resource: gw.rest.ext.bc.billing.v1.account.AccountExtResource
+  AccountCharges:
+    resource: gw.rest.ext.bc.billing.v1.account.charge.AccountChargesExtResource
+  AccountContact:
+    resource: gw.rest.ext.bc.billing.v1.account.AccountContactExtResource
+  AccountContacts:
+    resource: gw.rest.ext.bc.billing.v1.account.AccountContactsExtResource
+  AccountDelinquencyProcess:
+    resource: gw.rest.ext.bc.billing.v1.account.delinquencyprocess.AccountDelinquencyProcessExtResource
+  AccountDelinquencyProcesses:
+    resource: gw.rest.ext.bc.billing.v1.account.delinquencyprocess.AccountDelinquencyProcessesExtResource
+  AccountInvoiceStream:
+    resource: gw.rest.ext.bc.billing.v1.account.invoice.AccountInvoiceStreamExtResource
+  AccountInvoiceStreams:
+    resource: gw.rest.ext.bc.billing.v1.account.invoice.AccountInvoiceStreamsExtResource
+  AccountInvoices:
+    resource: gw.rest.ext.bc.billing.v1.account.invoice.AccountInvoicesExtResource
+  AccountNotes:
+    resource: gw.rest.ext.bc.billing.v1.account.note.AccountNotesExtResource
+  AccountPaymentInstrument:
+    resource: gw.rest.ext.bc.billing.v1.account.paymentinstrument.AccountPaymentInstrumentExtResource
+  AccountPaymentInstruments:
+    resource: gw.rest.ext.bc.billing.v1.account.paymentinstrument.AccountPaymentInstrumentsExtResource
+  AccountUnappliedFunds:
+    resource: gw.rest.ext.bc.billing.v1.account.unappliedfund.AccountUnappliedFundsExtResource
+  Accounts:
+    resource: gw.rest.ext.bc.billing.v1.account.AccountsExtResource
+  Activities:
+    resource: gw.rest.ext.bc.common.v1.activity.ActivitiesExtResource
+  Activity:
+    resource: gw.rest.ext.bc.common.v1.activity.ActivityExtResource
+  ActivityAssignees:
+    resource: gw.rest.ext.bc.common.v1.activity.ActivityAssigneesExtResource
+  ActivityNotes:
+    resource: gw.rest.ext.bc.common.v1.activity.ActivityNotesExtResource
+  ActivityPattern:
+    resource: gw.rest.ext.bc.common.v1.activitypattern.ActivityPatternExtResource
+  ActivityPatterns:
+    resource: gw.rest.ext.bc.common.v1.activitypattern.ActivityPatternsExtResource
+  AgencyBillPlan:
+    resource: gw.rest.ext.bc.admin.v1.agencybillplan.AgencyBillPlanExtResource
+  AgencyBillPlans:
+    resource: gw.rest.ext.bc.admin.v1.agencybillplan.AgencyBillPlansExtResource
+  AssignableQueue:
+    resource: gw.rest.ext.bc.admin.v1.assignablequeue.AssignableQueueExtResource
+  AssignableQueues:
+    resource: gw.rest.ext.bc.admin.v1.assignablequeue.AssignableQueuesExtResource
+  Assignee:
+    resource: gw.rest.ext.bc.common.v1.assignment.AssigneeExtResource
+  BillingGraphSchema:
+    resource: gw.rest.ext.bc.billing.v1.graphschema.BillingGraphSchemaExtResource
+  BillingOpenApiSchema:
+    resource: gw.api.modules.rest.framework.v1.openapi.v3.OpenApiJsonPlatformResource
+  BillingPlan:
+    resource: gw.rest.ext.bc.admin.v1.billingplan.BillingPlanExtResource
+  BillingPlans:
+    resource: gw.rest.ext.bc.admin.v1.billingplan.BillingPlansExtResource
+  Charge:
+    resource: gw.rest.ext.bc.billing.v1.charge.ChargeExtResource
+  ChargeInvoiceItems:
+    resource: gw.rest.ext.bc.billing.v1.charge.invoiceitem.ChargeInvoiceItemsExtResource
+  ChargePattern:
+    resource: gw.rest.ext.bc.admin.v1.chargepattern.ChargePatternExtResource
+  ChargePatterns:
+    resource: gw.rest.ext.bc.admin.v1.chargepattern.ChargePatternsExtResource
+  CommissionPlan:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.CommissionPlanExtResource
+  CommissionPlans:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.CommissionPlansExtResource
+  DelinquencyPlan:
+    resource: gw.rest.ext.bc.admin.v1.delinquencyplan.DelinquencyPlanExtResource
+  DelinquencyPlanEvent:
+    resource: gw.rest.ext.bc.admin.v1.delinquencyplan.DelinquencyPlanEventExtResource
+  DelinquencyPlanEvents:
+    resource: gw.rest.ext.bc.admin.v1.delinquencyplan.DelinquencyPlanEventsExtResource
+  DelinquencyPlanReason:
+    resource: gw.rest.ext.bc.admin.v1.delinquencyplan.DelinquencyPlanReasonExtResource
+  DelinquencyPlanReasons:
+    resource: gw.rest.ext.bc.admin.v1.delinquencyplan.DelinquencyPlanReasonsExtResource
+  DelinquencyPlans:
+    resource: gw.rest.ext.bc.admin.v1.delinquencyplan.DelinquencyPlansExtResource
+  DirectBillMoneyRcvd:
+    resource: gw.rest.ext.bc.billing.v1.account.directbillmoneyrcvd.DirectBillMoneyRcvdExtResource
+  DirectBillMoneyRcvds:
+    resource: gw.rest.ext.bc.billing.v1.account.directbillmoneyrcvd.DirectBillMoneyRcvdsExtResource
+  Document:
+    resource: gw.rest.ext.bc.common.v1.document.DocumentExtResource
+  DocumentContent:
+    resource: gw.rest.ext.bc.common.v1.document.DocumentContentExtResource
+  Documents:
+    resource: gw.rest.ext.bc.common.v1.document.DocumentsExtResource
+  EntitySchema:
+    resource: gw.rest.ext.bc.common.v1.schema.EntitySchemaExtResource
+  EntitySchemas:
+    resource: gw.rest.ext.bc.common.v1.schema.EntitySchemasExtResource
+  GeographicZone:
+    resource: gw.rest.ext.bc.admin.v1.geographiczone.GeographicZoneExtResource
+  GeographicZones:
+    resource: gw.rest.ext.bc.admin.v1.geographiczone.GeographicZonesExtResource
+  Group:
+    resource: gw.rest.ext.bc.admin.v1.group.GroupExtResource
+  GroupUser:
+    resource: gw.rest.ext.bc.admin.v1.group.GroupUserExtResource
+  GroupUsers:
+    resource: gw.rest.ext.bc.admin.v1.group.GroupUsersExtResource
+  Groups:
+    resource: gw.rest.ext.bc.admin.v1.group.GroupsExtResource
+  Invoice:
+    resource: gw.rest.ext.bc.billing.v1.invoice.InvoiceExtResource
+  InvoiceInvoiceItems:
+    resource: gw.rest.ext.bc.billing.v1.invoice.invoiceitem.InvoiceInvoiceItemsExtResource
+  InvoiceItem:
+    resource: gw.rest.ext.bc.billing.v1.charge.invoiceitem.InvoiceItemExtResource
+  Issuance:
+    resource: gw.rest.ext.bc.billing.v1.account.issuance.IssuanceExtResource
+  Issuances:
+    resource: gw.rest.ext.bc.billing.v1.account.issuance.IssuancesExtResource
+  Note:
+    resource: gw.rest.ext.bc.common.v1.note.NoteExtResource
+  Notes:
+    resource: gw.rest.ext.bc.common.v1.note.NotesExtResource
+  PaymentAllocationPlanExtResource:
+    resource: gw.rest.ext.bc.admin.v1.paymentallocationplan.PaymentAllocationPlanExtResource
+  PaymentAllocationPlansExtResource:
+    resource: gw.rest.ext.bc.admin.v1.paymentallocationplan.PaymentAllocationPlansExtResource
+  PaymentPlan:
+    resource: gw.rest.ext.bc.admin.v1.paymentplan.PaymentPlanExtResource
+  PaymentPlanOverride:
+    resource: gw.rest.ext.bc.admin.v1.paymentplan.PaymentPlanOverrideExtResource
+  PaymentPlanOverrides:
+    resource: gw.rest.ext.bc.admin.v1.paymentplan.PaymentPlanOverridesExtResource
+  PaymentPlans:
+    resource: gw.rest.ext.bc.admin.v1.paymentplan.PaymentPlansExtResource
+  PaymentRequest:
+    resource: gw.rest.ext.bc.billing.v1.account.paymentrequest.PaymentRequestExtResource
+  PaymentRequests:
+    resource: gw.rest.ext.bc.billing.v1.account.paymentrequest.PaymentRequestsExtResource
+  Policies:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.PoliciesExtResource
+  Policy:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.PolicyExtResource
+  PolicyNotes:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.note.PolicyNotesExtResource
+  PolicyPeriod:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.PolicyPeriodExtResource
+  PolicyPeriodCharges:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.charge.PolicyPeriodChargesExtResource
+  PolicyPeriodContact:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.contact.PolicyPeriodContactExtResource
+  PolicyPeriodContacts:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.contact.PolicyPeriodContactsExtResource
+  PolicyPeriods:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.PolicyPeriodsExtResource
+  ReturnPremiumPlan:
+    resource: gw.rest.ext.bc.admin.v1.returnpremiumplan.ReturnPremiumPlanExtResource
+  ReturnPremiumPlans:
+    resource: gw.rest.ext.bc.admin.v1.returnpremiumplan.ReturnPremiumPlansExtResource
+  Role:
+    resource: gw.rest.ext.bc.admin.v1.role.RoleExtResource
+  RolePermission:
+    resource: gw.rest.ext.bc.admin.v1.role.permission.RolePermissionExtResource
+  RolePermissions:
+    resource: gw.rest.ext.bc.admin.v1.role.permission.RolePermissionsExtResource
+  Roles:
+    resource: gw.rest.ext.bc.admin.v1.role.RolesExtResource
+  SecurityZone:
+    resource: gw.rest.ext.bc.admin.v1.securityzone.SecurityZoneExtResource
+  SecurityZones:
+    resource: gw.rest.ext.bc.admin.v1.securityzone.SecurityZonesExtResource
+  TypeList:
+    resource: gw.rest.ext.bc.common.v1.metadata.TypelistExtResource
+  TypeLists:
+    resource: gw.rest.ext.bc.common.v1.metadata.TypelistsExtResource
+  UnappliedFund:
+    resource: gw.rest.ext.bc.billing.v1.account.unappliedfund.UnappliedFundExtResource
+  UniversalPaymentInstrument:
+    resource: gw.rest.ext.bc.billing.v1.universalpaymentinstrument.UniversalPaymentInstrumentExtResource
+  UniversalPaymentInstruments:
+    resource: gw.rest.ext.bc.billing.v1.universalpaymentinstrument.UniversalPaymentInstrumentsExtResource
+  User:
+    resource: gw.rest.ext.bc.admin.v1.user.UserExtResource
+  Users:
+    resource: gw.rest.ext.bc.admin.v1.user.UsersExtResource
+  Disbursement:
+    resource: gw.rest.ext.bc.billing.v1.disbursement.DisbursementExtResource
+  Disbursements:
+    resource: gw.rest.ext.bc.billing.v1.disbursement.DisbursementsExtResource
+  SuspensePayment:
+    resource: gw.rest.ext.bc.billing.v1.suspensepayment.SuspensePaymentExtResource
+  SuspensePayments:
+    resource: gw.rest.ext.bc.billing.v1.suspensepayment.SuspensePaymentsExtResource
+  SuspenseDisbursements:
+    resource: gw.rest.ext.bc.billing.v1.suspensepayment.SuspenseDisbursementsExtResource
+  AuthorityLimitProfile:
+    resource: gw.rest.ext.bc.admin.v1.authoritylimitprofile.AuthorityLimitProfileExtResource
+  AuthorityLimitProfiles:
+    resource: gw.rest.ext.bc.admin.v1.authoritylimitprofile.AuthorityLimitProfilesExtResource
+  AuthorityLimit:
+    resource: gw.rest.ext.bc.admin.v1.authoritylimitprofile.authoritylimit.AuthorityLimitExtResource
+  AuthorityLimits:
+    resource: gw.rest.ext.bc.admin.v1.authoritylimitprofile.authoritylimit.AuthorityLimitsExtResource
+  AccountDocuments:
+    resource: gw.rest.ext.bc.billing.v1.account.document.AccountDocumentsExtResource
+  Cancellation:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.cancellation.CancellationExtResource
+  Cancellations:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.cancellation.CancellationsExtResource
+  PolicyCommission:
+    resource: gw.rest.ext.bc.billing.v1.producer.code.policycommission.PolicyCommissionExtResource
+  PolicyDocuments:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.document.PolicyDocumentsExtResource
+  PolicyPeriodPolicyCommissions:
+    resource: gw.rest.ext.bc.billing.v1.account.policy.policyperiod.policycommission.PolicyPeriodPolicyCommissionsExtResource
+  Producer:
+    resource: gw.rest.ext.bc.billing.v1.producer.ProducerExtResource
+  Producers:
+    resource: gw.rest.ext.bc.billing.v1.producer.ProducersExtResource
+  ProducerCode:
+    resource: gw.rest.ext.bc.billing.v1.producer.code.ProducerCodeExtResource
+  ProducerCodePolicyCommissions:
+    resource: gw.rest.ext.bc.billing.v1.producer.code.policycommission.ProducerCodePolicyCommissionsExtResource
+  ProducerCodes:
+    resource: gw.rest.ext.bc.billing.v1.producer.code.ProducerCodesExtResource
+  ProducerContact:
+    resource: gw.rest.ext.bc.billing.v1.producer.contact.ProducerContactExtResource
+  ProducerContacts:
+    resource: gw.rest.ext.bc.billing.v1.producer.contact.ProducerContactsExtResource
+  ProducerDocuments:
+    resource: gw.rest.ext.bc.billing.v1.producer.document.ProducerDocumentsExtResource
+  AgencyBillCycle:
+    resource: gw.rest.ext.bc.billing.v1.producer.agencybillcycle.AgencyBillCycleExtResource
+  AgencyBillCycles:
+    resource: gw.rest.ext.bc.billing.v1.producer.agencybillcycle.AgencyBillCyclesExtResource
+  StatementInvoices:
+    resource: gw.rest.ext.bc.billing.v1.producer.invoice.StatementInvoicesExtResource
+  CommissionSubPlan:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.CommissionSubPlanExtResource
+  CommissionSubPlans:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.CommissionSubPlansExtResource
+  HistoryEvent:
+    resource: gw.rest.ext.bc.common.v1.historyevent.HistoryEventExtResource
+  HistoryEvents:
+    resource: gw.rest.ext.bc.common.v1.historyevent.HistoryEventsExtResource
+  CommissionableChargeItem:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.commissionablechargeitem.CommissionableChargeItemExtResource
+  CommissionableChargeItems:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.commissionablechargeitem.CommissionableChargeItemsExtResource
+  CommissionSubPlanSectionRate:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.sectionrate.CommissionSubPlanSectionRateExtResource
+  CommissionSubPlanSectionRates:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.sectionrate.CommissionSubPlanSectionRatesExtResource
+  CommissionSubPlanChargePatternRate:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.chargepatternrate.CommissionSubPlanChargePatternRateExtResource
+  CommissionSubPlanChargePatternRates:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.chargepatternrate.CommissionSubPlanChargePatternRatesExtResource
+  CommissionSubPlanRate:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.commissionsubplanrate.CommissionSubPlanRateExtResource
+  CommissionSubPlanRates:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.commissionsubplanrate.CommissionSubPlanRatesExtResource
+  Incentive:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.incentive.IncentiveExtResource
+  Incentives:
+    resource: gw.rest.ext.bc.admin.v1.commissionplan.commissionsubplan.incentive.IncentivesExtResource
+mappingFiles:
+- ext.common.v1.common_ext-1.0
+- ext.admin.v1.admin_ext-1.0
+- ext.billing.v1.billing_ext-1.0
+updaterFiles:
+- ext.common.v1.common_ext-1.0
+- ext.admin.v1.admin_ext-1.0
+- ext.billing.v1.billing_ext-1.0
+resourceAccess:
+  default:
+    yaml: ext.shared.v1.default_ext-1.0
+  internal:
+    yaml: ext.shared.v1.internal_ext-1.0
+  service:
+    yaml: ext.shared.v1.service_ext-1.0
+  unauthenticated:
+    yaml: ext.shared.v1.unauthenticated_ext-1.0
+rootCollections:
+  Role: Roles
+  User: Users
+dataGraph:
+  graphRoots:
+    Account:
+      schema: ext.billing.v1.billing_graph_ext-1.0
+      uriPrefix: "/billing/v1/accounts/{accountId}"

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<Entity
+  name="AgencyCycleDist">
+  <Columns>
+    <Column
+      beanPath="AgencyCycleDist.BaseMoneyReceived.Amount"
+      name="Amount"/>
+    <Column
+      beanPath="AgencyCycleDist.BaseMoneyReceived.Name"
+      name="Name"/>
+    <Column
+      beanPath="AgencyCycleDist.BaseMoneyReceived.ReceivedDate"
+      name="Date"/>
+  </Columns>
+  <DisplayName><![CDATA[if (Amount == null) {
+  return gw.api.locale.DisplayKey.get("DisplayName.BaseDist", "")
+} else {
+  return Amount.render() + ( Name.NotBlank ? ", " + Name : "") + " (" + Date?.format("short") + ")"
+}]]></DisplayName>
+</Entity>

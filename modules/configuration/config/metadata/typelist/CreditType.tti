@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Types of ad-hoc account level credits"
+  final="true"
+  name="CreditType">
+  <typecode
+    code="goodwill"
+    desc="Goodwill"
+    name="Goodwill"/>
+  <typecode
+    code="interest"
+    desc="Interest"
+    name="Interest"/>
+  <typecode
+    code="collections"
+    desc="Collections"
+    name="Collections"/>
+  <typecode
+    code="other"
+    desc="Other"
+    name="Other"/>
+</typelist>

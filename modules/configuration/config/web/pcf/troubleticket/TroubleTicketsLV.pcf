@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="TroubleTicketsLV"
+    stretch="true">
+    <Require
+      name="troubleTickets"
+      type="TroubleTicket[]"/>
+    <RowIterator
+      editable="false"
+      elementName="troubleTicket"
+      value="troubleTickets"
+      valueType="entity.TroubleTicket[]">
+      <ToolbarFilter
+        name="Filter">
+        <ToolbarFilterOption
+          filter="new gw.api.util.CoreFilters.AllFilter()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.troubleticket.TroubleTicketListFilterSet.AllOpen()"
+          selectOnEnter="true"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.troubleticket.TroubleTicketListFilterSet.AllOpenedThisWeek()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.troubleticket.TroubleTicketListFilterSet.AllOpenUrgent()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.troubleticket.TroubleTicketListFilterSet.AllOpenLastYear()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.troubleticket.TroubleTicketListFilterSet.AllClosedInLast30Days()"/>
+        <ToolbarFilterOption
+          filter="new gw.api.web.troubleticket.TroubleTicketListFilterSet.AllClosedLastYear()"/>
+      </ToolbarFilter>
+      <Row>
+        <BooleanRadioCell
+          align="left"
+          icon="&quot;escalated&quot;"
+          iconColor="gw.api.web.color.GWColor.THEME_URGENCY_HIGH"
+          iconType="svgFileName"
+          iconLabel="DisplayKey.get(&quot;Web.TroubleTicketsLV.EscalatedIconLabel&quot;)"
+          id="Escalated"
+          tooltip="DisplayKey.get(&quot;Web.TroubleTicketsLV.EscalatedIconLabel&quot;)"
+          value="troubleTicket.Escalated"/>
+        <TextCell
+          action="TroubleTicketDetailsPopup.push(troubleTicket)"
+          id="Number"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.TicketNumber&quot;)"
+          sortOrder="1"
+          value="troubleTicket.TroubleTicketNumber"/>
+        <DateCell
+          fontColor="troubleTicket.Overdue == true ? gw.api.web.color.GWColor.THEME_URGENCY_HIGH : null"
+          id="DueDate"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.DueDate&quot;)"
+          value="troubleTicket.TargetDate"/>
+        <DateCell
+          id="CreateTime"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.DateOpened&quot;)"
+          value="troubleTicket.CreateTime"/>
+        <TextCell
+          grow="true"
+          id="CreateUser"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.AssignedTo&quot;)"
+          value="troubleTicket.AssignedTo"
+          valueType="java.lang.Object"/>
+        <TypeKeyCell
+          id="Priority"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.Priority&quot;)"
+          value="troubleTicket.Priority"
+          valueType="typekey.Priority"
+          wrap="false"/>
+        <TextCell
+          id="Status"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.Status&quot;)"
+          value="troubleTicket.TicketStatus"
+          wrap="false"/>
+        <TextCell
+          grow="true"
+          id="Title"
+          label="DisplayKey.get(&quot;Web.TroubleTicketsLV.Subject&quot;)"
+          value="troubleTicket.Title"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

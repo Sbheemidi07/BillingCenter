@@ -1,0 +1,253 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="AccountDetailSummaryScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="today"
+      type="java.util.Date"/>
+    <Variable
+      initialValue="account.hasHeldCharges()"
+      name="hasHeldCharges"
+      type="boolean"/>
+    <Variable
+      initialValue="account.TotalValue"
+      name="totalValue"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Variable
+      initialValue="new gw.web.account.AccountSummaryFinancialsHelper(account)"
+      name="summaryFinancialsHelper"
+      type="gw.web.account.AccountSummaryFinancialsHelper"/>
+    <Toolbar>
+      <EditButtons
+        updateConfirmMessage="gw.api.util.EquityValidationHelper.isEquityViolatedCheckAllPolicies(account)"/>
+      <ToolbarButton
+        action="CurrentLocation.startEditing(); account.close(); CurrentLocation.commit();"
+        available="account.canClose() and perm.Account.close and !CurrentLocation.InEditMode"
+        id="CloseAccountButton"
+        label="DisplayKey.get(&quot;Web.AccountDetailSummary.CloseAccount&quot;)"
+        visible="not account.Closed"/>
+      <ToolbarButton
+        action="StartDelinquencyProcessPopup.push(account.OpenDelinquencyTargets)"
+        available="!CurrentLocation.InEditMode &amp;&amp; !account.isTargetOfHoldType(HoldType.TC_DELINQUENCY)"
+        id="StartDelinquencyButton"
+        label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.StartDelinquency&quot;)"/>
+    </Toolbar>
+    <AlertBar
+      action="TroubleTicketAlertForward.push(account)"
+      available="perm.System.acctttktview"
+      id="AccountDetailSummary_TroubleTicketAlertAlertBar"
+      label="account.AlertBarDisplayText"
+      visible="account.HasActiveTroubleTickets"/>
+    <AlertBar
+      action="AccountDetailDelinquencies.go(account)"
+      available="perm.System.acctdelview"
+      id="AccountDetailSummary_DelinquencyAlertAlertBar"
+      label="DisplayKey.get(&quot;Web.AccountDetailSummary.DelinquencyAlert&quot;, account.DelinquencyReasons)"
+      visible="account.hasActiveDelinquenciesOutOfGracePeriod()"/>
+    <AlertBar
+      id="AccountDetailSummary_WriteoffAlertAlertBar"
+      label="DisplayKey.get(&quot;Web.AccountDetailSummary.WriteoffAlert&quot;)"
+      visible="account.WriteoffExpense.IsPositive &amp;&amp; account.WriteoffExpense &gt; (0.1 * account.TotalValue)"/>
+    <AlertBar
+      action="AccountDetailCharges.go(account)"
+      available="perm.System.acctchargesview"
+      id="AccountDetailSummary_HeldChargesAlertBar"
+      label="DisplayKey.get(&quot;Web.AccountDetailSummary.AlertBarChargesHeldText&quot;)"
+      visible="hasHeldCharges"/>
+    <PanelRef
+      def="AccountDetailDV(account, summaryFinancialsHelper)"/>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.AccountDetailSummary.OpenPolicyStatus&quot;)"/>
+      <Toolbar/>
+      <ListViewPanel
+        id="AccountPoliciesLV"
+        stretch="true">
+        <Variable
+          initialValue="summaryFinancialsHelper.PoliciesUnbilledAmount"
+          name="sumAdjUnbilledAmount"
+          recalculateOnRefresh="true"
+          type="gw.pl.currency.MonetaryAmount"/>
+        <Variable
+          initialValue="summaryFinancialsHelper.PoliciesBilledAmount"
+          name="sumAdjBilledAmount"
+          recalculateOnRefresh="true"
+          type="gw.pl.currency.MonetaryAmount"/>
+        <Variable
+          initialValue="summaryFinancialsHelper.PoliciesOutstandingAmount"
+          name="sumAdjOutstandingAmount"
+          recalculateOnRefresh="true"
+          type="gw.pl.currency.MonetaryAmount"/>
+        <Variable
+          initialValue="summaryFinancialsHelper.PoliciesDelinquentAmount"
+          name="sumPastDueAmount"
+          recalculateOnRefresh="true"
+          type="gw.pl.currency.MonetaryAmount"/>
+        <Variable
+          initialValue="summaryFinancialsHelper.PoliciesPaidAmount"
+          name="sumPaidAmount"
+          recalculateOnRefresh="true"
+          type="gw.pl.currency.MonetaryAmount"/>
+        <Variable
+          initialValue="summaryFinancialsHelper.PoliciesTotalValue"
+          name="sumTotalValue"
+          recalculateOnRefresh="true"
+          type="gw.pl.currency.MonetaryAmount"/>
+        <RowIterator
+          editable="false"
+          elementName="policyPeriod"
+          value="getPolicyPeriodsForLV()"
+          valueType="gw.api.database.IQueryBeanResult&lt;entity.PolicyPeriod&gt;">
+          <Variable
+            initialValue="new gw.web.policy.PolicySummaryFinancialsHelper(policyPeriod)"
+            name="policyPeriodBalances"
+            type="gw.web.policy.PolicySummaryFinancialsHelper"/>
+          <Row>
+            <TextCell
+              action="PolicyOverview.go(policyPeriod)"
+              grow="true"
+              id="PolicyNumber"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.PolicyNumber&quot;)"
+              sortBy="policyPeriod.PolicyNumber, policyPeriod.TermNumber"
+              value="policyPeriod.DisplayName"
+              wrap="false"/>
+            <TypeKeyCell
+              action="PolicyOverview.go(policyPeriod)"
+              id="Product"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.Product&quot;)"
+              value="policyPeriod.Policy.LOBCode"
+              valueType="typekey.LOBCode"
+              wrap="false"/>
+            <TextCell
+              fontColor="policyPeriod.Delinquent ? gw.api.web.color.GWColor.THEME_PROGRESS_OVERDUE : null"
+              id="PolicyStatus"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.PolicyStatus&quot;)"
+              value="getPolicyDelinquencyStatusDescription(policyPeriod)"/>
+            <DateCell
+              id="PolicyPerEffDate"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.PolicyPerEffDate&quot;)"
+              value="policyPeriod.PolicyPerEffDate"/>
+            <DateCell
+              id="PolicyPerExpirDate"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.PolicyPerExpirDate&quot;)"
+              value="policyPeriod.PolicyPerExpirDate"/>
+            <MonetaryAmountCell
+              currency="account.Currency"
+              formatType="currency"
+              id="UnbilledAmount"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.UnbilledAmount&quot;)"
+              value="policyPeriodBalances.UnbilledAmount"/>
+            <MonetaryAmountCell
+              currency="account.Currency"
+              formatType="currency"
+              id="CurrentAmountDue"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.CurrentAmount&quot;)"
+              value="policyPeriodBalances.BilledAmount"/>
+            <MonetaryAmountCell
+              currency="account.Currency"
+              formatType="currency"
+              id="PastDueAmount"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.PastDueAmount&quot;)"
+              value="policyPeriodBalances.DelinquentAmount"/>
+            <MonetaryAmountCell
+              currency="account.Currency"
+              formatType="currency"
+              id="TotalOutstanding"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.TotalOutstanding&quot;)"
+              value="policyPeriodBalances.OutstandingAmount"/>
+            <MonetaryAmountCell
+              currency="account.Currency"
+              formatType="currency"
+              id="PaidAmount"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.PaidAmount&quot;)"
+              value="policyPeriodBalances.PaidAmount"/>
+            <MonetaryAmountCell
+              currency="account.Currency"
+              formatType="currency"
+              id="TotalValue"
+              label="DisplayKey.get(&quot;Web.AccountDetailSummary.TotalValue&quot;)"
+              value="policyPeriodBalances.TotalValue"/>
+          </Row>
+        </RowIterator>
+        <Row>
+          <TextCell
+            bold="true"
+            id="TotalLabel"
+            value="DisplayKey.get(&quot;Web.AccountDetailSummary.Total&quot;)"/>
+          <EmptyCell
+            id="Product_Unused"/>
+          <EmptyCell
+            id="PolicyStatus_Unused"/>
+          <EmptyCell
+            id="PolicyPerEffDate_Unused"/>
+          <EmptyCell
+            id="PolicyPerExpirDate_Unused"/>
+          <MonetaryAmountCell
+            bold="true"
+            currency="account.Currency"
+            formatType="currency"
+            id="TotalUnbilledAmount"
+            value="sumAdjUnbilledAmount"/>
+          <MonetaryAmountCell
+            bold="true"
+            currency="account.Currency"
+            formatType="currency"
+            id="TotalCurrentAmountDue"
+            value="sumAdjBilledAmount"/>
+          <MonetaryAmountCell
+            bold="true"
+            currency="account.Currency"
+            formatType="currency"
+            id="TotalPastDueAmount"
+            value="sumPastDueAmount"/>
+          <MonetaryAmountCell
+            bold="true"
+            currency="account.Currency"
+            formatType="currency"
+            id="TotalTotalOutstanding"
+            value="sumAdjOutstandingAmount"/>
+          <MonetaryAmountCell
+            bold="true"
+            currency="account.Currency"
+            formatType="currency"
+            id="TotalPaidAmount"
+            value="sumPaidAmount"/>
+          <MonetaryAmountCell
+            bold="true"
+            currency="account.Currency"
+            formatType="currency"
+            id="TotalTotalValue"
+            value="sumTotalValue"/>
+        </Row>
+      </ListViewPanel>
+    </PanelRef>
+    <PanelRef
+      def="AccountDBPaymentsLV(account, account.findReceivedPaymentMoneysSortedByReceivedDateDescending(), true)">
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.AccountDetailSummary.RecentPayments&quot;)"/>
+      <Toolbar/>
+    </PanelRef>
+    <Code><![CDATA[function getPolicyDelinquencyStatusDescription(policyPeriod : PolicyPeriod) : String {
+      return policyPeriod.Delinquent ? DisplayKey.get("Web.AccountPoliciesLV.PastDue") : DisplayKey.get("Web.AccountPoliciesLV.GoodStanding")
+    }
+
+    function getPolicyPeriodsPayedByListBillAccount(): gw.api.database.IQueryBeanResult<PolicyPeriod>{
+      return gw.api.web.account.Policies.findAllOpenPolicyPeriodsWhereAccountIsOverridingPayer(account, null)
+    }
+
+    function getAllOpenPolicyPeriods() : gw.api.database.IQueryBeanResult<PolicyPeriod>{
+      return gw.api.web.account.Policies.findAllOpenPolicyPeriods(account)
+    }
+
+    function getPolicyPeriodsForLV() : gw.api.database.IQueryBeanResult<PolicyPeriod> {
+      return account.ListBill ? getPolicyPeriodsPayedByListBillAccount()  : getAllOpenPolicyPeriods()
+    }
+]]></Code>
+  </Screen>
+</PCF>

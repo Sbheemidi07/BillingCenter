@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyPeriodStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the available status values for a policy period"
+  final="true"
+  name="PolicyPeriodStatus">
+  <typecode
+    code="inforce"
+    desc="In-Force"
+    name="In-Force"/>
+  <typecode
+    code="expired"
+    desc="Expired"
+    name="Expired"/>
+  <typecode
+    code="future"
+    desc="Future"
+    name="Future"/>
+</typelist>

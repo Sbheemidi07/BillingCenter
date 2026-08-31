@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="InvoiceArchiveReferenceForPolicyPeriod">
+  <Columns>
+  <Column
+    beanPath="InvoiceArchiveReferenceForPolicyPeriod.InvoiceArchiveReference.Invoice"
+    displayName="true"
+    name="invoice"/>
+  <Column
+    beanPath="InvoiceArchiveReferenceForPolicyPeriod.PolicyPeriod"
+    displayName="true"
+    name="policyPeriod"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get(
+    "DisplayName.InvoiceArchiveReferenceByChargeOwner",
+    invoice,
+    PolicyPeriod.Type.DisplayName,
+    policyPeriod)</DisplayName>
+</Entity>

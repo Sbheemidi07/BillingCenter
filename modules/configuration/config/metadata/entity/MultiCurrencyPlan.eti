@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<subtype
+  abstract="true"
+  xmlns="http://guidewire.com/datamodel"
+  entity="MultiCurrencyPlan"
+  supertype="Plan">
+  <array
+    arrayentity="PlanCurrency"
+    arrayfield="Plan"
+    desc="Array of PlanCurrencies. Typically do not want to access directly.  To add a currency to a MultiCurrencyPlan use the {@link #addToCurrencies(currency)} method, to remove a currency use  {@link #removeFromCurrencies(currency)}, to check for existence of a currency use {@link #supportsCurrency(currency)}, or to get all currencies use {@link #getCurrencies()}"
+    name="PlanCurrencies"
+    owner="true"
+    setterScriptability="hidden"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.MultiCurrencyPlanPublicMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.MultiCurrencyPlanImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.invoice.impl.MultiCurrencyPlanImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.impl.MultiCurrencyPlanInternalMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.MultiCurrencyPlanImpl"/>
+</subtype>

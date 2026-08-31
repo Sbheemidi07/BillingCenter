@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Tracks if funds tracking is enabled. Not intended to be used directly by customers."
+  entity="FundsTrackingEnablementMarker"
+  loadable="false"
+  table="fundstrackingenablemarker"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.fundstracking.FundsTrackingEnablementMarkerDBCheckBuilder"/>
+</entity>

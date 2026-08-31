@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.viewsearch and perm.System.ttktsearch"
+    id="TroubleTicketSearch"
+    title="DisplayKey.get(&quot;Web.Search.TroubleTickets.Title&quot;)">
+    <ScreenRef
+      def="TroubleTicketSearchScreen()"/>
+  </Page>
+</PCF>

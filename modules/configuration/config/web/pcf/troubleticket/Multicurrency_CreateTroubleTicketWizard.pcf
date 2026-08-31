@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="gw.troubleticket.Multicurrency_TroubleTicketScreenHelper.multicurrency_navigateAfterCancel(relatedEntity)"
+    beforeCommit="TroubleTicket.Hold.checkForHoldAdditions(); AssigneeHolder[0].assignToThis(TroubleTicket)"
+    canVisit="perm.TroubleTicket.create"
+    cancelWarning="DisplayKey.get('Web.CreateTroubleTicketWizard.CancelConfirmation')"
+    countsAsWork="false"
+    id="Multicurrency_CreateTroubleTicketWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_CreateTroubleTicketWizard(relatedEntity:KeyableBean)"/>
+    <Variable
+      name="relatedEntity"
+      type="KeyableBean"/>
+    <Variable
+      initialValue="new CreateTroubleTicketHelper()"
+      name="CreateTroubleTicketHelper"
+      type="CreateTroubleTicketHelper"/>
+    <Variable
+      initialValue="CreateTroubleTicketHelper.createTroubleTicket(relatedEntity)"
+      name="TroubleTicket"
+      type="TroubleTicket"/>
+    <Variable
+      initialValue="TroubleTicket.InitialAssigneeForPicker"
+      name="AssigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <Variable
+      initialValue="new gw.troubleticket.TroubleTicketHelper(TroubleTicket)"
+      name="wizardState"
+      type="gw.troubleticket.TroubleTicketHelper"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.InfoStepLabel&quot;)"
+      screen="CreateTroubleTicketInfoScreen(TroubleTicket, AssigneeHolder, CreateTroubleTicketHelper)"
+      title="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.InfoStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.EntitiesStepLabel&quot;)"
+      onExit="wizardState.onExitCreateTroubleTicketEntitiesScreen()"
+      screen="Multicurrency_CreateTroubleTicketEntitiesScreen(TroubleTicket, AssigneeHolder, CreateTroubleTicketHelper)"
+      title="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.EntitiesStepTitle&quot;)"/>
+    <WizardStep
+      id="Step3"
+      label="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.HoldsStepLabel&quot;)"
+      screen="Multicurrency_CreateTroubleTicketHoldsScreen(TroubleTicket, AssigneeHolder, CreateTroubleTicketHelper)"
+      title="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.HoldsStepTitle&quot;)"/>
+    <WizardStep
+      id="Step4"
+      label="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.TransactionsStepLabel&quot;)"
+      screen="Multicurrency_CreateTroubleTicketTransactionsScreen(TroubleTicket, AssigneeHolder, CreateTroubleTicketHelper)"
+      title="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.TransactionsStepTitle&quot;)"/>
+    <WizardStep
+      id="Step5"
+      label="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.ConfirmationStepLabel&quot;)"
+      screen="CreateTroubleTicketConfirmationScreen(TroubleTicket, AssigneeHolder, CreateTroubleTicketHelper)"
+      title="DisplayKey.get(&quot;Web.CreateTroubleTicketWizard.ConfirmationStepTitle&quot;)"/>
+  </Wizard>
+</PCF>

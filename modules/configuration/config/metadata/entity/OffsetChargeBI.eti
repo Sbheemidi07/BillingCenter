@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Offset Charge Billing Instruction                                          =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="@deprecated (Since 3.0.0) (see BC-12230): Creates offset charges and invoice items to cancel existing planned invoice items when transferring an agency bill policy period from one producer to another"
+  displayName="OffsetChargeBI"
+  entity="OffsetChargeBI"
+  supertype="BaseGeneral">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.PlcyBillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.OffsetChargeBIImpl"/>
+  <edgeForeignKey
+    desc="Original BillingInstruction that this Offset Charge Billing Instruction was created to offset"
+    edgeTableName="offsetorigbi"
+    extractable="true"
+    fkentity="BillingInstruction"
+    ignoreforevents="true"
+    name="BIThatWasOffset"
+    nullok="false"/>
+</subtype>

@@ -1,0 +1,180 @@
+name: "Finance Clerical"
+endpoints:
+- endpoint: /async/v1/openapi.json
+  methods:
+  - GET
+- endpoint: "/async/v1/requests/*"
+  methods:
+  - GET
+- endpoint: "/async/v1/requests/*/response"
+  methods:
+  - GET
+- endpoint: /billing/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /common/v1/activities
+  methods:
+  - GET
+- endpoint: "/common/v1/activities/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: "/common/v1/activities/*/approve"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/assign"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/assignees"
+  methods:
+  - GET
+- endpoint: "/common/v1/activities/*/complete"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/notes"
+  methods:
+  - GET
+  - POST
+- endpoint: "/common/v1/activities/*/skip"
+  methods:
+  - POST
+- endpoint: "/common/v1/documents/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: "/common/v1/documents/*/content"
+  methods:
+  - GET
+- endpoint: "/common/v1/notes/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: /common/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /composite/v1/composite
+  methods:
+  - POST
+- endpoint: /composite/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /billing/v1/accounts
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/contacts"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/contacts/*"
+  methods:
+  - GET
+- endpoint: /admin/v1/charge-patterns
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/charge-patterns/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/invoices"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/invoices/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/invoice-streams"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/invoice-streams/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/db-money-rcvds"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/db-money-rcvds/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/unapplied-funds"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/unapplied-funds/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies"
+  methods:
+  - GET
+- endpoint: /billing/v1/invoices
+  methods:
+  - GET
+- endpoint: "/billing/v1/invoices/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/invoices/*/invoice-items"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods/*/contacts"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods/*/contacts/*"
+  methods:
+  - GET
+- endpoint: /billing/v1/universal-payment-instruments
+  methods:
+  - GET
+- endpoint: "/billing/v1/universal-payment-instruments/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/payment-requests"
+  methods:
+  - GET
+  - POST
+- endpoint: "/billing/v1/accounts/*/payment-requests/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/charges/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/charges/*/invoice-items"
+  methods:
+  - GET
+- endpoint: "/billing/v1/charges/*/invoice-items/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/charges"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods/*/charges"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/notes"
+  methods:
+  - GET
+  - POST
+- endpoint: "/billing/v1/accounts/*/delinquency-processes"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/delinquency-processes/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/notes"
+  methods:
+  - GET
+  - POST
+accessibleFields:
+  "*":
+    edit:
+    - "*public"
+    - "*internal"
+    view:
+    - "*public"
+    - "*internal"

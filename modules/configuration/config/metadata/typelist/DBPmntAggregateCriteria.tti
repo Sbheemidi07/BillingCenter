@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Way to aggregate display of payment items in the New Direct Bill Payment screen."
+  name="DBPmntAggregateCriteria">
+  <typecode
+    code="item"
+    desc="Aggregate By Invoice Item"
+    name="By Item"/>
+  <typecode
+    code="summary"
+    desc="Aggregate Summary"
+    name="Summary"/>
+</typelist>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="RenewPolicyBillingAPIWizardChargeStepScreen">
+    <Require
+      name="renewalHelper"
+      type="gw.web.policy.billingapiwizard.RenewalBillingAPIWizardHelper"/>
+    <Require
+      name="view"
+      type="gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <PanelRef
+      def="PolicyBillingAPIWizardAddChargesListDetailPanel(renewalHelper)"/>
+  </Screen>
+</PCF>

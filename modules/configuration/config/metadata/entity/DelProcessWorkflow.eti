@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Workflow for DelinquencyProcess"
+  entity="DelProcessWorkflow"
+  final="false"
+  supertype="BCWorkflow">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.workflow.impl.DelProcessWorkflowImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.workflow.impl.DelProcessWorkflowImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.workflow.impl.WorkflowInternalMethods"
+    impl="com.guidewire.bc.domain.workflow.impl.DelProcessWorkflowImpl"/>
+  <implementsEntity
+    name="Assignable"/>
+  <implementsEntity
+    name="BCAssignable"/>
+  <foreignkey
+    columnName="TopLevelDelinquencyProcessID"
+    desc="Other end of TopLevelWorkflow onetoone"
+    fkentity="DelinquencyProcess"
+    name="TopLevelDelinquencyProcess"
+    nullok="true"/>
+  <foreignkey
+    columnName="DelinquencyProcessID"
+    exportable="false"
+    fkentity="DelinquencyProcess"
+    name="DelinquencyProcess"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="UserRoleAssignment"
+    desc="Role Assignments for this workflow"
+    exportable="false"
+    name="RoleAssignments"/>
+  <events/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

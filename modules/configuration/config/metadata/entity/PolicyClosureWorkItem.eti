@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A policy closure work item"
+  entity="PolicyClosureWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="policyclosureworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="The Policy Period to be closed"
+    exportable="false"
+    fkentity="PolicyPeriod"
+    getterScriptability="doesNotExist"
+    name="PolicyPeriod"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

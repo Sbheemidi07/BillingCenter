@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<plugin interface="IArchiveSource" name="IArchiveSource">
+  <plugin-gosu gosuclass="gw.bc.extensions.plugins.archiving.aws.s3.BCPolicyPeriodAwsS3ArchiveSourcePlugin">
+    <param name="awsCredentialsProfile" value=""/>
+    <param name="awsRegion" value="1"/>
+    <param name="awsEndpoint" value=""/>
+    <param name="awsS3Bucket" value="1"/>
+    <param name="awsS3KeyPrefix" value="1"/>
+  </plugin-gosu>
+</plugin>

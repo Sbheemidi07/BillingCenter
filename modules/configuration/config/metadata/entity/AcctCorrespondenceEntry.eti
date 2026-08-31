@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents an entry in an AccountContact's CorrespondenceTypes array."
+  entity="AcctCorrespondenceEntry"
+  platform="false"
+  table="acctcorrespondenceentry"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="AccountContactID"
+    desc="FK to container"
+    fkentity="AccountContact"
+    getterScriptability="hidden"
+    name="AccountContact"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    name="AcctCorrespondenceType"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="AcctCorrespondenceType"/>
+</entity>

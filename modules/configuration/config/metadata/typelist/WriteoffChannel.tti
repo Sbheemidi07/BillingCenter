@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  WriteoffChannel  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the ways in which writeoffs are added to BillingCenter"
+  final="true"
+  name="WriteoffChannel">
+  <typecode
+    code="api"
+    desc="API"
+    name="API"/>
+  <typecode
+    code="ui"
+    desc="UI"
+    name="UI"/>
+</typelist>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A legacy collateral work item"
+  entity="LegacyCollateralWorkItem"
+  loadable="false"
+  platform="false"
+  table="legacycollateralworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="CollateralID"
+    desc="The collateral to be touched"
+    exportable="false"
+    fkentity="Collateral"
+    getterScriptability="doesNotExist"
+    name="Collateral"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

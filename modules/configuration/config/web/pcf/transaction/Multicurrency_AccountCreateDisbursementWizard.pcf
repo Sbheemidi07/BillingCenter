@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="disbursement.executeDisbursementOrCreateApprovalActivityIfNeeded()"
+    canVisit="perm.Transaction.disbcreate"
+    cancelWarning="DisplayKey.get(&quot;Web.CreateDisbursementWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="Multicurrency_AccountCreateDisbursementWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountCreateDisbursementWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.account.CreateDisbursementWizardHelper.createDisbursement(account)"
+      name="disbursement"
+      type="AccountDisbursement"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.DetailsStepLabel&quot;)"
+      onExit="disbursement.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="Multicurrency_CreateDisbursementDetailScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.DetailsStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.ConfirmStepLabel&quot;)"
+      screen="Multicurrency_CreateDisbursementConfirmScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.ConfirmStepTitle&quot;)"/>
+  </Wizard>
+</PCF>

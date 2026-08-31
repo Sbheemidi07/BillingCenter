@@ -1,0 +1,145 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterReturnFromPopup="charges = account.getChargesRelatedToAllCurrencyAccounts( filterType )"
+    beforeCommit="gw.api.web.account.AccountUtil.validateInvoiceItemsForAllCurrencies(account);"
+    canEdit="perm.System.accttabview and perm.System.acctchargesview"
+    canVisit="perm.System.accttabview and perm.System.acctchargesview"
+    id="Multicurrency_AccountDetailCharges"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailCharges.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailCharges(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="ChargeFilterType.TC_ALL"
+      name="filterType"
+      type="ChargeFilterType"/>
+    <Variable
+      initialValue="account.getChargesRelatedToAllCurrencyAccounts()"
+      name="charges"
+      type="entity.Charge[]"/>
+    <Variable
+      name="targetInvoice"
+      type="Invoice"/>
+    <Variable
+      initialValue="new gw.api.web.invoice.Multicurrency_InvoiceUtil()"
+      name="invoiceUtil"
+      type="gw.api.web.invoice.Multicurrency_InvoiceUtil"/>
+    <Screen
+      id="AccountDetailChargesScreen">
+      <AlertBar
+        allowDismiss="false"
+        id="MissingArchivedCharges"
+        label="DisplayKey.get(&quot;Web.AccountDetailCharges.PossibleArchivedCharges&quot;)"
+        visible="account.PolicyPeriodsForAllCurrencies.hasMatch(\ policyPeriod -&gt; policyPeriod.Archived) or account.InvoicesForAllCurrencies.hasMatch(\ invoice -&gt; invoice.Frozen)"/>
+      <ListDetailPanel
+        id="AccountDetailChargesListDetailPanel"
+        selectionName="charge"
+        selectionType="Charge">
+        <PanelRef
+          def="Multicurrency_ChargesLV(charges, true, 0, true, false, true)">
+          <Toolbar>
+            <ToolbarRangeInput
+              id="FilterTypeSelector"
+              required="true"
+              value="filterType"
+              valueRange="typekey.ChargeFilterType.getTypeKeys(false)"
+              valueType="typekey.ChargeFilterType">
+              <PostOnChange
+                onChange="charges = account.getChargesRelatedToAllCurrencyAccounts ( filterType ) "/>
+            </ToolbarRangeInput>
+            <ToolbarFilter
+              id="selectedCurrencyFilter"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+              name="selectedCurrencyFilter">
+              <ToolbarFilterOptionGroup
+                filters="gw.pcf.currencyfilters.AccountCurrencyFilters.getAccountChargesCurrencyFilter(account)"/>
+            </ToolbarFilter>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="NewChargeReversalConfirmationPopup.push(CheckedValue)"
+              flags="one IsReversible"
+              id="ReverseButton"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.ChargesLV.ReverseAction&quot;)"/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="Multicurrency_ChargeHoldsPopup.push(CheckedValues)"
+              id="EditHolds"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.AccountDetailCharges.EditHoldsButton&quot;)"
+              visible="perm.Transaction.chargeholdcreate and perm.Transaction.chargeholdrelease"/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="Multicurrency_CommissionRatesPopup.push(CheckedValues)"
+              flags="all isCommissionEditable"
+              id="EditCommissionRates"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.AccountDetailCharges.OverrideCommissionButton&quot;)"/>
+            <CheckedValuesToolbarButton
+              id="AssignInvoiceItemsFromCharge"
+              iterator="Multicurrency_ChargesLV.Multicurrency_ChargesLV"
+              label="DisplayKey.get(&quot;Web.AccountDetailCharges.AssignPayer&quot;)">
+              <CheckedValuesMenuItem
+                allCheckedRowsAction="Multicurrency_AssignInvoiceItemsToNewPayerPopup.push(invoiceUtil.allInvoiceItemsFromCharges(CheckedValues), account, CheckedValues)"
+                id="AccountPayerChoice"
+                label="DisplayKey.get(&quot;Web.AccountDetailCharges.AssignPayer.Account&quot;)"/>
+              <CheckedValuesMenuItem
+                allCheckedRowsAction="Multicurrency_AssignInvoiceItemsToNewProducerPayerPopup.push(invoiceUtil.allInvoiceItemsFromCharges(CheckedValues), CheckedValues, account)"
+                id="ProducerPayerChoice"
+                label="DisplayKey.get(&quot;Web.AccountDetailCharges.AssignPayer.Producer&quot;)"/>
+            </CheckedValuesToolbarButton>
+          </Toolbar>
+        </PanelRef>
+        <CardViewPanel>
+          <Card
+            id="InvoiceItems"
+            title="DisplayKey.get(&quot;Web.AccountDetailCharges.InvoiceItems&quot;)">
+            <PanelRef
+              def="Multicurrency_InvoiceItemsLV(charge.AllInvoiceItems, charge, true)">
+              <Toolbar>
+                <ToolbarButton
+                  action="Multicurrency_EditInvoiceItemsPopup.push(charge)"
+                  available="!charge.Reversed &amp;&amp; !charge.Reversal"
+                  id="EditInvoiceItems"
+                  label="DisplayKey.get(&quot;Web.AccountDetailCharges.ModifyInvoiceItems&quot;)"/>
+                <CheckedValuesToolbarButton
+                  allCheckedRowsAction="invoiceUtil.validateItemsForMove(CheckedValues); Multicurrency_MoveInvoiceItemsPopup.push(CheckedValues, CheckedValues[0].Payer)"
+                  flags="all notFrozen"
+                  id="MoveInvoiceItems"
+                  iterator="Multicurrency_InvoiceItemsLV.Multicurrency_InvoiceItemsLV"
+                  label="DisplayKey.get(&quot;Web.AccountDetailCharges.MoveInvoiceItems&quot;)"/>
+                <CheckedValuesToolbarButton
+                  flags="all notFrozen"
+                  id="AssignInvoiceItems"
+                  iterator="Multicurrency_InvoiceItemsLV.Multicurrency_InvoiceItemsLV"
+                  label="DisplayKey.get(&quot;Web.AccountDetailCharges.AssignPayer&quot;)"
+                  visible="!CurrentLocation.InEditMode">
+                  <CheckedValuesMenuItem
+                    allCheckedRowsAction="Multicurrency_AssignInvoiceItemsToNewPayerPopup.push(CheckedValues, account, new Charge[]{})"
+                    id="AccountPayerChoiceInvoiceItems"
+                    label="DisplayKey.get(&quot;Web.AccountDetailCharges.AssignPayer.Account&quot;)"/>
+                  <CheckedValuesMenuItem
+                    allCheckedRowsAction="Multicurrency_AssignInvoiceItemsToNewProducerPayerPopup.push(CheckedValues, new Charge[]{}, account)"
+                    id="ProducerPayerChoiceInvoiceItems"
+                    label="DisplayKey.get(&quot;Web.AccountDetailCharges.AssignPayer.Producer&quot;)"/>
+                </CheckedValuesToolbarButton>
+              </Toolbar>
+            </PanelRef>
+          </Card>
+          <Card
+            id="ChargeBreakdownCard"
+            title="DisplayKey.get(&quot;Web.ChargeBreakdown.Title&quot;)"
+            visible="charge.BreakdownItems.HasElements">
+            <PanelRef
+              def="ChargeBreakdownItemsDisplayLV(charge)"/>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+  </Page>
+</PCF>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="payment.reverseDistOnly()"
+    canEdit="true"
+    canVisit="perm.System.acctpmntview and perm.DirectBillMoneyRcvd.pmntreverse"
+    id="DBUndistributePaymentConfirmationPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.DBUndistributePaymentConfirmation.Title&quot;)">
+    <LocationEntryPoint
+      signature="DBUndistributePaymentConfirmationPopup(payment : DirectBillPayment)"/>
+    <Variable
+      name="payment"
+      type="DirectBillPayment"/>
+    <Variable
+      initialValue="(payment.BaseMoneyReceived as DirectBillMoneyRcvd).UnappliedFund"
+      name="unapplied"
+      type="entity.UnappliedFund"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            id="Confirmation"
+            label="DisplayKey.get(&quot;Web.DBUndistributePaymentConfirmation.Confirmation&quot;, (payment.NetDistributedToInvoiceItems + payment.NetInSuspense).render())"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

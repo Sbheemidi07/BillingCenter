@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for ProducerPaymentRecd transactions"
+  entity="ProdPymtRecdContext"
+  supertype="ProducerContext">
+  <foreignkey
+    columnName="IncomingPaymentID"
+    desc="The incoming payment associated with this transaction"
+    fkentity="IncomingProducerPayment"
+    ignoreforevents="true"
+    name="IncomingPayment"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

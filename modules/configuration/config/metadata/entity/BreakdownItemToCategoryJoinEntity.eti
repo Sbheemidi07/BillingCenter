@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="BreakdownItemToCategoryJoinEntity"
+  desc="Join table for a ChargeBreakdownItem's categories / the ChargeBreakdownItems with a particular ChargeBreakdownCategory"
+  table="breakdowntocategory"
+  loadable="false"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="BreakdownItemID"
+    fkentity="ChargeBreakdownItem"
+    name="BreakdownItem"
+    nullok="false"/>
+  <foreignkey
+    columnName="CategoryID"
+    fkentity="ChargeBreakdownCategory"
+    name="Category"
+    nullok="false"/>
+  <index
+    desc="Ensures each category is used at most once per breakdown item"
+    name="BreakdownItemCat"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="BreakdownItemID"/>
+    <indexcol
+      keyposition="2"
+      name="CategoryID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

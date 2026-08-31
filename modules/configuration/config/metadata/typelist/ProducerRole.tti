@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProducerContactRole  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different roles a contact can have on a producer"
+  name="ProducerRole">
+  <typecode
+    code="primary"
+    desc="Primary"
+    name="Primary"/>
+  <typecode
+    code="secondary"
+    desc="Secondary"
+    name="Secondary"/>
+</typelist>

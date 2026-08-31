@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="LateDistributionExceptionsLV"
+    stretch="true">
+    <ExposeIterator
+      flags="Row"
+      valueType="entity.AgencyCycleProcess"
+      widget="LateDistributionExceptionsLV"/>
+    <Require
+      name="agencyCyclesWithException"
+      type="gw.api.database.IQueryBeanResult&lt;AgencyCycleProcess&gt;"/>
+    <RowIterator
+      checkBoxVisible="true"
+      editable="false"
+      elementName="cycleException"
+      hasCheckBoxes="true"
+      numEntriesRequired="0"
+      value="agencyCyclesWithException"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.AgencyCycleProcess&gt;">
+      <ToolbarFlag
+        name="Row"/>
+      <Row>
+        <DateCell
+          id="cycleCloseDate"
+          label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.CycleCloseDate&quot;)"
+          value="cycleException.AgencyBillCycle.StatementInvoice.EventDate"/>
+        <DateCell
+          enableSort="false"
+          id="paymentDueDate"
+          label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.DueDate&quot;)"
+          value="cycleException.AgencyBillCycle.StatementInvoice.DueDate"/>
+        <TextCell
+          action="AgencyBillStatementDetail.go(cycleException.AgencyBillCycle)"
+          footerLabel="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.Total&quot;)"
+          id="Statement"
+          label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.Statement&quot;)"
+          value="cycleException.AgencyBillCycle.StatementInvoice.InvoiceNumber"/>
+        <MonetaryAmountCell
+          currency="cycleException.Currency"
+          footerSumValue="getStatememtInvoice(cycleException).NetAmount"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.Amount&quot;)"
+          value="cycleException.AgencyBillCycle.StatementInvoice.NetAmount"/>
+        <TextCell
+          action="ProducerDetailPopup.push(cycleException.AgencyBillCycle.Producer)"
+          grow="true"
+          id="Agency"
+          label="DisplayKey.get(&quot;Web.PaymentPastDueExceptions.Agency&quot;)"
+          value="cycleException.AgencyBillCycle.Producer"
+          valueType="entity.Producer"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function getStatememtInvoice(agencyCycleProcess : AgencyCycleProcess) : entity.StatementInvoice {
+  return agencyCycleProcess.StatementInvoice
+}]]></Code>
+  </ListViewPanel>
+</PCF>

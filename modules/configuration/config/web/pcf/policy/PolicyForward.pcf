@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Forward
+    canVisit="perm.System.plcytabview"
+    id="PolicyForward">
+    <LocationEntryPoint
+      signature="PolicyForward()"/>
+    <!-- Set gotoMostRecentPolicyPeriod variable to true to have this forward go to the most recently viewed policy period,
+         false to have this forward go to the Policy Periods search page -->
+    <Variable
+      initialValue="false"
+      name="gotoMostRecentPolicyPeriod"
+      type="Boolean"/>
+    <ForwardCondition
+      action="gw.api.web.policy.PolicyPeriodUtil.getMostRecentlyViewedPolicyPeriodInfo().goToDestination()"
+      condition="gotoMostRecentPolicyPeriod and (gw.api.web.policy.PolicyPeriodUtil.getMostRecentlyViewedPolicyPeriodInfo() != null)"/>
+    <ForwardCondition
+      action="Multicurrency_PoliciesGroup.go()"
+      condition="gw.api.util.CurrencyUtil.isMulticurrencyDedicatedUIEnabled() and gw.api.util.CurrencyUtil.isMultiCurrencyMode()"/>
+    <ForwardCondition
+      action="PoliciesGroup.go()"/>
+  </Forward>
+</PCF>

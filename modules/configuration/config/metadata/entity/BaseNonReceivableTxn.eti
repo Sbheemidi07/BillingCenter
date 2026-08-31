@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Abstract base transaction for transactions involving transfer of money between a unapplied t-account and a non receivable"
+  displayName="Base Non Receivable Transaction"
+  entity="BaseNonReceivableTxn"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.BaseNonReceivableTxnImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="NonReceivableItemContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="NonReceivableItemContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

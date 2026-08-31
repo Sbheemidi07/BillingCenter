@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<entity
+  ignoreForEvents="true"
+  xmlns="http://guidewire.com/datamodel"
+  entity="InvoiceItemCommissionOverrideCancellationSnapshot"
+  desc="Snapshot of override of commission rate for a particular PolicyRole on an InvoiceItem"
+  table="cmsnoverridesnapshot"
+  type="retireable">
+  <typekey
+    desc="The producer code's role on the policy period associated with the charge"
+    name="Role"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PolicyRole"/>
+  <column
+    desc="The commission rate to use for this individual invoice item and PolicyRole instead of commission plan defaults"
+    name="Rate"
+    nullok="true"
+    setterScriptability="hidden"
+    type="percentagedec"/>
+  <foreignkey
+    columnName="InvcItemCancellationSnapshot"
+    fkentity="InvoiceItemCancellationSnapshot"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="InvoiceItemCancellationSnapshot"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+</entity>

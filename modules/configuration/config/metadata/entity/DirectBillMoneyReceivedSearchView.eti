@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of DirectBillMoneyReceived lists in BillingCenter's views."
+  entity="DirectBillMoneyReceivedSearchView"
+  exportable="false"
+  primaryEntity="DirectBillMoneyRcvd">
+  <viewEntityLink
+    name="DirectBillMoneyRcvd"
+    path="ID"/>
+  <viewEntityLink
+    name="Account"
+    path="Account"/>
+  <viewEntityLink
+    name="UnappliedFund"
+    path="UnappliedFund"/>
+  <viewEntityColumn
+    name="ReceivedDate"
+    path="ReceivedDate"/>
+  <viewEntityColumn
+    name="Amount"
+    path="Amount_amt"/>
+  <viewEntityTypekey
+    name="PaymentMethod"
+    path="PaymentInstrument.PaymentMethod"/>
+  <viewEntityColumn
+    name="Token"
+    path="PaymentInstrument.Token"/>
+  <viewEntityColumn
+    name="RefNumber"
+    path="RefNumber"/>
+  <viewEntityTypekey
+    name="Currency"
+    path="Account.Currency"/>
+</viewEntity>

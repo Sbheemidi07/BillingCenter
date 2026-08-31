@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.alpmanage"
+    id="AuthorityLimitProfiles"
+    title="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfiles.Title&quot;)">
+    <Variable
+      initialValue="AuthorityLimitProfile.finder.findAllNonCustomInstances()"
+      name="AllAuthorityLimitProfiles"
+      type="gw.api.database.IQueryBeanResult&lt;AuthorityLimitProfile&gt;"/>
+    <Screen
+      id="AuthorityLimitProfileScreen">
+      <PanelRef
+        def="AuthorityLimitProfilesLV(AllAuthorityLimitProfiles)">
+        <Toolbar>
+          <ToolbarButton
+            action="NewAuthorityLimitProfile.go()"
+            id="AuthorityLimitProfiles_AddButton"
+            label="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfiles.Toolbar.add&quot;)"
+            shortcut="Y"
+            visible="perm.System.alpmanage"/>
+          <CheckedValuesToolbarButton
+            checkedRowAction="gw.api.web.admin.AdminUtil.deleteLimit(CheckedValue)"
+            flags="any AuthorityLimitProfile"
+            id="AuthorityLimitProfiles_DeleteButton"
+            iterator="AuthorityLimitProfilesLV.AuthorityLimitProfilesLV"
+            label="DisplayKey.get(&quot;Web.Admin.AuthorityLimitProfiles.Toolbar.Delete&quot;)"
+            shortcut="R"
+            visible="perm.System.alpmanage"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

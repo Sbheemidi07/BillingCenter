@@ -1,0 +1,605 @@
+combine:
+- gw.core.pl.common.v1.common_pl-1.0
+resources:
+  Account:
+    permissions:
+      view:
+      - __inherit
+      - "gw.rest.core.bc.billing.v1.account.AccountPermissionUtil.canCurrentUserView(resource.Account)"
+      edit: perm.System.acctdetedit
+  AccountCharges:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  AccountContact:
+    permissions:
+      view: __inherit
+      edit: __inherit
+      delete: __inherit
+      initialize-authorization-id: __inherit
+  AccountContacts:
+    permissions:
+      view: __inherit
+      create: __inherit
+    filter: __noFilter
+  AccountDelinquencyProcess:
+    permissions:
+      view: __inherit
+  AccountDelinquencyProcesses:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.acctdelview
+    filter: __noFilter
+  AccountDocuments:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.acctdocview
+      create:
+      - perm.Document.create
+    filter: __noFilter
+  AccountInvoiceStream:
+    permissions:
+      view: __inherit
+      edit:
+      - __inherit
+      - perm.System.invcstrmedit
+      update-invoice-days:
+      - __inherit
+      - perm.System.invcstrmedit
+  AccountInvoiceStreams:
+    permissions:
+      view:
+      - __inherit
+    filter: __noFilter
+  AccountInvoices:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.acctinvcview
+    filter: __noFilter
+  AccountNotes:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.acctnoteview
+      create:
+      - perm.Note.create
+    filter: __noFilter
+  AccountPaymentInstrument:
+    permissions:
+      view: __inherit
+  AccountPaymentInstruments:
+    permissions:
+      view:
+      - __inherit
+      - perm.DirectBillMoneyRcvd.pmntmanproc
+      create: __inherit
+    filter: __noFilter
+  AccountUnappliedFunds:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  Accounts:
+    permissions:
+      view:
+      - perm.System.accttabview
+      - perm.System.acctsummview
+      create: perm.System.acctcreate
+    filter: gw.rest.core.bc.billing.v1.account.AccountUserAndSecurityZoneFilter
+  AdminOpenApiSchema:
+    permissions:
+      view: true
+  AgencyBillCycle:
+    permissions:
+      view: __inherit
+  AgencyBillCycles:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.prodabcyclesview
+    filter: __noFilter
+  AgencyBillPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.agencybillplanedit
+      delete: perm.System.agencybillplanedit
+  AgencyBillPlans:
+    permissions:
+      view:
+      - perm.System.agencybillplanview
+      - perm.System.admintabview
+      create: perm.System.agencybillplancreate
+    filter: __noFilter
+  AssignableQueue:
+    permissions:
+      view: false
+      edit: false
+      delete: false
+  AssignableQueues:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter
+  AuthorityLimit:
+    permissions:
+      view: __inherit
+  AuthorityLimitProfile:
+    permissions:
+      view: __inherit
+  AuthorityLimitProfiles:
+    permissions:
+      view: perm.System.alpmanage
+    filter: __noFilter
+  AuthorityLimits:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  BillingGraphSchema:
+    permissions:
+      view: true
+  BillingOpenApiSchema:
+    permissions:
+      view: true
+  BillingPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.billplanedit
+      delete: perm.System.billplanedit
+  BillingPlans:
+    permissions:
+      view: perm.System.billplanview
+      create: perm.System.billplancreate
+    filter: __noFilter
+  Cancellations:
+    permissions:
+      view: __inherit
+      create:
+      - __inherit
+      - perm.System.plcycancel
+    filter: __noFilter
+  Charge:
+    permissions:
+      view: "gw.rest.core.bc.billing.v1.charge.ChargePermissionUtil.canView(resource.Charge)"
+  ChargeInvoiceItems:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  ChargePattern:
+    permissions:
+      view: __inherit
+  ChargePatterns:
+    permissions:
+      view: perm.System.chargepatternview
+      create: perm.System.chargepatterncreate
+    filter: __noFilter
+  CommissionPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.commplanedit
+      change-sub-plan-order: perm.System.commplanedit
+  CommissionPlans:
+    permissions:
+      view: perm.System.commplanview
+      create: perm.System.commplancreate
+    filter: __noFilter
+  CommissionSubPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.commplanedit
+      delete: perm.System.commplanedit
+  CommissionSubPlanChargePatternRate:
+    permissions:
+      view: __inherit
+      edit: perm.System.commplanedit
+      delete: perm.System.commplanedit
+  CommissionSubPlanChargePatternRates:
+    permissions:
+      view: __inherit
+      create: perm.System.commplanedit
+    filter: __noFilter
+  CommissionSubPlanRate:
+    permissions:
+      view: __inherit
+      edit: __inherit
+  CommissionSubPlanRates:
+    permissions:
+      view: __inherit
+  CommissionSubPlanSectionRate:
+    permissions:
+      view: __inherit
+      edit: perm.System.commplanedit
+      delete: perm.System.commplanedit
+  CommissionSubPlanSectionRates:
+    permissions:
+      view: __inherit
+      create: perm.System.commplanedit
+    filter: __noFilter
+  CommissionSubPlans:
+    permissions:
+      view: __inherit
+      create: perm.System.commplanedit
+    filter: __noFilter
+  CommissionableChargeItem:
+    permissions:
+      view: __inherit
+      edit: perm.System.commplanedit
+      delete: perm.System.commplanedit
+  CommissionableChargeItems:
+    permissions:
+      view: __inherit
+      create: perm.System.commplanedit
+    filter: __noFilter
+  DelinquencyPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.delplanedit
+      delete: perm.System.delplanedit
+  DelinquencyPlanEvent:
+    permissions:
+      view: __inherit
+      edit: __inherit
+      delete: __inherit
+  DelinquencyPlanEvents:
+    permissions:
+      view: __inherit
+      create: __inherit
+    filter: __noFilter
+  DelinquencyPlanReason:
+    permissions:
+      view: __inherit
+      edit: __inherit
+      delete: __inherit
+  DelinquencyPlanReasons:
+    permissions:
+      view: __inherit
+      create: __inherit
+    filter: __noFilter
+  DelinquencyPlans:
+    permissions:
+      view: perm.System.delplanview
+      create: perm.System.delplancreate
+    filter: __noFilter
+  DirectBillMoneyRcvd:
+    permissions:
+      view: __inherit
+      edit: __inherit
+      reverse:
+      - __inherit
+      - perm.DirectBillMoneyRcvd.pmntreverse
+  DirectBillMoneyRcvds:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.acctpmntview
+      create: perm.DirectBillMoneyRcvd.pmntmanproc
+    filter: __noFilter
+  Disbursement:
+    permissions:
+      view: __inherit
+  Disbursements:
+    permissions:
+      view: perm.System.disbsearch
+    filter: __noFilter
+  EntitySchema:
+    permissions:
+      view: true
+  EntitySchemas:
+    permissions:
+      view: true
+  GeographicZone:
+    permissions:
+      view: true
+  GeographicZones:
+    permissions:
+      view: true
+    filter: __noFilter
+  Group:
+    permissions:
+      view:
+      - __inherit
+      - "gw.rest.core.pl.util.v1.GroupInternalPermissionUtil.canCurrentUserView(resource.Group)"
+      edit:
+      - perm.Group.edit
+      delete:
+      - perm.Group.delete
+  GroupUser:
+    permissions:
+      view:
+      - __inherit
+      edit:
+      - "perm.Group.edit(resource.GroupUser.Group)"
+      delete:
+      - perm.User.edit
+      - "perm.Group.edit(resource.GroupUser.Group)"
+  GroupUsers:
+    permissions:
+      view:
+      - __inherit
+      - perm.User.view
+      - "gw.rest.core.pl.util.v1.GroupInternalPermissionUtil.canCurrentUserView(resource.Parent.Group)"
+      create:
+      - perm.User.edit
+      - "perm.Group.edit(resource.Parent.Group)"
+    filter: __noFilter
+  Groups:
+    permissions:
+      view:
+      - perm.System.admintabview
+      - perm.System.useradmin
+      create:
+      - perm.Group.create
+    filter: gw.rest.core.pl.admin.v1.group.GroupSecurityZoneFilter
+  HistoryEvent:
+    permissions:
+      view: __inherit
+  Incentive:
+    permissions:
+      view: __inherit
+      edit: perm.System.commplanedit
+      delete: perm.System.commplanedit
+  Incentives:
+    permissions:
+      view: __inherit
+      create: perm.System.commplanedit
+    filter: __noFilter
+  Invoice:
+    permissions:
+      view: "gw.rest.core.bc.billing.v1.invoice.InvoicePermissionUtil.canView(resource.Invoice)"
+      edit: perm.Account.invcdateedit
+  InvoiceInvoiceItems:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  InvoiceItem:
+    permissions:
+      view: "gw.rest.core.bc.billing.v1.charge.ChargePermissionUtil.canView(resource.InvoiceItem)"
+  Issuances:
+    permissions:
+      view: __inherit
+      create:
+      - __inherit
+      - perm.System.plcycreate
+    filter: __noFilter
+  PaymentAllocationPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.payallocplanedit
+      delete: __inherit
+  PaymentAllocationPlans:
+    permissions:
+      view: perm.System.payallocplanview
+      create: perm.System.payallocplancreate
+    filter: __noFilter
+  PaymentPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.pmntplanedit
+      delete: perm.System.pmntplanedit
+  PaymentPlanOverride:
+    permissions:
+      view: __inherit
+      edit: __inherit
+      delete: __inherit
+  PaymentPlanOverrides:
+    permissions:
+      view: __inherit
+      create: __inherit
+    filter: __noFilter
+  PaymentPlans:
+    permissions:
+      view: perm.System.pmntplanview
+      create: perm.System.pmntplancreate
+    filter: __noFilter
+  PaymentRequest:
+    permissions:
+      view: __inherit
+  PaymentRequests:
+    permissions:
+      view: __inherit
+      create: __inherit
+    filter: __noFilter
+  Policies:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.acctplcyview
+      - perm.System.plcytabview
+      - perm.System.plcysummview
+    filter: __noFilter
+  Policy:
+    permissions:
+      view:
+      - __inherit
+  PolicyCommission:
+    permissions:
+      view:
+      - "gw.rest.core.bc.billing.v1.producer.code.policycommission.PolicyCommissionPermissionUtil.canViewPolicyCommission(resource.PolicyCommission)"
+  PolicyDocuments:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.plcydocview
+      create:
+      - perm.Document.create
+    filter: __noFilter
+  PolicyNotes:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.plcynoteview
+      create:
+      - perm.Note.create
+    filter: __noFilter
+  PolicyPeriod:
+    permissions:
+      view: __inherit
+      edit: __inherit
+      change-payment-plan:
+      - __inherit
+      - perm.PolicyPeriod.pmntscheplcyedit
+  PolicyPeriodCharges:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  PolicyPeriodContact:
+    permissions:
+      view: __inherit
+      edit: "gw.rest.core.bc.billing.v1.account.policy.policyperiod.PolicyPeriodPermissionUtil.canEdit(resource.PolicyPeriodContact)"
+      delete: "gw.rest.core.bc.billing.v1.account.policy.policyperiod.PolicyPeriodPermissionUtil.canDelete(resource.PolicyPeriodContact)"
+      initialize-authorization-id: "gw.rest.core.bc.billing.v1.account.policy.policyperiod.PolicyPeriodPermissionUtil.canEdit(resource.PolicyPeriodContact)"
+  PolicyPeriodContacts:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.plcycontview
+      create: "gw.rest.core.bc.billing.v1.account.policy.policyperiod.PolicyPeriodPermissionUtil.canCreateContact(resource.PolicyPeriod)"
+    filter: __noFilter
+  PolicyPeriodPolicyCommissions:
+    permissions:
+      view:
+      - __inherit
+    filter: __noFilter
+  PolicyPeriods:
+    permissions:
+      view: __inherit
+    filter: __noFilter
+  Producer:
+    permissions:
+      view:
+      - __inherit
+      - "gw.rest.core.bc.billing.v1.producer.ProducerPermissionUtil.canCurrentUserView(resource.Producer)"
+      edit: perm.System.proddetedit
+  ProducerCode:
+    permissions:
+      view: __inherit
+      edit: __inherit
+  ProducerCodePolicyCommissions:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.prodplcyview
+    filter: __noFilter
+  ProducerCodes:
+    permissions:
+      view: __inherit
+      create: __inherit
+    filter: __noFilter
+  ProducerContact:
+    permissions:
+      view:
+      - perm.System.prodcontview
+      edit:
+      - perm.System.prodcntedit
+      delete:
+      - perm.System.prodcntdelete
+  ProducerContacts:
+    permissions:
+      view:
+      - perm.System.prodcontview
+      create:
+      - perm.System.prodcntcreate
+    filter: __noFilter
+  ProducerDocuments:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.proddocview
+      create:
+      - perm.Document.create
+    filter: __noFilter
+  Producers:
+    permissions:
+      view:
+      - perm.System.prodtabview
+      - perm.System.prodsummview
+      create: perm.System.prodcreate
+    filter: gw.rest.core.bc.billing.v1.producer.ProducerUserAndSecurityZoneFilter
+  ReturnPremiumPlan:
+    permissions:
+      view: __inherit
+      edit: perm.System.retpremplanedit
+      delete: perm.System.retpremplanedit
+  ReturnPremiumPlans:
+    permissions:
+      view: perm.System.retpremplanview
+      create: perm.System.retpremplancreate
+    filter: __noFilter
+  Role:
+    permissions:
+      view: "perm.Role.view(resource.Element)"
+      edit: "perm.Role.edit(resource.Element)"
+      delete: "perm.Role.delete(resource.Element)"
+  RolePermission:
+    permissions:
+      view: __inherit
+      edit: false
+      delete: perm.RolePrivilege.delete
+  RolePermissions:
+    permissions:
+      view: __inherit
+      create: perm.RolePrivilege.create
+    filter: __noFilter
+  Roles:
+    permissions:
+      view: perm.Role.view
+      create: perm.Role.create
+    filter: __noFilter
+  SecurityZone:
+    permissions:
+      view: __inherit
+      edit: perm.Group.edit
+      delete: false
+  SecurityZones:
+    permissions:
+      view:
+      - perm.System.admintabview
+      - perm.System.useradmin
+      create:
+      - perm.Group.create
+    filter: __noFilter
+  StatementInvoices:
+    permissions:
+      view:
+      - __inherit
+      - perm.System.prodabcyclesview
+    filter: __noFilter
+  SuspenseDisbursements:
+    permissions:
+      view: __inherit
+      create:
+      - perm.Transaction.disbcreate
+      - perm.Transaction.disbpayeeedit
+    filter: __noFilter
+  SuspensePayment:
+    permissions:
+      view: perm.System.susppmntview
+      edit: perm.System.susppmntedit
+      apply: perm.System.susppmntedit
+      reverse: perm.System.susppmntedit
+  SuspensePayments:
+    permissions:
+      view: perm.System.susppmntview
+      create: perm.System.susppmntproc
+    filter: __noFilter
+  UnappliedFund:
+    permissions:
+      view: __inherit
+  UniversalPaymentInstrument:
+    permissions:
+      view: __inherit
+  UniversalPaymentInstruments:
+    permissions:
+      view: "gw.rest.core.bc.billing.v1.universalpaymentinstrument.UniversalPaymentInstrumentUtil.canView()"
+    filter: __noFilter
+  User:
+    permissions:
+      view: "perm.User.view(resource.Element)"
+      edit: "perm.User.edit(resource.Element)"
+      delete: "perm.User.delete(resource.Element)"
+  Users:
+    permissions:
+      view: perm.User.view
+      create: perm.User.create
+    filter: __noFilter

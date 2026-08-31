@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="InvoiceItemBreakdownItem"
+  desc="An InvoiceItemBreakdownItem specifies the amount of an InvoiceItem used for a particular set of ChargeBreakdownCategories"
+  supertype="BreakdownItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemImpl"/>
+  <implementsEntity
+    name="Freezable"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.Freezable"
+    impl="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.archive.freeze.impl.FreezableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.InvoiceItemBreakdownItemImpl"/>
+  <foreignkey
+    columnName="InvoiceItemID"
+    desc="The InvoiceItem that this breakdown item itemizes"
+    fkentity="InvoiceItem"
+    name="InvoiceItem"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <edgeForeignKey
+    edgeTableName="chargeitem"
+    fkentity="ChargeBreakdownItem"
+    name="ChargeBreakdownItem"
+    nullok="false"
+    extractable="true"
+    setterScriptability="hidden"/>
+</subtype>

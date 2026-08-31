@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="BillingPlanDetailScreen">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Toolbar>
+      <EditButtons/>
+      <ToolbarButtonSetRef
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"
+        toolbarButtonSet="BillingPlanCloneToolbarButtonSet(billingPlan)"/>
+    </Toolbar>
+    <PanelRef
+      def="BillingPlanDetailDV(billingPlan)"/>
+    <PanelRef
+      def="LocalizedValuesDV(billingPlan, { &quot;Name&quot;, &quot;Description&quot;}, { DisplayKey.get(&quot;Web.BillingPlanDetailDV.Name&quot;), DisplayKey.get(&quot;Web.BillingPlanDetailDV.Description&quot;) })"
+      editable="not billingPlan.InUse"/>
+  </Screen>
+</PCF>

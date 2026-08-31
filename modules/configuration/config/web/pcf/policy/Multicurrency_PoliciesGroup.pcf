@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- LocationGroup for the "Accounts and Policies" tab pages -->
+  <LocationGroup
+    id="Multicurrency_PoliciesGroup"
+    infoBar="CurrentDateInfoBar()"
+    menuActions="PoliciesMenuActions()"
+    parent="PolicyForward()"
+    tabBar="TabBar()"
+    title="&quot;&quot;">
+    <LocationEntryPoint
+      signature="Multicurrency_PoliciesGroup()"/>
+    <LocationRef
+      location="Multicurrency_Policies()"/>
+  </LocationGroup>
+</PCF>

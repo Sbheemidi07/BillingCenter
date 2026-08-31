@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="PolicySearchPopup"
+    returnType="PolicyPeriod"
+    title="DisplayKey.get(&quot;Web.PolicySearchPopup&quot;)">
+    <LocationEntryPoint
+      signature="PolicySearchPopup()"/>
+    <LocationEntryPoint
+      signature="PolicySearchPopup(policyForRelatedLookup:boolean)"/>
+    <Variable
+      initialValue="false"
+      name="policyForRelatedLookup"
+      type="boolean"/>
+    <ScreenRef
+      def="PolicySearchScreen(false, false, /*allowsArchiveInclusion*/policyForRelatedLookup)"/>
+  </Popup>
+</PCF>

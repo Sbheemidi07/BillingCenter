@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterCommit="AccountCollateral.push(account)"
+    beforeCommit="account.Collateral.transferDefaultUnappliedToCollateral( amount )"
+    canEdit="true"
+    id="AccountToCollateralXFerTransaction"
+    parent="AccountGroup(account)"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountToCollateralXFerTransaction(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="amount"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Screen
+      id="AccountToCollateralXferScreen">
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          updateLabel="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.Update&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel
+        id="AccountToCollateralXferDV">
+        <InputColumn>
+          <MonetaryAmountInput
+            currency="account.Currency"
+            formatType="currency"
+            id="amountInAccount"
+            label="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.AmountAvailable&quot;)"
+            value="account.UnappliedAmount"/>
+          <MonetaryAmountInput
+            currency="account.Currency"
+            editable="true"
+            id="transferAmount"
+            label="DisplayKey.get(&quot;Web.AccountToCollateralXferTransaction.TransferAmount&quot;)"
+            required="true"
+            validationExpression="validateTransferAmount()"
+            value="amount"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function validateTransferAmount() : String {
+        if (amount.IsNegative)
+          return DisplayKey.get("Web.AccountToCollateralXferTransaction.TransferAmountNegative")
+        if (amount > account.UnappliedAmount)
+          return DisplayKey.get("Web.AccountToCollateralXferTransaction.TransferAmountMoreThanAvailable")
+        return null
+}]]></Code>
+  </Page>
+</PCF>

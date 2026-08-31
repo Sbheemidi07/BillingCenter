@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context on a collateral requirement transaction"
+  entity="CollReqContext"
+  supertype="CollateralContext">
+  <foreignkey
+    columnName="CollateralRequirementID"
+    desc="The collateral requirement associated with this transaction"
+    fkentity="CollateralRequirement"
+    name="CollateralRequirement"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  desc="Holds parameters used to determine applicable PayPlanAvailOverrides when retrieving available payment plans. This may be extended to include customer properties with corresponding changes to the BillingAPI to populate and the BusinessRuleOverrides plugin method addCustomerQueryExtensionsForPayPlanAvailOverride to use."
+  xmlns="http://guidewire.com/datamodel"
+  entity="PayPlanAvailOverrideFilterValues">
+  <typekey
+    desc="If populated, the specific policy period billing method to which the override applies"
+    name="BillingMethod"
+    nullok="true"
+    typelist="PolicyPeriodBillingMethod"/>
+  <typekey
+    name="Currency"
+    nullok="true"
+    typelist="Currency"/>
+  <typekey
+    desc="If any, the service tier against which the override applies"
+    name="ServiceTier"
+    nullok="true"
+    typelist="CustomerServiceTier"/>
+  <typekey
+    desc="If any, the jurisdiction against which the override applies"
+    name="Jurisdiction"
+    nullok="true"
+    typelist="Jurisdiction"/>
+  <typekey
+    desc="If any, the Policy Type against which the override applies"
+    name="Product"
+    nullok="true"
+    typelist="LOBCode"/>
+  <typekey
+    desc="If any, the Underwriting Company against which the override applies"
+    name="UWCompany"
+    nullok="true"
+    typelist="UWCompany"/>
+</nonPersistentEntity>

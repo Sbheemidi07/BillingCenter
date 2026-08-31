@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when money in unapplied funds is transferred between two accounts or producers, or between two unapplied funds on the same account."
+  displayName="Funds Transferred between Producer or Account unapplied funds"
+  entity="TransferTransaction"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsUse"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.TransferTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransferTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.TransferTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.TransferTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.TransferTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsSource"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.TransferTransactionImpl"/>
+  <implementsEntity
+    name="FundsTransferDetails"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="TransferTxContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="TransferTxContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

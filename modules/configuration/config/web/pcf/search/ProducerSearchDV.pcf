@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ProducerSearchDV">
+    <Require
+      name="searchCriteria"
+      type="gw.search.ProducerSearchCriteria"/>
+    <InputColumn>
+      <Label
+        id="SearchCriteria"
+        label="DisplayKey.get(&quot;Web.ProducerSearchDV.SearchCriteria&quot;)"/>
+      <TextInput
+        editable="true"
+        id="ProducerNameCriterion"
+        label="gw.api.util.LocaleUtil.CurrentLocaleType == LocaleType.TC_JA_JP ? DisplayKey.get(&quot;Web.ProducerSearchDV.ProducerNamePhonetic&quot;) : DisplayKey.get(&quot;Web.ProducerSearchDV.ProducerName&quot;)"
+        value="searchCriteria.ProducerName"/>
+      <TextInput
+        editable="true"
+        id="ProducerNameKanjiCriterion"
+        label="DisplayKey.get(&quot;Web.ProducerSearchDV.ProducerName&quot;)"
+        value="searchCriteria.ProducerNameKanji"
+        visible="gw.api.util.LocaleUtil.CurrentLocaleType == LocaleType.TC_JA_JP"/>
+      <TextInput
+        editable="true"
+        id="ProducerCodeCriterion"
+        label="DisplayKey.get(&quot;Web.ProducerSearchDV.ProducerCode&quot;)"
+        value="searchCriteria.ProducerCode"/>
+      <TypeKeyInput
+        editable="true"
+        id="CurrencyCriterion"
+        label="DisplayKey.get(&quot;Web.ProducerSearchDV.Currency&quot;)"
+        value="searchCriteria.CurrencyCriterion"
+        valueType="typekey.Currency"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()"/>
+      <CheckBoxInput
+        editable="true"
+        id="HasAgencyBillPlanCriterion"
+        label="DisplayKey.get(&quot;Web.ProducerSearchDV.HasAgencyBillPlan&quot;)"
+        value="searchCriteria.HasAgencyBillPlan"/>
+    </InputColumn>
+    <InputColumn>
+      <InputSetRef
+        def="ContactCriteriaInputSet(searchCriteria.ContactCriteria)"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CreateSubrogationTargetsScreen">
+    <Require
+      name="subrogation"
+      type="Subrogation"/>
+    <Require
+      name="account"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter()"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <CardViewPanel
+      id="AccountSearchCV">
+      <Card
+        id="SearchAccountsCard"
+        title="DisplayKey.get(&quot;Web.CreateSubrogationTargetsScreen.SearchAccounts&quot;)">
+        <SearchPanel
+          criteriaName="searchCriteria"
+          resultsName="accountSearchViews"
+          search="gw.search.SearchMethods.validateAndSearch(searchCriteria, StringCriterionMode.TC_STARTSWITH)"
+          searchCriteria="new gw.search.AccountSearchCriteria()"
+          searchCriteriaType="gw.search.AccountSearchCriteria"
+          searchResultsType="gw.api.database.IQueryBeanResult&lt;AccountSearchView&gt;">
+          <PanelRef
+            def="AccountSearchDV(searchCriteria)">
+            <Toolbar/>
+          </PanelRef>
+          <PanelRef>
+            <Toolbar/>
+            <ListViewPanel
+              id="AccountSearchResultsLV">
+              <RowIterator
+                editable="false"
+                elementName="accountSearchView"
+                value="accountSearchViews"
+                valueType="gw.api.database.IQueryBeanResult&lt;entity.AccountSearchView&gt;">
+                <!-- IMPORTANT: Do not call accountSearchView.Account unless as an argument in a go() or push() call.
+                 Instead, simply access the field off the viewEntity. To access a field not already on the viewEntity,
+                 configure or extend dm_bc_search_view.xml to add the appropriate viewEntityLink/Name/Column/Typekey, etc.
+                 Accessing large entities via FK from viewEntities leads to serious performance issues. -->
+                <Row>
+                  <LinkCell
+                    id="SelectCell"
+                    label="DisplayKey.get(&quot;Web.AccountSearchResultsLV.Select&quot;)">
+                    <Link
+                      action="account.TAccountOwner = accountSearchView.Account; (CurrentLocation as pcf.api.Wizard).next()"
+                      id="Select"
+                      label="DisplayKey.get(&quot;Web.AccountSearchResultsLV.Select&quot;)"
+                      styleClass="miniButton"/>
+                  </LinkCell>
+                  <TextCell
+                    id="Number"
+                    label="DisplayKey.get(&quot;Web.AccountSearchResultsLV.AccountNumber&quot;)"
+                    sortOrder="1"
+                    value="accountSearchView.AccountNumber"
+                    wrap="false"/>
+                  <TypeKeyCell
+                    id="Segment"
+                    label="DisplayKey.get(&quot;Web.AccountSearchResultsLV.Segment&quot;)"
+                    sortOrder="3"
+                    value="accountSearchView.Segment"
+                    valueType="typekey.AccountSegment"/>
+                  <DateCell
+                    id="CreationDate"
+                    label="DisplayKey.get(&quot;Web.AccountSearchResultsLV.CreationDate&quot;)"
+                    sortBy="accountSearchView.CreateTime"
+                    sortOrder="2"
+                    value="accountSearchView.CreateTime"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </SearchPanel>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

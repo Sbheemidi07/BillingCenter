@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="Multicurrency_TransferPolicyConfirmationLV">
+    <Require
+      name="policyTransfer"
+      type="PolicyTransfer"/>
+    <Variable
+      initialValue="policyTransfer.PolicyPeriodsToTransfer.flatMap(\polPer -&gt; polPer.getPolicyPeriodsForAllCurrencies())"
+      name="transferPolicyPeriodsAllCurrencies"
+      type="PolicyPeriod[]"/>
+    <RowIterator
+      editable="false"
+      elementName="policyPeriod"
+      value="transferPolicyPeriodsAllCurrencies"
+      valueType="entity.PolicyPeriod[]">
+      <Row>
+        <TextCell
+          action="PolicySummary.push(policyPeriod.MainPolicyPeriodForCurrencyGroup)"
+          footerLabel="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Total&quot;)"
+          id="policynumber"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.PolicyNumber&quot;)"
+          sortBy="policyPeriod.PolicyNumber, policyPeriod.TermNumber"
+          value="policyPeriod.MainPolicyPeriodForCurrencyGroup.DisplayName"/>
+        <TextCell
+          id="insured"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Insured&quot;)"
+          sortBy="policyPeriod.Policy.Account.AccountName"
+          value="policyPeriod.Policy.Account.MainAccount.AccountNameLocalized"/>
+        <TypeKeyCell
+          id="product"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Product&quot;)"
+          value="policyPeriod.Policy.Account.Segment"
+          valueType="typekey.AccountSegment"/>
+        <MonetaryAmountCell
+          currency="policyPeriod.Currency"
+          footerSumValue="policyPeriod.TotalValue"
+          formatType="currency"
+          id="Premium"
+          label="DisplayKey.get(&quot;Web.TransferPolicyConfirmationLV.Premium&quot;)"
+          value="policyPeriod.TotalValue"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

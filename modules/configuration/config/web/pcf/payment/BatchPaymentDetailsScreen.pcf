@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="BatchPaymentDetailsScreen">
+    <Require
+      name="batchPaymentDetailsView"
+      type="gw.web.payment.batch.BatchPaymentDetailsView"/>
+    <Toolbar>
+      <EditButtons
+        cancelVisible="batchPaymentDetailsView.BatchPaymentEditable and batchPaymentDetailsView.CancelPermitted"
+        editVisible="batchPaymentDetailsView.BatchPaymentEditable and batchPaymentDetailsView.EditPermitted"
+        updateLabel="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.Save&quot;)"
+        updateVisible="batchPaymentDetailsView.BatchPaymentEditable and batchPaymentDetailsView.UpdatePermitted"/>
+      <ToolbarButton
+        action="batchPaymentDetailsView.postAsync()"
+        available="batchPaymentDetailsView.BatchPayment.canBePosted() and batchPaymentDetailsView.PostPermitted"
+        confirmMessage="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.PostConfirmationMessage&quot;)"
+        id="PostBatchButton"
+        label="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.PostBatch&quot;)"
+        visible="not CurrentLocation.InEditMode and batchPaymentDetailsView.BatchPaymentEditable"/>
+      <ToolbarButton
+        action="batchPaymentDetailsView.reverseAsync()"
+        available="batchPaymentDetailsView.BatchPayment.canBeReversed() and batchPaymentDetailsView.ReversePermitted"
+        confirmMessage="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.ReverseConfirmationMessage&quot;)"
+        id="ReverseBatchButton"
+        label="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.ReverseBatch&quot;)"
+        visible="not CurrentLocation.InEditMode and batchPaymentDetailsView.BatchPayment.canBeReversed()"/>
+    </Toolbar>
+    <PanelRef
+      def="BatchInfoDV(batchPaymentDetailsView)"
+      editable="true"
+      id="BatchInfoRef"
+      visible="true"/>
+    <AlertBar
+      id="EmptyBatchWarning"
+      label="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.EmptyBatchWarning&quot;)"
+      visible="batchPaymentDetailsView.BatchPayment.Payments.IsEmpty"/>
+    <AlertBar
+      id="DoesNotIncludeActionsTakenAfterPostingWarning"
+      label="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.DoesNotIncludeActionsTakenAfterPosting&quot;)"
+      visible="batchPaymentDetailsView.BatchPayment.hasBeenPosted()"/>
+    <AlertBar
+      id="SuspensePaymentsDisbursedWarning"
+      label="batchPaymentDetailsView.DisbursedSuspensePaymentsWarning"
+      visible="batchPaymentDetailsView.BatchPayment.hasBeenPosted() and batchPaymentDetailsView.DisbursedSuspensePaymentsWarning.NotBlank"/>
+    <PanelRef
+      def="BatchPaymentEntriesLV(batchPaymentDetailsView)"
+      id="BatchPaymentEntriesRef"
+      widgets="BatchInfoRef">
+      <Toolbar
+        visible="CurrentLocation.InEditMode and batchPaymentDetailsView.BatchPaymentEditable">
+        <AddButton
+          id="AddBatchEntry"
+          iterator="BatchPaymentEntriesRef.BatchPaymentEntriesLV"
+          label="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.AddBatchEntry&quot;)"
+          shortcut="A"
+          visible="true"/>
+        <RemoveButton
+          id="RemoveBatchEntry"
+          iterator="BatchPaymentEntriesRef.BatchPaymentEntriesLV"
+          label="DisplayKey.get(&quot;Web.BatchPaymentDetailsScreen.DeleteBatchEntry&quot;)"
+          showConfirmMessage="false"
+          visible="true"/>
+      </Toolbar>
+    </PanelRef>
+  </Screen>
+</PCF>

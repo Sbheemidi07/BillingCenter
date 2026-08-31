@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    autosaveable="false"
+    canEdit="true"
+    canVisit="perm.System.accttabview and perm.System.acctpmntview"
+    id="Multicurrency_AccountPaymentRequests"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountPaymentRequests.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountPaymentRequests(account : Account)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_AccountPaymentRequests(account : Account, initialSelectedMoneyRcvd : DirectBillMoneyRcvd)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="initialSelectedMoneyRcvd"
+      recalculateOnRefresh="true"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      initialValue="account.PaymentRequestsForAllCurrencies"
+      name="paymentRequests"
+      recalculateOnRefresh="true"
+      type="gw.api.database.IQueryBeanResult&lt;PaymentRequest&gt;"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_AccountPaymentRequestsHelper()"
+      name="requestHelper"
+      type="gw.api.web.account.Multicurrency_AccountPaymentRequestsHelper"/>
+    <Screen
+      id="AccountDetailPaymentsScreen">
+      <PanelRef>
+        <Toolbar>
+          <ToolbarFilter
+            id="selectedCurrencyFilter"
+            iterator="paymentRequestList"
+            label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+            name="selectedCurrency">
+            <ToolbarFilterOptionGroup
+              filterType="gw.api.filters.IQueryFilter"
+              filters="gw.pcf.currencyfilters.AccountCurrencyFilters.getAccountPaymentRequestsCurrencyFilter(account)"/>
+          </ToolbarFilter>
+          <ToolbarFilter
+            iterator="paymentRequestList"
+            label="DisplayKey.get(&quot;Web.AccountPaymentRequests.PaymentsReceivedFilter.Label&quot;)"
+            name="PaymentsReceivedFilter">
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.SentRange(30)"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.SentRange(60)"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.SentRange(90)"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.All()"/>
+          </ToolbarFilter>
+          <ToolbarFilter
+            iterator="paymentRequestList"
+            name="RequestsFilter">
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.All()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.AllOpen()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.payment.PaymentRequestFilters.Last30Days()"/>
+          </ToolbarFilter>
+          <ToolbarDivider/>
+          <CheckedValuesToolbarButton
+            checkedRowAction="CheckedValue.cancelRequest()"
+            flags="one Row"
+            id="closeRequest"
+            iterator="paymentRequestList"
+            label="DisplayKey.get(&quot;Web.PaymentDetails.Stop&quot;)"/>
+          <CheckedValuesToolbarButton
+            checkedRowAction="Multicurrency_PaymentRequestDetailPage.push(CheckedValue, true)"
+            flags="one Row"
+            id="editRequest"
+            iterator="paymentRequestList"
+            label="DisplayKey.get(&quot;Web.PaymentDetails.Edit&quot;)"/>
+        </Toolbar>
+        <ListViewPanel
+          id="RequestsListLV"
+          stretch="true">
+          <RowIterator
+            checkBoxVisible="requestHelper.checkInStoppableState(paymentRequest)"
+            editable="false"
+            elementName="paymentRequest"
+            hasCheckBoxes="true"
+            id="paymentRequestList"
+            value="paymentRequests"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.PaymentRequest&gt;">
+            <ToolbarFlag
+              name="Row"/>
+            <Row>
+              <TypeKeyCell
+                action="Multicurrency_PaymentRequestDetailPage.push(paymentRequest, false)"
+                footerLabel="DisplayKey.get(&quot;Web.PaymentDetails.Total&quot;)"
+                id="requestStatus"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.Status&quot;)"
+                value="paymentRequest.Status"
+                valueType="typekey.PaymentRequestStatus"
+                wrap="false"/>
+              <DateCell
+                id="invoiceDate"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.InvoiceDate&quot;)"
+                sortBy="true"
+                sortOrder="1"
+                value="paymentRequest.Invoice.EventDate"/>
+              <DateCell
+                id="requestDate"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.RequestDate&quot;)"
+                sortBy="false"
+                value="paymentRequest.RequestDate"/>
+              <DateCell
+                id="changeDeadlineDate"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.ChangeDeadlineDate&quot;)"
+                sortBy="false"
+                value="paymentRequest.ChangeDeadlineDate"/>
+              <DateCell
+                id="draftDate"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.DraftDate&quot;)"
+                sortBy="false"
+                value="paymentRequest.DraftDate"/>
+              <DateCell
+                enableSort="false"
+                id="dueDate"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.DueDate&quot;)"
+                value="paymentRequest.DueDate"/>
+              <TextCell
+                action="Multicurrency_AccountDetailInvoices.push(paymentRequest.Invoice.Account, paymentRequest.Invoice)"
+                grow="true"
+                id="invoiceNumber"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.InvoiceNumber&quot;)"
+                value="paymentRequest.Invoice.InvoiceNumber"/>
+              <MonetaryAmountCell
+                currency="paymentRequest.Currency"
+                footerSumValue="paymentRequest.Amount"
+                id="paymentAmount"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.PaymentAmount&quot;)"
+                value="paymentRequest.Amount"/>
+              <MonetaryAmountCell
+                currency="paymentRequest.Currency"
+                id="projectedDraftAmount"
+                label="DisplayKey.get(&quot;Web.PaymentDetails.ProjectedDraftAmount&quot;)"
+                value="requestHelper.getProjectedDraftAmount(paymentRequest)"/>
+              <ButtonCell
+                action="Multicurrency_PaymentRequestDetailPage.push(paymentRequest, false)"
+                id="viewPaymentRequest"
+                value="DisplayKey.get(&quot;Web.PaymentDetails.View&quot;)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CollateralDisbursementConfirmScreen">
+    <Require
+      name="disbursement"
+      type="CollateralDisbursement"/>
+    <Variable
+      initialValue="calculateShortfall()"
+      name="collateralShortfall"
+      type="gw.api.web.collateral.CollateralDrawdownUtil"/>
+    <Variable
+      initialValue="disbursement.getOpenApprovalActivity()"
+      name="approvalActivity"
+      type="entity.DisbApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar.CreateDisbursementWizard&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="CollateralDisbursementConfirmScreenDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementConfirmScreen.ClickToExecute&quot;)"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementConfirmScreen.CollateralDisbursement&quot;, disbursement.Amount.render(), disbursement.Collateral.Account.AccountNumber, disbursement.DueDate)"/>
+        <InputDivider
+          visible="collateralShortfall.isCheckboxVisible()"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementConfirmScreen.Warning&quot;)"
+          visible="collateralShortfall.isCheckboxVisible()"/>
+        <MonetaryAmountInput
+          currency="disbursement.Currency"
+          formatType="currency"
+          id="shortfall"
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementConfirmScreen.Shortfall&quot;)"
+          value="collateralShortfall.getShortfall()"
+          visible="collateralShortfall.isCheckboxVisible()"/>
+        <MonetaryAmountInput
+          currency="disbursement.Currency"
+          formatType="currency"
+          id="shortfallCovered"
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementConfirmScreen.ShortfallCovered&quot;)"
+          value="collateralShortfall.getShortfallCoveredByLOC()"
+          visible="collateralShortfall.isCheckboxVisible()"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="CreateDisbursementWizardApprovalActivityDV(approvalActivity)"/>
+    <Code><![CDATA[
+function calculateShortfall(): gw.api.web.collateral.CollateralDrawdownUtil{
+  var collShort = new gw.api.web.collateral.CollateralDrawdownUtil(disbursement.Collateral);
+  
+  collShort.setAmount(disbursement.Amount);
+  collShort.calculateShortfall();
+  return collShort;
+}
+    ]]></Code>
+  </Screen>
+</PCF>

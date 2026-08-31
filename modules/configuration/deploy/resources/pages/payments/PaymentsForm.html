@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang= "en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Payment Transaction</title>
+        <style>
+            label {
+                float: left;
+            }
+            span {
+                display: block;
+                overflow: hidden;
+                padding: 0px 4px 0px 6px;
+            }
+            input {
+                width: 10%;
+            }
+        </style>
+        <!-- use production version for development -->
+        <!--<script src="https://js-sdk-prod.payments.guidewire.net/v1/gw-payments-sdk.js"></script>-->
+
+        <!-- url for pre-production version -->
+        <script
+                data-gw-payments-sdk
+                src="https://js-sdk-test.payments.guidewire.net/v1/gw-payments-sdk.js"
+        ></script>
+        <script src="/bc/resources/js/gen/gw-embedded-ts.js"></script>
+        <script>GwCrossOriginExternal.init(origin) </script>
+    </head>
+    <body>
+        <script>
+            var searchParams = new URLSearchParams(window.location.search);
+            var config = {
+                'paymentConfigId': searchParams.get("paymentConfigId"),
+                'tenant': searchParams.get("tenant"),
+
+                // OPTIONAL: skip adding a card to Midas to only use JS SDK for PCI Offloading
+                skipAddCreditCardCall: false,
+
+                // OPTIONAL: should be omitted unless you need to test a pre-production API
+                //  default is the production api (https://midas.us-east-2.service.guidewire.net/)
+                apiUrl: 'https://midas.api.staging.ccs.guidewire.net/'
+            };
+
+            var sdk = GuidewirePayments.createSDK(config);
+
+            sdk.collectAndAssociateCard(function(result) {
+                switch (result.type) {
+                    case 'ERROR':
+                        // handle error
+                        GwCrossOriginExternal.fireActionOnServer(result).then(() => {
+                            frameElement.remove()
+                        });
+                        break;
+                    case 'CARD_ADDED':
+                        // handle card added
+                        GwCrossOriginExternal.makeNonBlockingServerRequest(result).then((result) => {
+                            frameElement.remove()
+                        });
+                        break;
+                    case 'CANCELED':
+                        // user canceled
+                        break;
+                    case 'CARD_TOKENIZED':
+                        // only tokenize the card info
+                        break;
+                    default:
+                        console.warn('unexpected response type from Midas JS SDK', result);
+                }
+            });
+        </script>
+    </body>
+</html>

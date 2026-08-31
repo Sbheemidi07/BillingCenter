@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for ProducerWriteoff transactions"
+  entity="ProdWriteoffContext"
+  supertype="ProducerContext">
+  <foreignkey
+    columnName="AgencyCyclePaymentID"
+    desc="Reference to the agency distribution that this write off may be associated with."
+    fkentity="AgencyCyclePayment"
+    name="AgencyCyclePayment"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="WriteoffContainerID"
+    desc="Reference to ProdWriteoffContainer object that contains this transaction, if there is one."
+    fkentity="ProdWriteoffContainer"
+    name="WriteoffContainer"
+    nullok="true"
+    setterScriptability="hidden"/>
+</subtype>

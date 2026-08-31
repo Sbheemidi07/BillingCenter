@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyDlnqSearchView  ==================================================================== -->
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of Policy Delinquency Process lists in BillingCenter's views."
+  entity="PolicyDlnqSearchView"
+  exportable="false"
+  primaryEntity="PolicyDlnqProcess"
+  supertypeEntity="DelinquencySearchView">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.search.view.DelinquencySearchViewPublicMethods"
+    impl="com.guidewire.bc.domain.search.view.impl.PolicyDlnqSearchViewImpl"/>
+  <viewEntityLink
+    name="PolicyPeriod"
+    path="PolicyPeriod"/>
+  <viewEntityColumn
+    name="PolicyNumber"
+    path="PolicyPeriod.PolicyNumberLong"/>
+</viewEntity>

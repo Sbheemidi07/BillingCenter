@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Entity
+  name="LowBalanceThresholdDefault">
+  <Columns/>
+  <DisplayName>DisplayKey.get("DisplayName.LowBalanceThresholdDefault")</DisplayName>
+</Entity>

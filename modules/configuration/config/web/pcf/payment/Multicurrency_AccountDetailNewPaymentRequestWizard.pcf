@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="gw.pcf.paymentrequest.Multicurrency_AccountPaymentRequestHelper.finalDataSet(paymentRequest)"
+    id="Multicurrency_AccountDetailNewPaymentRequestWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailNewPaymentRequestWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.pcf.paymentrequest.Multicurrency_AccountPaymentRequestHelper.initNewPaymentRequest(account)"
+      name="paymentRequest"
+      type="PaymentRequest"/>
+    <WizardStep
+      allowFinish="false"
+      id="newPaymentRequest"
+      label="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.NewPaymentRequest.Label&quot;)"
+      screen="Multicurrency_NewPaymentRequestScreen(paymentRequest)"
+      title="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.NewPaymentRequest.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="newPaymentRequestConfirmation"
+      label="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.Confirmation.Label&quot;)"
+      screen="Multicurrency_NewPaymentRequestConfirmationScreen(paymentRequest)"
+      title="DisplayKey.get(&quot;Web.AccountDetailNewPaymentRequestWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

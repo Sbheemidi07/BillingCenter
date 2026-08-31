@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  LOBCode  ==================================================================== -->
+<typelistextension
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the lines of business to which a policy may belong"
+  name="LOBCode">
+  <typecode
+    code="WorkersComp"
+    desc="Workers' Compensation"
+    name="Workers' Compensation"
+    priority="1"/>
+  <typecode
+    code="CommercialProperty"
+    desc="Commercial Property"
+    name="Commercial Property"
+    priority="2"/>
+  <typecode
+    code="InlandMarine"
+    desc="Inland Marine"
+    name="Inland Marine"
+    priority="3"/>
+  <typecode
+    code="GeneralLiability"
+    desc="General Liability"
+    name="General Liability"
+    priority="4"/>
+  <typecode
+    code="BusinessAuto"
+    desc="Business Auto"
+    name="Business Auto"
+    priority="5"/>
+  <typecode
+    code="PersonalAuto"
+    desc="Personal Auto"
+    name="Personal Auto"
+    priority="6"/>
+  <typecode
+    code="BusinessOwners"
+    desc="Business Owners"
+    name="Business Owners"
+    priority="7"/>
+  <typecode
+    code="cpp"
+    desc="CPP"
+    name="CPP"
+    retired="true"/>
+  <typecode
+    code="CommercialPackage"
+    desc="Commercial Package"
+    name="Commercial Package"
+    priority="9"/>
+  <typecode
+    code="HOPHomeowners"
+    desc="Homeowners"
+    name="Homeowners"
+    priority="10"/>
+</typelistextension>

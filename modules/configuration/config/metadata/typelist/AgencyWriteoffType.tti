@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyWriteoffType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Type of agency payment writeoff"
+  name="AgencyWriteoffType">
+  <typecode
+    code="Gross"
+    desc="Gross Writeoff"
+    name="Gross Writeoff"/>
+  <typecode
+    code="Commission"
+    desc="Commission Writeoff"
+    name="Commission Writeoff"/>
+  <typecode
+    code="Both"
+    desc="Writeoff Both"
+    name="Writeoff Both"/>
+</typelist>

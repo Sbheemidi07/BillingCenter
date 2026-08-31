@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  ProdWriteoffContainer  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A writeoff of negative funds in the Producer unapplied t-account.  This class contains a ProducerWriteoff transaction."
+  entity="ProdWriteoffContainer"
+  supertype="Writeoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.ProdWriteoffContainerPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ProdWriteoffContainerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.WriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ProdWriteoffContainerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.WriteoffSharedTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ProdWriteoffContainerImpl"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The producer on which the writeoff will be executed."
+    fkentity="Producer"
+    name="Producer"
+    nullok="false"/>
+</subtype>

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Worksheet
+    canEdit="true"
+    id="NewNoteWorksheet"
+    startInEditMode="true"
+    tabLabel="DisplayKey.get(&quot;Web.NewNote.Tab&quot;, noteContainer.DisplayName, srcBean.DisplayName)"
+    title="DisplayKey.get(&quot;Web.NewNote.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewNoteWorksheet(srcBean : KeyableBean, noteContainer : NoteContainer)"/>
+    <LocationEntryPoint
+      signature="NewNoteWorksheet(srcBean : KeyableBean, noteContainer : NoteContainer, noteTemplateStr : String)"/>
+    <Scope
+      location="*"/>
+    <Variable
+      name="srcBean"
+      type="KeyableBean"/>
+    <Variable
+      name="noteContainer"
+      type="NoteContainer"/>
+    <Variable
+      name="noteTemplateStr"
+      type="String"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getDefaultLocale()"
+      name="locale"
+      type="gw.i18n.ILocale"/>
+    <Variable
+      initialValue="gw.api.util.SymbolTableUtil.populateBeans( srcBean )"
+      name="symbolTable"
+      type="java.util.Map&lt;String,Object&gt;"/>
+    <Variable
+      initialValue="createNote()"
+      name="Note"
+      type="Note"/>
+    <ScreenRef
+      def="NewNoteScreen(srcBean, Note)"/>
+    <Code><![CDATA[uses gw.api.system.BCLoggerCategory
+function createNote() : Note {
+  var rtn = new Note()
+  noteContainer.addNote(rtn)
+  if (noteTemplateStr != null) {
+    var templatePlugin = gw.plugin.Plugins.get(gw.plugin.note.INoteTemplateSource)
+    var template = templatePlugin.getNoteTemplate(locale, noteTemplateStr)
+    if (template == null) {
+      BCLoggerCategory.DOCUMENT.warn("Could not find " + noteTemplateStr + " in " + locale.Code)
+    } else {
+      rtn.useTemplate(template, symbolTable)
+    }
+  }
+  return rtn
+}
+      
+    ]]></Code>
+  </Worksheet>
+</PCF>

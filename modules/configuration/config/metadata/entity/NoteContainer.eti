@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  NoteContainer Delegate  ==================================================================== -->
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="NoteContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.impl.NoteContainerInternalMethods"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.NoteContainerPublicMethods"/>
+</delegate>

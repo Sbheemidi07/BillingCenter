@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when a suspense payment is disbursed. Subtracts from Unapplied and Cash."
+  displayName="Suspense Payment Disbursement Paid"
+  entity="SuspPymtDisbPaid"
+  supertype="SuspPymtTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.SuspPymtDisbPaidImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.SuspPymtDisbPaidInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.SuspPymtDisbPaidImpl"/>
+</subtype>

@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    id="CommissionPayableReductionWizard">
+    <LocationEntryPoint
+      signature="CommissionPayableReductionWizard(producerID : gw.pl.persistence.core.Key)"/>
+    <Variable
+      name="producerID"
+      type="gw.pl.persistence.core.Key"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.TAccountOwnerReference()"
+      name="tAccountOwnerReference"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <Variable
+      name="chargeCommissions"
+      type="ChargeCommission[]"/>
+    <Variable
+      initialValue="{false}"
+      name="approvalRequiredForWriteoff"
+      type="List&lt;Boolean&gt;"/>
+    <WizardStep
+      allowNext="tAccountOwnerReference.TAccountOwner != null"
+      id="PolicySearchStep"
+      label="DisplayKey.get(&quot;Web.CommissionPayableReductionWizard.PolicySearch.Label&quot;)"
+      onExit="chargeCommissions = (tAccountOwnerReference.TAccountOwner as PolicyPeriod).getCommissionableCharges(); currency = (tAccountOwnerReference.TAccountOwner as PolicyPeriod).Account.Currency"
+      screen="CommissionReductionWizardPolicySearchScreen(tAccountOwnerReference)"
+      title="DisplayKey.get(&quot;Web.CommissionPayableReductionWizard.PolicySearch.Title&quot;)"/>
+    <WizardStep
+      id="TargetStep"
+      label="DisplayKey.get(&quot;Web.CommissionPayableReductionWizard.Targets.Label&quot;)"
+      screen="CommissionPayableReductionWizardTargetsStepScreen(chargeCommissions, approvalRequiredForWriteoff)"
+      title="DisplayKey.get(&quot;Web.CommissionPayableReductionWizard.Targets.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="ConfirmationStep"
+      label="DisplayKey.get(&quot;Web.CommissionPayableReductionWizard.Confirmation.Label&quot;)"
+      screen="CommissionPayableReductionWizardConfirmationStepScreen(chargeCommissions, currency, approvalRequiredForWriteoff.first())"
+      title="DisplayKey.get(&quot;Web.CommissionPayableReductionWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

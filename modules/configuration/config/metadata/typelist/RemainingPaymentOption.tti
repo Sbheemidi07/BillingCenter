@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  RemainingPaymentOption  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the ways that policy change can be invoiced over the remaining invoice items on the Account"
+  final="true"
+  name="RemainingPaymentOption">
+  <typecode
+    code="doubleprorata"
+    desc="Double Pro-Rata"
+    name="Double Pro-Rata"/>
+  <typecode
+    code="onepayment"
+    desc="One Payment"
+    name="One Payment"/>
+  <typecode
+    code="prorata"
+    desc="Pro-Rata"
+    name="Pro-Rata"/>
+  <typecode
+    code="threepayments"
+    desc="Three Payments"
+    name="Three Payments"/>
+  <typecode
+    code="tripleprorata"
+    desc="Triple Pro-Rata"
+    name="Triple Pro-Rata"/>
+  <typecode
+    code="twopayments"
+    desc="Two Payments"
+    name="Two Payments"/>
+</typelist>

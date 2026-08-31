@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    editable="true"
+    id="ProducerCodesLV"
+    validationExpression="producer.ActiveProducerCodes.length &gt; 0 ? null : DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes.Validation.AtLeastOneActiveProducerCode&quot;)"
+    width="960px">
+    <ExposeIterator
+      flags="NewProducerCode"
+      valueType="entity.ProducerCode"
+      widget="ProducerCodesLV"/>
+    <Require
+      name="producer"
+      type="Producer"/>
+    <Require
+      name="isNew"
+      type="Boolean"/>
+    <RowIterator
+      autoAdd="producer.ProducerCodes.length == 0"
+      editable="true"
+      elementName="producerCode"
+      hideCheckBoxesIfReadOnly="true"
+      toCreateAndAdd="addNewProducerCode()"
+      toRemove="producer.removeFromProducerCodes(producerCode)"
+      validationLabel="DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes&quot;)"
+      value="producer.ProducerCodes"
+      valueType="entity.ProducerCode[]">
+      <ToolbarFlag
+        condition="producerCode.New"
+        name="NewProducerCode"/>
+      <Row>
+        <TextCell
+          editable="true"
+          id="Code"
+          label="DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes.Code&quot;)"
+          value="producerCode.Code"/>
+        <BooleanRadioCell
+          editable="true"
+          id="Active"
+          label="DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes.Active&quot;)"
+          value="producerCode.Active"/>
+        <TextCell
+          align="left"
+          id="CommissionRate"
+          label="DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes.CommissionPlanRate&quot;)"
+          outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+          value="producerCode.CommissionPlan.DefaultSubPlan != null ? producerCode.CommissionPlan.DefaultSubPlan.getBaseRate(TC_PRIMARY) : null"
+          valueType="java.math.BigDecimal"/>
+        <PickerCell
+          action="CommissionPlanDetailPopup.push(producerCode.CommissionPlan)"
+          editable="isNew or perm.Producer.commplanassnedit"
+          id="CommissionPlan"
+          inputConversion="gw.api.web.plan.commission.CommissionPlanUtil.getActiveCommissionPlan(VALUE, producer.Tier)"
+          label="DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes.CommissionPlan&quot;)"
+          pickLocation="CommissionPlanSearchPopup.push(producer.Tier)"
+          validationExpression="(producerCode.CommissionPlan != null and producerCode.CommissionPlan.isAllowedTier(producer.Tier)) ? null : DisplayKey.get(&quot;Web.ProducerDetail.ProducerCodes.Validation.HasTierInProducerCode&quot;, producer.Tier)"
+          value="producerCode.CommissionPlan"
+          valueType="entity.CommissionPlan">
+          <PostOnChange/>
+        </PickerCell>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function addNewProducerCode() : ProducerCode {
+  var producerCode = new entity.ProducerCode(producer.Currency)
+  producer.addToProducerCodes(producerCode)
+  return producerCode
+}]]></Code>
+  </ListViewPanel>
+</PCF>

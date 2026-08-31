@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Trouble Ticket  ============================================================================================================ -->
+<Entity
+  name="TroubleTicket">
+  <Columns>
+    <Column
+      beanPath="TroubleTicket.TroubleTicketNumber"
+      name="TroubleTicketNumber"/>
+  </Columns>
+  <DisplayName><![CDATA["Trouble Ticket " + TroubleTicketNumber]]></DisplayName>
+</Entity>

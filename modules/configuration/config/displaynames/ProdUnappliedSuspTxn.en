@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Entity
+  name="ProdUnappliedSuspTxn">
+  <Columns>
+    <Column
+      beanPath="Transaction.ReversedTransaction.TransactionNumber"
+      name="ReversedTransactionNumber"/>
+    <Column
+      beanPath="ProdUnappliedSuspTxn.NonReceivableItemContext"
+      displayName="true"
+      name="Producer"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(
+      gw.api.locale.DisplayKey.get("DisplayName.ProdUnappliedSuspTxn", Producer), ReversedTransactionNumber)
+  ]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[
+    gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(
+      gw.api.locale.DisplayKey.get("DisplayName.ProdUnappliedSuspTxn.Short"), ReversedTransactionNumber)
+  ]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[
+    gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(
+      gw.api.locale.DisplayKey.get("DisplayName.ProdUnappliedSuspTxn", Producer), ReversedTransactionNumber)
+  ]]></DisplayName>
+</Entity>

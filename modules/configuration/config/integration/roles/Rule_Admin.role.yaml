@@ -1,0 +1,83 @@
+name: "Rule Admin"
+endpoints:
+- endpoint: /async/v1/openapi.json
+  methods:
+  - GET
+- endpoint: "/async/v1/requests/*"
+  methods:
+  - GET
+- endpoint: "/async/v1/requests/*/response"
+  methods:
+  - GET
+- endpoint: /billing/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /common/v1/activities
+  methods:
+  - GET
+- endpoint: "/common/v1/activities/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: "/common/v1/activities/*/approve"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/assign"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/assignees"
+  methods:
+  - GET
+- endpoint: "/common/v1/activities/*/complete"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/notes"
+  methods:
+  - GET
+  - POST
+- endpoint: "/common/v1/activities/*/skip"
+  methods:
+  - POST
+- endpoint: "/common/v1/documents/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: "/common/v1/documents/*/content"
+  methods:
+  - GET
+- endpoint: "/common/v1/notes/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: /common/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /composite/v1/composite
+  methods:
+  - POST
+- endpoint: /composite/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /billing/v1/invoices
+  methods:
+  - GET
+- endpoint: "/billing/v1/invoices/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods/*"
+  methods:
+  - GET
+accessibleFields:
+  "*":
+    edit:
+    - "*public"
+    - "*internal"
+    view:
+    - "*public"
+    - "*internal"

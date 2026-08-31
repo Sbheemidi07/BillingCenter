@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Makes commission earned at the producer code level payable to the producer"
+  displayName="Producer Code Commission Payable"
+  entity="ProdCodeCmsnPayable"
+  supertype="CommissionPayable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ProducerTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProdCodeCmsnPayableImpl"/>
+</subtype>

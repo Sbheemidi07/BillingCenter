@@ -1,0 +1,7 @@
+{
+  "schemaName": "ext.testutil.v1.testutil_ext-1.0",
+  "combine": [
+    "gw.content.bc.testutil.v1.testutil_content-1.0"
+  ],
+  "updaters": { }
+}

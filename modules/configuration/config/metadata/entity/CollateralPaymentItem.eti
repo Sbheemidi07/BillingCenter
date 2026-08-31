@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencySuspPmntItem  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="false"
+  desc="Stores values to be applied to non-receivable collateral as part of a Payment"
+  entity="CollateralPaymentItem"
+  supertype="BaseNonReceivableDistItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.CollateralPaymentItemPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.CollateralPaymentItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.CollateralPaymentItemInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.CollateralPaymentItemImpl"/>
+  <implementsInterface
+    iface="gw.api.domain.fundstracking.GroupablePaymentItem"
+    impl="com.guidewire.bc.domain.payment.impl.CollateralPaymentItemImpl"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.payment.CollateralPaymentItemDBCheckBuilder"/>
+</subtype>

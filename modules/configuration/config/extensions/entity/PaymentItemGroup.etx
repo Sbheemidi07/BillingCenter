@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="PaymentItemGroup">
+  <foreignkey
+    archivingOwner="source"
+    desc="Represents the PolicyPeriod associated with the PaymentItems in this group."
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="true"/>
+  <foreignkey
+    desc="Represents the Collateral associated with the PaymentItems in this group."
+    fkentity="Collateral"
+    name="Collateral"
+    nullok="true"/>
+  <foreignkey
+    desc="Represents the Account that owns the PaymentItems in this group."
+    fkentity="Account"
+    name="OwnerAccount"
+    nullok="true"/>
+</extension>

@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ToolbarButtonSet
+    id="ActivityDetailToolbarButtonSet"
+    mode="disbursementapproval">
+    <Require
+      name="activity"
+      type="Activity"/>
+    <Require
+      name="assigneeHolder"
+      type="gw.api.assignment.Assignee[]"/>
+    <ToolbarButton
+      action="assigneeHolder[0].assignToThis(activity); CurrentLocation.commit()"
+      hideIfReadOnly="true"
+      id="ActivityDetailToolbarButtonSet_UpdateButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Update&quot;)"
+      visible="InEditMode"/>
+    <ToolbarButton
+      action="CurrentLocation.startEditing()"
+      id="ActivityDetailToolbarButtonSet_EditButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Edit&quot;)"
+      visible="activity.canEdit() and not InEditMode"/>
+    <ToolbarButton
+      action="if (not CurrentLocation.InEditMode) {CurrentLocation.startEditing()}; gw.api.web.activity.ActivityUtil.approveActivity(activity); CurrentLocation.commit();"
+      id="ActivityDetailToolbarButtonSet_ApproveButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Approve&quot;)"
+      visible="activity.canApprove() and not InEditMode"/>
+    <ToolbarButton
+      action="if (not CurrentLocation.InEditMode) {CurrentLocation.startEditing()}; gw.api.web.activity.DisbApprActivityUtil.rejectActivity(activity as DisbApprActivity); CurrentLocation.commit();"
+      id="ActivityDetailToolbarButtonSet_RejectButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Reject&quot;)"
+      visible="activity.canApprove() and not InEditMode"/>
+    <ToolbarButton
+      action="if (not CurrentLocation.InEditMode) {CurrentLocation.startEditing()}; gw.api.web.activity.DisbApprActivityUtil.rejectActivityWithHold(activity as DisbApprActivity); CurrentLocation.commit();"
+      id="ActivityDetailToolbarButtonSet_RejectWithHold"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.RejectWithHold&quot;)"
+      visible="activity.canApprove() and not InEditMode"/>
+    <ToolbarButton
+      action="CurrentLocation.cancel()"
+      id="ActivityDetailToolbarButtonSet_CancelButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Cancel&quot;)"
+      visible="InEditMode"/>
+    <ToolbarButton
+      action="CurrentLocation.cancel()"
+      id="ActivityDetailToolbarButtonSet_CloseButton"
+      label="DisplayKey.get(&quot;Web.ActivityDetail.Button.Close&quot;)"
+      visible="not InEditMode"/>
+  </ToolbarButtonSet>
+</PCF>

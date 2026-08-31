@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  admin="true"
+  desc="A pattern for a charge."
+  entity="ChargePattern"
+  final="false"
+  ignoreForEvents="true"
+  loadable="false"
+  platform="false"
+  table="chargepattern"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.accounting.config.impl.ChargePatternImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.config.impl.ChargePatternInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.config.impl.ChargePatternImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.config.ChargePatternPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.config.impl.ChargePatternImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The unique code of this charge pattern"
+    name="ChargeCode"
+    nullok="false"
+    type="shorttext"/>
+  <column
+    desc="The non-unique name of this charge pattern"
+    name="ChargeName"
+    nullok="false"
+    type="shorttext">
+    <localization
+      nullok="false"
+      tableName="chargept_nm_l10n"/>
+  </column>
+  <column
+    default="false"
+    desc="Internal flag used to determine whether or not this charge pattern is used by a charge"
+    name="InUse"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <column
+    default="false"
+    desc="Flag used to determine whether or not this charge pattern is internal, and therefore cannot be removed/changed"
+    name="InternalCharge"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <column
+    default="true"
+    desc="Used to determine whether or not charges using this charge pattern can be reversed"
+    name="Reversible"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+  <column
+    default="true"
+    desc="Whether or not the T-accounts required for this charge are added lazily to T-account owners"
+    name="TAccountsLazyLoaded"
+    nullok="false"
+    type="bit"/>
+  <column
+    default="false"
+    desc="Whether charges of this charge pattern are considered in equity dating calculations"
+    name="IncludedInEquityDating"
+    nullok="false"
+    type="bit"/>
+  <typekey
+    default="general"
+    name="Category"
+    nullok="false"
+    typelist="ChargeCategory"/>
+  <typekey
+    default="depositandinstallments"
+    desc="How to invoice this charge."
+    name="InvoiceTreatment"
+    nullok="false"
+    typelist="InvoiceTreatment"/>
+  <typekey
+    default="medium"
+    name="Priority"
+    nullok="false"
+    typelist="ChargePriority"/>
+  <foreignkey
+    columnName="TAccountOwnerPatternID"
+    desc="The t-account owner pattern that will use this type of charge"
+    fkentity="TAccountOwnerPattern"
+    ignoreforevents="true"
+    name="TAccountOwnerPattern"
+    nullok="false"/>
+  <index
+    desc="Legacy"
+    name="chargepattern"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ChargeCode"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>
+</entity>

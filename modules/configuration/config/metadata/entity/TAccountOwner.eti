@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TAccountOwner  ==================================================================== -->
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  name="TAccountOwner">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountOwnerInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountOwnerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.TAccountOwnerPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.TAccountOwnerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountOwnerImplCallback"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+</delegate>

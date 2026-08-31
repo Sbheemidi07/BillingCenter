@@ -1,0 +1,20 @@
+combine:
+- gw.content.bc.testutil.v1.testutil_content-1.0
+resources:
+  TestUtilPlan:
+    resource: gw.rest.ext.bc.testutil.v1.plan.TestUtilPlanExtResource
+  TestUtilRole:
+    resource: gw.rest.ext.bc.testutil.v1.role.TestUtilRoleExtResource
+  TestUtilRoles:
+    resource: gw.rest.ext.bc.testutil.v1.role.TestUtilRolesExtResource
+mappingFiles:
+- ext.testutil.v1.testutil_ext-1.0
+updaterFiles:
+- ext.testutil.v1.testutil_ext-1.0
+resourceAccess:
+  internal:
+    yaml: ext.testutil.v1.internal_ext-1.0
+  service:
+    yaml: ext.testutil.v1.service_ext-1.0
+  unauthenticated:
+    yaml: ext.testutil.v1.unauthenticated_ext-1.0

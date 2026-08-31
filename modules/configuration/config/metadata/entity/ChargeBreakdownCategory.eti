@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<entity
+  final="false"
+  xmlns="http://guidewire.com/datamodel"
+  desc="The category for which some amount of a charge was used"
+  entity="ChargeBreakdownCategory"
+  table="chargebreakdowncategory"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.ChargeBreakdownCategoryPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeBreakdownCategoryImpl"/>
+  <foreignkey
+    columnName="CategoryTypeID"
+    desc="The type of the category, e.g. CoverageType, PremiumOrTax, Location"
+    fkentity="ChargeBreakdownCategoryType"
+    name="CategoryType"
+    nullok="false"/>
+  <column
+    desc="The identifier of the category. Must be unique among the categories with the same category type"
+    name="CategoryIdentifier"
+    nullok="false"
+    type="shorttext"/>
+  <column
+    desc="The name of the category"
+    name="CategoryName"
+    nullok="false"
+    type="shorttext">
+    <localization
+      nullok="true"
+      tableName="category_name_l10n"/>
+  </column>     
+  <index
+    desc="Ensures uniqueness of the CategoryIdentifier among categories with the same category type"
+    name="breakdwncategoryid"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CategoryTypeID"/>
+    <indexcol
+      keyposition="2"
+      name="CategoryIdentifier"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</entity>

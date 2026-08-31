@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="type for negative writeoff reversals"
+  entity="NegativeWriteoffRev"
+  platform="false"
+  table="negativewriteoffrev"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.NegativeWriteoffRevPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.NegativeWriteoffRevImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.NegativeWriteoffRevInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.NegativeWriteoffRevImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.accounting.impl.NegativeWriteoffRevImpl"/>
+  <implementsEntity
+    name="Approvable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.NegativeWriteoffRevImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="NegativeWriteoffID"
+    desc="The object to reverse."
+    fkentity="NegativeWriteoff"
+    importableagainstexistingobject="false"
+    name="NegativeWriteoff"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <column
+    desc="Date of the reversal. Used primarily for staging table loading."
+    name="ReversalDate"
+    nullok="true"
+    setterScriptability="hidden"
+    type="pastdatetime"/>
+  <array
+    arrayentity="NegWoffRevApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.NegativeWriteoffRevDBCheckBuilder"/>
+  <checkconstraint
+    desc="Cannot load NegativeWriteoff with null ReversalDate."
+    stagingtablepredicate="ReversalDate IS NOT NULL"/>
+</entity>

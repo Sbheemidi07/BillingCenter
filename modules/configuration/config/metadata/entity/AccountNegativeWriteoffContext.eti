@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="a negative writeoff Context "
+  entity="AccountNegativeWriteoffContext"
+  supertype="AccountContext">
+  <foreignkey
+    columnName="AcctNegativeWriteoffID"
+    fkentity="AcctNegativeWriteoff"
+    ignoreforevents="true"
+    name="AcctNegativeWriteoff"
+    nullok="true"
+    setterScriptability="hidden"/>
+</subtype>

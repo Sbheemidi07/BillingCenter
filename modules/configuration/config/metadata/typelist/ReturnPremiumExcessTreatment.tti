@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Specifies how excess return premium is handled"
+  name="ReturnPremiumExcessTreatment"
+  tableName="RetPremExcessTreatment">
+  <typecode
+    code="Unapplied"
+    desc="Unapplied"
+    name="Unapplied"/>
+</typelist>

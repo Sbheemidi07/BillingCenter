@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.plcytabview and perm.System.plcyledgerview"
+    id="Multicurrency_PolicyDetailLedger"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailLedger.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyDetailLedger(plcyPeriod: PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <ScreenRef
+      def="Multicurrency_LedgerScreen(plcyPeriod, gw.api.web.policy.PolicyPeriodUtil.findAllPolicyCommissionsWithChargeDetailsForAllCurrencies(plcyPeriod))"/>
+  </Page>
+</PCF>

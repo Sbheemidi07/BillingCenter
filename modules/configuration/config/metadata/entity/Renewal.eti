@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to renew a policy"
+  displayName="Renewal"
+  entity="Renewal"
+  supertype="NewPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.RenewalPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.RenewalImpl"/>
+  <foreignkey
+    columnName="RenewalAccountID"
+    desc="The account to which the renewal policy period will belong."
+    exportasid="true"
+    fkentity="Account"
+    name="RenewalAccount"
+    nullok="true"/>
+  <checkconstraint
+    desc="Exactly one of RenewalAccountID, PriorPolicyPeriodID may be non-null"
+    predicate="(RenewalAccountID IS NULL AND PriorPolicyPeriodID IS NOT NULL) OR (RenewalAccountID IS NOT NULL AND PriorPolicyPeriodID IS NULL)"/>
+</subtype>

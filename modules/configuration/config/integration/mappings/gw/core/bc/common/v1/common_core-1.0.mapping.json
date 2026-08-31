@@ -1,0 +1,64 @@
+{
+  "schemaName": "gw.core.bc.common.v1.common_core-1.0",
+  "combine": [
+    "gw.core.bc.framework.v1.framework_core-1.0",
+    "gw.core.pl.common.v1.common_pl-1.0"
+  ],
+  "mappers": {
+    "Activity": {
+      "schemaDefinition": "Activity",
+      "root": "entity.Activity",
+      "properties": {
+        "disbursement": {
+          "path": "(Activity as DisbApprActivity).Disbursement.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference",
+          "predicate": "Activity typeis DisbApprActivity"
+        },
+        "subtype": {
+          "path": "Activity.Subtype",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    },
+    "Document": {
+      "schemaDefinition": "Document",
+      "root": "entity.Document",
+      "properties": {
+        "account": {
+          "path": "Document.Account.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "policy": {
+          "path": "Document.Policy.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "producer": {
+          "path": "Document.Producer.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        }
+      }
+    },
+    "Note": {
+      "schemaDefinition": "Note",
+      "root": "entity.Note",
+      "properties": {
+        "account": {
+          "path": "Note.Account.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "language": {
+          "path": "Note.Language",
+          "mapper": "#/mappers/TypeKeyReference"
+        },
+        "policy": {
+          "path": "Note.Policy.RestV1_AsReference",
+          "mapper": "#/mappers/ResourceReference"
+        },
+        "relatedTo": {
+          "path": "Note.RelatedTo",
+          "mapper": "#/mappers/TypeKeyReference"
+        }
+      }
+    }
+  }
+}

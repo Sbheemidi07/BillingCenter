@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base class for commission incentives."
+  entity="Incentive"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="incentive"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.IncentivePublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.IncentiveImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="CommissionSubPlanID"
+    fkentity="CommissionSubPlan"
+    getterScriptability="doesNotExist"
+    name="CommissionSubPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

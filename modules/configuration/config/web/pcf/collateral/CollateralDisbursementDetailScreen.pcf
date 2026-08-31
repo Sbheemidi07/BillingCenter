@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CollateralDisbursementDetailScreen">
+    <Require
+      name="disbursementVar"
+      type="CollateralDisbursement"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="today"
+      type="java.util.Date"/>
+    <Variable
+      initialValue="perm.Transaction.disbpayeeedit"
+      name="CanEditDisbursementPayee"
+      type="Boolean"/>
+    <Variable
+      initialValue="new gw.api.web.account.CollateralUtil()"
+      name="collateralUtil"
+      type="gw.api.web.account.CollateralUtil"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="DisbursementPage2DV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementDetailScreen.Details&quot;)"/>
+        <TextInput
+          id="account"
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementDetailScreen.Account&quot;)"
+          value="disbursementVar.Collateral.Account.AccountNumber"/>
+        <TextInput
+          id="insured"
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementDetailScreen.Insured&quot;)"
+          value="disbursementVar.Collateral.Account.AccountNameLocalized"/>
+        <MonetaryAmountInput
+          align="right"
+          currency="disbursementVar.Currency"
+          formatType="currency"
+          id="unapplied"
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementDetailScreen.Cash&quot;)"
+          value="collateralUtil.getTotalCashHeld(disbursementVar.Collateral)"/>
+        <MonetaryAmountInput
+          align="right"
+          currency="disbursementVar.Currency"
+          formatType="currency"
+          id="pending"
+          label="DisplayKey.get(&quot;Web.CollateralDisbursementDetailScreen.DisbursementsPending&quot;)"
+          value="disbursementVar.Collateral.PendingDisbursement"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="CreateDisbursementDetailDV(disbursementVar, true)"/>
+  </Screen>
+</PCF>

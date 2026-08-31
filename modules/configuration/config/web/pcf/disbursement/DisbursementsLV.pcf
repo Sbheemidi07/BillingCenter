@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListDetailPanel
+    id="DisbursementsLV"
+    selectionName="selectedDisbursement"
+    selectionOnEnter="initialSelectedDisbursement"
+    selectionType="Disbursement">
+    <Require
+      name="disbursements"
+      type="List&lt;Disbursement&gt;"/>
+    <Require
+      name="initialSelectedDisbursement"
+      type="Disbursement"/>
+    <ListViewPanel>
+      <RowIterator
+        editable="false"
+        elementName="disbursement"
+        type="Disbursement"
+        value="disbursements.toArray()"
+        valueType="java.lang.Object[]">
+        <ToolbarFilter
+          name="DisbursementsCloseDateFilter">
+          <ToolbarFilterOptionGroup
+            filters="new gw.api.web.disbursement.DisbursementsCloseDateFilterSet().FilterOptions"/>
+        </ToolbarFilter>
+        <ToolbarFilter
+          name="DisbursementsStatusFilter">
+          <ToolbarFilterOptionGroup
+            filters="new gw.api.web.disbursement.DisbursementsStatusFilterSet().FilterOptions"/>
+        </ToolbarFilter>
+        <Row>
+          <DateCell
+            id="DateIssued"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.DateIssued&quot;)"
+            sortBy="disbursement.CloseDate"
+            sortOrder="1"
+            value="disbursement.getDateIssued()"/>
+          <DateCell
+            id="DateRejected"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.DateRejected&quot;)"
+            sortBy="disbursement.CloseDate"
+            value="disbursement.getDateRejected()"/>
+          <TextCell
+            id="DisbursementNumber"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.DisbursementNumber&quot;)"
+            value="disbursement.DisbursementNumber"/>
+          <BooleanRadioCell
+            enableSort="false"
+            id="collateralDisbursement"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.Collateral&quot;)"
+            value="disbursement typeis CollateralDisbursement"/>
+          <TextCell
+            enableSort="false"
+            id="UnappliedFund"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.UnappliedFund&quot;)"
+            value="disbursement typeis AccountDisbursement ? disbursement.UnappliedFund : null"
+            valueType="entity.UnappliedFund"/>
+          <TypeKeyCell
+            id="DisbursementStatus"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.DisbursementStatus&quot;)"
+            value="disbursement.Status"
+            valueType="typekey.DisbursementStatus"/>
+          <TypeKeyCell
+            id="OutgoingPaymentStatus"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.OutgoingPaymentStatus&quot;)"
+            value="disbursement.OutgoingPayment.Status"
+            valueType="typekey.OutgoingPaymentStatus"/>
+          <MonetaryAmountCell
+            currency="disbursement.Currency"
+            id="Amount"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.Amount&quot;)"
+            value="disbursement.Amount"/>
+          <TextCell
+            id="PayTo"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.PayTo&quot;)"
+            value="disbursement.PayTo"/>
+          <TypeKeyCell
+            id="PaymentMethod"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.PaymentMethod&quot;)"
+            value="disbursement.OutgoingPayment.PaymentInstrument.PaymentMethod"
+            valueType="typekey.PaymentMethod"/>
+          <TextCell
+            id="RefNumber"
+            label="DisplayKey.get(&quot;Web.DisbursementsLV.RefNumber&quot;)"
+            value="disbursement.OutgoingPayment.RefNumber"/>
+          <TextCell
+            id="assignedUser"
+            label="DisplayKey.get(&quot;Web.DesktopDisbursement.AssignedUser&quot;)"
+            value="getAssignedUser( disbursement )"/>
+        </Row>
+      </RowIterator>
+    </ListViewPanel>
+    <CardViewPanel>
+      <Card
+        id="DisbursementDetailCard"
+        title="DisplayKey.get(&quot;Web.DisbursementsLV.Detail&quot;)">
+        <PanelRef
+          def="DisbursementDetailDV(selectedDisbursement)">
+          <Toolbar>
+            <EditButtons/>
+            <ToolbarDivider/>
+            <ToolbarButton
+              action="selectedDisbursement.getOpenApprovalActivity().approve(); CurrentLocation.commit();"
+              available="selectedDisbursement.canApprove()"
+              hideIfReadOnly="true"
+              id="Approve"
+              label="DisplayKey.get(&quot;Web.DisbursementDetail.Approve&quot;)"/>
+            <ToolbarButton
+              action="selectedDisbursement.rejectDisbursement(); CurrentLocation.commit();"
+              available="selectedDisbursement.canReject()"
+              confirmMessage="DisplayKey.get(&quot;Web.DisbursementDetail.RejectConfirm&quot;)"
+              hideIfReadOnly="true"
+              id="Reject"
+              label="DisplayKey.get(&quot;Web.DisbursementDetail.Reject&quot;)"/>
+            <ToolbarButton
+              action="selectedDisbursement.rejectDisbursementAndHold(); CurrentLocation.commit();"
+              available="selectedDisbursement.canRejectAndHold()"
+              confirmMessage="DisplayKey.get(&quot;Web.DisbursementDetail.RejectConfirm&quot;)"
+              hideIfReadOnly="true"
+              id="RejectWithHold"
+              label="DisplayKey.get(&quot;Web.DisbursementDetail.RejectWithHold&quot;)"/>
+            <ToolbarDivider/>
+            <ToolbarButton
+              action="VoidDisbursementPopup.push(selectedDisbursement)"
+              available="selectedDisbursement.canVoid()"
+              hideIfReadOnly="true"
+              id="Void"
+              label="DisplayKey.get(&quot;Web.DisbursementDetail.Void&quot;)"/>
+          </Toolbar>
+        </PanelRef>
+      </Card>
+    </CardViewPanel>
+    <Code><![CDATA[function getAssignedUser(disbursementVar : Disbursement) : String{
+  if(disbursementVar.OpenApprovalActivity != null){
+    return disbursementVar.OpenApprovalActivity.AssignedUser.DisplayName
+  }
+  return null
+}]]></Code>
+  </ListDetailPanel>
+</PCF>

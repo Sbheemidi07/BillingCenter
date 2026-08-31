@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context when a collateral is disbursed"
+  entity="CollDisbPaidContext"
+  supertype="CollateralContext">
+  <foreignkey
+    columnName="DisbursementID"
+    fkentity="Disbursement"
+    ignoreforevents="true"
+    name="Disbursement"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

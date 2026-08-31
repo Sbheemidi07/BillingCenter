@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="Represents an entry in a CommissionPlan's ExcludedTiers array."
+  entity="CommissionPlanTier"
+  loadable="false"
+  platform="false"
+  table="commissionplantier"
+  type="versionable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="CommissionPlanID"
+    desc="FK to container."
+    fkentity="CommissionPlan"
+    getterScriptability="doesNotExist"
+    name="CommissionPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <typekey
+    getterScriptability="doesNotExist"
+    name="Tier"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="ProducerTier"/>
+  <index
+    desc="Legacy"
+    name="commissionplantier"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CommissionPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="Tier"/>
+  </index>
+</entity>

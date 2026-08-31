@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="LOCDV">
+    <Require
+      name="loc"
+      type="LetterOfCredit"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.LOCDV.Details&quot;)"/>
+      <TextInput
+        editable="true"
+        id="idInput"
+        label="DisplayKey.get(&quot;Web.LOCDV.ID&quot;)"
+        required="true"
+        value="loc.LOCID"/>
+      <TextInput
+        editable="true"
+        id="bankName"
+        label="DisplayKey.get(&quot;Web.LOCDV.BankName&quot;)"
+        required="true"
+        value="loc.BankName"/>
+      <DateInput
+        editable="true"
+        id="ExpirationDate"
+        label="DisplayKey.get(&quot;Web.LOCDV.Expires&quot;)"
+        validationExpression="gw.api.util.DateUtil.verifyDateOnOrAfterToday(loc.ExpirationDate) or loc.ExpirationDate == null ? null : DisplayKey.get(&quot;Web.LOCDV.ExpirationDateError&quot;)"
+        value="loc.ExpirationDate"/>
+      <MonetaryAmountInput
+        currency="loc.Currency"
+        editable="true"
+        formatType="currency"
+        id="amount"
+        label="DisplayKey.get(&quot;Web.LOCDV.Amount&quot;)"
+        required="true"
+        value="loc.Amount"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

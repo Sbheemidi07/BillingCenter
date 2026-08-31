@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="TransferPolicyNewScreen">
+    <Require
+      name="policyTransfer"
+      type="PolicyTransfer"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter()"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <Variable
+      initialValue="policyTransfer.PolicyPeriodsToTransfer.firstWhere( \ p -&gt; p.AgencyBill ) == null"
+      name="allDirectBillPolicyPeriods"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.policy.TransferPolicyWizardHelper(policyTransfer)"
+      name="wizardHelper"
+      type="gw.policy.TransferPolicyWizardHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="TransferPolicyNewDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.DestinationProducer&quot;)"/>
+        <TextInput
+          editable="true"
+          id="Producer"
+          inputConversion="producerSearchConverter.getProducer(VALUE)"
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.Producer&quot;)"
+          onPick="wizardHelper.autoSelectSoleProducerCode()"
+          value="wizardHelper.DestinationProducer"
+          valueType="entity.Producer">
+          <MenuItem
+            action="ProducerSearchPopup.push()"
+            icon="&quot;search&quot;"
+            iconType="svgFileName"
+            id="ProducerPicker"/>
+          <PostOnChange
+            onChange="wizardHelper.autoSelectSoleProducerCode()"/>
+        </TextInput>
+        <RangeInput
+          editable="true"
+          id="ProducerCode"
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.Code&quot;)"
+          optionLabel="VALUE.Code"
+          required="not allDirectBillPolicyPeriods"
+          value="policyTransfer.DestinationProducerCode"
+          valueRange="wizardHelper.DestinationProducer.ActiveProducerCodes"
+          valueType="entity.ProducerCode"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.CommissionOptions&quot;)"/>
+        <RangeRadioInput
+          editable="true"
+          id="CommissionTransferOption"
+          label="DisplayKey.get(&quot;Web.TransferPolicyNew.CommissionOptions&quot;)"
+          optionLabel="VALUE.Description"
+          required="true"
+          stacked="true"
+          value="policyTransfer.CommissionTransferOption"
+          valueRange="wizardHelper.CommissionTransferOptions"
+          valueType="typekey.CommissionTransferOption"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

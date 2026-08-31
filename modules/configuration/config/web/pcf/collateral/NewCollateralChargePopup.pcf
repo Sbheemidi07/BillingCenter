@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="collateralUtil.createNewCollateralCharge( collateral, chargePattern, chargeAmount )"
+    canEdit="true"
+    id="NewCollateralChargePopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NewCollateralChargePopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewCollateralChargePopup(collateral : Collateral)"/>
+    <Variable
+      name="collateral"
+      type="Collateral"/>
+    <Variable
+      name="chargePattern"
+      type="ChargePattern"/>
+    <Variable
+      initialValue="0bd.ofCurrency(collateral.Currency)"
+      name="chargeAmount"
+      type="gw.pl.currency.MonetaryAmount"/>
+    <Variable
+      initialValue="new gw.api.web.account.CollateralUtil()"
+      name="collateralUtil"
+      type="gw.api.web.account.CollateralUtil"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.NewCollateralChargePopup.ChargeDetails&quot;)"/>
+          <RangeInput
+            editable="true"
+            id="chargeType"
+            label="DisplayKey.get(&quot;Web.NewCollateralChargePopup.ChargeType&quot;)"
+            required="true"
+            value="chargePattern"
+            valueRange="gw.api.web.accounting.ChargePatternHelper.getChargePatterns( entity.Collateral )"
+            valueType="entity.ChargePattern"/>
+          <MonetaryAmountInput
+            currency="collateral.Currency"
+            editable="true"
+            id="amount"
+            label="DisplayKey.get(&quot;Web.NewCollateralChargePopup.Amount&quot;)"
+            required="true"
+            validationExpression="chargeAmount.IsPositive ? null : DisplayKey.get(&quot;Web.NewCollateralChargePopup.AmountWarning&quot;)"
+            value="chargeAmount"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

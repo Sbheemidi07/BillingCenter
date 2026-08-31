@@ -1,0 +1,173 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="assignItemsToPayer()"
+    canEdit="true"
+    id="AssignInvoiceItemsToNewProducerPayerPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AssignInvoiceItemsToNewProducerPayerPopup(invoiceItems : InvoiceItem[], chargesToAssign : Charge[], currentAccount : Account)"/>
+    <Variable
+      name="invoiceItems"
+      type="InvoiceItem[]"/>
+    <Variable
+      name="currentAccount"
+      type="Account"/>
+    <Variable
+      name="newPayerProducer"
+      type="Producer"/>
+    <Variable
+      name="newPayerProducerCode"
+      type="ProducerCode"/>
+    <Variable
+      initialValue="false"
+      name="isAssignAllItemsSelected"
+      type="boolean"/>
+    <Variable
+      initialValue="computeItemsToAssign()"
+      name="itemsToAssign"
+      type="InvoiceItem[]"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter()"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <Variable
+      initialValue="false"
+      name="isReversePaymentsSelected"
+      type="boolean"/>
+    <Variable
+      name="chargesToAssign"
+      type="Charge[]"/>
+    <Variable
+      name="overridingInvoiceStream"
+      type="InvoiceStream"/>
+    <Screen
+      id="AssignInvoiceItemsToNewPayerScreen">
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          updateLabel="DisplayKey.get(&quot;Button.Execute&quot;)"
+          updateVisible="newPayerProducerCode != null &amp;&amp; newPayerProducer != null &amp;&amp; !producerHasNoAgblPlan()"/>
+      </Toolbar>
+      <AlertBar
+        id="notOwnerOrPayerWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ProducerNotOwnerOrPayerWarning&quot;, newPayerProducer.DisplayName)"
+        visible="hasNonOwnedOrPaidItem()"/>
+      <AlertBar
+        id="producerNotAgblWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ProducerNotAgblWarning&quot;, newPayerProducer.DisplayName)"
+        visible="producerHasNoAgblPlan()"/>
+      <AlertBar
+        id="filteringFrozenItemsWarning"
+        label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.FilteringFrozenItemsWarning&quot;)"
+        visible="showFilteringFrozenItemsWarning()"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <PickerInput
+            editable="true"
+            id="Producer"
+            inputConversion="producerSearchConverter.getProducer( VALUE )"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewProducerPayerPopup.NewProducerPayerAccount&quot;)"
+            onPick="autoSelectSoleProducerCode(); overridingInvoiceStream = null"
+            pickLocation="ProducerSearchPopup.push()"
+            value="newPayerProducer"
+            valueType="entity.Producer">
+            <PostOnChange
+              onChange="autoSelectSoleProducerCode(); overridingInvoiceStream = null"/>
+          </PickerInput>
+          <RangeInput
+            editable="true"
+            id="ProducerCode"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewProducerPayerPopup.ProducerCode&quot;)"
+            optionLabel="VALUE.Code"
+            required="true"
+            value="newPayerProducerCode"
+            valueRange="newPayerProducer.ActiveProducerCodes"
+            valueType="entity.ProducerCode">
+            <PostOnChange/>
+          </RangeInput>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.AssignOnlyNotFullyPaid&quot;)"
+            id="WhatItemsToAssign"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.WhatItemsToAssign&quot;)"
+            trueLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.AssignAllItems&quot;)"
+            value="isAssignAllItemsSelected">
+            <PostOnChange
+              onChange="itemsToAssign = computeItemsToAssign()"/>
+          </BooleanRadioInput>
+          <BooleanRadioInput
+            editable="true"
+            falseLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePaymentsNo&quot;)"
+            id="ReversePayments"
+            label="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePayments&quot;)"
+            trueLabel="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.ReversePaymentsYes&quot;)"
+            value="isReversePaymentsSelected"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <CardViewPanel>
+        <Card
+          id="invoiceItemsCard"
+          title="DisplayKey.get(&quot;Web.AssignInvoiceItemsToNewPayerPopup.InvoiceItemsToAssign&quot;)">
+          <PanelRef
+            def="InvoiceItemsLV(itemsToAssign, null, false)"
+            editable="false"
+            id="invoiceItemsLV"/>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+    <Code><![CDATA[function hasNonOwnedOrPaidItem() : boolean {
+  return invoiceItems.hasMatch(\ invoiceItem -> ( invoiceItem.getOwner() != currentAccount) and (invoiceItem.getPayer() != currentAccount) )
+}
+
+function producerHasNoAgblPlan() : boolean {
+  if (newPayerProducer == null) {
+    return false
+  } else {
+    return (newPayerProducer.AgencyBillPlan == null)
+  }
+}
+
+function getNotFullyPaidInvoiceItems() : InvoiceItem[] {
+  return invoiceItems.where( \ invoiceItem -> !invoiceItem.FullyConsumed )
+}
+
+function computeItemsBasedOnSelection() : InvoiceItem[] {
+  return isAssignAllItemsSelected ? invoiceItems : getNotFullyPaidInvoiceItems( )
+}
+
+function computeItemsToAssign() : InvoiceItem[] {
+  return computeItemsBasedOnSelection().where(\ invoiceItem -> !invoiceItem.Frozen)
+}
+
+function showFilteringFrozenItemsWarning() : boolean {
+  return computeItemsBasedOnSelection().hasMatch(\item -> item.Frozen)
+}
+
+function assignItemsToPayer( ) {
+  newPayerProducer.becomePayerOfInvoiceItems( newPayerProducerCode,
+    isReversePaymentsSelected
+      ? gw.api.domain.invoice.ReversePaymentsWhenMovingInvoiceItem.Yes
+      : gw.api.domain.invoice.ReversePaymentsWhenMovingInvoiceItem.No,
+    itemsToAssign)
+
+  makeOverridesDefaultForAllPassedInCharges()
+}
+
+function makeOverridesDefaultForAllPassedInCharges() {
+  for ( chargeToAssign in chargesToAssign) {
+    chargeToAssign.setOverridingProducerPayer(newPayerProducer, newPayerProducerCode, overridingInvoiceStream)
+  }
+}
+
+function autoSelectSoleProducerCode() {
+        var activeProducerCodes = newPayerProducer.ActiveProducerCodes;
+        if (activeProducerCodes.length == 1) {
+          newPayerProducerCode = activeProducerCodes[0];
+        }
+      }]]></Code>
+  </Popup>
+</PCF>

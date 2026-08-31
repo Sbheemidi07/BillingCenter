@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<delegate
+  extendable="true"
+  xmlns="http://guidewire.com/datamodel"
+  name="IntegerOverride">
+  <fulldescription>Abstract base delegate for business rule overrides to integer administrative and plan data elements</fulldescription>
+  <implementsEntity
+    name="BusinessRuleOverride"/>
+  <column
+    desc="The overriding integer value for this particular business rule override"
+    name="OverrideIntegerValue"
+    nullok="false"
+    type="integer">
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </column>
+</delegate>

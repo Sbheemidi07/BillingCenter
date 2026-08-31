@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="uiHelper.transferAllPolicies()//policyTransfer.executeTransfer()"
+    cancelWarning="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    desc="r5448 Producer PolicyPeriod Transfer"
+    id="Multicurrency_TransferProducerPoliciesWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_TransferProducerPoliciesWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <!-- Helper object -->
+    <Variable
+      initialValue="new gw.api.web.producer.Multicurrency_TransferProducerPoliciesHelper()"
+      name="uiHelper"
+      type="gw.api.web.producer.Multicurrency_TransferProducerPoliciesHelper"/>
+    <WizardStep
+      id="SelectProducer"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Producer.Label&quot;)"
+      screen="Multicurrency_TransferPolicyProducerScreen(producer, uiHelper)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Producer.Title&quot;)"/>
+    <WizardStep
+      beforeSave="uiHelper.validatePolicyPeriodSelected()"
+      id="SelectPolicies"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Policies.Label&quot;)"
+      screen="Multicurrency_TransferPolicyPoliciesScreen(uiHelper)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Policies.Title&quot;)"/>
+    <WizardStep
+      id="SelectNew"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.New.Label&quot;)"
+      screen="Multicurrency_TransferPolicyNewScreen(uiHelper)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.New.Title&quot;)"/>
+    <WizardStep
+      id="Confirmation"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Confirmation.Label&quot;)"
+      screen="Multicurrency_TransferProducerPolicyConfirmationScreen(uiHelper)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

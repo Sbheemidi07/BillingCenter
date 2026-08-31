@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of SuspenseDisbursement lists in BillingCenter's views."
+  entity="SuspDisbSearchView"
+  exportable="false"
+  primaryEntity="SuspenseDisbursement"
+  supertypeEntity="DisbursementSearchView">
+</viewEntity>

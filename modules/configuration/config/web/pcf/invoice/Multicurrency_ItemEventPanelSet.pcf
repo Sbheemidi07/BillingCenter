@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <PanelSet
+    id="Multicurrency_ItemEventPanelSet">
+    <Require
+      name="invoiceItem"
+      type="InvoiceItem"/>
+    <Variable
+      initialValue="new gw.api.web.invoice.Multicurrency_InvoiceUtil()"
+      name="invoiceUtil"
+      type="gw.api.web.invoice.Multicurrency_InvoiceUtil"/>
+    <Variable
+      initialValue="invoiceUtil.getItemEvents(invoiceItem, selectedPolicyRole)"
+      name="itemEvents"
+      recalculateOnRefresh="true"
+      type="List&lt;ItemEvent&gt;"/>
+    <Variable
+      initialValue="null"
+      name="selectedPolicyRole"
+      type="PolicyRole"/>
+    <PanelRef>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.ItemEventsTitle&quot;)"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <ListViewInput
+            labelAbove="true">
+            <Toolbar>
+              <ToolbarRangeInput
+                id="PolicyRoleFilter"
+                label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.PolicyRole&quot;)"
+                noneSelectedLabel="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.All&quot;)"
+                value="selectedPolicyRole"
+                valueRange="PolicyRole.getTypeKeys(false)"
+                valueType="typekey.PolicyRole">
+                <PostOnChange/>
+              </ToolbarRangeInput>
+            </Toolbar>
+            <ListViewPanel
+              editable="false"
+              id="ItemEventsLV">
+              <RowIterator
+                editable="false"
+                elementName="itemEvent"
+                value="itemEvents"
+                valueType="java.util.List&lt;entity.ItemEvent&gt;">
+                <Row>
+                  <DateCell
+                    footerLabel="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Total&quot;)"
+                    id="eventDate"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.ItemEventDate&quot;)"
+                    sortOrder="1"
+                    value="itemEvent.EventDate"/>
+                  <TextCell
+                    id="eventType"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.EventType&quot;)"
+                    value="itemEvent.DisplayString"/>
+                  <TextCell
+                    action="TransactionDetailPopup.push(itemEvent.Transaction)"
+                    actionAvailable="itemEvent.Transaction != null"
+                    id="eventTransaction"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.TransactionNumber&quot;)"
+                    value="itemEvent.Transaction.TransactionNumber "/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.GrossAmountChanged"
+                    formatType="currency"
+                    id="gross"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Gross&quot;)"
+                    value="itemEvent.GrossAmountChanged"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="invoiceUtil.getReserveAmount(itemEvent)"
+                    formatType="currency"
+                    id="reserve"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Reserve&quot;)"
+                    value="invoiceUtil.getReserveAmount(itemEvent)"
+                    valueVisible="invoiceUtil.isReserveAndPaidVisibleOnPaymentEvent(itemEvent, selectedPolicyRole)"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.CommissionWriteoff"
+                    formatType="currency"
+                    id="writeOff"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.Writeoff&quot;)"
+                    value="itemEvent.CommissionWriteoff"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.DirectBillEarned"
+                    formatType="currency"
+                    id="directBillEarned"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.DirectBillEarned&quot;)"
+                    value="itemEvent.DirectBillEarned"/>
+                  <TextCell
+                    action="Multicurrency_ProducerStatement.go(itemEvent.Statement)"
+                    actionAvailable="itemEvent.Statement != null"
+                    id="eventTxnStatement"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.StatementNumber&quot;)"
+                    value="itemEvent.Statement  "
+                    valueType="entity.ProducerStatement"/>
+                  <MonetaryAmountCell
+                    actionAvailable="itemEvent.Transaction != null"
+                    currency="invoiceItem.Currency"
+                    footerSumValue="itemEvent.AgencyBillRetained"
+                    formatType="currency"
+                    id="agencyBillRetained"
+                    label="DisplayKey.get(&quot;Web.InvoiceItemDetailPopup.AgencyBillRetained&quot;)"
+                    value="itemEvent.AgencyBillRetained"
+                    valueVisible="invoiceUtil.isReserveAndPaidVisibleOnPaymentEvent(itemEvent, selectedPolicyRole)"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </ListViewInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </PanelRef>
+  </PanelSet>
+</PCF>

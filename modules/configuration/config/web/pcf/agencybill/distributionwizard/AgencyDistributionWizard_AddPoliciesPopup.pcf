@@ -1,0 +1,270 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    id="AgencyDistributionWizard_AddPoliciesPopup"
+    returnType="PolicyPeriod[]"
+    title="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyDistributionWizard_AddPoliciesPopup(wizardState : gw.agencybill.AgencyDistributionWizardHelper)"/>
+    <Variable
+      name="wizardState"
+      type="gw.agencybill.AgencyDistributionWizardHelper"/>
+    <Variable
+      initialValue="AgencyCycleDistPrefill.TC_UNPAID"
+      name="prefill"
+      type="AgencyCycleDistPrefill"/>
+    <Screen>
+      <!-- Regarding SearchMethods.validateAndSearch: The 2nd parameter controls the search mode of all associated contact fields. -->
+      <SearchPanel
+        cachingEnabled="false"
+        criteriaName="searchCriteria"
+        id="SpecificPoliciesPanelSet"
+        resultCachingEnabled="false"
+        resultsName="foundPolicies"
+        search="doSearch(searchCriteria)"
+        searchCriteria="createSearchCriteria()"
+        searchCriteriaType="gw.search.PolicyPeriodSearchCriteria"
+        searchResultsType="gw.api.database.IQueryBeanResult&lt;PolicyPeriod&gt;">
+        <PanelRef>
+          <Toolbar>
+            <CheckedValuesToolbarButton
+              flags="any Row"
+              id="SelectPolicies"
+              iterator="PoliciesIterator"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.Title&quot;)"
+              pickValue="CheckedValues"
+              visible="wizardState.AgencyCycleDistView == null"/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="addItemsFromSelectedPolicies(CheckedValues, false, searchCriteria); "
+              flags="any Row"
+              id="AllPoliciesWithAllItems"
+              iterator="PoliciesIterator"
+              label="DisplayKey.get(&quot;Web.AddPoliciesPopup.AddPoliciesWithAllItems&quot;)"
+              visible="wizardState.AgencyCycleDistView != null //only visible if coming from DistributionScreen"/>
+            <CheckedValuesToolbarButton
+              allCheckedRowsAction="addItemsFromSelectedPolicies(CheckedValues, true, searchCriteria)"
+              flags="any Row"
+              id="AddPoliciesWithBilledAndDueItems"
+              iterator="PoliciesIterator"
+              label="DisplayKey.get(&quot;Web.AddPoliciesPopup.AddPoliciesWithBilledAndDueItems&quot;)"
+              visible="wizardState.AgencyCycleDistView != null //only visible if coming from DistributionScreen"/>
+            <ToolbarButton
+              action="CurrentLocation.cancel()"
+              id="cancel"
+              label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+          </Toolbar>
+          <DetailViewPanel
+            visible="wizardState.AgencyCycleDistView != null //only visible if coming from DistributionScreen">
+            <InputColumn>
+              <RangeInput
+                editable="true"
+                id="Prefill"
+                label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.Prefill&quot;)"
+                required="true"
+                value="prefill"
+                valueRange="new AgencyCycleDistPrefill[]{AgencyCycleDistPrefill.TC_UNPAID, AgencyCycleDistPrefill.TC_ZERO}"
+                valueType="typekey.AgencyCycleDistPrefill"
+                visible="wizardState.AgencyCycleDistView != null //only visible if coming from DistributionScreen"/>
+              <InputDivider/>
+            </InputColumn>
+            <InputColumn/>
+          </DetailViewPanel>
+        </PanelRef>
+        <DetailViewPanel>
+          <InputColumn>
+            <Label
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.SearchCriteriaHeader&quot;)"/>
+          </InputColumn>
+        </DetailViewPanel>
+        <DetailViewPanel>
+          <Variable
+            initialValue="new gw.api.web.account.AccountSearchConverter()"
+            name="accountSearchConverter"
+            type="gw.api.web.account.AccountSearchConverter"/>
+          <InputColumn>
+            <RangeRadioInput
+              editable="true"
+              id="PayerType"
+              label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.AccountOrProducerPayer&quot;)"
+              required="false"
+              value="searchCriteria.PayerType"
+              valueRange="gw.search.PolicyPeriodSearchCriteria.PayerTypeEnum.AllValues"
+              valueType="gw.search.PolicyPeriodSearchCriteria.PayerTypeEnum"
+              visible="wizardState.AgencyCycleDistView != null">
+              <PostOnChange
+                deferUpdate="false"/>
+            </RangeRadioInput>
+            <InputSet
+              id="PayerInputSet">
+              <PickerInput
+                editable="true"
+                id="PayerAccount"
+                inputConversion="accountSearchConverter.getAccount(VALUE)"
+                label="DisplayKey.get(&quot;Web.AddInvoiceItemsPopup.PayerAccount&quot;)"
+                pickLocation="AccountSearchPopup.push()"
+                value="searchCriteria.PayerAccount"
+                valueType="entity.Account"
+                visible="searchCriteria.PayerTypeIsAccount"/>
+              <TextInput
+                id="PayerProducer"
+                label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PayerProducer&quot;)"
+                value="searchCriteria.PayerProducer"
+                valueType="entity.Producer"
+                visible="searchCriteria.PayerTypeIsProducer"/>
+            </InputSet>
+            <PickerInput
+              editable="true"
+              id="OwnerAccount"
+              inputConversion="accountSearchConverter.getAccount(VALUE)"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.OwnerAccount&quot;)"
+              pickLocation="AccountSearchPopup.push()"
+              value="searchCriteria.OwnerAccount"
+              valueType="entity.Account"/>
+          </InputColumn>
+          <InputColumn>
+            <TextInput
+              editable="true"
+              id="PolicyNumber"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PolicyNumber&quot;)"
+              value="searchCriteria.PolicyNumber"/>
+            <TypeKeyInput
+              editable="true"
+              id="Product"
+              label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.Product&quot;)"
+              value="searchCriteria.Product"
+              valueType="typekey.LOBCode"/>
+          </InputColumn>
+        </DetailViewPanel>
+        <DetailViewPanel>
+          <InputColumn>
+            <!-- DON NOT reference this file directly, but use SearchAndResetInputSet or SearchOnlyInputSet instead -->
+            <InputSet
+              id="SearchLinksInputSet">
+              <ContentInput
+                id="searchBtns"
+                labelAbove="true">
+                <Link
+                  action="gw.api.util.SearchUtil.search()"
+                  default="true"
+                  id="Search"
+                  label="DisplayKey.get(&quot;Button.Search&quot;)"
+                  shortcut="S"
+                  styleClass="bigButton"/>
+                <Link
+                  action="gw.api.util.SearchUtil.reset()"
+                  id="Reset"
+                  label="DisplayKey.get(&quot;Button.Reset&quot;)"
+                  shortcut="R"
+                  styleClass="bigButton"/>
+              </ContentInput>
+            </InputSet>
+          </InputColumn>
+        </DetailViewPanel>
+        <PanelRef>
+          <Toolbar/>
+          <ListViewPanel>
+            <RowIterator
+              editable="false"
+              elementName="policy"
+              hasCheckBoxes="true"
+              id="PoliciesIterator"
+              value="foundPolicies"
+              valueType="gw.api.database.IQueryBeanResult&lt;entity.PolicyPeriod&gt;">
+              <ToolbarFlag
+                name="Row"/>
+              <Row>
+                <TextCell
+                  action="PolicySummary.push(policy)"
+                  id="PolicyNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.PolicyNumber&quot;)"
+                  sortOrder="1"
+                  value="policy.PolicyNumberLong"/>
+                <TextCell
+                  action="AccountSummaryPopup.push(policy.Policy.Account)"
+                  id="AccountNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.AccountNumber&quot;)"
+                  value="policy.Policy.Account.AccountNumber"/>
+                <TypeKeyCell
+                  id="Product"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.Product&quot;)"
+                  value="policy.Policy.LOBCode"
+                  valueType="typekey.LOBCode"/>
+                <TextCell
+                  id="PaymentStatus"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.PaymentStatus&quot;)"
+                  value="getPolicyDelinquencyStatusDescription(policy)"/>
+                <DateCell
+                  enableSort="false"
+                  id="EffectiveDate"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.EffectiveDate&quot;)"
+                  value="policy.EffectiveDate"/>
+                <DateCell
+                  enableSort="false"
+                  id="ExpirationDate"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.ExpirationDate&quot;)"
+                  value="policy.ExpirationDate"/>
+                <TextCell
+                  id="Producer"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.Producer&quot;)"
+                  value="policy.PrimaryPolicyCommission.ProducerCode.Producer"
+                  valueType="entity.Producer"/>
+                <TextCell
+                  id="ProducerCode"
+                  label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPoliciesPopup.PoliciesLV.ProducerCode&quot;)"
+                  value="policy.PrimaryPolicyCommission.ProducerCode.Code"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </PanelRef>
+      </SearchPanel>
+    </Screen>
+    <Code><![CDATA[uses gw.search.InvoiceItemQueryHelper.DistributionTypeEnum
+uses gw.search.PolicyPeriodSearchCriteria.SearchContextEnum
+uses gw.search.PolicyPeriodSearchCriteria
+
+function createSearchCriteria() : gw.search.PolicyPeriodSearchCriteria {
+  var distributionType = wizardState.IsPromise ?
+    DistributionTypeEnum.Promise :
+    DistributionTypeEnum.Payment
+  var searchContext = wizardState.AgencyCycleDistView != null ? 
+    SearchContextEnum.AnyPolicy : //DistributionScreen
+    SearchContextEnum.PoliciesOnGivenStatements //MoneyDetails Screen
+    
+  var searchCriteria = new gw.search.PolicyPeriodSearchCriteria(distributionType, searchContext, wizardState.MoneySetup.Producer)
+  if (wizardState.AgencyCycleDistView != null) { //DistributionScreen
+    searchCriteria.InvoiceItemsToExclude = wizardState.AgencyCycleDistView.AgencyCycleDist.DistItems.map(\ di -> di.InvoiceItem)
+  } else { //MoneyDetails Screen
+    searchCriteria.StatementInvoices = wizardState.MoneySetup.DistributeToStatements
+  }
+  return searchCriteria
+}
+
+function doSearch(searchCriteria : gw.search.PolicyPeriodSearchCriteria) : gw.api.database.IQueryBeanResult<PolicyPeriod>  {
+  return gw.search.SearchMethods.validateAndSearch(searchCriteria) 
+}
+
+function addItemsFromSelectedPolicies(policyPeriods : PolicyPeriod[], filterByStatusIsBilledOrDue : boolean, policyPeriodSearchCriteria : PolicyPeriodSearchCriteria) {
+  var searchCriteria = new gw.search.InvoiceItemSearchCriteria()
+  searchCriteria.IncludeOnlyBilledAndDueItems = filterByStatusIsBilledOrDue
+  searchCriteria.PayingProducer = wizardState.MoneySetup.Producer
+  if (policyPeriodSearchCriteria.PayerTypeIsAccount && policyPeriodSearchCriteria.PayerAccount != null) {
+    searchCriteria.PayerIsAnAccount = true
+    searchCriteria.PayerAccountNumber = policyPeriodSearchCriteria.PayerAccount.AccountNumber
+  } else if (policyPeriodSearchCriteria.PayerTypeIsProducer) {
+    searchCriteria.PayerIsAnAccount = false
+    searchCriteria.PayerProducerName = wizardState.MoneySetup.Producer.Name
+  }
+  searchCriteria.DistributionTypeIsPromise = wizardState.IsPromise
+  searchCriteria.restrictToInvoiceItemsOnPolicyPeriods(policyPeriods)
+  var invoiceItems = searchCriteria.performSearch(wizardState.AgencyCycleDistView.AgencyCycleDist).map(\ ii -> ii)
+  wizardState.AgencyCycleDistView.addInvoiceItems(invoiceItems?.toTypedArray(), prefill)
+  CurrentLocation.commit()
+}
+
+function getPolicyDelinquencyStatusDescription(policyPeriod : PolicyPeriod) : String {
+  return policyPeriod.Delinquent ? DisplayKey.get("Web.AccountPoliciesLV.PastDue") : DisplayKey.get("Web.AccountPoliciesLV.GoodStanding")
+}]]></Code>
+  </Popup>
+</PCF>

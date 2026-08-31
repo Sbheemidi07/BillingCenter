@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  ChargeTransaction and subtypes  ============================================================================================================ -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base type for charge related transactions."
+  displayName="Charge Transaction"
+  entity="ChargeTransaction"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ChargeTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeTransactionImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeTransactionImpl"/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

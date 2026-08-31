@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  table="batchpaymententry"
+  desc="An entry for the Payment Batch"
+  type="editable"
+  entity="BatchPaymentEntry"
+  loadable="false">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.BatchPaymentEntryPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentEntryImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.BatchPaymentEntryInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentEntryImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentEntryImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.payment.impl.BatchPaymentEntryImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="PaymentReceipt"/>
+  <column
+    name="Description"
+    nullok="true"
+    type="mediumtext"/>
+  <column
+    desc="The date of the payment"
+    name="PaymentDate"
+    nullok="false"
+    type="datetime"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The related account"
+    fkentity="Account"
+    name="Account"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="InvoiceID"
+    desc="The related invoice"
+    fkentity="Invoice"
+    name="Invoice"
+    nullok="true"
+    archivingOwner="source"/>
+  <typekey
+    default="Payment"
+    desc="Is this payment entry a normal or suspense payment?"
+    name="PaymentType"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    typelist="MultiPaymentType"/>
+  <column
+    desc="Future account number for suspense payment"
+    name="AccountNumber"
+    nullok="true"
+    type="shorttext"/>
+  <column
+    desc="Future policy number for suspense payment"
+    name="PolicyNumber"
+    nullok="true"
+    type="shorttext"/>
+  <foreignkey
+    columnName="BatchPaymentID"
+    desc="The related batch-payment"
+    fkentity="BatchPayment"
+    name="BatchPayment"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="The related policy period"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="true"
+    archivingOwner="source"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The producer that the payment is coming from."
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"/>
+  <foreignkey
+    columnName="SuspensePaymentID"
+    desc="Reference to posted suspense payment. Null unless and until underlying suspense payment was posted."
+    exportable="false"
+    fkentity="SuspensePayment"
+    name="SuspensePayment"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="PaymentMoneyReceivedID"
+    desc="Reference to payment money received. Null unless and until underlying payment money received was posted."
+    exportable="false"
+    fkentity="PaymentMoneyReceived"
+    name="PaymentMoneyReceived"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.payment.BatchPaymentEntryDBCheckBuilder"/>
+</entity>

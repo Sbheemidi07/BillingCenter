@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context on a collateral requirement segregate transaction"
+  entity="CollReqTransferContext"
+  supertype="CollReqContext">
+  <foreignkey
+    columnName="SourceCollReqID"
+    desc="The collateral requirement that was the source of the funds"
+    fkentity="CollateralRequirement"
+    name="SourceCollReq"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

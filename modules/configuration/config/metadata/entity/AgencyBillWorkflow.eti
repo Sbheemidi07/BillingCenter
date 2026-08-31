@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Workflow for AgencyBill"
+  entity="AgencyBillWorkflow"
+  final="false"
+  supertype="BCWorkflow">
+  <implementsEntity
+    name="BCAssignable"/>
+  <foreignkey
+    columnName="AgencyCycleProcessID"
+    desc="blah"
+    fkentity="AgencyCycleProcess"
+    name="AgencyCycleProcess"
+    nullok="false"/>
+  <events/>
+</subtype>

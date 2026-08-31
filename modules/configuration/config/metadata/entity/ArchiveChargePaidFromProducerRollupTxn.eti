@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A producer paid &amp; retained commission rollup transaction for an archived PolicyPeriod."
+  displayName="Archived Charge Paid from Producer"
+  entity="ArchiveChargePaidFromProducerRollupTxn"
+  final="true"
+  setterScriptability="doesNotExist"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveChargePaidFromProducerRollupTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveChargePaidFromProducerRollupTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.archive.ArchiveChargePaidFromProducerRollupTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.archive.impl.ArchiveChargePaidFromProducerRollupTxnImpl"/>
+  <onetoone
+    desc="Related archive commission retained rollup context."
+    fkentity="ArchiveChargePaidFromProducerRollupCtx"
+    name="RollupContext"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="CommissionAmount"
+    desc="The total commission retained."
+    name="CommissionAmount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+</subtype>

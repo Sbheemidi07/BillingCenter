@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterCancel="UserDetailPage.go(User)"
+    afterCommit="UserDetailPage.go(User)"
+    canEdit="perm.User.edit and perm.System.useradmin"
+    canVisit="perm.User.view"
+    id="UserDetailPage"
+    parent="Admin()"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.Admin.UserDetail&quot;, User.DisplayName)">
+    <LocationEntryPoint
+      signature="UserDetailPage(User : User)"/>
+    <Variable
+      name="User"
+      type="User"/>
+    <ScreenRef
+      def="UserDetailScreen(User)"/>
+  </Page>
+</PCF>

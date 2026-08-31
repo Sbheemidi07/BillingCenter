@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ToolbarButtonSet
+    id="DelinquencyPlanCloneToolbarButtonSet"
+    mode="default">
+    <Require
+      name="delinquencyPlan"
+      type="DelinquencyPlan"/>
+    <ToolbarButton
+      action="CloneDelinquencyPlan.go(delinquencyPlan, false)"
+      hideIfEditable="true"
+      id="Clone"
+      label="DisplayKey.get(&quot;Web.DelinquencyPlanDetailScreen.Clone&quot;)"
+      visible="perm.System.delplancreate"></ToolbarButton>
+  </ToolbarButtonSet>
+</PCF>

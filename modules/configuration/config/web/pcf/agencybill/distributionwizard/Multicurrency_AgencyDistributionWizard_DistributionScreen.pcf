@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_AgencyDistributionWizard_DistributionScreen">
+    <Require
+      name="wizardState"
+      type="gw.agencybill.Multicurrency_AgencyDistributionWizardHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+      <ToolbarDivider/>
+      <ToolbarButton
+        action="wizardState.validateAmountToApply(); wizardState.save(CurrentLocation as pcf.api.Wizard);"
+        available="!wizardState.AgencyCycleDistView.AgencyCycleDist.Modifying"
+        id="SavePayment"
+        label="DisplayKey.get(&quot;Button.Save&quot;)"
+        shortcut="S"/>
+      <ToolbarDivider/>
+      <ToolbarButton
+        action="AgencySuspenseItemsPopup.push( wizardState.AgencyCycleDistView.AgencyCycleDist, true )"
+        id="SuspenseItems"
+        label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.SuspenseItems&quot;)"
+        shortcut="P"/>
+    </Toolbar>
+    <AlertBar
+      id="FrozenDistItemAlert"
+      label="DisplayKey.get(&quot;Web.ModifyAgencyBillPayment.FrozenAlert&quot;)"
+      visible="wizardState.IsDitributingDistWithFrozenDistItemsByPolicy"/>
+    <PanelRef
+      def="AgencyDistributionWizard_DistributionInfoPanelSet(wizardState)"/>
+    <PanelRef
+      def="Multicurrency_AgencyDistItemsLV(wizardState.AgencyCycleDistView, wizardState)"
+      id="AgencyDistItemsPanel"
+      mode="wizardState.DistributeBy == gw.agencybill.AgencyDistributionWizardHelper.DistributeByEnum.ITEM ? &quot;item&quot; : &quot;policy&quot;">
+      <Toolbar>
+        <ToolbarButton
+          action="AgencyBillAddInvoiceItemsPopup.push(wizardState)"
+          id="AddItems"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddItems&quot;)"
+          shortcut="A"
+          visible="gw.agencybill.AgencyDistributionWizardHelper.DistributeByEnum.ITEM.equals(wizardState.DistributeBy)"/>
+        <ToolbarButton
+          action="Multicurrency_AgencyDistributionWizard_AddPoliciesPopup.push(wizardState)"
+          id="AddPolicies"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.AddPolicies&quot;)"
+          shortcut="A"
+          visible="gw.agencybill.AgencyDistributionWizardHelper.DistributeByEnum.POLICY.equals(wizardState.DistributeBy) "/>
+        <ToolbarRangeInput
+          id="DistributeBy"
+          label="DisplayKey.get(&quot;Web.AgencyDistributionWizard.Step.Distribution.Toolbar.DistributeBy&quot;)"
+          required="true"
+          value="wizardState.DistributeBy"
+          valueRange="wizardState.DistributeByValues"
+          valueType="gw.agencybill.AgencyDistributionWizardHelper.DistributeByEnum">
+          <PostOnChange/>
+        </ToolbarRangeInput>
+      </Toolbar>
+    </PanelRef>
+  </Screen>
+</PCF>

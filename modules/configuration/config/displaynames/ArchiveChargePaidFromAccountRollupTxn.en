@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<Entity
+  name="ArchiveChargePaidFromAccountRollupTxn">
+  <Columns>
+    <Column
+      beanPath="ArchiveChargePaidFromAccountRollupTxn.ChargePattern"
+      displayName="true"
+      name="ChargePattern"/>
+    <Column
+      beanPath="ArchiveChargePaidFromAccountRollupTxn.DebitLineItems"
+      name="DebitLineItems"/>
+    <Column
+      beanPath="ArchiveChargePaidFromAccountRollupTxn.CreditLineItems"
+      name="CreditLineItems"/>
+  </Columns>
+  <DisplayName
+    type="Long"><![CDATA[
+var Account = (!DebitLineItems.IsEmpty && DebitLineItems.single().TAccount.Owner typeis Account) ? DebitLineItems.single().TAccount.Owner :
+    ((!CreditLineItems.IsEmpty && CreditLineItems.single().TAccount.Owner typeis Account) ? CreditLineItems.single().TAccount.Owner : null) as Account
+return gw.api.locale.DisplayKey.get('DisplayName.ArchiveChargePaidFromAccountRollupTxn', ChargePattern, Account)]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[gw.api.locale.DisplayKey.get('DisplayName.ArchiveChargePaidFromAccountRollupTxn.Short')]]></DisplayName>
+  <DisplayName><![CDATA[
+var Account = (!DebitLineItems.IsEmpty && DebitLineItems.single().TAccount.Owner typeis Account) ? DebitLineItems.single().TAccount.Owner :
+    ((!CreditLineItems.IsEmpty && CreditLineItems.single().TAccount.Owner typeis Account) ? CreditLineItems.single().TAccount.Owner : null) as Account
+return gw.api.locale.DisplayKey.get('DisplayName.ArchiveChargePaidFromAccountRollupTxn', ChargePattern, Account)]]></DisplayName>
+</Entity>

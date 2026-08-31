@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains the foreign key to the Credit Reversal bean"
+  entity="CreditReversalAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="CreditReversalID"
+    desc="The associated approvable bean."
+    fkentity="CreditReversal"
+    name="CreditReversal"
+    nullok="false"/>
+</subtype>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="PolicySummaryFinancialsDV"
+    mode="AgencyBill">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="summaryHelper"
+      type="gw.web.policy.PolicySummaryHelper"/>
+    <InputColumn>
+      <ContentInput
+        labelAbove="true">
+        <Link
+          icon="&quot;info&quot;"
+          iconType="svgFileName"
+          id="ProducerInfoIcon"/>
+        <Link
+          id="ProducerInfoText"
+          label="DisplayKey.get(&quot;Web.PolicySummary.Financials.Producer&quot;)"/>
+      </ContentInput>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

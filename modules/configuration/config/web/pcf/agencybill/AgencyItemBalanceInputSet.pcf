@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="AgencyItemBalanceInputSet">
+    <Require
+      name="invoiceItem"
+      type="InvoiceItem"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="UnpaidAmount"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Gross&quot;)"
+      value="invoiceItem.GrossUnsettledAmount"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="CommissionBasis"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.CommissionBasis&quot;)"
+      value="invoiceItem.commissionablePortionOf(invoiceItem.GrossUnsettledAmount).toMonetaryAmount(invoiceItem.Currency)"/>    
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="UnsettledCommission"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Commission&quot;)"
+      value="invoiceItem.UnsettledCommission"/>
+    <TextInput
+      align="right"
+      formatType="general"
+      id="CommissionPercentage"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.CommissionPercentage&quot;)"
+      outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 3)"
+      value="invoiceItem.UnsettledCommission.percentageOfAsBigDecimal(invoiceItem.commissionablePortionOf(invoiceItem.GrossUnsettledAmount).toMonetaryAmount(invoiceItem.Currency))"
+      valueType="java.math.BigDecimal"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="Net"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Net&quot;)"
+      value="invoiceItem.NetAmountUnsettled"/>
+  </InputSet>
+</PCF>

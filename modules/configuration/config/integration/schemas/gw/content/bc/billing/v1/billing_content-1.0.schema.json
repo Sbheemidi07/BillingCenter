@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.content.bc.common.v1.common_content-1.0",
+    "gw.core.bc.billing.v1.billing_core-1.0"
+  ],
+  "definitions": {
+    "Account": {
+      "type": "object",
+      "properties": {
+        "accountNameKanji": {
+          "title": "Account name kanji",
+          "description": "The name of this account in kanji. Used only for Japanese and will be null otherwise.",
+          "type": "string",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.6.0"
+        }
+      }
+    }
+  }
+}

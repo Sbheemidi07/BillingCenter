@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued on policy closure for producer codes earning policy-level incentives. Adds funds to CommissionExpense and CommissionPayable."
+  displayName="Policy Incentives Earned"
+  entity="PolicyIncentivesEarned"
+  supertype="CommissionEarned">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.PolicyIncentivesEarnedImpl"/>
+</subtype>

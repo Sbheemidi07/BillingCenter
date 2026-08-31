@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    canVisit="perm.Transaction.cashtx"
+    cancelWarning="DisplayKey.get(&quot;Web.NewTransferWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="AccountNewTransferWizard">
+    <LocationEntryPoint
+      signature="AccountNewTransferWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="createNewFundsTransferUtil()"
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Label&quot;)"
+      screen="TransferDetailsScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Title&quot;)"/>
+    <WizardStep
+      allowFinish="fundsTransferUtil.getTransferTargets().length &gt; 0"
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Label&quot;)"
+      onExit="fundsTransferUtil.setSources(); validateTransferAmount(); fundsTransferUtil.createTransfers();"
+      screen="TransferConfirmationScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Title&quot;)"/>
+    <Code><![CDATA[function createNewFundsTransferUtil() : gw.api.web.transaction.FundsTransferUtil {
+  fundsTransferUtil = new gw.api.web.transaction.FundsTransferUtil();
+  fundsTransferUtil.addToTransfers(new FundsTransfer(account.Currency))
+  fundsTransferUtil.SourceOwner = account;
+  return fundsTransferUtil;
+}
+
+function validateTransferAmount() {
+  if (!fundsTransferUtil.validateAmounts()) {
+    throw new gw.api.util.DisplayableException(DisplayKey.get("Web.NewTransferWizard.InsufficientUnappliedFundsForTransfer"))
+  }
+}]]></Code>
+  </Wizard>
+</PCF>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  LowBalanceMethod  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Methods available for handling low-balance invoices"
+  final="true"
+  name="LowBalanceMethod">
+  <typecode
+    code="carryforward"
+    desc="Carry Forward"
+    name="Carry Forward"/>
+  <typecode
+    code="writeoff"
+    desc="Write Off"
+    name="Write Off"/>
+</typelist>

@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the types of events that can occur on an InvoiceItem"
+  name="ItemEventType">
+  <typecode
+    code="charged"
+    desc="Item Charged"
+    name="Item Charged"/>
+  <typecode
+    code="reversal"
+    desc="Item Created as Reversal"
+    name="Item Created as Reversal"/>
+  <typecode
+    code="onset"
+    desc="Item Created as Onset"
+    name="Item Created as Onset"/>
+  <typecode
+    code="billed"
+    desc="Item Billed"
+    name="Item Billed"/>
+  <typecode
+    code="due"
+    desc="Item Made Due"
+    name="Item Made Due"/>
+  <typecode
+    code="earned"
+    desc="Commission Earned"
+    name="Commission Earned"/>
+  <typecode
+    code="cmsnPayment"
+    desc="DB Commission Payment"
+    name="DB Commission Payment"
+    retired="true"/>
+  <typecode
+    code="assigned"
+    desc="Item Assigned to Payer"
+    name="Item Assigned to Payer"/>
+  <typecode
+    code="pointInTime"
+    desc="Point-in-Time Transfer to ProducerCode"
+    name="Point-in-Time Transfer to ProducerCode"/>
+  <typecode
+    code="retroactive"
+    desc="Retroactive Transfer to ProducerCode"
+    name="Retroactive Transfer to ProducerCode"/>
+  <typecode
+    code="payment"
+    desc="Payment Received"
+    name="Payment Received"/>
+  <typecode
+    code="paymentReversed"
+    desc="Payment Reversed"
+    name="Payment Reversed"/>
+  <typecode
+    code="writeoff"
+    desc="Charge Written Off"
+    name="Charge Written Off"/>
+  <typecode
+    code="writeoffRev"
+    desc="Charge Written Off Reversed"
+    name="Charge Written Off Reversed"/>
+  <typecode
+    code="cmsnWriteoff"
+    desc="Commission Written Off"
+    name="Commission Written Off"/>
+  <typecode
+    code="cmsnWriteoffRev"
+    desc="Commission Written Off Reversed"
+    name="Commission Written Off Reversed"/>
+  <typecode
+    code="cmsnWriteoffMovedFrom"
+    desc="Commission Writeoff Moved From Invoice Item"
+    name="Commission Writeoff Moved From Invoice Item"/>
+  <typecode
+    code="cmsnWriteoffMovedTo"
+    desc="Commission Writeoff Moved To Invoice Item"
+    name="Commission Writeoff Moved To Invoice Item"/>
+  <typecode
+    code="rateChange"
+    desc="Commission Rate Change"
+    name="Commission Rate Change"/>
+  <typecode
+    code="paymentMovedFrom"
+    desc="This type is used to describe an event where a payment from another invoice item was moved onto the event's invoice item."
+    name="Payment Moved From Invoice Item"/>
+  <typecode
+    code="paymentMovedTo"
+    desc="This type is used to describe an event where a payment on the event's invoice item was moved to another invoice item."
+    name="Payment Moved To Invoice Item"/>
+  <typecode
+    code="commissionMovedTo"
+    desc="Commission Payable Moved"
+    name="Commission Payable Moved"/>
+  <typecode
+    code="commissionMovedFrom"
+    desc="Commission Payable Moved"
+    name="Commission Payable Moved"/>
+  <typecode
+    code="moved"
+    desc="Item Moved to a new invoice"
+    name="Item Moved to Invoice"/>
+  <typecode
+    code="reversed"
+    desc="Item Reversed"
+    name="Item Reversed"/>
+  <typecode
+    code="cmsnReserved"
+    desc="Commission Reserved"
+    name="Commission Reserved"/>
+  <typecode
+    code="cmsnReversed"
+    desc="Commission Reversed"
+    name="Commission Reversed"/>
+  <typecode
+    code="amountChanged"
+    desc="Item Gross Amount Changed"
+    name="Item Gross Amount Changed"/>
+  <typecode
+    code="itemAdded"
+    desc="Item Added"
+    name="Item Added"/>
+  <typecode
+    code="paymentPlanRefactor"
+    desc="Item Created by Payment Plan Refactor"
+    name="Item Created by Payment Plan Refactor"/>
+  <typecode
+    code="cmsnRedistributed"
+    desc="Commission Redistributed Across Items"
+    name="Commission Redistributed Across Items"/>
+</typelist>

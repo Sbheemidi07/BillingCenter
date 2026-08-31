@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="policyTransfer.executeTransfer()"
+    cancelWarning="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    desc="r5448 Producer PolicyPeriod Transfer"
+    id="TransferProducerPoliciesWizard">
+    <LocationEntryPoint
+      signature="TransferProducerPoliciesWizard(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <!-- Helper object -->
+    <Variable
+      initialValue="newPolicyTransfer()"
+      name="policyTransfer"
+      type="entity.PolTransferByProdCode"/>
+    <WizardStep
+      id="SelectProducer"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Producer.Label&quot;)"
+      screen="TransferPolicyProducerScreen(policyTransfer, producer)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Producer.Title&quot;)"/>
+    <WizardStep
+      id="SelectPolicies"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Policies.Label&quot;)"
+      screen="TransferPolicyPoliciesScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Policies.Title&quot;)"/>
+    <WizardStep
+      id="SelectNew"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.New.Label&quot;)"
+      screen="TransferPolicyNewScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.New.Title&quot;)"/>
+    <WizardStep
+      id="Confirmation"
+      label="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Confirmation.Label&quot;)"
+      screen="TransferPolicyConfirmationScreen(policyTransfer)"
+      title="DisplayKey.get(&quot;Web.TransferProducerPoliciesWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function newPolicyTransfer() : PolTransferByProdCode {
+      var tpolicy = new PolTransferByProdCode(producer.Currency);
+      tpolicy.CommissionTransferOption = CommissionTransferOption.TC_POINTINTIME;
+      return tpolicy;
+    }]]></Code>
+  </Wizard>
+</PCF>

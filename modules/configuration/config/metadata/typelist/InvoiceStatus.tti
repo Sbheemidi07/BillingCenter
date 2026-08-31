@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  InvoiceStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="The status of an invoice"
+  final="true"
+  name="InvoiceStatus">
+  <typecode
+    code="billed"
+    desc="Billed"
+    name="Billed"/>
+  <typecode
+    code="carriedforward"
+    desc="Carried Forward"
+    name="Carried Forward"/>
+  <typecode
+    code="due"
+    desc="Due"
+    name="Due"/>
+  <typecode
+    code="planned"
+    desc="Planned"
+    name="Planned"/>
+  <typecode
+    code="writtenoff"
+    desc="Written Off"
+    name="Written Off"/>
+</typelist>

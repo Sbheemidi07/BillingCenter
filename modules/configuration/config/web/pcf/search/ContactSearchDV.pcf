@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ContactSearchDV">
+    <Require
+      name="searchCriteria"
+      type="ContactSearchCriteria"/>
+    <Variable
+      initialValue="new gw.api.address.ContactSearchAddressOwner(searchCriteria)"
+      name="addressOwner"
+      recalculateOnRefresh="true"
+      type="gw.api.address.AddressOwner"/>
+    <InputColumn>
+      <Label
+        id="ContactCriteria"
+        label="DisplayKey.get(&quot;Web.AddressCriteriaSearchDV.SearchCriteria&quot;)"/>
+      <RangeInput
+        editable="true"
+        id="ContactType"
+        label="DisplayKey.get(&quot;Web.ContactDetail.Type&quot;)"
+        required="true"
+        value="searchCriteria.ContactSubtype"
+        valueRange="{typekey.Contact.TC_COMPANY, typekey.Contact.TC_PERSON}"
+        valueType="typekey.Contact">
+        <PostOnChange/>
+      </RangeInput>
+      <InputSetRef
+        def="NameInputSet(new gw.api.name.SearchNameOwner(searchCriteria))"
+        mode="(searchCriteria.ContactSubtype == typekey.Contact.TC_PERSON) ? &quot;Person&quot; : &quot;Contact&quot;"/>
+      <TextInput
+        editable="true"
+        id="TaxID"
+        label="searchCriteria.ContactSubtype == typekey.Contact.TC_PERSON ? DisplayKey.get(&quot;Web.ContactDetail.Name.TaxID.SSN&quot;) : DisplayKey.get(&quot;Web.ContactDetail.Name.TaxID.EIN&quot;)"
+        value="searchCriteria.TaxID"/>
+      <InputSetRef
+        def="GlobalAddressInputSet(addressOwner)"
+        id="globalAddressContainer"
+        mode="gw.api.address.AddressCountrySettings.getSettings(addressOwner.SelectedCountry).PCFMode"
+        widgets="globalAddressContainer"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

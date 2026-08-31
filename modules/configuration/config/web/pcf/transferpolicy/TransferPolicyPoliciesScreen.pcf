@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="TransferPolicyPoliciesScreen">
+    <Require
+      name="policyTransfer"
+      type="PolTransferByProdCode"/>
+    <Variable
+      initialValue="policyTransfer.SourceProducerCode.OpenCurrentlyRelatedPolicyPeriods"
+      name="availablePolicyPeriods"
+      type="gw.api.database.IQueryBeanResult&lt;PolicyPeriod&gt;"/>
+    <Toolbar>
+      <ToolbarButton
+        action="CurrentLocation.cancel()"
+        id="Cancel"
+        label="DisplayKey.get(&quot;Button.Cancel&quot;)"/>
+      <ToolbarDivider/>
+      <ToolbarButton
+        action="(CurrentLocation as pcf.api.Wizard).previous()"
+        id="Previous"
+        label="DisplayKey.get(&quot;Button.Previous&quot;)"/>
+      <CheckedValuesToolbarButton
+        allCheckedRowsAction="selectPolicyPeriods(CheckedValues)"
+        id="Next"
+        iterator="TransferPolicyPoliciesLV"
+        label="DisplayKey.get(&quot;Button.Next&quot;)"/>
+    </Toolbar>
+    <DetailViewPanel
+      id="pagetwoDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.TransferPolicyPolicies.ProducerInformation&quot;)"/>
+        <TextInput
+          id="producer"
+          label="DisplayKey.get(&quot;Web.TransferPolicyPolicies.Producer&quot;)"
+          value="policyTransfer.SourceProducerCode.Producer"
+          valueType="entity.Producer"/>
+        <TextInput
+          id="producerCode"
+          label="DisplayKey.get(&quot;Web.TransferPolicyPolicies.ProducerCode&quot;)"
+          value="policyTransfer.SourceProducerCode.Code"/>
+        <ListViewInput
+          boldLabel="true"
+          editable="true"
+          label="DisplayKey.get(&quot;Web.TransferPolicyPolicies.Policies&quot;)"
+          labelAbove="true">
+          <Toolbar/>
+          <ListViewPanel
+            editable="true"
+            id="TransferPolicyPoliciesLV">
+            <RowIterator
+              editable="false"
+              elementName="policyPeriod"
+              hasCheckBoxes="true"
+              value="availablePolicyPeriods"
+              valueType="gw.api.database.IQueryBeanResult&lt;entity.PolicyPeriod&gt;">
+              <Row>
+                <TextCell
+                  action="PolicySummary.push(policyPeriod)"
+                  footerLabel="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.Total&quot;)"
+                  id="PolicyNumber"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.PolicyNumber&quot;)"
+                  sortBy="policyPeriod.PolicyNumber, policyPeriod.TermNumber"
+                  value="policyPeriod.DisplayName"/>
+                <TypeKeyCell
+                  id="Product"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.Product&quot;)"
+                  value="policyPeriod.Policy.Account.Segment"
+                  valueType="typekey.AccountSegment"/>
+                <TextCell
+                  enableSort="false"
+                  id="Role"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.Role&quot;)"
+                  value="formatRoles(policyPeriod)"/>
+                <TextCell
+                  action="AccountSummaryPopup.push(policyPeriod.Policy.Account)"
+                  id="Account"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.AccountNumber&quot;)"
+                  value="policyPeriod.Policy.Account.AccountNumber"/>
+                <TextCell
+                  id="Insured"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.Insured&quot;)"
+                  value="policyPeriod.Policy.Account.AccountNameLocalized"/>
+                <DateCell
+                  id="EffectiveDate"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.EffectiveDate&quot;)"
+                  value="policyPeriod.PolicyPerEffDate"/>
+                <DateCell
+                  id="ExpirationDate"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.ExpirationDate&quot;)"
+                  value="policyPeriod.PolicyPerExpirDate"/>
+                <MonetaryAmountCell
+                  currency="policyPeriod.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="PolValue"
+                  label="DisplayKey.get(&quot;Web.TransferPolicyPoliciesLV.PolValue&quot;)"
+                  value="policyPeriod.TotalValue"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </ListViewInput>
+      </InputColumn>
+    </DetailViewPanel>
+    <Code><![CDATA[function formatRoles(policyPeriod : PolicyPeriod) : String {
+  var roles = policyPeriod.getDefaultRolesForProducerCode(policyTransfer.SourceProducerCode);
+  return roles*.DisplayName.join(", ")
+}
+
+    function selectPolicyPeriods(policyPeriods : PolicyPeriod[]){
+      if (policyPeriods.length > 0) {
+        policyTransfer.setPolicyPeriods( policyPeriods )
+        (CurrentLocation as pcf.api.Wizard).next()
+      } else {
+        throw new gw.api.util.DisplayableException(DisplayKey.get("Web.TransferPolicyPolicies.NoPolicySelected"))
+      }
+    }]]></Code>
+  </Screen>
+</PCF>

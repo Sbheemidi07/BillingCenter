@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Activity created to notify that an account has been inactive for many days"
+  entity="AcctInactiveActivity"
+  supertype="Activity">
+</subtype>

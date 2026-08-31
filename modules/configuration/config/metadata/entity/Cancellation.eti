@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to cancel a policy"
+  displayName="Cancellation"
+  entity="Cancellation"
+  supertype="ExistingPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.ExistingPlcyPeriodBIPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.CancellationImpl"/>
+  <typekey
+    desc="The type of a policy cancellation"
+    name="CancellationType"
+    nullok="true"
+    typelist="CancellationType"/>
+  <column
+    desc="The reason a policy was canceled"
+    name="CancellationReason"
+    nullok="true"
+    type="shorttext"/>
+  <column
+    default="false"
+    desc="If true, all unbilled premium charges on the target policy will be held at end of cancellation"
+    name="HoldUnbilledPremiumCharges"
+    nullok="false"
+    type="bit"/>
+</subtype>

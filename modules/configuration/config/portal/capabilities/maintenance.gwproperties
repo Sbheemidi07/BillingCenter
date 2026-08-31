@@ -1,0 +1,3 @@
+# GAR START: config/portal/capabilities/maintenance.gwproperties [/opt/teamcity/agent/work/45c3a2f1b8ee4237/gpm-generator/downloads/edge/backend/xcenter-config/xcenter-utils/bc-utils/../../../Shared/maintenance-bc/src/main]
+handlers.billingMaintenance=edge.capabilities.maintenance.MaintenanceHandler
+# GAR END

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when a producer code earns a manually generated commission."
+  displayName="Manual Commission Earned"
+  entity="ManualCmsnEarned"
+  supertype="CommissionEarned">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ManualCmsnEarnedImpl"/>
+</subtype>

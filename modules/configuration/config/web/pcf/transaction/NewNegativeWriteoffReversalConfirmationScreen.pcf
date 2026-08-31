@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="NewNegativeWriteoffReversalConfirmationScreen">
+    <Require
+      name="negativeWriteoffToReverse"
+      type="NegativeWriteoffRev"/>
+    <Variable
+      initialValue="negativeWriteoffToReverse.OpenApprovalActivity"
+      name="openNegWoffRevApprActivity"
+      type="NegWoffRevApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="openNegWoffRevApprActivity != null"/>
+    <DetailViewPanel
+      id="NewWriteoffReversalConfirmationDV">
+      <InputColumn>
+        <DateInput
+          id="TransactionDate"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Date&quot;)"
+          value="negativeWriteoffToReverse.getNegativeWriteoff().CreateTime"/>
+        <MonetaryAmountInput
+          currency="negativeWriteoffToReverse.getNegativeWriteoff().Currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Amount&quot;)"
+          value="negativeWriteoffToReverse.getNegativeWriteoff().Amount"/>
+        <TextInput
+          id="Description"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Description&quot;)"
+          value="negativeWriteoffToReverse.getNegativeWriteoff().DisplayName"/>
+        <InputDivider/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(openNegWoffRevApprActivity)"
+      visible="openNegWoffRevApprActivity != null"/>
+  </Screen>
+</PCF>

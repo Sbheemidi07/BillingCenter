@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<delegate
+  xmlns="http://guidewire.com/datamodel"
+  extendable="true"
+  name="PaymentReceipt">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.PaymentReceiptPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.PaymentReceiptImpl"/>
+  <fulldescription><![CDATA[
+    Represents the basic information for a payment received or made by BillingCenter.
+  ]]></fulldescription>
+  <monetaryamount
+    amountColumnName="Amount"
+    amountRange="nonnegative"
+    desc="The total amount of the payment"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"/>
+  <column
+    desc="The reference number for this payment."
+    name="RefNumber"
+    nullok="true"
+    supportsLinguisticSearch="true"
+    type="shorttext"/>
+  <foreignkey
+    columnName="PaymentInstrumentID"
+    desc="The PaymentInstrument associated with this payment receipt."
+    fkentity="PaymentInstrument"
+    loadable="true"
+    name="PaymentInstrument"
+    nullok="false"/>
+</delegate>

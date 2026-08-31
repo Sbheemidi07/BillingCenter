@@ -1,0 +1,425 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    desc="A summary screen for a PolicyPeriod."
+    id="PolicySummaryScreen">
+    <Require
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="new gw.web.policy.PolicySummaryHelper(plcyPeriod)"
+      name="summaryHelper"
+      type="gw.web.policy.PolicySummaryHelper"/>
+    <Variable
+      initialValue="summaryHelper.Financials.FinancialsMode"
+      name="financialsMode"
+      recalculateOnRefresh="true"
+      type="String"/>
+    <Variable
+      initialValue="plcyPeriod.Account.UnappliedFunds.length &gt; 1"
+      name="showTotalUnapplied"
+      type="boolean"/>
+    <Toolbar>
+      <ToolbarButton
+        action="RequestRetrievePopup.push(plcyPeriod)"
+        id="ArchiveRetrieveButton"
+        label="DisplayKey.get(&quot;Web.Archive.RequestRetrieveButton&quot;)"
+        visible="plcyPeriod.Archived and perm.PolicyPeriod.archiveretrieve"/>
+      <ToolbarButton
+        action="StartDelinquencyProcessPopup.push(plcyPeriod.Account.OpenDelinquencyTargets)"
+        available="!CurrentLocation.InEditMode &amp;&amp; !plcyPeriod.isDirectOrImpliedTargetOfHoldType(HoldType.TC_DELINQUENCY)"
+        id="StartDelinquencyButton"
+        label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.StartDelinquency&quot;)"
+        visible="!plcyPeriod.Closed"/>
+      <ToolbarButton
+        action="PolicyDetailSummary.go(plcyPeriod)"
+        id="DetailsButton"
+        label="DisplayKey.get(&quot;Web.PolicySummary.Button.Details&quot;)"
+        visible="!plcyPeriod.Archived"/>
+    </Toolbar>
+    <AlertBar
+      action="TroubleTicketAlertForward.push(plcyPeriod.Policy, plcyPeriod)"
+      available="perm.System.plcyttktview"
+      id="PolicyDetailSummary_TroubleTicketAlertAlertBar"
+      label="plcyPeriod.Policy.AlertBarDisplayText"
+      visible="plcyPeriod.Policy.HasActiveTroubleTickets"/>
+    <AlertBar
+      action="TroubleTicketAlertForward.push(plcyPeriod)"
+      available="perm.System.plcyttktview"
+      id="PolicyDetailSummary_TroubleTicketForPolicyPeriod"
+      label="plcyPeriod.AlertBarDisplayText"
+      visible="plcyPeriod.HasActiveTroubleTickets"/>
+    <AlertBar
+      action="PolicyDetailDelinquencies.go(plcyPeriod)"
+      available="perm.System.accttabview and perm.System.acctdelview"
+      id="PolicyDetailSummary_DelinquencyAlertAlertBar"
+      label="DisplayKey.get(&quot;Web.PolicyDetailSummary.DelinquencyAlert&quot;, plcyPeriod.getDelinquencyReasons())"
+      visible="plcyPeriod.hasActiveDelinquenciesOutOfGracePeriod()"/>
+    <AlertBar
+      available="perm.System.accttabview and perm.System.acctdelview"
+      id="PolicyDetailSummary_PreDueAlertBar"
+      label="DisplayKey.get(&quot;Web.PolicyDetailSummary.PreDueAlert&quot;, plcyPeriod.getPaymentDueDateToAvoidDelinquencyOn(Date.Today).AsUIStyle)"
+      visible="plcyPeriod.PreDueUnsettledAmount.IsPositive &amp;&amp; !plcyPeriod.hasActiveDelinquenciesOutOfGracePeriod() &amp;&amp; plcyPeriod.getPaymentDueDateToAvoidDelinquencyOn(Date.Today) == Date.Today"/>
+    <AlertBar
+      allowDismiss="false"
+      id="ArchivedAlert"
+      label="DisplayKey.get(&quot;Web.Archive.PolicyPeriod.ArchivedAlertBar&quot;, plcyPeriod.ArchiveDate.AsUIStyle)"
+      visible="plcyPeriod.Archived"/>
+    <AlertBar
+      allowDismiss="false"
+      id="ArchivedAndRetrievedAlert"
+      label="DisplayKey.get(&quot;Web.Archive.PolicyPeriod.ArchivedAndRetrievedAlertBar&quot;)"
+      visible="plcyPeriod.Retrieved"/>
+    <PanelRow
+      columnDivider="true">
+      <PanelColumn>
+        <DetailViewPanel
+          columnDivider="false">
+          <InputHeaderSection>
+            <Label
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview&quot;)"/>
+          </InputHeaderSection>
+          <InputColumn>
+            <TextInput
+              action="if (plcyPeriod.PrimaryInsured != null) PolicyDetailContacts.go(plcyPeriod, plcyPeriod.PrimaryInsured)"
+              id="Insured"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.Insured&quot;)"
+              value="plcyPeriod.PrimaryInsured"
+              valueType="entity.PolicyPeriodContact"/>
+            <ContentInput
+              id="PolicySince"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.PolicySince&quot;)">
+              <Link
+                icon="summaryHelper.TimeSinceInceptionIcon"
+                iconType="svgFileName"
+                id="PolicyLifetimeIcon"
+                visible="summaryHelper.ShowTimeSinceInceptionIcon"/>
+              <Link
+                id="PolicySinceValue"
+                label="summaryHelper.TimeSinceInceptionDisplay"/>
+            </ContentInput>
+            <TextInput
+              id="EffectiveDate"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.EffectiveDates&quot;)"
+              value="plcyPeriod.PolicyPerEffDate.AsUIStyle + &quot; - &quot; + plcyPeriod.PolicyPerExpirDate.AsUIStyle"/>
+            <TextInput
+              id="CancellationStatus"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.CancellationStatus&quot;)"
+              value="plcyPeriod.CancelStatus == PolicyCancelStatus.TC_CANCELED ? (plcyPeriod.CancelStatus.DisplayName + &quot; (&quot; + plcyPeriod.CancellationDate.AsUIStyle + &quot;)&quot;) : plcyPeriod.CancelStatus.DisplayName"/>
+            <ContentInput
+              id="Delinquencies"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.Delinquencies&quot;)">
+              <Link
+                action="PolicyDetailDelinquencies.go(plcyPeriod)"
+                icon="summaryHelper.DelinquencyIcon"
+                iconColor="gw.api.web.color.GWColor.THEME_PROGRESS_OVERDUE"
+                iconType="svgFileName"
+                id="DelinquencyFlag"
+                showConfirmMessage="false"
+                tooltip="summaryHelper.RecentDelinquenciesTooltip"
+                visible="summaryHelper.ShowDelinquencyIcon"/>
+              <Link
+                id="DelinquencyDescription"
+                label="summaryHelper.HasActiveDelinquencyTarget ? DisplayKey.get(&quot;Web.PolicySummary.Overview.Delinquencies.HowManyRecent&quot;, summaryHelper.RecentDelinquenciesCount) : DisplayKey.get(&quot;Web.PolicySummary.Overview.Delinquencies.HowMany&quot;, summaryHelper.DelinquenciesCount)"
+                showConfirmMessage="false"/>
+            </ContentInput>
+            <TextInput
+              id="UWCompany"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.UWCompany&quot;)"
+              value="plcyPeriod.UWCompany"
+              valueType="typekey.UWCompany"/>
+          </InputColumn>
+          <InputColumn
+            labelWidth="200">
+            <TypeKeyInput
+              id="Currency"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.Currency&quot;)"
+              value="plcyPeriod.Currency"
+              valueType="typekey.Currency"/>
+            <TypeKeyInput
+              id="BillingMethod"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.BillingMethod&quot;)"
+              value="plcyPeriod.BillingMethod"
+              valueType="typekey.PolicyPeriodBillingMethod"/>
+            <TypeKeyInput
+              id="SendInvoicesBy"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.SendInvoicesBy&quot;)"
+              value="plcyPeriod.InvoiceDeliveryType"
+              valueType="typekey.InvoiceDeliveryMethod"
+              visible="plcyPeriod.BillingMethod == TC_DIRECTBILL &amp;&amp; !plcyPeriod.Archived"/>
+            <TextInput
+              id="PaymentMethod"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.PaymentMethod&quot;)"
+              value="plcyPeriod.PaymentInstrument"
+              valueType="entity.PaymentInstrument"
+              visible="!plcyPeriod.Archived"/>
+            <TextInput
+              action="PaymentPlanDetailPopup.push(plcyPeriod.PaymentPlan)"
+              id="PaymentPlan"
+              label="DisplayKey.get(&quot;Web.PolicySummary.Overview.PaymentPlan&quot;)"
+              value="plcyPeriod.PaymentPlan"
+              valueType="entity.PaymentPlan"/>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelColumn>
+      <PanelColumn>
+        <DetailViewPanel>
+          <Variable
+            initialValue="new NoteSearchCriteria() {:PolicyPeriod = plcyPeriod, :SortBy = TC_DATE}.performSearch(true)"
+            name="noteQuery"
+            recalculateOnRefresh="true"
+            type="gw.api.database.IQueryBeanResult&lt;Note&gt;"/>
+          <Variable
+            initialValue="noteQuery.FirstResult"
+            name="note"
+            recalculateOnRefresh="true"
+            type="Note"/>
+          <InputColumn
+            labelWidth="50">
+            <ContentInput
+              align="left"
+              labelAbove="true">
+              <Link
+                id="NotesTitle"
+                label="DisplayKey.get(&quot;Web.Summary.Overview.Notes.Title&quot;)"
+                showConfirmMessage="false"
+                styleClass="bold"/>
+              <Link
+                action="PolicyNewNoteWorksheet.goInWorkspace(plcyPeriod)"
+                icon="&quot;add&quot;"
+                iconType="svgFileName"
+                id="NotesAddIcon"
+                showConfirmMessage="false"/>
+              <Link
+                action="PolicyNewNoteWorksheet.goInWorkspace(plcyPeriod, note)"
+                icon="&quot;edit&quot;"
+                iconType="svgFileName"
+                id="NotesEditIcon"
+                showConfirmMessage="false"
+                visible="note != null"/>
+            </ContentInput>
+            <TextInput
+              action="PolicyDetailNotes.push(plcyPeriod, false, note)"
+              id="NoteLink"
+              labelAbove="true"
+              value="noteQuery.Count == 1 ? DisplayKey.get(&quot;Web.Summary.Overview.Notes.LinkSingle&quot;) : DisplayKey.get(&quot;Web.Summary.Overview.Notes.Link&quot;, noteQuery.Count)"
+              visible="note != null"/>
+            <ContentInput
+              align="center"
+              labelAbove="true"
+              visible="note == null">
+              <Link
+                icon="&quot;info&quot;"
+                iconType="svgFileName"
+                id="NotesNoneIcon"
+                showConfirmMessage="false"/>
+              <Link
+                id="NotesNoneDesc"
+                label="DisplayKey.get(&quot;Web.Summary.Overview.Notes.None.Policy&quot;)"
+                showConfirmMessage="false"/>
+            </ContentInput>
+            <DateInput
+              id="NoteDate"
+              label="DisplayKey.get(&quot;Web.Summary.Overview.Notes.Date&quot;)"
+              value="note.AuthoringDate"
+              visible="note != null"/>
+            <TextInput
+              id="NoteTopic"
+              label="DisplayKey.get(&quot;Web.Summary.Overview.Notes.Topic&quot;)"
+              value="note.Topic"
+              valueType="typekey.NoteTopicType"
+              visible="note != null"/>
+            <TextInput
+              id="NoteSubject"
+              label="DisplayKey.get(&quot;Web.Summary.Overview.Notes.Subject&quot;)"
+              value="note.Subject"
+              visible="note != null"/>
+            <TextAreaInput
+              id="NoteText"
+              label="DisplayKey.get(&quot;Web.Summary.Overview.Notes.Text&quot;)"
+              numRows="5"
+              value="note.Body"
+              visible="note != null"/>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelColumn>
+    </PanelRow>
+    <PanelDivider/>
+    <PanelRow>
+      <PanelColumn>
+        <DetailViewPanel
+          columnDivider="false"
+          visible="plcyPeriod.Archived">
+          <InputHeaderSection>
+            <Label
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials&quot;)"/>
+            <ContentInput
+              align="center"
+              labelAbove="true"
+              visible="financialsMode != &quot;Policy&quot;">
+              <Link
+                icon="&quot;info&quot;"
+                iconType="svgFileName"
+                id="InfoIcon"/>
+              <Link
+                id="AccountInfoText"
+                label="BillingInfoString"/>
+            </ContentInput>
+          </InputHeaderSection>
+          <InputColumn>
+            <MonetaryAmountInput
+              align="right"
+              id="ArchivePremium"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.Premium&quot;)"
+              value="plcyPeriod.PolicyPeriodArchiveSummary.PremiumCharges"/>
+            <MonetaryAmountInput
+              align="right"
+              id="ArchiveOther"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.Other&quot;)"
+              value="plcyPeriod.PolicyPeriodArchiveSummary.OtherCharges"/>
+            <MonetaryAmountInput
+              align="right"
+              boldLabel="true"
+              id="ArchiveTotal"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.Total&quot;)"
+              value="plcyPeriod.PolicyPeriodArchiveSummary.PremiumCharges.add(plcyPeriod.PolicyPeriodArchiveSummary.OtherCharges)"/>
+            <MonetaryAmountInput
+              align="right"
+              id="ArchivePaid"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.Paid&quot;)"
+              value="plcyPeriod.PolicyPeriodArchiveSummary.Paid"/>
+            <MonetaryAmountInput
+              align="right"
+              id="ArchiveWrittenOff"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.WrittenOff&quot;)"
+              value="plcyPeriod.PolicyPeriodArchiveSummary.WrittenOff"/>
+          </InputColumn>
+          <InputColumn
+            labelWidth="200">
+            <MonetaryAmountInput
+              align="right"
+              id="ArchiveDesignatedUnapplied"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.DesignatedUnapplied&quot;)"
+              value="PolicyDesignatedUnapplied"
+              visible="financialsMode == &quot;Policy&quot;"/>
+            <MonetaryAmountInput
+              align="right"
+              id="ArchiveDefaultUnapplied"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.DefaultUnapplied&quot;)"
+              value="plcyPeriod.Account.UnappliedAmount"
+              visible="!showTotalUnapplied"/>
+            <MonetaryAmountInput
+              action="UnappliedFundsDetailPopup.push(plcyPeriod.Account)"
+              align="right"
+              id="ArchiveTotalUnapplied"
+              label="DisplayKey.get(&quot;Web.PolicySummary.ArchiveFinancials.TotalUnapplied&quot;)"
+              value="plcyPeriod.Account.TotalUnappliedAmount"
+              visible="showTotalUnapplied"/>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelColumn>
+    </PanelRow>
+    <PanelSet
+      visible="!plcyPeriod.Archived">
+      <DetailViewPanel>
+        <InputHeaderSection>
+          <Label
+            label="DisplayKey.get(&quot;Web.PolicySummary.Financials&quot;)"/>
+        </InputHeaderSection>
+      </DetailViewPanel>
+      <PanelRow>
+        <PanelColumn>
+          <PanelRef
+            def="PolicySummaryFinancialsDV(plcyPeriod, summaryHelper)"
+            mode="financialsMode"/>
+        </PanelColumn>
+        <PanelColumn>
+          <PanelRef
+            def="SummaryChartPanelSet(summaryHelper.Financials.PolicyValuesChartEntries)"
+            id="PolicyValuesChart"/>
+          <DetailViewPanel
+            columnDivider="false">
+            <InputColumn
+              width="90"/>
+            <InputColumn
+              labelWidth="7em">
+              <MonetaryAmountInput
+                align="left"
+                id="PolicyValue"
+                label="DisplayKey.get(&quot;Web.PolicySummary.Financials.PolicyValue&quot;)"
+                value="plcyPeriod.getTotalValue(null)"/>
+            </InputColumn>
+          </DetailViewPanel>
+        </PanelColumn>
+        <PanelColumn>
+          <DetailViewPanel>
+            <InputColumn>
+              <Label
+                label="DisplayKey.get(&quot;Web.PolicySummary.Financials.Equity&quot;)"/>
+              <MonetaryAmountInput
+                align="right"
+                id="PolicyEquity"
+                label="DisplayKey.get(&quot;Web.PolicyDetailDV.Equity&quot;)"
+                value="plcyPeriod.PolicyEquity"/>
+              <TextInput
+                id="PolicyEquityPercentage"
+                label="DisplayKey.get(&quot;Web.PolicyDetailDV.PolicyEquityPercentage&quot;)"
+                value="gw.api.util.StringUtil.formatPercentagePoints(plcyPeriod.getPolicyEquityPercentage(), 2)"/>
+              <DateInput
+                id="PaidThruDate"
+                label="DisplayKey.get(&quot;Web.PolicyDetailDV.PaidThruDate&quot;)"
+                value="plcyPeriod.PaidThroughDate"/>
+              <TextInput
+                id="section_spacer"
+                value="gw.util.GosuStringUtil.EMPTY"
+                valueType="String"/>
+              <Label label="DisplayKey.get(&quot;Web.PolicyDetailDV.UnappliedFund&quot;)"/>
+              <MonetaryAmountInput
+                align="right"
+                id="DesignatedUnapplied"
+                label="DisplayKey.get(&quot;Web.PolicySummary.Financials.DesignatedUnapplied&quot;)"
+                value="plcyPeriod.Policy.getDesignatedUnappliedFund(plcyPeriod.Account).Balance"
+                visible="financialsMode == &quot;Policy&quot;"/>
+              <MonetaryAmountInput
+                align="right"
+                id="DefaultUnapplied"
+                label="DisplayKey.get(&quot;Web.PolicySummary.Financials.DefaultUnapplied&quot;)"
+                value="plcyPeriod.Account.UnappliedAmount"
+                visible="!showTotalUnapplied"/>
+              <MonetaryAmountInput
+                action="UnappliedFundsDetailPopup.push(plcyPeriod.Account)"
+                align="right"
+                id="TotalUnapplied"
+                label="DisplayKey.get(&quot;Web.PolicySummary.Financials.TotalUnapplied&quot;)"
+                value="plcyPeriod.Account.TotalUnappliedAmount"
+                visible="showTotalUnapplied"/>
+            </InputColumn>
+          </DetailViewPanel>
+        </PanelColumn>
+      </PanelRow>
+    </PanelSet>
+    <PanelDivider/>
+    <Code><![CDATA[uses gw.pl.currency.MonetaryAmount
+
+property get PolicyDesignatedUnapplied() : MonetaryAmount {
+  var unappliedFund = plcyPeriod.Policy.getDesignatedUnappliedFund(plcyPeriod.Account)
+  if (unappliedFund != null) {
+    return unappliedFund.Balance
+  } else {
+    return new MonetaryAmount(0, plcyPeriod.Currency)
+  }
+}
+
+property get BillingInfoString() : String {
+  if (financialsMode == "Account") {
+    return DisplayKey.get("Web.PolicySummary.Financials.Account")
+  } else if (financialsMode == "AgencyBill") {
+    return DisplayKey.get("Web.PolicySummary.Financials.Producer")
+  } else {
+    return null
+  }
+}]]></Code>
+  </Screen>
+</PCF>

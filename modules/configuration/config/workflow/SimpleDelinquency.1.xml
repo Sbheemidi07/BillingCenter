@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow
+  subtype="SimpleDelinquency"
+  version="1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="workflow.xsd">
+  <Context>
+    <Symbol
+      name="dlnqProcess"
+      type="DelinquencyProcess"
+      value="Workflow.DelinquencyProcess"/>
+    <Symbol
+      name="acct"
+      type="Account"
+      value="Workflow.DelinquencyProcess.Account"/>
+  </Context>
+  <Start
+    firstStep="GracePeriod"/>
+  <ManualStep
+    desc="Grace Period"
+    id="GracePeriod"
+    layoutid="10078067">
+    <Timeout
+      desc=""
+      layoutid="28086316"
+      nextStep="Inception"
+      timeAbsolute="dlnqProcess.GracePeriodEndDate"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="宽限期"/>
+    <StepLocalization
+      locale="de"
+      name="Toleranzfrist"/>
+    <StepLocalization
+      locale="es"
+      name="Período de gracia"/>
+    <StepLocalization
+      locale="pt"
+      name="Período de carência"/>
+    <StepLocalization
+      locale="fr"
+      name="Délai de paiement"/>
+    <StepLocalization
+      locale="ru"
+      name="Льготный период"/>
+    <StepLocalization
+      locale="ja"
+      name="猶予期間"/>
+    <StepLocalization
+      locale="it"
+      name="Periodo di tolleranza"/>
+    <StepLocalization
+      locale="nl"
+      name="Uitsteltermijn"/>
+  </ManualStep>
+  <ManualStep
+    desc="Inception"
+    id="Inception"
+    layoutid="32858570">
+    <Enter><![CDATA[dlnqProcess.onInception()]]></Enter>
+    <Trigger
+      desc=""
+      id="ExitDelinquency"
+      layoutid="11622717"
+      nextStep="ExitDelinquency"/>
+    <Trigger
+      desc=""
+      id="Cancel"
+      layoutid="22667067"
+      nextStep="Cancellation"/>
+    <StepLocalization
+      locale="zh_CN"
+      name="启动"/>
+    <StepLocalization
+      locale="de"
+      name="Inkrafttreten"/>
+    <StepLocalization
+      locale="es"
+      name="Inicio"/>
+    <StepLocalization
+      locale="pt"
+      name="Início"/>
+    <StepLocalization
+      locale="fr"
+      name="Date d'effet"/>
+    <StepLocalization
+      locale="ru"
+      name="Начало"/>
+    <StepLocalization
+      locale="ja"
+      name="開始"/>
+    <StepLocalization
+      locale="it"
+      name="Inizio"/>
+    <StepLocalization
+      locale="nl"
+      name="Begin"/>
+  </ManualStep>
+  <!-- ====================================================================  Cancellation  ==================================================================== -->
+  <Outcome
+    desc="Exit Delinquency"
+    id="ExitDelinquency"
+    layoutid="15158309">
+    <StepLocalization
+      locale="zh_CN"
+      name="退出欠费"/>
+    <StepLocalization
+      locale="de"
+      name="Zahlungsrückstand beenden"/>
+    <StepLocalization
+      locale="es"
+      name="Salir de la mora"/>
+    <StepLocalization
+      locale="pt"
+      name="Sair da inadimplência"/>
+    <StepLocalization
+      locale="fr"
+      name="Quitter le retard de paiement"/>
+    <StepLocalization
+      locale="ru"
+      name="Выход из просрочки"/>
+    <StepLocalization
+      locale="ja"
+      name="不履行の終了"/>
+    <StepLocalization
+      locale="it"
+      name="Chiudi insolvenza"/>
+    <StepLocalization
+      locale="nl"
+      name="Wanbetaling afsluiten"/>
+  </Outcome>
+  <Outcome
+    desc="Cancellation"
+    id="Cancellation"
+    layoutid="20459353">
+    <Enter><![CDATA[
+    dlnqProcess.cancelTarget()
+    dlnqProcess.Target.writeoff()
+    if (!(dlnqProcess.Target typeis Account)) {
+      var writeoff = new gw.api.web.accounting.WriteOffFactory(acct.Bundle).createChargeGrossWriteOff(acct)
+      var setup = new gw.api.web.accounting.UIWriteOffCreation(writeoff)
+      setup.setAmount(acct.RemainingBalance)
+      setup.setReason(typekey.WriteoffReason.TC_UNCOLLECTABLE)
+      setup.doWriteOff()
+    }
+    dlnqProcess.flagEventCompleted(typekey.DelinquencyEventName.TC_CANCELLATION);]]></Enter>
+    <StepLocalization
+      locale="zh_CN"
+      name="取消"/>
+    <StepLocalization
+      locale="de"
+      name="Kündigung"/>
+    <StepLocalization
+      locale="es"
+      name="Cancelación"/>
+    <StepLocalization
+      locale="pt"
+      name="Cancelamento"/>
+    <StepLocalization
+      locale="fr"
+      name="Annulation"/>
+    <StepLocalization
+      locale="ru"
+      name="Расторжение"/>
+    <StepLocalization
+      locale="ja"
+      name="解約"/>
+    <StepLocalization
+      locale="it"
+      name="Cancellazione"/>
+    <StepLocalization
+      locale="nl"
+      name="Annulering"/>
+  </Outcome>
+  <Layout>
+    <BoxUI
+      height="4"
+      layoutid="10078067"
+      width="12"
+      x="-41"
+      y="1"/>
+    <BoxUI
+      height="4"
+      layoutid="32858570"
+      width="13"
+      x="-23"
+      y="1"/>
+    <BoxUI
+      height="4"
+      layoutid="15158309"
+      width="13"
+      x="-23"
+      y="13"/>
+    <BoxUI
+      height="4"
+      layoutid="20459353"
+      width="15"
+      x="-4"
+      y="1"/>
+    <ArrowUI
+      layoutid="28086316"
+      visible="true">
+      <PointUI
+        x="-29"
+        y="3"/>
+      <PointUI
+        x="-23"
+        y="3"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="11622717"
+      visible="true">
+      <PointUI
+        x="-16"
+        y="5"/>
+      <PointUI
+        x="-16"
+        y="13"/>
+    </ArrowUI>
+    <ArrowUI
+      layoutid="22667067"
+      visible="true">
+      <PointUI
+        x="-10"
+        y="3"/>
+      <PointUI
+        x="-4"
+        y="3"/>
+    </ArrowUI>
+  </Layout>
+</Workflow>

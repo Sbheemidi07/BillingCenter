@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A premium report due date work item"
+  entity="PremiumReportDDWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="premiumreportddworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="PremiumReportDueDateID"
+    desc="The premium report due date to process"
+    exportable="false"
+    fkentity="PremiumReportDueDate"
+    getterScriptability="doesNotExist"
+    name="PremiumReportDueDate"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<typelistextension xmlns="http://guidewire.com/typelists" desc="Defines the different categories an activity can have" name="ActivityCategory">
+  <typecode code="request" desc="Request" name="Request">
+    <category code="general" typelist="ActivityType"/>
+  </typecode>
+  <typecode code="approval" desc="Approval" name="Approval">
+    <category code="approval" typelist="ActivityType"/>
+  </typecode>
+</typelistextension>

@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Screen
+    id="UserDetailScreen">
+    <Require
+      name="User"
+      type="User"/>
+    <Toolbar>
+      <ToolbarButtonSetRef
+        toolbarButtonSet="UserDetailToolbarButtonSet(User)"/>
+    </Toolbar>
+    <AlertBar
+      allowDismiss="false"
+      id="UserDetailScreen_AlertBar"
+      label="DisplayKey.get(&quot;Web.PersonalData.User.ObfuscatedUserAlert&quot;)"
+      visible="not User.isEditable()"/>
+    <CardViewPanel>
+      <Card
+        id="UserDetail_BasicCard"
+        title="DisplayKey.get(&quot;Web.Admin.UserDetail.Basic&quot;)">
+        <PanelRef
+          def="UserDetailDV(User, false)">
+          <Toolbar/>
+        </PanelRef>
+      </Card>
+      <Card
+        id="UserDetail_AuthorityLimitsCard"
+        title="DisplayKey.get(&quot;Web.Admin.UserDetail.AuthorityLimits&quot;)">
+        <PanelRef
+          def="UserAuthorityLimitsDV(User)">
+          <Toolbar/>
+        </PanelRef>
+      </Card>
+      <Card
+        id="UserDetail_ProfileCard"
+        title="DisplayKey.get(&quot;Web.Admin.UserDetail.Profile&quot;)">
+        <PanelRef
+          def="UserProfileDV(User)">
+          <Toolbar/>
+        </PanelRef>
+      </Card>
+    </CardViewPanel>
+  </Screen>
+</PCF>

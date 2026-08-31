@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<plugin interface="IPolicySystemPlugin" name="IPolicySystemPlugin">
+  <plugin-gosu gosuclass="gw.plugin.pas.StandAlonePolicySystemPlugin"/>
+  <plugin-gosu env="cloud-dev" gosuclass="gw.plugin.pas.pc5000.PCPolicySystemPlugin"/>
+</plugin>

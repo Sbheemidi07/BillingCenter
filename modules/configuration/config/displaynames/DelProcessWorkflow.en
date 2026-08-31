@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<Entity
+  name="DelProcessWorkflow">
+  <Columns>
+    <Column
+      beanPath="DelProcessWorkflow.Subtype"
+      name="workflowDef"
+      sortOrder="0"/>
+    <Column
+      beanPath="DelProcessWorkflow.ProcessVersion"
+      name="processVersion"
+      sortBeanPath=""
+      sortOrder="1"/>
+    <Column
+      beanPath="DelProcessWorkflow.CurrentStep"
+      name="currentStep"
+      sortOrder="2"/>
+    <Column
+      beanPath="DelProcessWorkflow.State"
+      name="state"
+      sortOrder="3"/>
+    <Column
+      beanPath="DelProcessWorkflow.DelinquencyProcess"
+      name="dlnqProcess"
+      sortOrder="4"/>
+  </Columns>
+  <DisplayName><![CDATA[
+    return gw.api.locale.DisplayKey.get("DisplayName.DelProcessWorkflow", workflowDef, processVersion, currentStep, state, dlnqProcess)
+  ]]></DisplayName>
+</Entity>

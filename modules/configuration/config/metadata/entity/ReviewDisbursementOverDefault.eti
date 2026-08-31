@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<entity
+  admin="true"
+  desc="The default threshold to Review Disbursements greater than this amount in a given currency for the BillingPlan it is linked with"
+  extendable="false"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="ReviewDisbursementOverDefault"
+  table="reviewdisburseoverdefault"
+  type="retireable">
+  <implementsEntity
+    name="FeeThresholdDefault"/>
+  <implementsEntity
+    name="RequiredDefaultZeroFeeThresholdDefault"/>
+  <foreignkey
+    columnName="BillingPlanID"
+    desc="The billing plan this threshold is associated with"
+    fkentity="BillingPlan"
+    name="BillingPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

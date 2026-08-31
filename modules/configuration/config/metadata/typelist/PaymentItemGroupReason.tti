@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PaymentReversalReason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines reasons why a payment items were grouped"
+  name="PaymentItemGroupReason">
+  <typecode
+    code="unknown"
+    desc="Reason unspecified"
+    name="Unknown"/>
+  <typecode
+    code="paymentplanrefactor"
+    desc="Payment Plan Refactor"
+    name="Payment Plan Refactor"/>
+  <typecode
+    code="automaticdisbursement"
+    desc="Automatic Disbursement"
+    name="Automatic Disbursement"/>
+  <typecode
+    code="invoicebilled"
+    desc="Invoice Billed"
+    name="Invoice Billed"/>
+  <typecode
+    code="invoicedue"
+    desc="Invoice Due"
+    name="Invoice Due"/>
+  <typecode
+    code="policycancellation"
+    desc="Policy Cancellation"
+    name="Policy Cancellation"/>
+  <typecode
+    code="invoiceitemamountchange"
+    desc="Change Invoice Item Amount"
+    name="Change Invoice Item Amount"/>
+  <typecode
+    code="accountunapplied"
+    desc="Distribute From Unapplied Funds"
+    name="Distribute Unapplied Funds"/>
+  <typecode
+    code="credititems"
+    desc="Use Credit Items"
+    name="Credit Items"/>
+  <typecode
+    code="chargereversal"
+    desc="Charge Reversal"
+    name="Charge Reversal"/>
+  <typecode
+    code="assignmentofitems"
+    desc="Assignment of InvoiceItems"
+    name="AssignmentOfItems"/>
+  <typecode
+    code="suspensepayment"
+    desc="Suspense Payment Applied"
+    name="Suspense Payment Applied"/>
+  <typecode
+    code="collateraltransfer"
+    desc="Transfer Default unapplied To Collateral"
+    name="Collateral Transfer"/>
+  <typecode
+    code="redistribute"
+    desc="Payment Redistributed"
+    name="Payment Redistributed"/>
+  <typecode
+    code="paymentundistributed"
+    desc="Payment Undistributed"
+    name="Payment Undistributed"/>
+  <typecode
+    code="paymentmoved"
+    desc="Payment Moved"
+    name="Payment Moved"/>
+  <typecode
+    code="paymentexecuted"
+    desc="Payment executed"
+    name="Payment Executed"/>
+  <typecode
+    code="paymentreversed"
+    desc="Payment Reversed"
+    name="Payment Reversed"/>
+  <typecode
+    code="accountpaid"
+    desc="Account Paid"
+    name="Account Paid"/>
+  <typecode
+    code="collateralpaid"
+    desc="Collateral Paid"
+    name="Collateral Paid"/>
+  <typecode
+    code="policyperiodpaid"
+    desc="Policy Period Paid"
+    name="Policy Period Paid"/>
+  <typecode
+    code="policyperiodpaidreturnpremium"
+    desc="Policy Period Paid - Return Premium"
+    name="Policy Period Paid - Return Premium"/>
+  <typecode
+    code="policyperiodpaidpaymentreversed"
+    desc="Policy Period Paid - Payment Reversed"
+    name="Policy Period Paid - Payment Reversed"/>
+  <typecode
+    code="invoicingoverrideschange"
+    desc="Invoicing Overrides Change"
+    name="Invoicing Overrides Change"/>
+</typelist>

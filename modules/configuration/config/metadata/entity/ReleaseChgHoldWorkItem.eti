@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A release charge hold work item"
+  entity="ReleaseChgHoldWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="releasechgholdworkitem"
+  type="keyable">
+  <implementsEntity
+    name="WorkItem"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="ChargeID"
+    desc="The Charge to have its hold released"
+    exportable="false"
+    fkentity="Charge"
+    getterScriptability="doesNotExist"
+    name="Charge"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <!-- ListView that displays the results of a Group search when selecting a group
+    to assign an Assignable entity to (such as an Activity). -->
+  <ListViewPanel
+    id="BCAssignmentGroupLV">
+    <Require
+      name="Groups"
+      type="gw.api.database.IQueryBeanResult&lt;Group&gt;"/>
+    <RowIterator
+      editable="false"
+      elementName="group"
+      pickValue="group"
+      selectLabel="DisplayKey.get(&quot;Button.Assign&quot;)"
+      value="Groups"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.Group&gt;">
+      <Row>
+        <TextCell
+          id="Group"
+          label="DisplayKey.get(&quot;Web.AssignmentGroupLV.Group&quot;)"
+          sortBy="group.Name"
+          sortOrder="1"
+          value="group.DisplayName"/>
+        <AltUserCell
+          id="Supervisor"
+          label="DisplayKey.get(&quot;Web.AssignmentGroupLV.Supervisor&quot;)"
+          value="group.Supervisor"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

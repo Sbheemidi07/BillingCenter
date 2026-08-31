@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<Entity
+  name="InvoiceStream">
+  <Columns>
+    <Column
+      beanPath="InvoiceStream.Producer"
+      name="Producer"
+      sortOrder="3"/>
+    <Column
+      beanPath="InvoiceStream.Periodicity"
+      name="StreamPeriodicity"
+      sortOrder="2"/>
+    <Column
+      beanPath="InvoiceStream.Policy"
+      displayName="true"
+      name="Policy"
+      sortOrder="1"/>
+    <Column
+      beanPath="InvoiceStream.PolicyLevelStream"
+      name="IsPolicyLevelStream"
+      sortOrder=""/>
+    <Column
+      beanPath="InvoiceStream.InvoicePayer.PolicyLevelBillingWithDefaultUnapplied"
+      name="IsPolicyLevelBillingWithDefaultUnapplied"/>
+    <Column
+      beanPath="InvoiceStream.InvoicePayer.PolicyLevelBillingWithDesignatedUnapplied"
+      name="IsPolicyLevelBillingWithDesignatedUnapplied"/>
+    <Column
+      beanPath="InvoiceStream.UniqueForPeriodicityAndPayer"
+      name="IsUnique"/>
+    <Column
+      beanPath="InvoiceStream.CreationOrder"
+      name="CreationOrder"/>
+    <Column
+      beanPath="InvoiceStream.Description"
+      name="Description"/>
+    <Column
+      beanPath="InvoiceStream.Currency"
+      name="Currency"/>
+    <Column
+      beanPath="InvoiceStream.InvoicePayer"
+      name="InvoicePayer"/>
+  </Columns>
+  <DisplayName><![CDATA[var isProducerStream = Producer != null
+var displayName = ""
+var isPolicyLevelBilling = IsPolicyLevelBillingWithDefaultUnapplied or IsPolicyLevelBillingWithDesignatedUnapplied
+var invoicePayerCurrencies = InvoicePayer typeis Account ? (InvoicePayer as Account).AllCurrencies : (InvoicePayer as Producer).AllCurrencies
+var isMultiCurrency = gw.api.util.CurrencyUtil.isMultiCurrencyMode() and  invoicePayerCurrencies.Count > 1
+var currencySuffix = isMultiCurrency ? " ${Currency.DisplayName}" : ""
+if (isProducerStream) {
+  displayName = gw.api.locale.DisplayKey.get("DisplayName.InvoiceStream.ProducerStreamName") + currencySuffix
+} else if (IsPolicyLevelStream) {
+  displayName = gw.api.locale.DisplayKey.get("DisplayName.InvoiceStream.PolicyLevelStreamName", Policy, StreamPeriodicity) + currencySuffix
+} else if (isPolicyLevelBilling && StreamPeriodicity == Periodicity.TC_MONTHLY) {
+  displayName = gw.api.locale.DisplayKey.get("DisplayName.InvoiceStream.AccountChargeStreamNameForPolicyLevelBilling") + currencySuffix
+} else {
+  displayName = StreamPeriodicity.DisplayName + currencySuffix
+}
+
+if (!IsUnique) {
+  if (Description == null) {
+    displayName += " (" + CreationOrder + ")"
+  } else {
+    displayName += " (" + Description + ")"
+  }
+}
+
+return displayName]]></DisplayName>
+</Entity>

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for ChargeWrittenOff"
+  entity="ChargeWrittenOffCtx"
+  supertype="ChargeInvoicingCtx">
+  <foreignkey
+    columnName="WriteoffID"
+    desc="Reference to the gross writeoff that created this written off transaction."
+    fkentity="GrossWriteoff"
+    ignoreforevents="true"
+    name="Writeoff"
+    nullok="true"
+    setterScriptability="hidden"/>
+</subtype>

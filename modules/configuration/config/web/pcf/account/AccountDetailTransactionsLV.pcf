@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="AccountDetailTransactionsLV"
+    stretch="true">
+    <Require
+      name="transactions"
+      type="Transaction[]"/>
+    <Variable
+      initialValue="new gw.api.web.transaction.TransactionFilterSet()"
+      name="filterset"
+      type="gw.api.web.transaction.TransactionFilterSet"/>
+    <RowIterator
+      editable="false"
+      elementName="trx"
+      id="TransactionIterator"
+      value="transactions"
+      valueType="entity.Transaction[]">
+      <Row>
+        <DateCell
+          id="Date"
+          label="DisplayKey.get(&quot;Web.AccountDetailTransactions.Date&quot;)"
+          value="trx.TransactionDate"/>
+        <TextCell
+          action="TransactionDetailPopup.push(trx)"
+          grow="true"
+          id="TransactionNumber"
+          label="DisplayKey.get(&quot;Web.AccountDetailTransactions.TransactionNumber&quot;)"
+          value="trx.TransactionNumber"
+          wrap="false"/>
+        <TextCell
+          grow="true"
+          id="TransactionDesc"
+          label="DisplayKey.get(&quot;Web.AccountDetailTransactions.TransactionDesc&quot;)"
+          value="trx.DisplayName"/>
+        <MonetaryAmountCell
+          currency="trx.Currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.AccountDetailTransactions.Amount&quot;)"
+          value="trx.Amount"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

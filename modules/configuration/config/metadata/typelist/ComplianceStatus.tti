@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CollateralStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines status of compliance"
+  final="true"
+  name="ComplianceStatus">
+  <typecode
+    code="compliant"
+    desc="Compliant"
+    name="Compliant"/>
+  <typecode
+    code="notcompliant"
+    desc="Not Compliant"
+    name="Not Compliant"/>
+  <typecode
+    code="closed"
+    desc="Closed Requirement"
+    name="Closed"/>
+  <typecode
+    code="pending"
+    desc="Pending Compliance"
+    name="Pending"/>
+  <typefilter
+    desc="Typecodes that are available to the Collateral Entity"
+    includeAll="false"
+    name="Collateral"/>
+</typelist>

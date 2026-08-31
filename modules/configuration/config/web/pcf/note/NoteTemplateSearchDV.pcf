@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="NoteTemplateSearchDV">
+    <Require
+      name="NoteTemplateSearchCriteria"
+      type="NoteTemplateSearchCriteria"/>
+    <InputColumn>
+      <TypeKeyInput
+        editable="true"
+        id="Topic"
+        label="DisplayKey.get(&quot;Web.NoteTemplateSearch.Topic&quot;)"
+        value="NoteTemplateSearchCriteria.Topic"
+        valueType="typekey.NoteTopicType"
+        visible="NoteTopicType.getTypeKeys( false ).Count &gt; 1"/>
+      <TypeKeyInput
+        editable="true"
+        id="Type"
+        label="DisplayKey.get(&quot;Web.NoteTemplateSearch.Type&quot;)"
+        value="NoteTemplateSearchCriteria.Type"
+        valueType="typekey.NoteType"
+        visible="NoteType.getTypeKeys( false ).Count &gt; 1"/>
+      <TypeKeyInput
+        editable="true"
+        id="Language"
+        label="DisplayKey.get(&quot;Web.NoteTemplateSearch.Language&quot;)"
+        required="true"
+        value="NoteTemplateSearchCriteria.Language"
+        valueType="typekey.LanguageType"
+        visible="LanguageType.getTypeKeys( false ).Count &gt; 1"/>
+      <RangeInput
+        editable="true"
+        id="Product"
+        label="DisplayKey.get(&quot;Web.NoteTemplateSearch.Lob&quot;)"
+        value="NoteTemplateSearchCriteria.LOB"
+        valueRange="LOBCode.getTypeKeys( false )"
+        valueType="typekey.LOBCode"
+        visible="LOBCode.getTypeKeys( false ).Count &gt; 1"/>
+      <TextInput
+        editable="true"
+        id="Keywords"
+        label="DisplayKey.get(&quot;Web.NoteTemplateSearch.Keywords&quot;)"
+        value="NoteTemplateSearchCriteria.Keywords"/>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+  </DetailViewPanel>
+</PCF>

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="DisbursementDetailsInputSet"
+    mode="default">
+    <Require
+      name="disbursement"
+      type="Disbursement"/>
+    <AltUserInput
+      id="requestedBy"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.RequestedBy&quot;)"
+      value="disbursement.CreateUser"
+      visible="disbursement.Reason != TC_AUTOMATIC"/>
+    <DateInput
+      id="CreateTime"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.CreateTime&quot;)"
+      value="disbursement.CreateTime"/>
+    <TextInput
+      id="age"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.Age&quot;)"
+      value="disbursement.Age"
+      valueType="java.math.BigDecimal"/>
+    <TypeKeyInput
+      id="status"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.Status&quot;)"
+      value="disbursement.Status"
+      valueType="typekey.DisbursementStatus"/>
+    <TypeKeyInput
+      id="reason"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.Reason&quot;)"
+      value="disbursement.Reason"
+      valueType="typekey.Reason"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="disbursement.Currency"
+      id="amount"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.Amount&quot;)"
+      value="disbursement.Amount"/>
+    <TypeKeyInput
+      id="VoidReason"
+      label="DisplayKey.get(&quot;Web.DisbursementDetail.VoidReason&quot;)"
+      value="disbursement.VoidReason"
+      valueType="typekey.VoidReason"
+      visible="disbursement.VoidReason != null"/>
+  </InputSet>
+</PCF>

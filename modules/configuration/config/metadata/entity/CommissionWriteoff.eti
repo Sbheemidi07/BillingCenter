@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  Commission Reduction  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Subtype that manages authority limit checking and approval of Charge level Commission Writeoffs"
+  entity="CommissionWriteoff"
+  final="false"
+  supertype="Writeoff">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.impl.CommissionWriteoffInternalMethods"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.CommissionWriteoffPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionWriteoffImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.WriteoffSharedTxnPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.CommissionWriteoffImpl"/>
+  <array
+    arrayentity="CommissionWriteoffDistItem"
+    desc="Set of CommissionWriteoffDistItem entities that wrap the item level commission reduction transactions             executed by this writeoff. This array will be empty until this writeoff has actually been executed."
+    name="CommissionWriteoffDistItems"
+    setterScriptability="doesNotExist"/>
+</subtype>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CreateDisbursementConfirmScreen">
+    <Require
+      name="disbursement"
+      type="Disbursement"/>
+    <Variable
+      initialValue="disbursement.getOpenApprovalActivity()"
+      name="approvalActivity"
+      type="entity.DisbApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar.CreateDisbursementWizard&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="CreateDisbursementConfirmScreenDV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.CreateDisbursementConfirmScreen.ClickToExecute&quot;)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="DisbursementConfirmPanelSet(disbursement)"
+      mode="disbursement.Subtype"/>
+    <PanelRef
+      def="CreateDisbursementWizardApprovalActivityDV(approvalActivity)"/>
+  </Screen>
+</PCF>

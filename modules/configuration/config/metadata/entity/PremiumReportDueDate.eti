@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Premium Report Due Date Billing Instruction                                   =================================================================== -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to notify the associated policy period of the next premium report's due date"
+  displayName="Premium Report Due Date"
+  entity="PremiumReportDueDate"
+  table="PremiumReportDueDate"
+  type="editable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.PremiumReportDueDatePublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.PremiumReportDueDateImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.impl.PremiumReportDueDateInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.PremiumReportDueDateImpl"/>
+  <foreignkey
+    columnName="PremiumReportDDPolicyPeriodID"
+    desc="The policy period that this due date is for"
+    exportasid="true"
+    fkentity="PolicyPeriod"
+    name="PremiumReportDDPolicyPeriod"
+    nullok="false"/>
+  <foreignkey
+    columnName="DelinquencyProcessID"
+    desc="The delinquency process, if any, which results from missing this due date."
+    exportasid="true"
+    fkentity="DelinquencyProcess"
+    name="DelinquencyProcess"
+    nullok="true"/>
+  <column
+    default="false"
+    name="Completed"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <column
+    desc="The start date of the billing period of the expected premium report"
+    name="PeriodStartDate"
+    nullok="false"
+    type="datetime"/>
+  <column
+    desc="The end date of the billing period of the expected premium report"
+    name="PeriodEndDate"
+    nullok="true"
+    type="datetime"/>
+  <column
+    desc="The due date of the premium report"
+    name="DueDate"
+    nullok="false"
+    type="datetime"/>
+  <array
+    arrayentity="PremiumReportBI"
+    desc="Associated Premium Report Billing Instructions"
+    name="PremiumReportBIs"/>
+  <implementsEntity
+    name="Extractable"/>
+</entity>

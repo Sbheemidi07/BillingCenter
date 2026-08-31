@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains a funds transfer approvable bean"
+  entity="FundsXferAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="FundsTransferID"
+    desc="The associated approvable bean."
+    fkentity="FundsTransfer"
+    name="FundsTransfer"
+    nullok="false"/>
+</subtype>

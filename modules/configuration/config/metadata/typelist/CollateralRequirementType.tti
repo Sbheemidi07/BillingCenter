@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CollateralRequirementType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines types of Requirements"
+  final="true"
+  name="CollateralRequirementType">
+  <typecode
+    code="cash"
+    desc="Cash requirement"
+    name="Cash"/>
+  <typecode
+    code="loc"
+    desc="LOC requirement"
+    name="Letter of Credit"/>
+  <typecode
+    code="mixed"
+    desc="Mixed Requirement"
+    name="Mixed"/>
+</typelist>

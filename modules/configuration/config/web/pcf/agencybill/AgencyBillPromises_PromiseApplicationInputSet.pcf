@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="AgencyBillPromises_PromiseApplicationInputSet">
+    <Require
+      name="selectedPromise"
+      type="AgencyCyclePromise"/>
+    <Label
+      label="DisplayKey.get(&quot;Web.AgencyBillPromises.PromiseApplication.Header&quot;)"/>
+    <MonetaryAmountInput
+      currency="selectedPromise.Currency"
+      formatType="currency"
+      id="Amount"
+      label="DisplayKey.get(&quot;Web.AgencyBillPromises.PromiseApplication.Amount&quot;)"
+      value="selectedPromise.BaseMoneyReceived.TotalAmount"/>
+    <MonetaryAmountInput
+      currency="selectedPromise.Currency"
+      formatType="currency"
+      id="Distributed"
+      label="DisplayKey.get(&quot;Web.AgencyBillPromises.PromiseApplication.Distributed&quot;)"
+      value="selectedPromise.NetDistributedAmountForSavedOrExecuted"/>
+    <MonetaryAmountInput
+      currency="selectedPromise.Currency"
+      formatType="currency"
+      id="InSuspense"
+      label="DisplayKey.get(&quot;Web.AgencyBillPromises.PromiseApplication.InSuspense&quot;)"
+      value="selectedPromise.NetSuspenseAmountForSavedOrExecuted"/>
+    <MonetaryAmountInput
+      currency="selectedPromise.Currency"
+      formatType="currency"
+      id="Remaining"
+      label="DisplayKey.get(&quot;Web.AgencyBillPromises.PromiseApplication.Remaining&quot;)"
+      value="selectedPromise.RemainingAmount"/>
+  </InputSet>
+</PCF>

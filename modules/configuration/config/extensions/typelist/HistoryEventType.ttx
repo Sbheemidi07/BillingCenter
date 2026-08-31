@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<typelistextension xmlns="http://guidewire.com/typelists" desc="Defines the available types of history events" name="HistoryEventType">
+  <typecode code="accountadjusted" desc="Account Adjusted" name="Account Adjusted"/>
+  <typecode code="accountcreated" desc="Account Created" name="Account Created"/>
+  <typecode code="accountcredited" desc="Account Credited" name="Account Credited"/>
+  <typecode code="accountcreditreversed" desc="Account Credit Reversed" name="Account Credit Reversed"/>
+  <typecode code="accountdelinquent" desc="Account Delinquent" name="Account Delinquent"/>
+  <typecode code="accountfundtransfer" desc="Funds Transferred on Account" name="Account Funds Transfer"/>
+  <typecode code="accountfundtransferrev" desc="Funds Transfer on Account Reversed" name="Account Funds Transfer Reversed"/>
+  <typecode code="accountgoodstanding" desc="Account Good Standing" name="Account Good Standing"/>
+  <typecode code="accountlatefee" desc="Account Late Fee" name="Account Late Fee"/>
+  <typecode code="accountwriteoff" desc="Write-off at Account Level" name="Account Write-off"/>
+  <typecode code="accountwriteoffrev" desc="Write-off at Account Level Reversed" name="Account Write-off Reversed"/>
+  <typecode code="advancecmsnpayment" desc="Advance Commission Payment to Producer" name="Advance Commission Paid to Producer"/>
+  <typecode code="billinginstruction" desc="Billing Instruction" name="Billing Instruction"/>
+  <typecode code="bonuscmsnpayment" desc="Bonus Commission Payment to Producer" name="Bonus Commission Paid to Producer"/>
+  <typecode code="chargeholdapplied" desc="Charge Hold Applied" name="Charge Hold Applied"/>
+  <typecode code="chargeholdreleased" desc="Charge Hold Released" name="Charge Hold Released"/>
+  <typecode code="chargereversed" desc="Charge Reversed" name="Charge Reversed"/>
+  <typecode code="customchargecreated" desc="Custom Charge Created" name="Custom Charge Created"/>
+  <typecode code="disbursement" desc="Disbursement Made" name="Disbursement Made"/>
+  <typecode code="documentsupdated" desc="Document Updated" name="Document Updated"/>
+  <typecode code="dunninglettersent" desc="Dunning Letter Sent" name="Dunning Letter Sent"/>
+  <typecode code="invoicecreatedforhold" desc="Invoice Created for Held Invoice Items" name="Invoice created for held invoice items"/>
+  <typecode code="negativewriteoff" desc="Negative Write-off" name="Negative Write-off"/>
+  <typecode code="negativewriteoffrev" desc="Negative Write-off Reversed" name="Negative Write-off Reversed"/>
+  <typecode code="notesupdated" desc="Notes Updated" name="Notes Updated"/>
+  <typecode code="paymentmade" desc="Payment Made" name="Payment Made"/>
+  <typecode code="paymentmodified" desc="Payment Modified" name="Payment Modified"/>
+  <typecode code="paymentmoved" desc="Payment Moved" name="Payment Moved"/>
+  <typecode code="paymentreversed" desc="Payment Reversed" name="Payment Reversed"/>
+  <typecode code="plancreated" desc="Plan Created" name="Plan Created"/>
+  <typecode code="policyadded" desc="Policy Added" name="Policy Added"/>
+  <typecode code="policycanceled" desc="Policy Canceled" name="Policy Canceled"/>
+  <typecode code="policychanged" desc="Policy Changed" name="Policy Changed"/>
+  <typecode code="policyclosed" desc="Policy Closed" name="Policy Closed"/>
+  <typecode code="policydelinquent" desc="Policy Delinquent" name="Policy Delinquent"/>
+  <typecode code="policyexpired" desc="Policy Expired" name="Policy Expired"/>
+  <typecode code="policyfundtransfer" desc="Funds Transferred on Policy" name="Policy Funds Transfer"/>
+  <typecode code="policygoodstanding" desc="Policy Good Standing" name="Policy Good Standing"/>
+  <typecode code="policyreinstated" desc="Policy Reinstated" name="Policy Reinstated"/>
+  <typecode code="policyrenewed" desc="Policy Renewed" name="Policy Renewed"/>
+  <typecode code="policyreopened" desc="Policy Reopened" name="Policy Reopened"/>
+  <typecode code="policytransferred" desc="Policy Transferred" name="Policy Transferred"/>
+  <typecode code="policywriteoff" desc="Write-off at Policy Level" name="Policy Write-off"/>
+  <typecode code="producerfundtransfer" desc="Funds Transfered on Producer" name="Producer Funds Transfer"/>
+  <typecode code="producerfundtransferrev" desc="Funds Transfer on Producer Reversed" name="Producer Funds Transfer Reversed"/>
+  <typecode code="producerpayabletransfer" desc="Producer Payable Transfer" name="Producer Payable Transferred"/>
+  <typecode code="producertransferred" desc="Producer Transferred" name="Producer Transferred"/>
+  <typecode code="producerwriteoff" desc="Write-off at Producer Level" name="Producer Write-off"/>
+  <typecode code="producerwriteoffrev" desc="Write-off at Producer Level Reversed" name="Producer Write-off Reversed"/>
+  <typecode code="subrogation" desc="Subrogation" name="Subrogation"/>
+  <typecode code="suspensePayment" desc="Suspense Payment Applied" name="Suspense Payment Applied"/>
+  <typecode code="troubleticketclosed" desc="Trouble Ticket Closed" name="Trouble Ticket Closed"/>
+  <typecode code="troubleticketopened" desc="Trouble Ticket Opened" name="Trouble Ticket Opened"/>
+  <typecode code="usercreated" desc="User Created" name="User Created"/>
+</typelistextension>

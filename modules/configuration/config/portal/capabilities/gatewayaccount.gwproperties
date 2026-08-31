@@ -1,0 +1,3 @@
+# GAR START: config/portal/capabilities/gatewayaccount.gwproperties [/opt/teamcity/agent/work/45c3a2f1b8ee4237/gpm-generator/downloads/edge/backend/xcenter-config/xcenter-utils/bc-utils/../../../Capabilities/gpa-account/src/main]
+handlers.account=edge.capabilities.account.GatewayAccountHandler
+# GAR END

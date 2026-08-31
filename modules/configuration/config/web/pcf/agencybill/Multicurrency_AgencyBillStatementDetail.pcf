@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="true"
+    id="Multicurrency_AgencyBillStatementDetail"
+    parent="Multicurrency_ProducerAgencyBillCycles(cycle.Producer)"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.Title&quot;, cycle.StatementInvoice.InvoiceNumber)">
+    <LocationEntryPoint
+      signature="Multicurrency_AgencyBillStatementDetail(cycle : AgencyBillCycle)"/>
+    <Variable
+      name="cycle"
+      type="AgencyBillCycle"/>
+    <ScreenRef
+      def="Multicurrency_AgencyBillStatementDetailScreen(cycle)"/>
+  </Page>
+</PCF>

@@ -1,0 +1,97 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <MenuActions
+    id="ProducerMenuActions">
+    <Require
+      name="producer"
+      type="Producer"/>
+    <MenuItem
+      id="ProducerMenuActions_NewCommissionPayment"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.NewCommissionPayment&quot;)"
+      shortcut="C">
+      <MenuItem
+        action="NewCommissionPaymentStandardPopup.push(producer)"
+        id="ProducerMenuActions_NewCommissionPaymentStandard"
+        label="DisplayKey.get(&quot;Web.ProducerMenuActions.NewCommissionPaymentStandard&quot;)"
+        visible="perm.Producer.prodpmntstndman"/>
+      <MenuItem
+        action="NewCommissionPaymentBonusWizard.push(producer)"
+        id="ProducerMenuActions_NewCommissionPaymentBonus"
+        label="DisplayKey.get(&quot;Web.ProducerMenuActions.NewCommissionPaymentBonus&quot;)"
+        visible="perm.Producer.prodpmntbonusman"/>
+      <MenuItem
+        action="NewCommissionPaymentAdvanceWizard.push(producer)"
+        id="ProducerMenuActions_NewCommissonPaymentAdvanced"
+        label="DisplayKey.get(&quot;Web.ProducerMenuActions.NewCommissionPaymentAdvance&quot;)"
+        visible="perm.Producer.prodpmntadvman"/>
+    </MenuItem>
+    <MenuItem
+      action="CommissionPayableReductionWizard.push(producer.ID)"
+      id="ProducerMenuActions_CommissionWriteoff"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.CommissionWriteoff&quot;)"/>
+    <MenuItem
+      action="CommissionReceivableReductionWizard.push(producer)"
+      id="ProducerMenuActions_CommissionRecoveryWriteoff"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.CommissionRecoveryWriteoff&quot;)"/>
+    <MenuItem
+      action="AgencyCommissionPaymentWizard.push(producer)"
+      id="ProducerMenuActions_ReturnCommission"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.ReturnCommission&quot;)"/>
+    <MenuItem
+      action="AgencyDistributionWizard.go( producer, gw.agencybill.AgencyDistributionWizardHelper.DistributionTypeEnum.PAYMENT )"
+      id="ProducerMenuActions_NewAgencyPayment"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.AgencyPayment&quot;)"/>
+    <MenuItem
+      action="AgencyDistributionWizard.go( producer, gw.agencybill.AgencyDistributionWizardHelper.DistributionTypeEnum.PROMISE )"
+      available="producer.AgencyBillCycles.length &gt; 0"
+      id="ProducerMenuActions_NewAgencyPromise"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.AgencyPromise&quot;)"/>
+    <MenuItem
+      action="AgencyDistributionWizard.go( producer, gw.agencybill.AgencyDistributionWizardHelper.DistributionTypeEnum.CREDIT_DISTRIBUTION )"
+      available="producer.AgencyBillCycles.length &gt; 0"
+      id="NewCreditDistribution"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.ZeroDollarAMR&quot;)"/>
+    <MenuItem
+      action="AgencyDisbursementWizard.push(producer, false)"
+      available="producer.AgencyBillCycles.length &gt; 0"
+      id="ProducerMenuActions_Disbursement"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.Disbursement&quot;)"
+      visible="perm.Transaction.disbcreate"/>
+    <MenuItem
+      action="AgencyDisbursementWizard.push(producer, true)"
+      available="producer.AgencyBillCycles.length &gt; 0"
+      id="ProducerMenuActions_DisburseCreditItems"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.DisburseCreditItems&quot;)"
+      visible="perm.Transaction.disbcreate"/>
+    <MenuItem
+      action="ProducerNewNoteWorksheet.goInWorkspace(producer)"
+      id="ProducerMenuActions_NewNote"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.Note&quot;)"
+      shortcut="N"
+      visible="perm.Note.create"/>
+    <MenuItem
+      id="NewDocument"
+      label="DisplayKey.get(&quot;Web.AccountDetailMenuActions.NewDocument&quot;)"
+      visible="perm.Document.create">
+      <MenuItemSetRef
+        def="NewDocumentMenuItemSet(producer)"/>
+    </MenuItem>
+    <MenuItem
+      action="ProducerTransferFundsWizard.push( producer )"
+      id="ProducerMenuActions_TransferFunds"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.TransferFunds&quot;)"
+      visible="true"/>
+    <MenuItem
+      action="ProducerWriteoffWizard.push(producer)"
+      id="ProducerMenuActions_Writeoff"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.NewTransaction.Writeoff&quot;)"
+      visible="perm.System.agencywo"/>
+    <MenuItem
+      action="ProducerNegativeWriteoffWizard.push(producer)"
+      id="ProducerMenuActions_NegativeWriteoff"
+      label="DisplayKey.get(&quot;Web.ProducerMenuActions.NewTransaction.NegativeWriteoff&quot;)"
+      visible="perm.System.agencywo"/>
+  </MenuActions>
+</PCF>

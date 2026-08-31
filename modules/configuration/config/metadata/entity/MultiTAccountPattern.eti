@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A pattern for a t-account that can appear multiple times per t-account owner"
+  entity="MultiTAccountPattern"
+  supertype="TAccountPattern"/>

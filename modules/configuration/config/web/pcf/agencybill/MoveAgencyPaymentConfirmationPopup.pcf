@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="moneyReceived.moveToProducer(targetProducer)"
+    canEdit="true"
+    id="MoveAgencyPaymentConfirmationPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.MoveAgencyPaymentConfirmationPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="MoveAgencyPaymentConfirmationPopup(moneyReceived : AgencyBillMoneyRcvd)"/>
+    <Variable
+      name="moneyReceived"
+      type="AgencyBillMoneyRcvd"/>
+    <Variable
+      name="targetProducer"
+      type="Producer"/>
+    <Variable
+      initialValue="new gw.api.web.producer.ProducerSearchConverter()"
+      name="producerSearchConverter"
+      type="gw.api.web.producer.ProducerSearchConverter"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          id="ConfirmationButtons"
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"
+          updateShortcut="O"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <InputSet>
+            <TextInput
+              editable="true"
+              id="SelectProducer"
+              inputConversion="producerSearchConverter.getProducer(VALUE)"
+              label="DisplayKey.get(&quot;Web.AgencyPaymentSelectProducer.SelectProducer&quot;)"
+              required="true"
+              value="targetProducer"
+              valueType="entity.Producer">
+              <MenuItem
+                action="ProducerSearchPopup.push()"
+                icon="&quot;search&quot;"
+                iconType="svgFileName"
+                id="SelectProducerPicker"/>
+            </TextInput>
+          </InputSet>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

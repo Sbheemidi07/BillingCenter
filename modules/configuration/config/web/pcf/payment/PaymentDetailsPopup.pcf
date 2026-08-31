@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="PaymentDetailsPopup"
+    title="DisplayKey.get(&quot;Web.PaymentDetails.Title&quot;)">
+    <LocationEntryPoint
+      signature="PaymentDetailsPopup(paymentReceipt : PaymentReceipt)"/>
+    <Variable
+      name="paymentReceipt"
+      type="PaymentReceipt"/>
+    <Screen
+      id="PaymentDetailsPopupScreen">
+      <DetailViewPanel>
+        <InputColumn>
+          <MonetaryAmountInput
+            currency="paymentReceipt.Amount.Currency"
+            id="Amount"
+            label="DisplayKey.get(&quot;Web.PaymentDetails.Amount&quot;)"
+            value="paymentReceipt.Amount"/>
+          <TypeKeyInput
+            id="Method"
+            label="DisplayKey.get(&quot;Web.PaymentDetails.Method&quot;)"
+            value="paymentReceipt.PaymentInstrument.PaymentMethod"
+            valueType="typekey.PaymentMethod"/>
+          <TextInput
+            id="RefNumber"
+            label="DisplayKey.get(&quot;Web.PaymentDetails.RefNumber&quot;)"
+            value="paymentReceipt.RefNumber"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+  </Popup>
+</PCF>

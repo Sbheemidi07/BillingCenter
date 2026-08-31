@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  ProducerContact  ============================================================================================================ -->
+<Entity
+  name="ProducerContact">
+  <Columns>
+    <Column
+      beanPath="ProducerContact.Contact"
+      name="contact"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[return contact.DisplayName;]]></DisplayName>
+</Entity>

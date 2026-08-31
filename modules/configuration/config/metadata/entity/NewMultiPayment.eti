@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  NewMultiPayment  ==================================================================== -->
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  entity="NewMultiPayment">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.NewMultiPaymentPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.NewMultiPaymentImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <array
+    arrayentity="PaymentEntry"
+    desc="The array of new payments"
+    name="Payments"/>
+</nonPersistentEntity>

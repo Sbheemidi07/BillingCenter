@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="true"
+    canVisit="perm.System.viewdesktop and perm.SuspensePayment.view"
+    id="DesktopSuspensePayments"
+    title="DisplayKey.get(&quot;Web.DesktopSuspensePayments&quot;)">
+    <LocationEntryPoint
+      signature="DesktopSuspensePayments()"/>
+    <Variable
+      initialValue="new gw.api.web.payment.SuspensePaymentUtil()"
+      name="suspensePaymentUtil"
+      type="gw.api.web.payment.SuspensePaymentUtil"/>
+    <Variable
+      initialValue="suspensePaymentUtil.getSuspensePayments()"
+      name="suspensePayments"
+      type="gw.api.database.IQueryBeanResult&lt;SuspensePayment&gt;"/>
+    <Variable
+      initialValue="new gw.api.web.payment.SuspensePaymentFilterSet()"
+      name="filterSet"
+      type="gw.api.web.payment.SuspensePaymentFilterSet"/>
+    <Screen
+      id="DesktopSuspensePaymentsScreen">
+      <Variable
+        initialValue="gw.api.util.CurrencyUtil.getDefaultCurrency()"
+        name="currencyForNewPayment"
+        type="Currency"/>
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.DesktopSuspensePayments&quot;)"/>
+      <PanelRef>
+        <Toolbar>
+          <CheckedValuesToolbarButton
+            available="true"
+            checkedRowAction="SuspenseCreateDisbursementWizard.push(CheckedValue)"
+            flags="one paymentOpen"
+            id="CreateDisbursement"
+            iterator="DesktopSuspensePaymentsLV"
+            label="DisplayKey.get(&quot;Web.DesktopSuspensePayments.DisbursementButton&quot;)"
+            showConfirmMessage="false"/>
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="suspensePaymentUtil.validateSuspensePaymentsAreReversible(CheckedValues?.toList()); ReverseSuspensePaymentsPopup.push(CheckedValues?.toList())"
+            available="perm.SuspensePayment.edit"
+            flags="any paymentOpenOrDisbursed"
+            id="ReverseSuspensePayments"
+            iterator="DesktopSuspensePaymentsLV"
+            label="DisplayKey.get(&quot;Web.DesktopSuspensePayments.ReverseButton&quot;)"/>
+          <ToolbarDivider/>
+          <ToolbarRangeInput
+            id="CurrencyToUse"
+            required="true"
+            value="currencyForNewPayment"
+            valueRange="Currency.getTypeKeys(false)"
+            valueType="typekey.Currency"
+            visible="perm.SuspensePayment.process and gw.api.util.CurrencyUtil.isMultiCurrencyMode()"/>
+          <ToolbarButton
+            action="NewSuspensePayment.push(currencyForNewPayment)"
+            id="NewPayment"
+            label="DisplayKey.get(&quot;Web.DesktopSuspensePayments.NewButton&quot;)"
+            visible="perm.SuspensePayment.process"/>
+        </Toolbar>
+        <ListViewPanel
+          id="DesktopSuspensePaymentsLV"
+          stretch="true">
+          <RowIterator
+            appendPageInfo="true"
+            checkBoxVisible="true"
+            editable="false"
+            elementName="suspensePayment"
+            hasCheckBoxes="true"
+            numEntriesRequired="0"
+            value="suspensePayments"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.SuspensePayment&gt;">
+            <ToolbarFlag
+              condition="suspensePayment.Status == typekey.SuspensePaymentStatus.TC_OPEN"
+              name="paymentOpen"/>
+            <ToolbarFilter
+              name="SuspensePaymentStatusFilter">
+              <ToolbarFilterOption
+                filter="filterSet.AllFilter"
+                label="DisplayKey.get(&quot;Web.SuspensePaymentFilterSet.All&quot;)"/>
+              <ToolbarFilterOption
+                filter="filterSet.ReversedFilter"
+                label="DisplayKey.get(&quot;Web.SuspensePaymentFilterSet.Reversed&quot;)"/>
+              <ToolbarFilterOption
+                filter="filterSet.AppliedFilter"
+                label="DisplayKey.get(&quot;Web.SuspensePaymentFilterSet.Applied&quot;)"/>
+              <ToolbarFilterOption
+                filter="filterSet.DisbursedFilter"
+                label="DisplayKey.get(&quot;Web.SuspensePaymentFilterSet.Disbursed&quot;)"
+                selectOnEnter="true"/>
+              <ToolbarFilterOption
+                filter="filterSet.OpenFilter"
+                label="DisplayKey.get(&quot;Web.SuspensePaymentFilterSet.Open&quot;)"
+                selectOnEnter="true"/>
+            </ToolbarFilter>
+            <ToolbarFlag
+              condition="suspensePayment.Status == typekey.SuspensePaymentStatus.TC_OPEN or suspensePayment.Status == typekey.SuspensePaymentStatus.TC_DISBURSED"
+              name="paymentOpenOrDisbursed"/>
+            <Row>
+              <DateCell
+                footerLabel="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Total&quot;)"
+                id="PaymentDate"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Date&quot;)"
+                value="suspensePayment.PaymentDate"/>
+              <TextCell
+                id="RefNumber"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.CheckNumber&quot;)"
+                value="suspensePayment.RefNumber"/>
+              <TypeKeyCell
+                id="Status"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Status&quot;)"
+                value="suspensePayment.Status"
+                valueType="typekey.SuspensePaymentStatus"/>
+              <TextCell
+                action="transactionNumberAction(suspensePayment)"
+                enableSort="false"
+                id="TransactionNumber"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.TransactionNumber&quot;)"
+                value="suspensePaymentUtil.getDesktopTransactionDisplayValue(suspensePayment)"
+                wrap="false"/>
+              <TextCell
+                action="appliedAction(suspensePayment);"
+                actionAvailable="suspensePaymentUtil.isActionAvailable(suspensePayment)"
+                enableSort="false"
+                grow="true"
+                id="ApplyTo"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.ApplyTo&quot;)"
+                value="suspensePayment.ApplyEntity"/>
+              <AltUserCell
+                grow="true"
+                id="AppliedBy"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.AppliedBy&quot;)"
+                value="suspensePayment.AppliedByUser"/>
+              <TypeKeyCell
+                id="Currency"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Currency&quot;)"
+                required="true"
+                value="suspensePayment.Currency"
+                valueType="typekey.Currency"/>
+              <MonetaryAmountCell
+                currency="suspensePayment.Currency"
+                footerSumValue="suspensePayment.Amount"
+                formatType="currency"
+                id="Amount"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Amount&quot;)"
+                value="suspensePayment.Amount"/>
+              <TextCell
+                grow="true"
+                id="Description"
+                label="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Description&quot;)"
+                value="suspensePayment.Description"/>
+              <TextCell
+                action="EditSuspensePaymentPopup.push(suspensePayment)"
+                align="center"
+                available="suspensePayment.Status == SuspensePaymentStatus.TC_OPEN"
+                enableSort="false"
+                id="EditPayment"
+                styleClass="miniButton"
+                value="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Edit&quot;)"
+                valueVisible="perm.SuspensePayment.edit"/>
+              <TextCell
+                action="ApplySuspensePaymentPopup.push(suspensePayment)"
+                align="center"
+                available="suspensePayment.Status == SuspensePaymentStatus.TC_OPEN"
+                enableSort="false"
+                id="ApplyPayment"
+                styleClass="miniButton"
+                value="DisplayKey.get(&quot;Web.DesktopSuspensePaymentsLV.Apply&quot;)"
+                valueVisible="perm.SuspensePayment.edit"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[function appliedAction(suspensePayment : SuspensePayment) {
+  if (suspensePayment.PolicyPeriodAppliedTo != null) {
+    PolicySummary.push(suspensePayment.PolicyPeriodAppliedTo)
+  } else if (suspensePayment.AccountAppliedTo != null) {
+    AccountSummaryPopup.push(suspensePayment.AccountAppliedTo);
+  } else if (suspensePayment.DisbursementAppliedTo != null) {
+    DisbursementDetail.push(suspensePayment.DisbursementAppliedTo, false);
+  } else if (suspensePayment.ProducerAppliedTo != null) {
+    ProducerDetailPopup.push(suspensePayment.ProducerAppliedTo);
+  }
+}
+
+function transactionNumberAction(suspensePayment : SuspensePayment) {
+  if (suspensePaymentUtil.getDesktopTransaction(suspensePayment) != null) {
+    TransactionDetailPopup.push(suspensePaymentUtil.getDesktopTransaction(suspensePayment))
+  } else {
+    SuspensePaymentMultipleTransactionsPopup.push(suspensePayment)
+  }
+}]]></Code>
+  </Page>
+</PCF>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Makes commission earned at the policy level payable to the producer. "
+  displayName="Policy Commission Payable"
+  entity="PolicyCmsnPayable"
+  supertype="CommissionPayable">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.PolicyCmsnPayableImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ProducerTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.PolicyCmsnPayableImpl"/>
+</subtype>

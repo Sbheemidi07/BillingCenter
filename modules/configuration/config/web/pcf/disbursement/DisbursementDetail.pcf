@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Todo: Add document and note capability -->
+  <Page
+    afterReturnFromPopup="if (popupCommitted) CurrentLocation.commit()"
+    canEdit="true"
+    id="DisbursementDetail"
+    parent="DesktopDisbursements()"
+    startInEditMode="startInEdit"
+    title="DisplayKey.get(&quot;Web.DisbursementDetail.Title&quot;)">
+    <LocationEntryPoint
+      signature="DisbursementDetail(disbursement : Disbursement, startInEdit : Boolean)"/>
+    <Variable
+      name="disbursement"
+      type="Disbursement"/>
+    <Variable
+      name="startInEdit"
+      type="Boolean"/>
+    <Screen
+      id="DisbursementDetailScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="CurrentLocation.commit(); DesktopDisbursements.go()"
+          hideIfReadOnly="true"
+          id="Update"
+          label="DisplayKey.get(&quot;Web.DisbursementDetail.Update&quot;)"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel(); DesktopDisbursements.go()"
+          hideIfReadOnly="true"
+          id="Cancel"
+          label="DisplayKey.get(&quot;Web.DisbursementDetail.Cancel&quot;)"/>
+        <ToolbarDivider/>
+        <ToolbarButton
+          action="disbursement.getOpenApprovalActivity().approve(); CurrentLocation.commit(); DesktopDisbursements.go();"
+          available="disbursement.canApprove()"
+          hideIfReadOnly="true"
+          id="Approve"
+          label="DisplayKey.get(&quot;Web.DisbursementDetail.Approve&quot;)"/>
+        <ToolbarButton
+          action="disbursement.rejectDisbursement(); CurrentLocation.commit(); DesktopDisbursements.go();"
+          available="disbursement.canReject()"
+          confirmMessage="DisplayKey.get(&quot;Web.DisbursementDetail.RejectConfirm&quot;)"
+          hideIfReadOnly="true"
+          id="Reject"
+          label="DisplayKey.get(&quot;Web.DisbursementDetail.Reject&quot;)"/>
+        <ToolbarButton
+          action="disbursement.rejectDisbursementAndHold(); CurrentLocation.commit(); DesktopDisbursements.go();"
+          available="disbursement.canRejectAndHold()"
+          confirmMessage="DisplayKey.get(&quot;Web.DisbursementDetail.RejectConfirm&quot;)"
+          hideIfReadOnly="true"
+          id="RejectWithHold"
+          label="DisplayKey.get(&quot;Web.DisbursementDetail.RejectWithHold&quot;)"/>
+        <ToolbarDivider/>
+        <ToolbarButton
+          action="VoidDisbursementPopup.push(disbursement)"
+          available="disbursement.canVoid()"
+          hideIfReadOnly="true"
+          id="Void"
+          label="DisplayKey.get(&quot;Web.DisbursementDetail.Void&quot;)"/>
+      </Toolbar>
+      <PanelRef
+        def="DisbursementDetailDV(disbursement)"/>
+    </Screen>
+  </Page>
+</PCF>

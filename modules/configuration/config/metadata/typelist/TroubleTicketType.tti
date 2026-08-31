@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TroubleTicketType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the various types of trouble tickets"
+  name="TroubleTicketType">
+  <typecode
+    code="automatic"
+    desc="Automatically Generated"
+    name="Automatically Generated"/>
+</typelist>

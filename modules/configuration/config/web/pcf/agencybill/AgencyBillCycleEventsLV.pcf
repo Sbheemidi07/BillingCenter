@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="AgencyBillCycleEventsLV"
+    visible="process != null">
+    <Require
+      name="statementInvoice"
+      type="StatementInvoice"/>
+    <Variable
+      initialValue="statementInvoice.AgencyCycleProcess"
+      name="process"
+      recalculateOnRefresh="true"
+      type="AgencyCycleProcess"/>
+    <Row
+      renderAsSmartHeader="true">
+      <TextCell
+        id="EventNameHeader"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.Header.EventName&quot;)"/>
+      <TextCell
+        id="EventDateHeader"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.Header.EventDate&quot;)"/>
+      <TextCell
+        id="TriggerStatusHeader"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.Header.TriggerStatus&quot;)"/>
+    </Row>
+    <Row>
+      <TextCell
+        id="CycleStartEventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.CycleStart&quot;)"/>
+      <DateCell
+        id="CycleStartEventDate"
+        value="statementInvoice.EventDate"/>
+      <TypeKeyCell
+        id="CycleStartTriggerStatus"
+        value="isExecuted(statementInvoice.EventDate)"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row
+      visible="process.SendStatementStatus != AgencyBillEventStatus.TC_NOTSCHEDULED">
+      <TextCell
+        id="SendStatementEventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.StatementSent&quot;)"/>
+      <DateCell
+        id="SendStatementEventDate"
+        value="process.SendStatementDate"/>
+      <TypeKeyCell
+        id="SendStatementTriggerStatus"
+        value="process.SendStatementStatus"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row
+      visible="process.SendPromiseReminderStatus != AgencyBillEventStatus.TC_NOTSCHEDULED">
+      <TextCell
+        id="SendPromiseReminderEventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.PromiseReminder&quot;)"/>
+      <DateCell
+        id="SendPromiseReminderEventDate"
+        value="process.SendPromiseReminderDate"/>
+      <TypeKeyCell
+        id="SendPromiseReminderTriggerStatus"
+        value="process.SendPromiseReminderStatus"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row
+      visible="process.GenPromiseExceptionStatus != AgencyBillEventStatus.TC_NOTSCHEDULED">
+      <TextCell
+        id="GenPromiseExceptionEventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.PromiseException&quot;)"/>
+      <DateCell
+        id="GenPromiseExceptionEventDate"
+        value="process.GenPromiseExceptionDate"/>
+      <TypeKeyCell
+        id="GenPromiseExceptionTriggerStatus"
+        value="process.GenPromiseExceptionStatus"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row>
+      <TextCell
+        id="DueEventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.PaymentDue&quot;)"/>
+      <DateCell
+        id="DueEventDate"
+        value="statementInvoice.DueDate"/>
+      <TypeKeyCell
+        id="DueTriggerStatus"
+        value="isExecutedPaymentDue()"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row
+      visible="process.GenPastDueExceptionStatus != AgencyBillEventStatus.TC_NOTSCHEDULED">
+      <TextCell
+        id="GenPastDueExceptionEventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.PastDueException&quot;)"/>
+      <DateCell
+        id="GenPastDueExceptionEventDate"
+        value="process.GenPastDueExceptionDate"/>
+      <TypeKeyCell
+        id="StatementSentTriggerStatus"
+        value="process.GenPastDueExceptionStatus"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row
+      visible="process.SendDunning1Status != AgencyBillEventStatus.TC_NOTSCHEDULED">
+      <TextCell
+        id="SendDunning1EventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.DunningLetterOne&quot;)"/>
+      <DateCell
+        id="SendDunning1EventDate"
+        value="process.SendDunning1Date"/>
+      <TypeKeyCell
+        id="SendDunning1TriggerStatus"
+        value="process.SendDunning1Status"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Row
+      visible="process.SendDunning2Status != AgencyBillEventStatus.TC_NOTSCHEDULED">
+      <TextCell
+        id="SendDunning2EventName"
+        value="DisplayKey.get(&quot;Web.ProducerAgencyBillCycles.CycleEvents.EventName.DunningLetterTwo&quot;)"/>
+      <DateCell
+        id="SendDunning2EventDate"
+        value="process.SendDunning2Date"/>
+      <TypeKeyCell
+        id="SendDunning2TriggerStatus"
+        value="process.SendDunning2Status"
+        valueType="typekey.AgencyBillEventStatus"/>
+    </Row>
+    <Code><![CDATA[function isExecuted(executionDate : java.util.Date) : AgencyBillEventStatus {
+  return java.util.Date.CurrentDate.before(executionDate) ? AgencyBillEventStatus.TC_FUTURE : AgencyBillEventStatus.TC_EXECUTED
+}
+
+function isExecutedPaymentDue() : AgencyBillEventStatus {
+  return  statementInvoice.getStatus() == InvoiceStatus.TC_DUE ? AgencyBillEventStatus.TC_EXECUTED : AgencyBillEventStatus.TC_FUTURE
+}]]></Code>
+  </ListViewPanel>
+</PCF>

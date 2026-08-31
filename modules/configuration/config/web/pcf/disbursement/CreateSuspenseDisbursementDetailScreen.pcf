@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CreateSuspenseDisbursementDetailScreen">
+    <Require
+      name="disbursementVar"
+      type="SuspenseDisbursement"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="today"
+      type="java.util.Date"/>
+    <Variable
+      initialValue="perm.Transaction.disbpayeeedit"
+      name="CanEditDisbursementPayee"
+      type="Boolean"/>
+    <Variable
+      initialValue="disbursementVar.SuspensePayment.Transactions as gw.api.database.IQueryBeanResult&lt;Transaction&gt;"
+      name="transactionsQuery"
+      type="gw.api.database.IQueryBeanResult&lt;Transaction&gt;"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="DisbursementPage2DV">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.CreateSuspenseDisbursementDetailScreen.Details&quot;)"/>
+        <TextInput
+          id="accountNumber"
+          label="DisplayKey.get(&quot;Web.CreateSuspenseDisbursementDetailScreen.AccountNumber&quot;)"
+          value="disbursementVar.SuspensePayment.AccountNumber"
+          visible="disbursementVar.SuspensePayment.AccountNumber != null"/>
+        <TextInput
+          id="policyNumber"
+          label="DisplayKey.get(&quot;Web.CreateSuspenseDisbursementDetailScreen.PolicyNumber&quot;)"
+          value="disbursementVar.SuspensePayment.PolicyNumber"
+          visible="disbursementVar.SuspensePayment.PolicyNumber != null"/>
+        <DateInput
+          id="paymentDate"
+          label="DisplayKey.get(&quot;Web.CreateSuspenseDisbursementDetailScreen.PaymentDate&quot;)"
+          value="disbursementVar.SuspensePayment.PaymentDate"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <DetailViewPanel>
+      <InputColumn>
+        <ListViewInput
+          def="SuspensePaymentTransactionsLV(disbursementVar.SuspensePayment)"
+          id="suspensePaymentTransactions"
+          label="DisplayKey.get(&quot;Web.CreateSuspenseDisbursementDetailScreen.TransactionNumber&quot;)"
+          boldLabel="true">
+          <Toolbar/>
+        </ListViewInput>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="CreateDisbursementDetailDV(disbursementVar, false)"/>
+  </Screen>
+</PCF>

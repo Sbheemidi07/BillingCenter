@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="AgencyItemInputSet">
+    <Require
+      name="invoiceItem"
+      type="InvoiceItem"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      id="GrossAmount"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Gross&quot;)"
+      value="invoiceItem.Amount"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="CommissionBasis"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.CommissionBasis&quot;)"
+      value="invoiceItem.CommissionableAmount"/>    
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="CommissionAmount"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Commission&quot;)"
+      value="invoiceItem.PrimaryCommissionAmount"/>
+    <TextInput
+      align="right"
+      id="CommissionPercentage"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.CommissionPercentage&quot;)"
+      outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+      value="invoiceItem.PrimaryCommissionAmount.percentageOfAsBigDecimal(invoiceItem.CommissionableAmount) "
+      valueType="java.math.BigDecimal"/>
+    <MonetaryAmountInput
+      align="right"
+      currency="invoiceItem.Currency"
+      formatType="currency"
+      id="NetAmount"
+      label="DisplayKey.get(&quot;Web.InvoiceItemHistoryPopup.Net&quot;)"
+      value="invoiceItem.NetAmount"/>
+  </InputSet>
+</PCF>

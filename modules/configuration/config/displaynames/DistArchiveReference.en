@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Entity
+  name="DistArchiveReference">
+  <Columns>
+    <Column
+      beanPath="DistArchiveReference.BaseDist"
+      displayName="true"
+      name="dist"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get("DisplayName.BaseDistArchiveReference", dist)</DisplayName>
+</Entity>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<delegate
+  extendable="true"
+  xmlns="http://guidewire.com/datamodel"
+  name="LeadTimeOverride">
+  <fulldescription>Delegate for integer business rule overrides for lead time administrative and plan values</fulldescription>
+  <implementsEntity
+    name="IntegerOverride"/>
+  <typekey
+    desc="The type of lead time value to be overridden"
+    name="LeadTimeType"
+    nullok="false"
+    typelist="LeadTimeType">
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <typekey
+    default="calendar"
+    name="DayUnitType"
+    nullok="false"
+    typelist="DayUnit">
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+</delegate>

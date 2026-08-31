@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="PolicyBillingAPIWizardAddChargesLV">
+    <Require
+      name="biHelper"
+      type="gw.web.policy.billingapiwizard.BillingInstructionBillingAPIWizardHelper"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter()"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <ExposeIterator
+      valueType="gw.api.domain.charge.ChargeInitializer"
+      widget="ChargeIterator"/>
+    <Variable
+      initialValue="gw.api.web.accounting.ChargePatternHelper.getChargePatterns(entity.PolicyPeriod)"
+      name="chargePatterns"
+      type="List&lt;ChargePattern&gt;"/>
+    <RowIterator
+      editable="true"
+      elementName="initializer"
+      hideIfReadOnly="true"
+      id="ChargeIterator"
+      toCreateAndAdd="biHelper.addInitializer()"
+      toRemove="biHelper.removeInitializer(initializer)"
+      value="biHelper.ChargeInitializers"
+      valueType="java.util.List&lt; gw.web.policy.billingapiwizard.ChargeInitializerBillingAPIWizardHelper &gt;">
+      <Row>
+        <RangeCell
+          editable="true"
+          footerLabel="DisplayKey.get(&quot;Web.NewPolicyChargesLV.Total&quot;)"
+          id="Type"
+          label="DisplayKey.get(&quot;Web.NewPolicyChargesLV.Type&quot;)"
+          optionLabel="VALUE.ChargeName"
+          required="true"
+          value="initializer.ChargePattern"
+          valueRange="chargePatterns"
+          valueType="entity.ChargePattern">
+          <PostOnChange/>
+        </RangeCell>
+        <TextCell
+          editable="true"
+          id="ChargeGroup"
+          label="DisplayKey.get(&quot;Web.NewPolicyChargesLV.ChargeGroup&quot;)"
+          value="initializer.ChargeGroup"/>
+        <TypeKeyCell
+          editable="true"
+          filter="biHelper.InvolvedCurrencies.toTypedArray().hasMatch(\ccy -&gt; ccy == VALUE)"
+          id="Currency"
+          label="DisplayKey.get(&quot;Web.PolicyMulticurrencyAddChargesLV.Currency&quot;)"
+          required="true"
+          value="initializer.Currency"
+          valueType="typekey.Currency">
+          <PostOnChange
+            deferUpdate="false"
+            onChange="initializer.setChargeAmountCurrencyCorrespondingToSelection()"/>
+        </TypeKeyCell>
+        <MonetaryAmountCell
+          currency="initializer.Currency"
+          editable="true"
+          footerSumValue="initializer.Amount != null ? initializer.convertAmountToCurrency(biHelper.Currency) : null"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.NewPolicyChargesLV.Amount&quot;)"
+          required="true"
+          validationExpression="initializer.chargeAmountValidation()"
+          value="initializer.Amount">
+          <PostOnChange/>
+        </MonetaryAmountCell>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

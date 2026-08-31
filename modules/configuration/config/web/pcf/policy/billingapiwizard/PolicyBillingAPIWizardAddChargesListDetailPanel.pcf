@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListDetailPanel
+    id="PolicyBillingAPIWizardAddChargesListDetailPanel"
+    selectionName="chargeInitializer"
+    selectionType="gw.web.policy.billingapiwizard.ChargeInitializerBillingAPIWizardHelper">
+    <Require
+      name="biHelper"
+      type="gw.web.policy.billingapiwizard.BillingInstructionBillingAPIWizardHelper"/>
+    <PanelRef
+      def="PolicyBillingAPIWizardAddChargesLV(biHelper)">
+      <Toolbar>
+        <WizardButtons/>
+        <IteratorButtons
+          iterator="PolicyBillingAPIWizardAddChargesLV.ChargeIterator"/>
+      </Toolbar>
+    </PanelRef>
+    <CardViewPanel>
+      <Card
+        id="ChargeBreakdownCard"
+        title="DisplayKey.get(&quot;Web.ChargeBreakdown.Title&quot;)"
+        visible="biHelper.ChargeBreakdownVisibleForPolicyChangeOrRenewal">
+        <PanelRef
+          def="ChargeBreakdownItemsBillingAPIWizardLV(chargeInitializer)">
+          <Toolbar>
+            <IteratorButtons
+              addLabel="DisplayKey.get(&quot;Web.ChargeBreakdownItem.AddChargeBreakdown&quot;)"
+              iterator="ChargeBreakdownItemsBillingAPIWizardLV.ItemIterator"
+              removeVisible="false"/>
+          </Toolbar>
+        </PanelRef>
+      </Card>
+    </CardViewPanel>
+  </ListDetailPanel>
+</PCF>

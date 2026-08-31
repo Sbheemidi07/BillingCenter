@@ -1,0 +1,246 @@
+<?xml version="1.0"?>
+<internaltypelistextension
+  xmlns="http://guidewire.com/typelists"
+  desc="Types of batch processes"
+  name="ConsistencyCheckType">
+  <typecode
+    code="AccountingStandard"
+    desc="Accounting consistency checks with standard severity"
+    name="Accounting - Standard Severity"
+    priority="1">
+    <category
+      code="Accounting"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="AccountingCritical"
+    desc="Accounting consistency checks with critical severity"
+    name="Accounting - Critical Severity"
+    priority="1">
+    <category
+      code="Accounting"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="AccountingBlocker"
+    desc="Accounting consistency checks with blocking severity"
+    name="Accounting - Blocker Severity"
+    priority="1">
+    <category
+      code="Accounting"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Blocker"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="AgencyBillStandard"
+    desc="Agency Bill consistency checks with standard severity"
+    name="Agency Bill - Standard Severity"
+    priority="1">
+    <category
+      code="AgencyBill"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="AgencyBillCritical"
+    desc="Agency Bill consistency checks with critical severity"
+    name="Agency Bill - Critical Severity"
+    priority="1">
+    <category
+      code="AgencyBill"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="AgencyBillBlocker"
+    desc="Agency Bill consistency checks with blocker severity"
+    name="Agency Bill - Blocker Severity"
+    priority="1">
+    <category
+      code="AgencyBill"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Blocker"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="BaseStandard"
+    desc="Base consistency checks with standard severity"
+    name="Base - Standard Severity"
+    priority="1">
+    <category
+      code="Base"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="BaseCritical"
+    desc="Base consistency check with critical severity"
+    name="Base - Critical Severity"
+    priority="1">
+    <category
+      code="Base"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="BaseBlocker"
+    desc="Base consistency check with blocking severity"
+    name="Base - Blocker Severity"
+    priority="1">
+    <category
+      code="Base"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Blocker"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="CollateralStandard"
+    desc="Collateral consistency checks with standard severity"
+    name="Collateral - Standard Severity"
+    priority="1">
+    <category
+      code="Collateral"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="CommissionStandard"
+    desc="Commission consistency checks with standard severity"
+    name="Commission - Standard Severity"
+    priority="1">
+    <category
+      code="Commission"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="CommissionCritical"
+    desc="Commission consistency checks with critical severity"
+    name="Commission - Critical Severity"
+    priority="1">
+    <category
+      code="Commission"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="CommissionBlocker"
+    desc="Commission consistency checks with blocking severity"
+    name="Commission - Blocker Severity"
+    priority="1">
+    <category
+      code="Commission"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Blocker"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="ContactsStandard"
+    desc="Contacts consistency checks with standard severity"
+    name="Contacts - Standard Severity"
+    priority="1">
+    <category
+      code="Contacts"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="FundsTrackingCritical"
+    desc="Funds Tracking consistency checks with critical severity"
+    name="Funds Tracking - Critical Severity"
+    priority="1">
+    <category
+      code="FundsTracking"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="HoldsStandard"
+    desc="Holds consistency checks with standard severity"
+    name="Holds - Standard Severity"
+    priority="1">
+    <category
+      code="Holds"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="HoldsCritical"
+    desc="Holds consistency checks with critical severity"
+    name="Holds - Critical Severity"
+    priority="1">
+    <category
+      code="Holds"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="ListBillStandard"
+    desc="List Bill consistency checks with standard severity"
+    name="List Bill - Standard Severity"
+    priority="1">
+    <category
+      code="ListBill"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Standard"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="ListBillCritical"
+    desc="List Bill consistency checks with critical severity"
+    name="List Bill - Critical Severity"
+    priority="1">
+    <category
+      code="ListBill"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Critical"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+  <typecode
+    code="MulticurrencyBlocker"
+    desc="Multicurrency consistency checks with blocking severity"
+    name="Multicurrency - Blocker Severity"
+    priority="1">
+    <category
+      code="Multicurrency"
+      typelist="ConsistencyCheckCategory"/>
+    <category
+      code="Blocker"
+      typelist="ConsistencyCheckSeverity"/>
+  </typecode>
+</internaltypelistextension>

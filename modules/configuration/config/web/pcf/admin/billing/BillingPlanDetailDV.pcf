@@ -1,0 +1,138 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="true"
+    id="BillingPlanDetailDV">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Variable
+      initialValue="not billingPlan.InUse"
+      name="planNotInUse"
+      type="Boolean"/>
+    <Variable
+      initialValue="gw.api.util.LocaleUtil.getAllLanguages().Count &gt; 1"
+      name="hasMultipleLanguages"
+      type="boolean"/>
+    <InputColumn>
+      <TextInput
+        editable="planNotInUse"
+        id="Name"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Name&quot;)"
+        required="true"
+        value="billingPlan.Name">
+        <PostOnChange/>
+      </TextInput>
+      <TextInput
+        editable="planNotInUse"
+        id="Description"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Description&quot;)"
+        value="billingPlan.Description">
+        <PostOnChange/>
+      </TextInput>
+      <RangeInput
+        editable="planNotInUse"
+        id="PaymentDueDayLogic"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.PaymentDueDayLogic&quot;)"
+        required="true"
+        value="billingPlan.PaymentDueDayLogic"
+        valueRange="new DayOfMonthLogic[]{DayOfMonthLogic.TC_EXACT, DayOfMonthLogic.TC_NEXTBUSINESSDAY, DayOfMonthLogic.TC_PREVBUSINESSDAY}"
+        valueType="typekey.DayOfMonthLogic"/>
+      <DateInput
+        editable="planNotInUse"
+        id="EffectiveDate"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.EffectiveDate&quot;)"
+        required="true"
+        value="billingPlan.EffectiveDate"/>
+      <DateInput
+        editable="true"
+        id="ExpirationDate"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.ExpirationDate&quot;)"
+        validationExpression="billingPlan.hasValidExpirationDate() ? null : DisplayKey.get(&quot;Web.Plan.ExpirationDate.ValidationError&quot;)"
+        value="billingPlan.ExpirationDate"/>
+      <InputSetRef
+        def="PlanMultiCurrencyInputSet(billingPlan)"/>
+      <InputDivider/>
+      <Label
+        id="LeadTimeLabel"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.LeadTime&quot;)"/>
+      <InputSetRef
+        def="BillingPlanPaymentDueIntervalInputSet(billingPlan, planNotInUse)"
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Fees&quot;)"/>
+      <InputSetRef
+        def="BillingPlanFeeHandlingInputSet(billingPlan, planNotInUse)"
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Aggregation&quot;)"/>
+      <TypeKeyInput
+        editable="planNotInUse"
+        id="Aggregation"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.LineItemsShow&quot;)"
+        value="billingPlan.Aggregation"
+        valueType="typekey.AggregationType"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.LowBalanceInvoices&quot;)"/>
+      <InputSetRef
+        def="BillingPlanLowBalanceInvoicesInputSet(billingPlan, planNotInUse)"
+        mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Disbursements&quot;)"/>
+      <Label
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Amount&quot;)"/>
+      <InputSetRef def="BillingPlanDisbursementInputSet(billingPlan, planNotInUse)"
+                   id="DisbursementInputSet"
+                   mode="gw.plugin.Plugins.get(gw.module.IFeesThresholds).getPCFMode()"/>
+      <InputDivider/>
+      <Label
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.PaymentRequests&quot;)"/>
+      <!--This input displays static text only. Its purpose is to remind the end user of the date when a payment request's status is set to Created.-->
+      <TextInput
+        id="CreatedStatus"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Created&quot;)"
+        value="DisplayKey.get(&quot;Web.BillingPlanDetailDV.OnInvoiceBillDate&quot;)"/>      
+      <TextInput
+        editable="planNotInUse"
+        id="RequestDate"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.RequestInterval&quot;, gw.web.admin.BillingPlanHelper.getDayLabel(billingPlan))"
+        required="true"
+        value="billingPlan.RequestIntervalDayCount"
+        valueType="java.lang.Integer"/>
+      <TextInput
+        editable="planNotInUse"
+        id="FixDate"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.ChangeInterval&quot;, gw.web.admin.BillingPlanHelper.getDayLabel(billingPlan))"
+        required="true"
+        value="billingPlan.ChangeDeadlineIntervalDayCount"
+        valueType="java.lang.Integer"/>
+      <TextInput
+        editable="planNotInUse"
+        id="DraftDate"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.DraftInterval&quot;, gw.web.admin.BillingPlanHelper.getDayLabel(billingPlan))"
+        required="true"
+        value="billingPlan.DraftIntervalDayCount"
+        valueType="java.lang.Integer"/>
+      <!--This input displays static text only. Its purpose is to remind the end user of the date when a payment request's status is set to Closed.-->
+      <TextInput
+        id="ClosedStatus"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Closed&quot;)"
+        value="DisplayKey.get(&quot;Web.BillingPlanDetailDV.OnInvoiceDueDate&quot;)"/>      
+      <RangeInput
+        editable="planNotInUse"
+        id="DraftDayLogic"
+        label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.DraftDayLogic&quot;)"
+        required="true"
+        value="billingPlan.DraftDayLogic"
+        valueRange="new DayOfMonthLogic[]{DayOfMonthLogic.TC_EXACT, DayOfMonthLogic.TC_NEXTBUSINESSDAY, DayOfMonthLogic.TC_PREVBUSINESSDAY}"
+        valueType="typekey.DayOfMonthLogic"/>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

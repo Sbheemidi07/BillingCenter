@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains the foreign key to the Credit Bean"
+  entity="CreditAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="CreditID"
+    desc="The associated approvable bean."
+    fkentity="Credit"
+    name="Credit"
+    nullok="false"/>
+</subtype>

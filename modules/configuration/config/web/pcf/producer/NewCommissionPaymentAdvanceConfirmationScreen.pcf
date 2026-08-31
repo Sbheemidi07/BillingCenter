@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    editable="true"
+    id="NewCommissionPaymentAdvanceConfirmationScreen">
+    <Require
+      name="advancePayment"
+      type="AdvanceCmsnPayment"/>
+    <Variable
+      initialValue="advancePayment.getOpenApprovalActivity()"
+      name="approvalActivity"
+      type="entity.AdvcCmsnApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <PanelRef
+      def="NewCommissionPaymentAdvanceDV(advancePayment, false)"/>
+    <DetailViewPanel>
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewCommissionPaymentTimeDV.PaymentTime&quot;)"/>
+        <TextInput
+          id="PaymentTime"
+          label="advancePayment.PaymentTime == CommissionPaymentTime.TC_IMMEDIATELY ? DisplayKey.get(&quot;Web.NewCommissionPaymentTimeDV.Immediately&quot;) : DisplayKey.get(&quot;Web.NewCommissionPaymentTimeDV.NextPayment&quot;)"
+          value="&quot;&quot;"
+          visible="advancePayment.PaymentTime != CommissionPaymentTime.TC_PAYONDATE"/>
+        <DateInput
+          id="PaymentDate"
+          label="DisplayKey.get(&quot;Web.NewCommissionPaymentTimeDV.PayOnDate&quot;)"
+          value="advancePayment.PayOn"
+          visible="advancePayment.PaymentTime == CommissionPaymentTime.TC_PAYONDATE"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"/>
+  </Screen>
+</PCF>

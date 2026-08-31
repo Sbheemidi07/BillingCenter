@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="DesktopGroup.go()"
+    afterFinish="DesktopGroup.go()"
+    beforeCommit="negativeWriteoffToReverse.reverse()"
+    canVisit="true"
+    cancelWarning="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="NewNegativeWriteoffReversalWizard">
+    <LocationEntryPoint
+      signature="NewNegativeWriteoffReversalWizard()"/>
+    <Variable
+      initialValue="new NegativeWriteoffRev()"
+      name="negativeWriteoffToReverse"
+      type="NegativeWriteoffRev"/>
+    <WizardStep
+      allowNext="negativeWriteoffToReverse.getNegativeWriteoff() != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWizard.WriteoffSearch.Label&quot;)"
+      onExit="negativeWriteoffToReverse.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="NewNegativeWriteoffReversalSearchScreen(negativeWriteoffToReverse, null)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWizard.WriteoffSearch.Title&quot;)"/>
+    <WizardStep
+      allowFinish="negativeWriteoffToReverse.getNegativeWriteoff() != null"
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWizard.Confirmation.Label&quot;)"
+      screen="NewNegativeWriteoffReversalConfirmationScreen(negativeWriteoffToReverse)"
+      title="DisplayKey.get(&quot;Web.NewNegativeWriteoffReversalWizard.Confirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

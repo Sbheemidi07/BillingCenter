@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="perm.System.prodwriteoffsedit"
+    canVisit="perm.System.prodtabview and perm.System.prodwriteoffsview"
+    id="ProducerWriteOffs"
+    title="DisplayKey.get(&quot;Web.ProducerWriteOffs.Title&quot;)">
+    <LocationEntryPoint
+      signature="ProducerWriteOffs(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Screen
+      id="ProducerWriteOffsScreen">
+      <Variable
+        initialValue="gw.producer.ProducerWriteOffAgeRestriction.ALL_OPTIONS.first()"
+        name="writeOffAgeRestriction"
+        type="gw.producer.ProducerWriteOffAgeRestriction"/>
+      <PanelRef>
+        <Toolbar>
+          <ToolbarDivider/>
+          <ToolbarRangeInput
+            id="WriteOffAgeRestriction"
+            optionLabel="VALUE.getDisplayText()"
+            required="true"
+            sortValueRange="false"
+            value="writeOffAgeRestriction"
+            valueRange="gw.producer.ProducerWriteOffAgeRestriction.ALL_OPTIONS"
+            valueType="gw.producer.ProducerWriteOffAgeRestriction">
+            <PostOnChange
+              deferUpdate="false"/>
+          </ToolbarRangeInput>
+        </Toolbar>
+        <ListViewPanel
+          id="ProducerWriteOffsLV"
+          stretch="true">
+          <RowIterator
+            editable="false"
+            elementName="writeOff"
+            id="ProducerWriteOffsIterator"
+            type="gw.api.domain.accounting.AbstractWriteOff"
+            value="gw.producer.ProducerWriteOffsHelper.findProducerWriteOffsConstrainedByAge(producer, writeOffAgeRestriction)"
+            valueType="java.util.List&lt;gw.api.domain.accounting.AbstractWriteOff&lt;entity.ActivityCreatedByAppr&gt;&gt;">
+            <ToolbarFilter
+              label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.StatusFilter&quot;)"
+              name="StatusFilter">
+              <ToolbarFilterOption
+                filter="gw.api.filters.StandardQueryFilters.ALL"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardBeanFilter(DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Status.Pending&quot;), \ x -&gt; (x as gw.api.domain.accounting.AbstractWriteOff).Pending == true)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardBeanFilter(DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Status.Executed&quot;), \ x -&gt; gw.producer.ProducerWriteOffsHelper.isExecuted(x as gw.api.domain.accounting.AbstractWriteOff))"
+                selectOnEnter="true"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardBeanFilter(DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Status.ReversalPending&quot;), \ x -&gt; (x as gw.api.domain.accounting.AbstractWriteOff).PendingReversal == true)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardBeanFilter(DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Status.Reversed&quot;), \ x -&gt; (x as gw.api.domain.accounting.AbstractWriteOff).Reversed == true)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardBeanFilter(DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Status.Rejected&quot;), \ x -&gt; (x as gw.api.domain.accounting.AbstractWriteOff).Rejected == true)"/>
+            </ToolbarFilter>
+            <Row
+              editable="false">
+              <ButtonCell
+                action="gw.producer.ProducerWriteOffsHelper.reverse(writeOff, CurrentLocation as ProducerWriteOffs)"
+                available="writeOff.canReverse()"
+                id="Reverse"
+                value="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Reverse&quot;)"
+                visible="perm.System.prodwriteoffsedit"/>
+              <DateCell
+                id="CreationDate"
+                label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.CreationDate&quot;)"
+                sortDirection="descending"
+                sortOrder="2"
+                value="writeOff.CreateTime"/>
+              <DateCell
+                id="ExecutionDate"
+                label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.ExecutionDate&quot;)"
+                sortDirection="descending"
+                sortOrder="1"
+                value="writeOff.ExecutionDate"/>
+              <MonetaryAmountCell
+                currency="producer.Currency"
+                formatType="currency"
+                id="Amount"
+                label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Amount&quot;)"
+                value="writeOff.DisplayAmount"/>
+              <TextCell
+                grow="true"
+                id="WriteOffType"
+                label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.WriteOffType&quot;)"
+                value="writeOff.WriteOffType"/>
+              <TextCell
+                grow="true"
+                id="WriteOffTarget"
+                label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.WriteOffTarget&quot;)"
+                value="writeOff.WriteOffTarget.DisplayName"/>
+              <TextCell
+                id="ReversalStatus"
+                label="DisplayKey.get(&quot;Web.ProducerWriteOffs.ProducerWriteOffsLV.Status&quot;)"
+                value="gw.producer.ProducerWriteOffsHelper.statusFor(writeOff)"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

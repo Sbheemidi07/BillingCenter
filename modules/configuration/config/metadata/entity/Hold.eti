@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A hold placed on various billing activities"
+  entity="Hold"
+  loadable="false"
+  table="hold"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.impl.HoldInternalMethods"
+    impl="com.guidewire.bc.domain.troubleticket.impl.HoldImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.HoldPublicMethods"
+    impl="com.guidewire.bc.domain.troubleticket.impl.HoldImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Validatable"/>
+  <implementsEntity
+    name="Assignable"/>
+  <implementsEntity
+    name="BCAssignable"/>
+  <!-- A Hold always requires an associated Trouble Ticket -->
+  <foreignkey
+    columnName="TroubleTicketID"
+    desc="The trouble ticket associated with this hold."
+    fkentity="TroubleTicket"
+    importableagainstexistingobject="false"
+    name="TroubleTicket"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <!-- Array that indicates the types of automated processes that the Hold will block -->
+  <array
+    arrayentity="HoldTypeEntry"
+    desc="Types of automated processes that should be blocked by this hold"
+    exportable="false"
+    name="HoldTypes"
+    owner="true">
+    <link-association>
+      <typelist-map
+        field="HoldType"/>
+    </link-association>
+  </array>
+</entity>

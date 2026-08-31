@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="RequestRetrievePopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.Archive.RequestRetrievePopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="RequestRetrievePopup(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="policyPeriod.createRetrieveRequest(gw.plugin.util.CurrentUserUtil.getCurrentUser().getUser(), &quot;&quot;, true)"
+      name="retrieveRequest"
+      type="PolicyPeriodRetrieveRequest"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Web.Archive.RequestRetrievePopup.RetrieveButtonLabel&quot;)"/>
+      </Toolbar>
+      <PanelSet>
+        <DetailViewPanel
+          visible="perm.PolicyPeriod.archiveretrieve">
+          <InputColumn>
+            <TextAreaInput
+              editable="true"
+              id="ReasonText"
+              label="DisplayKey.get(&quot;Web.Archive.RequestRetrievePopup.RetrieveReasonLabel&quot;)"
+              numRows="8"
+              value="retrieveRequest.Reason"/>
+          </InputColumn>
+        </DetailViewPanel>
+      </PanelSet>
+    </Screen>
+  </Popup>
+</PCF>

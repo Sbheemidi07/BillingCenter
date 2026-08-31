@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.core.bc.common.v1.common_core-1.0"
+  ],
+  "definitions": {
+    "TestUtilPlan": {
+      "type": "object",
+      "x-gw-sinceVersion": "1.4.0",
+      "properties": {
+        "id": {
+          "type": "string",
+          "readOnly": true
+        },
+        "inUse": {
+          "type": "boolean",
+          "readOnly": true
+        }
+      }
+    },
+    "TestUtilRole": {
+      "type": "object",
+      "required": [
+        "permissions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "readOnly": true
+        },
+        "name": {
+          "type": "string",
+          "x-gw-extensions": {
+            "filterable": true
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

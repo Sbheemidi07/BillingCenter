@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterEnter="populateTransactions()"
+    afterReturnFromPopup="populateTransactions()"
+    canVisit="perm.System.accttabview and perm.System.accttxnview"
+    id="AccountDetailTransactions"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailTransactions.Title&quot;)">
+    <LocationEntryPoint
+      signature="AccountDetailTransactions(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.api.web.transaction.TransactionFilterSet.FilterOptions[0]"
+      name="selectedFilterOption"
+      type="gw.api.filters.StandardQueryFilter"/>
+    <Variable
+      name="transactions"
+      type="Transaction[]"/>
+    <!-- The "selectedFilterOption" and "transactions" variables have been put at the topmost Page-level scope because of a bug with the "initialValue" property of pcf variables that causes them to be evaluated twice upon first entering a Page. If the call to populate the "transactions" variable was not done at the Page level in "afterPageEnter" but was rather included in the "initialValue" field of a variable at the Screen level then it would be evaluated twice. In most cases this is not an issue but retrieving transactions involves an expensive query, which we don't want to execute a second unnecessary time for performance concerns. -->
+    <Screen
+      id="AccountDetailTransactionsScreen">
+      <Toolbar/>
+      <AlertBar
+        allowDismiss="false"
+        id="MissingArchivedTransactions"
+        label="DisplayKey.get(&quot;Web.AccountDetailTransactions.PossibleArchivedTransactions&quot;)"
+        visible="account.PolicyPeriods.hasMatch(\ policyPeriod -&gt; policyPeriod.Archived) or account.Invoices.hasMatch(\ invoice -&gt; invoice.Frozen)"/>
+      <PanelRef
+        def="AccountDetailTransactionsLV( transactions )">
+        <Toolbar
+          id="TransactionsToolbar">
+          <ToolbarRangeInput
+            editable="true"
+            id="TransactionsFilter"
+            label="DisplayKey.get(&quot;Web.TransactionDetailsLV.Show&quot;)"
+            required="true"
+            sortValueRange="false"
+            value="selectedFilterOption"
+            valueRange="gw.api.web.transaction.TransactionFilterSet.FilterOptions"
+            valueType="gw.api.filters.StandardQueryFilter">
+            <PostOnChange
+              onChange="populateTransactions()"/>
+          </ToolbarRangeInput>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+    <Code><![CDATA[uses gw.api.web.account.AccountTransactionsCollector
+
+      function populateTransactions() {
+        transactions = AccountTransactionsCollector.getAllTransactions(account, selectedFilterOption)
+      }
+]]></Code>
+  </Page>
+</PCF>

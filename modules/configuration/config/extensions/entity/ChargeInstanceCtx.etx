@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="ChargeInstanceCtx">
+  <index name="idx_chctx_txn_styp"
+         desc="For TransactionContextDBCheckBuilder performance improvement ">
+    <indexcol keyposition="1" name="TransactionID"/>
+    <indexcol keyposition="2" name="Subtype"/>
+  </index>
+  <index name="idx_chgctx_txrtcr"
+         desc="For buildCurrenciesMatchSqlForRegularForeignKey DBCC performance improvement ">
+    <indexcol keyposition="1" name="TransactionID"/>
+    <indexcol keyposition="2" name="Retired"/>
+    <indexcol keyposition="3" name="Currency"/>
+  </index>
+</extension>

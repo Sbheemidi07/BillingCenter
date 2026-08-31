@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_NewNegativeWriteoffWizardDetailsStepScreen">
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate()"
+      name="today"
+      type="java.util.Date"/>
+    <Variable
+      initialValue="(uiWriteoff.WriteOff typeis AcctNegativeWriteoff) ? uiWriteoff.WriteOff.UnappliedFund : null "
+      name="unappliedFund"
+      type="UnappliedFund"/>
+    <Variable
+      initialValue="uiWriteoff.WriteOff.TAccountOwner"
+      name="taccountOwner"
+      type="TAccountOwner"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_WriteoffWizardHelper()"
+      name="wizardHelper"
+      type="gw.api.web.account.Multicurrency_WriteoffWizardHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      visible="uiWriteoff.WriteOff.TAccountOwner typeis Account and uiWriteoff.WriteOff.TAccountOwner.HasDesignatedUnappliedFund">
+      <InputColumn>
+        <InputSet
+          id="AccountDesignatedUnappliedInputs">
+          <RangeInput
+            editable="true"
+            id="UnappliedFund"
+            label="DisplayKey.get(&quot;Web.NewNegativeWriteoffWizardDetailsStepScreen.UnappliedFund&quot;)"
+            required="true"
+            value="unappliedFund"
+            valueRange="(taccountOwner as Account).UnappliedFundsSortedByDisplayName"
+            valueType="entity.UnappliedFund"
+            visible="taccountOwner typeis Account and taccountOwner.HasDesignatedUnappliedFund">
+            <PostOnChange
+              onChange="unappliedFund = wizardHelper.updateTargetUnapplied(taccountOwner, unappliedFund, uiWriteoff)"/>
+          </RangeInput>
+        </InputSet>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="Multicurrency_MinimalTAccountOwnerDetailsDV(taccountOwner, unappliedFund)"
+      mode="wizardHelper.getTAccountOwnerDetailsMode(taccountOwner, unappliedFund)"/>
+    <PanelRef
+      def="NewNegativeWriteoffDetailsDV(uiWriteoff)"/>
+  </Screen>
+</PCF>

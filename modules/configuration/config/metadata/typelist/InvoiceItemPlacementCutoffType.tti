@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Invoice items can be placed on invoices whose cutoff date is after the date of the invoice item.         InvoiceItemPlacementCutoffType determines the cutoff date -- it can be either the invoice event (bill) date or the         invoice due date."
+  final="true"
+  name="InvoiceItemPlacementCutoffType"
+  tableName="ItemPlacementCutoffType">
+  <typecode
+    code="invoicebilldate"
+    desc="Invoice bill (event) date"
+    name="Bill Date"
+    priority="10"/>
+  <typecode
+    code="invoiceduedate"
+    desc="Invoice due date"
+    name="Due Date"
+    priority="20"/>
+</typelist>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<webservice-collection xmlns="http://guidewire.com/config/webservicecollection">
+  <resources>
+    <resource>
+      <url>${ab}/ws/gw/webservice/ab/ab5000/abcontactapi/ABContactAPI?wsdl</url>
+    </resource>
+  </resources>
+  <settings>
+    <configuration-provider>
+      <type-name>wsi.remote.gw.webservice.ab.ABConfigurationProvider</type-name>
+    </configuration-provider>
+    <configuration-provider>
+      <env/>
+      <server/>
+      <type-name>gw.wsi.pl.GWLanguageConfigProvider</type-name>
+    </configuration-provider>
+    <configuration-provider>
+      <type-name>wsi.remote.gw.GWTimeoutConfigProvider</type-name>
+    </configuration-provider>
+  </settings>
+</webservice-collection>

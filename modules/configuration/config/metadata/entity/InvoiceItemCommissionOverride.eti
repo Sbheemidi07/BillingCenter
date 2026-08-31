@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  CommissionRateOverride  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Override of commission for a particular PolicyRole on an InvoiceItem"
+  entity="InvoiceItemCommissionOverride"
+  supertype="CommissionOverride">
+  <foreignkey
+    columnName="InvoiceItemID"
+    fkentity="InvoiceItem"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="InvoiceItem"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Legacy"
+    name="ItemUniqueness"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="Role"/>
+    <indexcol
+      keyposition="2"
+      name="InvoiceItemID"/>
+    <indexcol
+      keyposition="3"
+      name="Retired"/>
+  </index>
+</subtype>

@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used to add a new policy"
+  displayName="Policy Issuance"
+  entity="Issuance"
+  supertype="NewPlcyPeriodBI">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.IssuancePublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.IssuanceImpl"/>
+  <foreignkey
+    columnName="IssuanceAccountID"
+    desc="The account to which the new policy period will belong"
+    exportasid="true"
+    fkentity="Account"
+    name="IssuanceAccount"
+    nullok="false"/>
+</subtype>

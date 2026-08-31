@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for ChargePaidFromProducer"
+  entity="ChrgePaidFromProdCtx"
+  supertype="ChargeInvoicingCtx">
+  <foreignkey
+    columnName="FromProducerID"
+    desc="The Producer that is paying this Charge, i.e., the owning Producer."
+    fkentity="Producer"
+    ignoreforevents="true"
+    name="FromProducer"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="AgencyPaymentItemID"
+    desc="Reference back to the Agency Payment Item that this ChargePaidFromProducer transactions."
+    fkentity="AgencyPaymentItem"
+    ignoreforevents="true"
+    name="AgencyPaymentItem"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    desc="The ChargeCommission that was paid by this transaction."
+    fkentity="ChargeCommission"
+    ignoreforevents="true"
+    name="ChargeCommission"
+    nullok="true"
+    setterScriptability="hidden"/>
+</subtype>

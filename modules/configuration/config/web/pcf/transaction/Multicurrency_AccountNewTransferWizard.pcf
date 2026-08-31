@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    canVisit="perm.Transaction.cashtx"
+    cancelWarning="DisplayKey.get(&quot;Web.NewTransferWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="Multicurrency_AccountNewTransferWizard">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountNewTransferWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.web.account.Multicurrency_AccountNewTransferWizardHelper.createNewFundsTransferUtil(account)"
+      name="fundsTransferUtil"
+      type="gw.api.web.transaction.FundsTransferUtil"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Label&quot;)"
+      screen="Multicurrency_TransferDetailsScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferDetails.Title&quot;)"/>
+    <WizardStep
+      allowFinish="not fundsTransferUtil.getTransferTargets().IsEmpty"
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Label&quot;)"
+      onExit="fundsTransferUtil.setSources(); gw.web.account.Multicurrency_AccountNewTransferWizardHelper.validateTransferAmount(fundsTransferUtil); fundsTransferUtil.createTransfers();"
+      screen="Multicurrency_TransferConfirmationScreen(fundsTransferUtil)"
+      title="DisplayKey.get(&quot;Web.NewTransferWizard.TransferConfirmation.Title&quot;)"/>
+  </Wizard>
+</PCF>

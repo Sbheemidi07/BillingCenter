@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="WriteoffReversal"
+  table="writeoffreversal"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.WriteoffReversalInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.WriteoffReversalImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.WriteoffReversalPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.WriteoffReversalImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.accounting.impl.WriteoffReversalImpl"/>
+  <implementsEntity
+    name="Approvable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.WriteoffReversalImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="WriteoffID"
+    desc="The object to reverse."
+    fkentity="Writeoff"
+    importableagainstexistingobject="false"
+    name="Writeoff"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    desc="The reason for the reversal."
+    name="Reason"
+    nullok="true"
+    typelist="WriteoffReversalReason"/>
+  <column
+    desc="Date of the reversal. Used primarily for staging table loading."
+    name="ReversalDate"
+    nullok="true"
+    setterScriptability="hidden"
+    type="datetime"/>
+  <array
+    arrayentity="WtoffRevApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+</entity>

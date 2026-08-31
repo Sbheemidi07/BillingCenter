@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An commission payable work item"
+  entity="CmsnPayableWorkItem"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="cmsnpayableworkitem"
+  type="keyable">
+  <implementsInterface
+    iface="com.guidewire.bc.system.batchprocessing.BCWorkItem"
+    impl="com.guidewire.bc.domain.commission.impl.CmsnPayableWorkItemImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="A Producer with PolicyCommissions to process."
+    exportable="false"
+    fkentity="Producer"
+    getterScriptability="doesNotExist"
+    name="Producer"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <column
+    desc="PolicyCommissions to process for a given producer."
+    exportable="false"
+    getterScriptability="doesNotExist"
+    name="PolicyCommissionIDs"
+    nullok="true"
+    setterScriptability="doesNotExist"
+    type="longtext">
+    <columnParam
+      name="logicalSize"
+      value="1932735283"/>
+  </column>
+</entity>

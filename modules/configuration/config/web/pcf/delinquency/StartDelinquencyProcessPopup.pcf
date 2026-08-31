@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    id="StartDelinquencyProcessPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.StartDelinquencyProcess.Title&quot;)">
+    <LocationEntryPoint
+      signature="StartDelinquencyProcessPopup(dlnqTargets : gw.api.domain.delinquency.DelinquencyTarget[] )"/>
+    <Variable
+      name="dlnqTargets"
+      type="gw.api.domain.delinquency.DelinquencyTarget[]"/>
+    <Variable
+      initialValue="DelinquencyReason.TC_PASTDUE"
+      name="reason"
+      type="DelinquencyReason"/>
+    <Variable
+      initialValue="filterReasons()"
+      name="filteredReasons"
+      type="DelinquencyReason[]"/>
+    <Screen
+      id="StartDelinquencyProcessScreen">
+      <Toolbar>
+        <CheckedValuesToolbarButton
+          allCheckedRowsAction="performAction(CheckedValues)"
+          flags="all validTargets"
+          id="Execute"
+          iterator="TargetsLV"
+          label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.Execute&quot;)"/>
+        <ToolbarButton
+          action="CurrentLocation.cancel()"
+          id="Cancel"
+          label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.Cancel&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.DelinquencyDetails&quot;)"/>
+          <RangeInput
+            editable="true"
+            id="Reason"
+            label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.Reason&quot;)"
+            value="reason"
+            valueRange="filteredReasons"
+            valueType="typekey.DelinquencyReason">
+            <PostOnChange/>
+          </RangeInput>
+          <Label
+            label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.TargetsToMakeDelinquent&quot;)"/>
+          <ListViewInput>
+            <Toolbar/>
+            <ListViewPanel
+              id="TargetsLV">
+              <RowIterator
+                checkBoxVisible="true"
+                editable="false"
+                elementName="target"
+                hasCheckBoxes="true"
+                value="dlnqTargets"
+                valueType="gw.api.domain.delinquency.DelinquencyTarget[]">
+                <ToolbarFlag
+                  name="chosenTargets"/>
+                <ToolbarFlag
+                  condition="isTargetAvailable(target)"
+                  name="validTargets"/>
+                <Row>
+                  <TextCell
+                    action="DelinquencyTargetDetailsForward.go(target)"
+                    footerLabel="DisplayKey.get(&quot;Web.StartDelinquencyProcess.Total&quot;)"
+                    id="DelinquencyTarget"
+                    label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.DelinquencyTarget&quot;)"
+                    value="target.TargetDisplayName"/>
+                  <DateCell
+                    id="EffDate"
+                    label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.EffDate&quot;)"
+                    value="target.EffectiveDate"/>
+                  <DateCell
+                    id="ExpDate"
+                    label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.ExpDate&quot;)"
+                    value="target.ExpirationDate"/>
+                  <MonetaryAmountCell
+                    currency="target.getCurrency()"
+                    footerSumValue="( target typeis PolicyPeriod ? target.DelinquentAmount : 0bd.ofCurrency(target.DelinquentAmount.getCurrency()) )"
+                    formatType="currency"
+                    id="PastDueAmt"
+                    label="DisplayKey.get(&quot;Web.StartDelinquencyProcess.PastDueAmt&quot;)"
+                    value="target.DelinquentAmount"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </ListViewInput>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[/**
+       * Filter available reasons to those on referenced Delinquency Plans.  The filtering is
+       * more difficult due to AgencyBill; we must find all Delinquency Plans, and then only
+       * display the Reasons defined across all of the Plans.
+       * @return an array of DelinquencyReason typekeys, as defined in the DelinquencyPlans.
+       */
+      function filterReasons() : DelinquencyReason[] {
+        var plans = dlnqTargets.map( \ dt -> dt.DelinquencyPlan )
+        var reasonSets = plans.map( \ pl -> pl.DelinquencyPlanReasons.map( \ pr -> pr.DelinquencyReason ).toSet() )
+        return reasonSets.fold( \ set1, set2 -> set1.intersect( set2 ) ).toTypedArray() 
+      }
+
+      /**
+       * Perform the popup action.
+       */
+      function performAction( checkedValues : Object[] ) {
+        gw.api.web.delinquency.DelinquencyUtil.startDelinquencies(
+            checkedValues as gw.api.domain.delinquency.DelinquencyTarget[],
+            reason );
+        CurrentLocation.commit();
+      }
+       
+       /**
+        * The target is not available if any of the delinquency processes on it have the same
+        * reason as the selected reason. Also NOTTAKEN reason is only appliable to policy periods
+        */
+        function isTargetAvailable(target : gw.api.domain.delinquency.DelinquencyTarget) : boolean {
+         for (delinquencyProcess in target.DelinquencyProcesses index i) {
+           if (delinquencyProcess.Reason == reason ) {
+             return false
+           }
+         }
+         if(reason == DelinquencyReason.TC_NOTTAKEN and target typeis Account){
+           return false
+         }
+         return true
+       }]]></Code>
+  </Popup>
+</PCF>

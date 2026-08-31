@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This screen is one of the steps in the New Writeoff Reversal wizard. It is where the user confirms the write-off reversal and
+  selects a reason for the reversal -->
+  <Screen
+    desc="Confirmation screen step of the New Writeoff Reversal wizard, which allows a user to confirm the write-off reversal and select a reason for it."
+    id="NewWriteoffReversalConfirmationScreen">
+    <Require
+      name="reversal"
+      type="WriteoffReversal"/>
+    <Variable
+      initialValue="reversal.OpenApprovalActivity"
+      name="approvalActivity"
+      type="entity.WtoffRevApprActivity"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="NewWriteoffReversalConfirmationDV">
+      <InputColumn>
+        <DateInput
+          id="TransactionDate"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Date&quot;)"
+          value="reversal.Writeoff.ExecutionDate"/>
+        <TextInput
+          id="Description"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Description&quot;)"
+          value="reversal.Writeoff.DisplayName"/>
+        <ListViewInput
+          editable="false"
+          label="DisplayKey.get(&quot;Web.NewChargeReversalConfirmationScreen.LineItems&quot;)"
+          boldLabel="true">
+          <Toolbar/>
+          <ListViewPanel
+            id="TransactionLineItemsLV">
+            <RowIterator
+              editable="false"
+              elementName="chargeWrittenOff"
+              value="reversal.Writeoff.WriteoffTxns"
+              valueType="gw.api.database.IQueryBeanResult&lt;entity.Transaction&gt;">
+              <Row>
+                <TextCell
+                  id="Name"
+                  label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Name&quot;)"
+                  value="chargeWrittenOff.LongDisplayName"/>
+                <DateCell
+                  id="Date"
+                  label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Date&quot;)"
+                  value="chargeWrittenOff.TransactionDate"/>
+                <MonetaryAmountCell
+                  currency="chargeWrittenOff.Currency"
+                  formatType="currency"
+                  id="Amount"
+                  label="DisplayKey.get(&quot;Web.TransactionLineItemsLV.Amount&quot;)"
+                  value="chargeWrittenOff.Amount"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </ListViewInput>
+        <InputDivider/>
+        <TextInput
+          id="NewWriteoff"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.NewDescription&quot;)"
+          value="DisplayKey.get(&quot;Java.WriteoffReversal.WriteoffReversalName&quot;, reversal.Writeoff.DisplayName)"/>
+        <TypeKeyInput
+          editable="true"
+          id="Reason"
+          label="DisplayKey.get(&quot;Web.NewWriteoffReversalConfirmationScreen.Reason&quot;)"
+          value="reversal.Reason"
+          valueType="typekey.WriteoffReversalReason"/>
+        <InputDivider/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"
+      visible="approvalActivity != null"/>
+  </Screen>
+</PCF>

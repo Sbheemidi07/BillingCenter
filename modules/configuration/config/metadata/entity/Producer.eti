@@ -1,0 +1,313 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A producer"
+  entity="Producer"
+  table="producer"
+  type="retireable">
+  <implementsInterface
+    iface="gw.pl.persistence.core.BundleProvider"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.ProducerPublicMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.producer.impl.ProducerInternalMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="gw.api.domain.invoice.InvoicePayer"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountOwnerImplCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.history.impl.HistoryEventContainerImplCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.impl.HoldRelatedEntityImplCallback"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsEntity
+    name="Validatable"/>
+  <implementsEntity
+    name="TAccountOwner"/>
+  <implementsEntity
+    name="HoldRelatedEntity"/>
+  <implementsEntity
+    name="NoteContainer"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.NoteContainerPublicMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.impl.NoteContainerInternalMethods"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.multicurrency.MulticurrencySyncable"
+    impl="com.guidewire.bc.domain.producer.impl.ProducerImpl"/>
+  <implementsEntity
+    name="DocumentContainer"/>
+  <implementsEntity
+    name="HistoryEventContainer"/>
+  <column
+    default="false"
+    desc="Whether combined statements are allowed"
+    name="CombinedStatements"
+    nullok="false"
+    type="bit"/>
+  <column
+    desc="The name of this producer"
+    name="Name"
+    nullok="false"
+    supportsLinguisticSearch="true"
+    type="shorttext"/>
+  <column
+    default="false"
+    desc="Whether or not to hold sending a statement. If false, statement is always sent."
+    name="HoldStatement"
+    nullok="false"
+    type="bit"/>
+  <monetaryamount
+    amountColumnName="StatementHoldNegativeLimit"
+    amountRange="nonpositive"
+    desc="The amount (zero or negative) below which statement balances will not hold the statement from being sent "
+    name="StatementHoldNegativeLimit"
+    nullok="false"
+    scaleToCurrency="true"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <monetaryamount
+    amountColumnName="StatementHoldPositiveLimit"
+    amountRange="nonnegative"
+    desc="The amount (zero or positive) above which statement balances will not hold the statement from being sent "
+    name="StatementHoldPositiveLimit"
+    nullok="false"
+    scaleToCurrency="true"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <typekey
+    desc="The Tier of the producer"
+    name="Tier"
+    nullok="false"
+    typelist="ProducerTier"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="HiddenTAccountContainerID"
+    exportable="false"
+    fkentity="ProducerTAcctContainer"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="HiddenTAccountContainer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="SecurityZoneID"
+    desc="The security zone assigned to this producer, if any"
+    exportasid="true"
+    fkentity="SecurityZone"
+    name="SecurityZone"
+    nullok="true"/>
+  <array
+    arrayentity="AgencyBillCycle"
+    desc="Agency Bill Cycles for this Producer"
+    name="AgencyBillCycles"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="ProducerCode"
+    desc="The producer codes for this producer"
+    name="ProducerCodes"
+    owner="true"/>
+  <array
+    arrayentity="TroubleTicketJoinEntity"
+    desc="Join entity that provides relationship with the trouble tickets associated with this producer"
+    name="TroubleTicketJoinEntities"/>
+  <array
+    arrayentity="ProducerStatement"
+    deprecated="true"
+    desc="Statements for this Producer"
+    name="Statements"
+    setterScriptability="hidden"/>
+  <array
+    arrayentity="ProducerContact"
+    arrayfield="Producer"
+    desc="Contacts on this producer"
+    name="Contacts"
+    owner="true"/>
+  <array
+    arrayentity="ProducerHistory"
+    arrayfield="Producer"
+    desc="History entries on this account"
+    ignoreforevents="true"
+    name="History"/>
+  <array
+    arrayentity="InvoiceStream"
+    name="InvoiceStreams"
+    owner="true"
+    setterScriptability="hidden"/>
+  <onetoone
+    desc="The denormalized primary contact"
+    fkentity="ProducerContact"
+    linkField="PrimaryProducer"
+    name="PrimaryContact"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <edgeForeignKey
+    desc="The internal BillingCenter user who manages all billing and payment related issues associated with this particular producer."
+    edgeTableName="produceracctrep"
+    fkentity="User"
+    ignoreforevents="true"
+    name="AccountRep"
+    nullok="true"/>
+  <array
+    arrayentity="PaymentInstrument"
+    desc="PaymentInstruments that belong to this Account and are usable for initiating billing"
+    getterScriptability="hidden"
+    name="OwnedPaymentInstruments"
+    setterScriptability="hidden"/>
+  <edgeForeignKey
+    desc="The default PaymentInstrument to be used when no specific PaymentInstrument is specified."
+    edgeTableName="prodpmntinst"
+    fkentity="PaymentInstrument"
+    ignoreforevents="true"
+    loadable="true"
+    name="DefaultPaymentInstrument"
+    nullok="false"
+    soapnullok="true"/>
+  <foreignkey
+    columnName="AgencyBillPlanID"
+    desc="Plan that governs how agency billing occurs.  If null, this is a direct bill."
+    fkentity="AgencyBillPlan"
+    name="AgencyBillPlan"
+    nullok="true"/>
+  <foreignkey
+    columnName="ReportingGroupID"
+    desc="The reporting group assigned, if any"
+    exportasid="true"
+    fkentity="ReportingGroup"
+    name="ReportingGroup"
+    nullok="true"/>
+  <column
+    desc="Defines the initial date for this producer's recurrent date sequence."
+    name="InitialRecurDate"
+    nullok="false"
+    type="dateonly"/>
+  <column
+    desc="Defines the final date of this producer's recurrent date sequence."
+    name="FinalRecurDate"
+    nullok="true"
+    type="dateonly"/>
+  <column
+    default="1"
+    desc="The day of the month to recur"
+    name="RecurDayOfMonth"
+    nullok="false"
+    type="integer"/>
+  <typekey
+    default="monthly"
+    desc="The periodicity of the producer's date sequence -- Weekly, Monthly, Quarterly, etc."
+    name="RecurPeriodicity"
+    nullok="false"
+    typelist="Periodicity"/>
+  <!-- Denormalized Commission Fields -->
+  <monetaryamount
+    amountColumnName="TotalCommissionReserve"
+    desc="Denormalized value for Total Commission Reserve"
+    name="TotalCommissionReserve"
+    nullok="false"
+    overwrittenInStagingTable="true"
+    scaleToCurrency="true"
+    setterScriptability="hidden"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <monetaryamount
+    amountColumnName="TotalCommissionPayable"
+    desc="Denormalized value for Total Commission Payable"
+    name="TotalCommissionPayable"
+    nullok="false"
+    overwrittenInStagingTable="true"
+    scaleToCurrency="true"
+    setterScriptability="hidden"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <monetaryamount
+    amountColumnName="TotalCommissionExpense"
+    desc="Denormalized value for Total Commission Expense"
+    name="TotalCommissionExpense"
+    nullok="false"
+    overwrittenInStagingTable="true"
+    scaleToCurrency="true"
+    setterScriptability="hidden"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <onetoone
+    cascadeDelete="true"
+    desc="The hidden join entity that associates this producer with the {@link com.guidewire.bc.domain.producer.MixedCurrencyProducerGroupPublicMethods MixedCurrencyProducerGroup} to which it belongs. The currency group is not accessible from this entity; use {@link gw.bc.account.entity.Producer#getProducerCurrencyGroup ProducerCurrencyGroup} instead. This should only be used to access extension fields added to the join entity."
+    exportable="false"
+    fkentity="ProducerCurrencyGroup"
+    ignoreforevents="true"
+    name="_ProducerCurrencyGroup"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <edgeForeignKey
+    desc="The collecting ProducerStatement for the producer which would never be processed"
+    edgeTableName="prodcollctngstmt"
+    fkentity="ProducerStatement"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    loadable="true"
+    name="CollectingStatement"
+    nullok="false"
+    overwrittenInStagingTable="true"
+    setterScriptability="doesNotExist"/>
+  <events>
+    <event
+      description="Resync event. Generated only as a result of an application administrator requesting a Resync.             All pending messages for the producer are thrown away and this event is then fired.             Implementers will generally handle this event and send enough of the producer to bring the             remote system up to date."
+      name="ProducerResync"/>
+  </events>
+  <index
+    desc="Legacy"
+    name="namedenorm">
+    <indexcol
+      keyposition="1"
+      name="NameDenorm"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>
+  <index
+    desc="Legacy"
+    name="taccountcontainer"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="HiddenTAccountContainerID"/>
+  </index>
+  <!-- NOTE pdalbora 27-Jul-2006: Intentionally leaving Retired off this index. Each new ProducerCode
+mints a new TAccountContainer. -->
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.ProducerPaymentInstrumentsDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.ProducerPrimaryContactDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.ProducerTotalCommissionExpenseDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.ProducerTotalCommissionPayableDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.producer.ProducerTotalCommissionReserveDBCheckBuilder"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.commission.UpgradeStatementDBCheckBuilder"/>
+</entity>

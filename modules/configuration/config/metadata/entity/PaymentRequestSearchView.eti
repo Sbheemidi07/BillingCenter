@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<viewEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Supports the efficient creation of PaymentRequest lists in BillingCenter's views."
+  entity="PaymentRequestSearchView"
+  exportable="false"
+  primaryEntity="PaymentRequest">
+  <viewEntityLink
+    name="PaymentRequest"
+    path="ID"/>
+  <viewEntityColumn
+    name="CreateTime"
+    path="CreateTime"/>
+  <viewEntityColumn
+    name="AccountNumber"
+    path="Account.AccountNumber"/>
+  <viewEntityColumn
+    name="AccountName"
+    path="Account.AccountName"/>
+  <viewEntityColumn
+    name="Amount"
+    path="Amount_amt"/>
+  <viewEntityTypekey
+    name="PaymentMethod"
+    path="PaymentInstrument.PaymentMethod"/>
+  <viewEntityTypekey
+    name="Status"
+    path="Status"/>
+  <viewEntityColumn
+    name="DraftDate"
+    path="DraftDate"/>
+  <viewEntityColumn
+    name="RequestDate"
+    path="RequestDate"/>
+  <viewEntityColumn
+    name="StatusDate"
+    path="StatusDate"/>
+  <viewEntityTypekey
+    name="Currency"
+    path="Account.Currency"/>
+</viewEntity>

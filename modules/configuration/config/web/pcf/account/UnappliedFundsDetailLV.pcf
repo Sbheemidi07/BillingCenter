@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="UnappliedFundsDetailLV">
+    <Require
+      name="unappliedFund"
+      type="UnappliedFund"/>
+    <RowIterator
+      editable="false"
+      elementName="fundsTracker"
+      id="FundsIterator"
+      value="FundsTrackerList"
+      valueType="java.util.List&lt;entity.FundsTracker&gt;">
+      <Row>
+        <TextCell
+          footerLabel="DisplayKey.get(&quot;Web.UnappliedFundsDetail.Total&quot;)"
+          id="SourcesUses"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.SourcesUses&quot;)"
+          sortOrder="5"
+          value="fundsTracker.Description"/>
+        <DateCell
+          id="EventDate"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.EventDate&quot;)"
+          sortDirection="descending"
+          sortOrder="1"
+          value="fundsTracker.EventDate"/>
+        <TextCell
+          id="PaymentInstrument"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.PaymentInstrument&quot;)"
+          sortOrder="6"
+          value="(fundsTracker.Trackable typeis DirectBillMoneyRcvd) ? (fundsTracker.Trackable as DirectBillMoneyRcvd).PaymentInstrument.DisplayName : null"/>
+        <TextCell
+          id="CheckRef"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.CheckRef&quot;)"
+          sortOrder="7"
+          value="(fundsTracker.Trackable typeis DirectBillMoneyRcvd) ? (fundsTracker.Trackable as DirectBillMoneyRcvd).RefNumber : null"/>
+        <MonetaryAmountCell
+          currency="fundsTracker.Currency"
+          formatType="currency"
+          id="SourcesAmount"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.SourcesAmount&quot;)"
+          sortOrder="3"
+          value="(fundsTracker typeis FundsSourceTracker) ? fundsTracker.TotalAmount : null"/>
+        <MonetaryAmountCell
+          currency="fundsTracker.Currency"
+          formatType="currency"
+          id="UsesAmount"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.UsesAmount&quot;)"
+          sortOrder="4"
+          value="(fundsTracker typeis FundsUseTracker) ? fundsTracker.TotalAmount.negate() : null"/>
+        <MonetaryAmountCell
+          currency="fundsTracker.Currency"
+          footerSumValue="(fundsTracker typeis FundsSourceTracker) ? fundsTracker.UnallottedAmount : fundsTracker.UnallottedAmount.negate()"
+          formatType="currency"
+          id="Unallotted"
+          label="DisplayKey.get(&quot;Web.UnappliedFundsDetail.Unallotted&quot;)"
+          sortOrder="2"
+          value="(fundsTracker typeis FundsSourceTracker) ? fundsTracker.UnallottedAmount : fundsTracker.UnallottedAmount.negate()"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[property get FundsTrackerList() : List<entity.FundsTracker> {
+  var trackers = unappliedFund.getFundsSourceTrackers() as List<FundsTracker>
+  trackers.addAll(unappliedFund.getFundsUseTrackers() as List<FundsTracker>)
+  //Filter out Unallotted = 0
+  trackers.removeWhere(\e -> e.UnallottedAmount.IsZero)
+  return trackers
+}]]></Code>
+  </ListViewPanel>
+</PCF>

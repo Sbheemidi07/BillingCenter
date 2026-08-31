@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<Entity
+  name="ChargeBreakdownCategory">
+  <Columns>
+    <Column
+      beanPath="ChargeBreakdownCategory.CategoryName"
+      name="CategoryName"/>
+    <Column
+      beanPath="ChargeBreakdownCategory.CategoryIdentifier"
+      name="CategoryIdentifier"/>
+  </Columns>
+  <DisplayName>DisplayKey.get("Web.ChargeBreakdownItem.CategoryDisplayString", CategoryIdentifier, CategoryName)</DisplayName>
+</Entity>

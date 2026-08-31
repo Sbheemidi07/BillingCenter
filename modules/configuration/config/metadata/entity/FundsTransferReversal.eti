@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Reverses a FundsTransfer."
+  entity="FundsTransferReversal"
+  table="fundstransferreversal"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.FundsTransferReversalPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferReversalImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.FundsTransferReversalInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferReversalImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferReversalImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Approvable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.FundsTransferReversalImpl"/>
+  <typekey
+    desc="the reason for the funds transfer reversal"
+    name="ReversalReason"
+    nullok="false"
+    typelist="ReversalReason"/>
+  <foreignkey
+    archivingOwner="source"
+    desc="The FundsTransfer that is being reversed"
+    fkentity="TransferTransaction"
+    name="FundsTransferTransaction"
+    nullok="false"/>
+  <array
+    arrayentity="FundsTransferReversalApprovalActivity"
+    name="ActivitiesCreatedByApproval"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.FundsTransferReversalDBCheckBuilder"/>
+</entity>

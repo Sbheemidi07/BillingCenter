@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="MaximumNumberOfInstallmentsOverride modifies a PaymentPlan by overriding the PaymentPlan's maximum number of         installments."
+  entity="MaximumNumberOfInstallmentsOverride"
+  supertype="PaymentPlanModifier">
+  <implementsInterface
+    iface="gw.api.domain.invoice.PaymentPlanModifierMethods"
+    impl="gw.paymentplanmodifier.MaximumNumberOfInstallmentsOverrideMethodsImpl"/>
+  <column
+    default="1"
+    name="MaximumNumberOfInstallments"
+    nullok="false"
+    type="integer"/>
+</subtype>

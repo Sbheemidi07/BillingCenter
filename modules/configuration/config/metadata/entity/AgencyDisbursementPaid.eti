@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Executed when a disbursement is made from the unapplied t-account of a Producer to send funds back to that producer"
+  displayName="Agency Disbursement Paid"
+  entity="AgencyDisbursementPaid"
+  supertype="Transaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.AgencyDisbursementPaidPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AgencyDisbursementPaidImpl"/>
+  <onetoone
+    desc="Related context entity"
+    fkentity="AgencyDisbPaidContext"
+    getterScriptability="doesNotExist"
+    ignoreforevents="true"
+    name="AgencyDisbPaidContext"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</subtype>

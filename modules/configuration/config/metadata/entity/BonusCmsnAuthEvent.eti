@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains the advance commission approvable payment bean"
+  entity="BonusCmsnAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="BonusCmsnPaymentID"
+    desc="The associated approvable bean."
+    fkentity="BonusCmsnPayment"
+    name="BonusCmsnPayment"
+    nullok="false"/>
+</subtype>

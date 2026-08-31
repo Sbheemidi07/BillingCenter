@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when we transfer money from an account's unapplied t-account into the suspense t-account"
+  displayName="Default unapplied To Suspense"
+  entity="AcctUnappliedSuspTxn"
+  supertype="BaseAcctSuspenseTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AcctUnappliedSuspTxnImpl"/>
+</subtype>

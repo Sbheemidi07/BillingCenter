@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="pcf.xsd">
+  <LocationGroup
+    canVisit="perm.System.useradmin"
+    id="UsersAndSecurity"
+    title="DisplayKey.get(&quot;Web.Admin.UsersAndSecurity&quot;)">
+    <LocationRef
+      label="DisplayKey.get(&quot;Web.Admin.Users&quot;)"
+      location="UserSearch()"/>
+    <LocationRef
+      location="Groups()"/>
+    <LocationRef
+      location="Roles()"/>
+    <LocationRef
+      location="SecurityZones()"/>
+    <LocationRef
+      location="AuthorityLimitProfiles()"/>
+  </LocationGroup>
+</PCF>

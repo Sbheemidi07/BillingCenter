@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_AccountNewNegativeWriteoffWizardTargetStepScreen">
+    <Require
+      name="account"
+      type="Account"/>
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="TransferSourceDV">
+      <InputColumn>
+        <TextInput
+          boldLabel="true"
+          id="SourceAccount"
+          label="DisplayKey.get(&quot;Web.AccountNewWriteoffWizardTargetStepScreen.Account&quot;)"
+          value="((Account)(uiWriteoff.WriteOff.TAccountOwner)).MainCurrencyAccount"
+          valueType="entity.Account"/>
+        <InputDivider/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  AccountTransaction and subtypes  ============================================================================================================ -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when a collection credit is applied to an account. Adds to Unapplied and CollectionCredit."
+  displayName="Account Collection Credit Transaction"
+  entity="AccountCollectionTxn"
+  supertype="CreditTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.CreditTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountCollectionTxnImpl"/>
+</subtype>

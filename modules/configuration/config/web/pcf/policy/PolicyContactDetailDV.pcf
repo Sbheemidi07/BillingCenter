@@ -1,0 +1,91 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="PolicyContactDetailDV">
+    <Require
+      name="policyPeriodContact"
+      type="PolicyPeriodContact"/>
+    <Require
+      name="isNew"
+      type="Boolean"/>
+    <Variable
+      initialValue="new gw.api.address.ContactAddressOwner(policyPeriodContact.Contact)"
+      name="addressOwner"
+      recalculateOnRefresh="true"
+      type="gw.api.address.AddressOwner"/>
+    <Variable
+      initialValue="policyPeriodContact.PolicyPeriod"
+      name="policyPeriod"
+      recalculateOnRefresh="true"
+      type="entity.PolicyPeriod"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.ContactInformation&quot;)"/>
+      <TextInput
+        id="Type"
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.Type&quot;)"
+        value="policyPeriodContact.Contact.Subtype.DisplayName">
+        <PostOnChange/>
+      </TextInput>
+      <InputSetRef
+        def="NameInputSet(new gw.api.name.BCNameOwner(policyPeriodContact.Contact))"
+        mode="policyPeriodContact.Contact typeis Person ? &quot;Person&quot; : &quot;Contact&quot;"/>
+      <InputDivider
+        visible="CurrentLocation.InEditMode"/>
+      <InputSetRef
+        def="GlobalAddressInputSet(addressOwner)"
+        id="globalAddressContainer"
+        mode="gw.api.address.AddressCountrySettings.getSettings(addressOwner.SelectedCountry).PCFMode"
+        widgets="globalAddressContainer"/>
+      <InputDivider
+        visible="CurrentLocation.InEditMode"/>
+      <InputSetRef
+        def="GlobalPhoneInputSet(new gw.api.phone.BusinessPhoneOwner(new gw.api.phone.ContactPhoneDelegate(policyPeriodContact.Contact, Contact#WorkPhone), DisplayKey.get(&quot;Web.ContactDetailDV.Phone&quot;), false))"/>
+      <TextInput
+        editable="true"
+        id="Email"
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.Email&quot;)"
+        value="policyPeriodContact.Contact.EmailAddress1"/>
+      <ListViewInput
+        label="DisplayKey.get(&quot;Web.ContactDetailDV.Roles&quot;)">
+        <Toolbar>
+          <IteratorButtons
+            iterator="RolesLV"/>
+        </Toolbar>
+        <ListViewPanel
+          id="RolesLV">
+          <RowIterator
+            editable="true"
+            elementName="policyContactRole"
+            hideCheckBoxesIfReadOnly="true"
+            toAdd="policyPeriodContact.addToRoles(policyContactRole)"
+            toRemove="policyPeriodContact.removeFromRoles(policyContactRole)"
+            value="policyPeriodContact.Roles"
+            valueType="entity.PolPeriodContactRole[]">
+            <Row>
+              <TypeKeyCell
+                editable="true"
+                id="Role"
+                label="DisplayKey.get(&quot;Web.ContactDetailDV.Role&quot;)"
+                requestValidationExpression="VALUE != PolicyPeriodRole.TC_PRIMARYINSURED || hasPrimaryInsured()== null ? null : DisplayKey.get(&quot;Web.PolicyPeriodContacts.ErrorMessage.PolicyPeriodCannotHaveMoreThanOnePrimaryInsured&quot;, hasPrimaryInsured())"
+                unique="true"
+                value="policyContactRole.Role"
+                valueType="typekey.PolicyPeriodRole"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </ListViewInput>
+    </InputColumn>
+    <Code><![CDATA[function hasPrimaryInsured() : String {
+  var pp = policyPeriodContact.getPolicyPeriod()
+  for(c in pp.getContacts()){
+    if(c != policyPeriodContact && c.PrimaryPolicyPeriod == pp){
+      return c.getContact().DisplayName
+    }
+  }
+  return null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="BaseDist">
+  <onetoone
+    desc="the dist archive reference if this dist is frozen"
+    fkentity="DistArchiveReference"
+    name="DistArchiveReference"
+    nullok="true"/>
+</extension>

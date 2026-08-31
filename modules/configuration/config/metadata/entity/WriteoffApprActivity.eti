@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="WriteoffApprActivity"
+  final="true"
+  supertype="ActivityCreatedByAppr">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ApprovableActivitySharedInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.WriteoffApprActivityImpl"/>
+  <foreignkey
+    columnName="WriteoffID"
+    desc="The associated writeoff for approval"
+    fkentity="Writeoff"
+    name="Writeoff"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

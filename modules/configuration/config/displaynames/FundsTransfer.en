@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<Entity
+  name="FundsTransfer">
+  <Columns>
+    <Column
+      beanPath="FundsTransfer.SourceUnapplied"
+      name="account"/>
+    <Column
+      beanPath="FundsTransfer.TargetUnapplied"
+      name="destinationAccount"/>
+  </Columns>
+  <DisplayName><![CDATA[""]]></DisplayName>
+  <DisplayName
+    type="FundsSource"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.FundsTransfer.FundsSource", account)]]></DisplayName>
+  <DisplayName
+    type="FundsUse"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.FundsTransfer.FundsUse", destinationAccount)]]></DisplayName>
+</Entity>

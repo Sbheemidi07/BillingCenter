@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- ============================================================================================================  Commission Plans  ============================================================================================================ -->
+<Entity
+  name="CommissionPlan">
+  <Columns>
+    <Column
+      beanPath="CommissionPlan.Name"
+      name="Name"
+      sortOrder="0"/>
+  </Columns>
+  <DisplayName><![CDATA[Name]]></DisplayName>
+</Entity>

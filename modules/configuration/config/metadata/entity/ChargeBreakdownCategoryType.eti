@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="The type of a charge breakdown category. For example, the categories of Premium and Taxes might have the category
+  type RateType, and the categories of Liability and Collision might have the category Coverage" 
+  entity="ChargeBreakdownCategoryType"
+  table="chgbreakdowncategorytype"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The unique code of the category type"
+    name="Code"
+    nullok="false"
+    type="shorttext"/>
+  <column
+    desc="The name of the category type"
+    name="Name"
+    nullok="false"
+    type="shorttext">
+    <localization
+      nullok="true"
+      tableName="brkcattype_name_l10n"/>
+  </column>
+  <index
+    desc="Ensures uniqueness of the Code"
+    name="chgbrkcattypecode"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="Code"/>
+    <indexcol
+      keyposition="2"
+      name="Retired"/>
+  </index>
+</entity>

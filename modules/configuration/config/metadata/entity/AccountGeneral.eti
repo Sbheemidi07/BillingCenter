@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- ===================================================================  Account General Billing Instruction                                  =================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Billing instruction used with account"
+  displayName="Account General Billing Instruction"
+  entity="AccountGeneral"
+  supertype="AcctBillingInstruction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.BillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.AccountGeneralImpl"/>
+  <column
+    desc="The effective date of the account billing instruction"
+    name="BillingInstructionDate"
+    nullok="false"
+    type="datetime"/>
+</subtype>

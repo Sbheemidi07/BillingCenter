@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<entity
+  admin="true"
+  desc="The default WriteoffThreshold value in a given currency for the DelinquencyPlan it is linked with"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="WriteoffThresholdDefault"
+  table="writeoffthresholddefault"
+  type="retireable"
+  extendable="false">
+  <implementsEntity
+    name="FeeThresholdDefault"/>
+  <implementsEntity
+    name="RequiredDefaultZeroFeeThresholdDefault"/>
+  <foreignkey
+    columnName="DelinquencyPlanID"
+    desc="The delinquency plan this fee is associated with"
+    fkentity="DelinquencyPlan"
+    name="DelinquencyPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

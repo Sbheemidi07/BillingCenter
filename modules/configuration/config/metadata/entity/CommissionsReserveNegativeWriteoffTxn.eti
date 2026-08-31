@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued to reduce the amount of commission payable to a producer. Debits Commissions Reserve (liability)         and credits Negative Commission Adjustment (revenue)"
+  displayName="Commissions Reserve Negative Writeoff"
+  entity="CommissionsReserveNegativeWriteoffTxn"
+  supertype="CommissionsReserveWriteoffTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveWriteoffTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveNegativeWriteoffTxnImpl"/>
+</subtype>

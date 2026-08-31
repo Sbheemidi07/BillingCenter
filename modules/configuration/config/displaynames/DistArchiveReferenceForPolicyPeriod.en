@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Entity
+  name="DistArchiveReferenceForPolicyPeriod">
+  <Columns>
+    <Column
+      beanPath="DistArchiveReferenceForPolicyPeriod.DistArchiveReference.BaseDist"
+      displayName="true"
+      name="dist"/>
+    <Column
+      beanPath="DistArchiveReferenceForPolicyPeriod.PolicyPeriod"
+      displayName="true"
+      name="policyPeriod"/>
+  </Columns>
+  <DisplayName>gw.api.locale.DisplayKey.get(
+    "DisplayName.BaseDistArchiveReferenceByChargeOwner",
+    dist,
+    PolicyPeriod.Type.DisplayName,
+    policyPeriod)</DisplayName>
+</Entity>

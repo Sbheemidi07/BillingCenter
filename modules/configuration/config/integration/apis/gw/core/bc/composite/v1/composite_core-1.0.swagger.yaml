@@ -1,0 +1,10 @@
+swagger: "2.0"
+info:
+  title: "BillingCenter Composite API"
+x-gw-combine:
+- gw.core.pl.composite.v1.composite_pl-1.0
+x-gw-apihandlers:
+- gw.rest.core.bc.framework.v1.composite.BCCompositeApiHandler
+paths: {}
+parameters: {}
+definitions: {}

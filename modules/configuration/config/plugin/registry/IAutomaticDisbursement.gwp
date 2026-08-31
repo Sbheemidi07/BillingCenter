@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<plugin name="IAutomaticDisbursement">
+  <plugin-gosu gosuclass="gw.plugin.account.impl.AutomaticDisbursement"/>
+</plugin>

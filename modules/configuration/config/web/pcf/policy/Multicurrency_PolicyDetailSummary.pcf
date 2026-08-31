@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="true"
+    canVisit="perm.System.plcytabview and perm.System.plcysummview and not plcyPeriod.Archived"
+    id="Multicurrency_PolicyDetailSummary"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailSummary.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_PolicyDetailSummary(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <ScreenRef
+      def="Multicurrency_PolicyDetailSummaryScreen(plcyPeriod)"/>
+  </Page>
+</PCF>

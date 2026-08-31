@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="LineItem">
+  <index
+    desc="Speeds up the DBCC check for buildCurrenciesMatchSqlForRegularForeignKey"
+    name="idx_litm_actid_cur">
+    <indexcol
+      keyposition="1"
+      name="TAccountID"/>
+    <indexcol
+      keyposition="2"
+      name="Currency"/>
+  </index>
+  <index
+    desc="Speeds up the DBCC check for generateReversedTxnHasCorrespondingLineItemWithReversalTxnCheckSQL and getBalancedTxnSQL"
+    name="idx_litm_txn_tidtp">
+    <indexcol
+      keyposition="1"
+      name="TransactionID"/>
+    <indexcol
+      keyposition="2"
+      name="TAccountID"/>
+    <indexcol
+      keyposition="3"
+      name="Type"/>
+    <indexcol
+      keyposition="4"
+      name="Amount"/>
+  </index>
+</extension>

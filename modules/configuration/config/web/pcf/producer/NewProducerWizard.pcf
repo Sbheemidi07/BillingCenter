@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="Producers.go()"
+    afterFinish="ProducerDetail.go(producer)"
+    canEdit="true"
+    canVisit="true"
+    id="NewProducerWizard"
+    parent="Producers()"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.NewProducer.Title&quot;)">
+    <LocationEntryPoint
+      signature="NewProducerWizard(currency : Currency)"/>
+    <Variable
+      initialValue="createNewProducer()"
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="currency"
+      type="Currency"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.NewProducerWizard.Basics.Label&quot;)"
+      screen="NewProducerWizardBasicStepScreen(producer)"
+      title="DisplayKey.get(&quot;Web.NewProducerWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="CodesStep"
+      label="DisplayKey.get(&quot;Web.NewProducerWizard.Codes.Label&quot;)"
+      screen="NewProducerWizardCodeStepScreen(producer)"
+      title="DisplayKey.get(&quot;Web.NewProducerWizard.Codes.Title&quot;)"/>
+    <Code><![CDATA[function createNewProducer() : Producer {
+  return new Producer(CurrentLocation, currency)
+}]]></Code>
+  </Wizard>
+</PCF>

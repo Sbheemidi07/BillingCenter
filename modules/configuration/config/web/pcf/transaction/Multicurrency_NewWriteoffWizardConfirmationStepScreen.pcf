@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="Multicurrency_NewWriteoffWizardConfirmationStepScreen">
+    <Require
+      name="uiWriteoff"
+      type="gw.api.web.accounting.UIWriteOffCreation"/>
+    <Variable
+      initialValue="uiWriteoff.WriteOff.getOpenApprovalActivity()"
+      name="approvalActivity"
+      type="entity.ActivityCreatedByAppr"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_WriteoffWizardHelper()"
+      name="wizardHelper"
+      type="gw.api.web.account.Multicurrency_WriteoffWizardHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <AlertBar
+      id="NullAmountAlertBar"
+      label="DisplayKey.get(&quot;Web.NewWriteoffWizardConfirmationStepScreen.NullAmountErrorMessage&quot;)"
+      visible="not wizardHelper.hasAmount(uiWriteoff)"/>
+    <AlertBar
+      id="ApprovalActivityAlertBar"
+      label="DisplayKey.get(&quot;Web.ApprovalActivityAlertBar&quot;)"
+      visible="approvalActivity != null"/>
+    <DetailViewPanel
+      id="ConfirmDV"
+      visible="wizardHelper.hasAmount(uiWriteoff)">
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation.ClickFinish&quot;)"/>
+        <Label
+          label="DisplayKey.get(&quot;Web.NewWriteoffWizard.Confirmation&quot;, uiWriteoff.Amount.render(), uiWriteoff.WriteOff.TAccountOwner.MainTAccountOwnerForCurrencyGroup)"/>
+      </InputColumn>
+    </DetailViewPanel>
+    <PanelRef
+      def="ApprovalActivityDV(approvalActivity)"
+      visible="wizardHelper.hasAmount(uiWriteoff)"/>
+  </Screen>
+</PCF>

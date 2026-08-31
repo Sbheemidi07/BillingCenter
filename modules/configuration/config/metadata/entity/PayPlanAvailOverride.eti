@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="PayPlanAvailOverride"
+  desc="Implements boolean overrides to override decision on payment plan availability"
+  table="payplanavailoverride"
+  type="retireable">
+  <implementsEntity
+    name="BooleanOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.PayPlanAvailOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.PayPlanAvailOverrideImpl"/>
+  <events/>
+</entity>

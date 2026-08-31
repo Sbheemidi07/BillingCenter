@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- =====================================================================  AcctBillingInstruction (supertype for acct level billing instructions) ===================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Abstract base type for account related billing instructions"
+  entity="AcctBillingInstruction"
+  final="false"
+  supertype="BillingInstruction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.BillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.AcctBillingInstructionImpl"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account on the billingInstruction"
+    exportasid="true"
+    fkentity="Account"
+    name="Account"
+    nullok="false"/>
+</subtype>

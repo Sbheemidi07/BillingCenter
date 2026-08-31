@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.plcytabview and perm.System.plcyhistview and not plcyPeriod.Archived"
+    id="PolicyDetailHistory"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailHistory.Title&quot;)">
+    <LocationEntryPoint
+      signature="PolicyDetailHistory(plcyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="plcyPeriod.PolicyHistories?.toTypedArray()"
+      name="policyHistories"
+      type="entity.PolicyHistory[]"/>
+    <Screen
+      id="PolicyDetailHistoryScreen">
+      <Toolbar/>
+      <ListViewPanel
+        id="PolicyDetailHistoryLV"
+        stretch="true">
+        <RowIterator
+          editable="false"
+          elementName="policyHistory"
+          pageSize="0"
+          value="policyHistories"
+          valueType="entity.PolicyHistory[]">
+          <ToolbarFilter
+            label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.Show&quot;)"
+            name="ActiveFilter">
+            <ToolbarFilterOptionGroup
+              filters="new gw.api.web.history.PolicyHistoriesFilters().getFilterOptions()"/>
+          </ToolbarFilter>
+          <Row>
+            <DateCell
+              id="Date"
+              label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.Date&quot;)"
+              sortOrder="1"
+              value="policyHistory.EventDate"/>
+            <TextCell
+              action="TransactionDetailPopup.push(policyHistory.Transaction)"
+              grow="true"
+              id="Transaction"
+              label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.Transaction&quot;)"
+              value="policyHistory.Transaction.TransactionNumber"
+              wrap="false"/>
+            <TextCell
+              action="goToTransferDetail(policyHistory)"
+              available="isTransfer(policyHistory)"
+              grow="true"
+              id="Description"
+              label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.Description&quot;)"
+              sortOrder="2"
+              value="policyHistory.Description"/>
+            <MonetaryAmountCell
+              align="left"
+              currency="policyHistory.Amount.Currency"
+              enableSort="false"
+              formatType="currency"
+              id="TransactionAmount"
+              label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.TransactionAmount&quot;)"
+              value="policyHistory.Amount"/>
+            <TextCell
+              action="PolicyOverview.push(policyHistory.PolicyPeriod)"
+              grow="true"
+              id="PolicyPeriod"
+              label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.PolicyPeriod&quot;)"
+              value="policyHistory.PolicyPeriod"
+              valueType="entity.PolicyPeriod"
+              wrap="false"/>
+            <TextCell
+              action="UserDetailPage.push(policyHistory.User)"
+              grow="true"
+              id="User"
+              label="DisplayKey.get(&quot;Web.PolicyDetailHistoryLV.User&quot;)"
+              value="policyHistory.User"
+              valueType="entity.User"
+              wrap="false"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+    <Code><![CDATA[
+function goToTransferDetail( item : PolicyHistory ) {
+      if ( item.EventType == TC_POLICYTRANSFERRED )
+      PolicyTransferDetail.go( item );
+      if ( item.EventType == TC_PRODUCERTRANSFERRED )
+      ProducerTransferDetail.go( item as ProducerPolicyHistory );
+      }
+
+      function isTransfer( item : PolicyHistory ) : Boolean {
+      return ( item.EventType == TC_POLICYTRANSFERRED || item.EventType == TC_PRODUCERTRANSFERRED )
+      }
+    ]]></Code>
+  </Page>
+</PCF>

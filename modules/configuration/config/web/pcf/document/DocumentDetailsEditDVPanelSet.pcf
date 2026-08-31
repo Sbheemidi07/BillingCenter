@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../app-bc/pcf.xsd">
+  <PanelSet
+    id="DocumentDetailsEditDVPanelSet">
+    <Require
+      name="documentDetailsApplicationHelper"
+      type="gw.document.DocumentDetailsApplicationHelper"/>
+    <Require
+      name="fromTemplate"
+      type="boolean"/>
+    <PanelRef def="DocumentMetadataEditDV(documentDetailsApplicationHelper, fromTemplate)"/>
+  </PanelSet>
+</PCF>

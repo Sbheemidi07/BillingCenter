@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="true"
+    canVisit="perm.Note.edit(Note)"
+    id="NoteEditPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.NoteEdit.Title&quot;)">
+    <LocationEntryPoint
+      signature="NoteEditPopup(Note:Note)"/>
+    <Variable
+      name="Note"
+      type="Note"/>
+    <Screen
+      id="NoteEditScreen">
+      <Toolbar>
+        <EditButtons/>
+      </Toolbar>
+      <PanelRef
+        def="NewNoteDV(Note)"/>
+    </Screen>
+  </Popup>
+</PCF>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="ItemCommission">
+  <index
+    desc="Index for InvoiceItemCommission DBCC performance improvement"
+    name="idx_invplcblactret">
+    <indexcol keyposition="1" name="InvoiceItemID"/>
+    <indexcol keyposition="2" name="PolicyCommissionID"/>
+    <indexcol keyposition="3" name="AgencyBillRetained"/>
+    <indexcol keyposition="4" name="Active"/>
+    <indexcol keyposition="5" name="Retired"/>
+  </index>
+</extension>

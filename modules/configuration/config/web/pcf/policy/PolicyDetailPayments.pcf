@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="false"
+    canVisit="perm.System.plcytabview and perm.System.plcypmntview and not plcyPeriod.Archived"
+    id="PolicyDetailPayments"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.PolicyDetailPayments.Title&quot;)">
+    <LocationEntryPoint
+      signature="PolicyDetailPayments(plcyPeriod : PolicyPeriod)"/>
+    <LocationEntryPoint
+      signature="PolicyDetailPayments(plcyPeriod : PolicyPeriod, scheduled : boolean)"/>
+    <Variable
+      name="plcyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="true"
+      name="scheduled"
+      type="boolean"/>
+    <Variable
+      initialValue="new gw.web.policy.PolicySummaryFinancialsHelper(plcyPeriod)"
+      name="financialsHelper"
+      type="gw.web.policy.PolicySummaryFinancialsHelper"/>
+    <Screen
+      id="PolicyDetailPaymentsScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="ChangePaymentPlanPopup.push(plcyPeriod)"
+          id="ChangePaymentPlan"
+          label="DisplayKey.get(&quot;Web.PolicyDetailPayments.EditSchedule&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.AccountInformation&quot;)"/>
+          <TextInput
+            action="AccountOverview.go(plcyPeriod.Policy.Account)"
+            id="AccountNumber"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.AccountNumber&quot;)"
+            value="plcyPeriod.Policy.Account.AccountNumber"/>
+          <TextInput
+            action="AccountOverview.go(plcyPeriod.Policy.Account)"
+            id="AccountName"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.AccountName&quot;)"
+            value="plcyPeriod.Policy.Account.AccountNameLocalized"/>
+          <TextInput
+            action="AccountOverview.go(plcyPeriod.Policy.Account)"
+            id="AccountDBA"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.AccountDBA&quot;)"
+            value="plcyPeriod.Policy.Account.DBA"/>
+          <Label
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.PaymentSettings&quot;)"/>
+          <TextInput
+            id="PaymentPlan"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.PaymentPlan&quot;)"
+            value="plcyPeriod.PaymentPlan"
+            valueType="entity.PaymentPlan"/>
+          <TextInput
+            id="DepositPercent"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Deposit&quot;)"
+            value="plcyPeriod.PaymentPlan.DownPaymentPercent"
+            valueType="java.math.BigDecimal"/>
+          <TextInput
+            id="NumPayments"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.NumPayments&quot;)"
+            value="plcyPeriod.PaymentPlan.MaximumNumberOfInstallments"
+            valueType="java.lang.Integer"/>
+          <TextInput
+            id="LatestLastInvoiceSent"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.LatestLastInvoice&quot;)"
+            value="plcyPeriod.PaymentPlan.DaysBeforePolicyExpirationForInvoicingBlackout"
+            valueType="java.lang.Integer"/>
+        </InputColumn>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Amounts&quot;)"/>
+          <MonetaryAmountInput
+            align="right"
+            currency="plcyPeriod.Currency"
+            formatType="currency"
+            id="TotalScheduledPayments"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.TotalScheduledPayments&quot;)"
+            value="financialsHelper.TotalValue"/>
+          <MonetaryAmountInput
+            align="right"
+            currency="plcyPeriod.Currency"
+            formatType="currency"
+            id="AmountReceived"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.AmountReceived&quot;)"
+            value="financialsHelper.PaidAmount"/>
+          <MonetaryAmountInput
+            align="right"
+            currency="plcyPeriod.Currency"
+            formatType="currency"
+            id="Balance"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Balance&quot;)"
+            value="financialsHelper.RemainingBalance"/>
+          <MonetaryAmountInput
+            align="right"
+            currency="plcyPeriod.Currency"
+            formatType="currency"
+            id="UnbilledBalance"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.UnbilledBalance&quot;)"
+            value="financialsHelper.UnbilledAmount"/>
+          <MonetaryAmountInput
+            align="right"
+            currency="plcyPeriod.Currency"
+            formatType="currency"
+            id="Deposit"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Deposit&quot;)"
+            value="plcyPeriod.getDepositAmount(getPremiumChargePattern())"/>
+          <MonetaryAmountInput
+            align="right"
+            currency="plcyPeriod.Currency"
+            formatType="currency"
+            id="AverageInstallmentAmount"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.AverageInstallmentAmount&quot;)"
+            value="plcyPeriod.getAvgInstallmentAmount(getPremiumChargePattern())"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <CardViewPanel>
+        <Card
+          id="ScheduledPaymentsCard"
+          title="DisplayKey.get(&quot;Web.PolicyDetailPayments.ScheduledPayments&quot;)">
+          <PanelRef
+            def="InvoiceItemsLV(plcyPeriod.ScheduledPayments, null, true)">
+            <Toolbar/>
+          </PanelRef>
+        </Card>
+        <Card
+          id="ActualPaymentsCard"
+          selectOnEnter="not scheduled"
+          title="DisplayKey.get(&quot;Web.PolicyDetailPayments.ActualPayments&quot;)">
+          <PanelRef>
+            <Toolbar/>
+            <ListViewPanel
+              id="DistItemsDetailLV">
+              <RowIterator
+                editable="false"
+                elementName="paymentItem"
+                value="com.google.common.collect.Lists.newArrayList(plcyPeriod.ActualPayments)"
+                valueType="java.util.ArrayList&lt;entity.BasePaymentItem&gt;">
+                <Row>
+                  <DateCell
+                    id="payment"
+                    label="DisplayKey.get(&quot;Web.PolicyDetailPayments.PaymentDate&quot;)"
+                    value="paymentItem.BaseDist.DistributedDate"/>
+                  <TextCell
+                    id="invoiceItem"
+                    label="DisplayKey.get(&quot;Web.PolicyDetailPayments.InvoiceItem&quot;)"
+                    value="paymentItem.InvoiceItem"
+                    valueType="entity.InvoiceItem"/>
+                  <TextCell
+                    id="charge"
+                    label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Charge&quot;)"
+                    value="paymentItem.InvoiceItem.Charge"
+                    valueType="entity.Charge"/>
+                  <TextCell
+                    id="payer"
+                    label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Payer&quot;)"
+                    value="getPayer(paymentItem)"
+                    valueType="gw.api.domain.invoice.InvoicePayer"/>
+                  <MonetaryAmountCell
+                    currency="paymentItem.GrossAmountToApply.Currency"
+                    id="amount"
+                    label="DisplayKey.get(&quot;Web.PolicyDetailPayments.Amount&quot;)"
+                    value="paymentItem.GrossAmountToApply"/>
+                </Row>
+              </RowIterator>
+            </ListViewPanel>
+          </PanelRef>
+        </Card>
+      </CardViewPanel>
+    </Screen>
+    <Code><![CDATA[function getPremiumChargePattern() : ChargePattern {
+      return gw.api.web.accounting.ChargePatternHelper.getChargePattern("Premium");
+      }
+
+function getPayer(paymentItem: BasePaymentItem) : gw.api.domain.invoice.InvoicePayer{
+  if(paymentItem typeis AgencyPaymentItem){
+    return (paymentItem.BaseDist.BaseMoneyReceived as AgencyBillMoneyRcvd).Producer
+  } else if (paymentItem typeis DirectBillPaymentItem){
+    return (paymentItem.BaseDist.BaseMoneyReceived as DirectBillMoneyRcvd).Account
+  }
+  return null
+}]]></Code>
+  </Page>
+</PCF>

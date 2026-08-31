@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="PolicyCmsnTAcctContainer"
+  supertype="TAccountContainer">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountContainerInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.PolicyCmsnTAcctContainerImpl"/>
+  <implementsEntity
+    name="Extractable"/>
+  <onetoone
+    fkentity="PolicyCommission"
+    linkField="HiddenTAccountContainer"
+    name="PolicyCommission"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</subtype>

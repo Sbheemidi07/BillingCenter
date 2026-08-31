@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="SuppressDownPayment modifies a PaymentPlan by suppressing the down payment."
+  entity="SuppressDownPayment"
+  supertype="PaymentPlanModifier">
+  <implementsInterface
+    iface="gw.api.domain.invoice.PaymentPlanModifierMethods"
+    impl="gw.paymentplanmodifier.SuppressDownPaymentMethodsImpl"/>
+</subtype>

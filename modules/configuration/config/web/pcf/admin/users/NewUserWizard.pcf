@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="Admin.go()"
+    afterFinish="UserDetailPage.go(user)"
+    canVisit="perm.User.create and perm.System.useradmin"
+    id="NewUserWizard">
+    <LocationEntryPoint
+      signature="NewUserWizard()"/>
+    <Variable
+      initialValue="new User()"
+      name="user"
+      type="User"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.NewUserWizard.Basics&quot;)"
+      screen="NewUserWizardBasicStepScreen(user)"
+      title="DisplayKey.get(&quot;Web.NewUserWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      id="ProfileStep"
+      label="DisplayKey.get(&quot;Web.NewUserWizard.Profile&quot;)"
+      screen="NewUserWizardProfileStepScreen(user)"
+      title="DisplayKey.get(&quot;Web.NewUserWizard.Profile.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="AuthorityLimitStep"
+      label="DisplayKey.get(&quot;Web.NewUserWizard.AuthorityLimit&quot;)"
+      screen="NewUserWizardAuthorityLimitStepScreen(user)"
+      title="DisplayKey.get(&quot;Web.NewUserWizard.AuthorityLimit.Title&quot;)"/>
+  </Wizard>
+</PCF>

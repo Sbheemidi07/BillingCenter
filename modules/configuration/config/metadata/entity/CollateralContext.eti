@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for collateral-level transactions."
+  entity="CollateralContext"
+  final="false"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="collateralcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="CollateralID"
+    desc="The collateral associated with this transaction"
+    fkentity="Collateral"
+    ignoreforevents="true"
+    name="Collateral"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to collateral transaction"
+    fkentity="CollateralTransaction"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

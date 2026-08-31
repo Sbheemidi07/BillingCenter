@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.admintabview and perm.System.colagencyview"
+    id="CollectionAgencies"
+    title="DisplayKey.get(&quot;Web.CollectionAgencies.Title&quot;)">
+    <Screen
+      id="CollectionAgenciesScreen">
+      <PanelRef
+        id="CollectionAgenciesPanel">
+        <Toolbar
+          id="CollectionAgenciesToolbar">
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="gw.api.web.collection.CollectionAgencyUtil.deleteAgencies(CheckedValues)"
+            available="perm.System.colagencydelete"
+            confirmMessage="DisplayKey.get(&quot;Web.CollectionAgencies.DeleteAgencies.Confirm&quot;)"
+            flags="all DeleteableAgency"
+            id="removeCollectionAgenciesButton"
+            iterator="CollectionAgenciesLV"
+            label="DisplayKey.get(&quot;Web.CollectionAgencies.DeleteAgencies&quot;)"/>
+        </Toolbar>
+        <ListViewPanel
+          id="CollectionAgenciesLV">
+          <RowIterator
+            editable="false"
+            elementName="collectionAgency"
+            hasCheckBoxes="true"
+            value="gw.api.database.Query.make(entity.CollectionAgency).compare(&quot;Name&quot;, NotEquals, null).select()"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.CollectionAgency&gt;">
+            <ToolbarFlag
+              condition="!collectionAgency.isAssigned()"
+              name="DeleteableAgency"/>
+            <Row>
+              <TextCell
+                action="CollectionAgencyDetail.go(collectionAgency)"
+                id="Name"
+                label="DisplayKey.get(&quot;Web.CollectionAgenciesLV.Name&quot;)"
+                value="collectionAgency.Name"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

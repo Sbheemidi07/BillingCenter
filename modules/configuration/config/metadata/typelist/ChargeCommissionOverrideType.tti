@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<typelist
+  final="true"
+  tableName="chargecmsnoverridetype"
+  xmlns="http://guidewire.com/typelists" name="ChargeCommissionOverrideType" desc="Type of ChargeCommision's Overide">
+  <typecode
+    code="rate"
+    desc="Override is a percentage rate"
+    name="Rate"/>
+  <typecode
+    code="amount"
+    desc="Override is a flat amount"
+    name="Amount"/>
+  <typecode
+    code="none"
+    desc="No override has been set"
+    name="None"/>
+</typelist>

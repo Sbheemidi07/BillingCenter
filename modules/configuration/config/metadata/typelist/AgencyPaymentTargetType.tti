@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AgencyPaymentTarget                                                   ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="List of potential targets of an Agency Payment used in the New Agency Payment Wizard."
+  final="true"
+  name="AgencyPaymentTargetType">
+  <typecode
+    code="savedpayment"
+    desc="Load a previously saved payment and continue the wizard with those values."
+    name="Saved Payment"/>
+  <typecode
+    code="statement"
+    desc="Make a brand new payment against a statement."
+    name="Statement"/>
+  <typecode
+    code="promise"
+    desc="Load an unpaid promise and pay it with this payment"
+    name="Promise"/>
+  <typecode
+    code="unapplied"
+    desc="Put this money directly into Producer Unapplied and do not distribute it in any way."
+    name="Leave it unapplied"/>
+  <typecode
+    code="specificitems"
+    desc="Apply the money ad hoc to newly defined items."
+    name="Specific Items"/>
+</typelist>

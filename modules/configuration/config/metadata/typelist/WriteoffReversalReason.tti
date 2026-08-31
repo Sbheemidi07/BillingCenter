@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines reasons why a writeoff was reversed"
+  name="WriteoffReversalReason">
+  <typecode
+    code="ErrorCorrection"
+    desc="Error Correction"
+    name="Error Correction"/>
+  <typecode
+    code="PaymentReceived"
+    desc="Payment Received"
+    name="Payment Received"/>
+</typelist>

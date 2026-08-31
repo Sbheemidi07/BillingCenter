@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<webservice-collection
+  xmlns="http://guidewire.com/config/webservicecollection">
+  <resources>
+    <resource>
+      <url><![CDATA[${pc}/ws/edge/webservice/pc/pc1000/community/EdgeProducerAPI?WSDL]]></url>
+    </resource>
+    <resource>
+      <url><![CDATA[${pc}/ws/gw/webservice/pc/pc1000/job/CancellationAPI?WSDL]]></url>
+    </resource>
+    <resource>
+      <url><![CDATA[${pc}/ws/gw/webservice/pc/pc1000/job/PolicyRenewalAPI?WSDL]]></url>
+    </resource>
+  </resources>
+  <settings>
+    <configuration-provider>
+      <env/>
+      <server/>
+      <type-name><![CDATA[wsi.remote.gw.webservice.pc.PCConfigurationProvider]]></type-name>
+    </configuration-provider>
+  </settings>
+</webservice-collection>

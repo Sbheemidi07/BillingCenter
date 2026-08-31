@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListDetailPanel
+    id="PolicyAddChargesListDetailPanel"
+    selectionName="chargeInitializer"
+    selectionType="gw.api.domain.charge.ChargeInitializer">
+    <Require
+      name="billingInstruction"
+      type="PlcyBillingInstruction"/>
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Require
+      name="chargeToInvoicingOverridesViewMap"
+      type="java.util.HashMap&lt;gw.api.domain.charge.ChargeInitializer, gw.invoice.InvoicingOverridesView&gt;"/>
+    <PanelRef
+      def="PolicyAddChargesLV(billingInstruction, policyPeriod, chargeToInvoicingOverridesViewMap)">
+      <Toolbar>
+        <WizardButtons/>
+        <IteratorButtons
+          iterator="PolicyAddChargesLV.ChargeIterator"/>
+      </Toolbar>
+    </PanelRef>
+    <CardViewPanel>
+      <Card
+        id="ChargeBreakdownCard"
+        title="DisplayKey.get(&quot;Web.ChargeBreakdown.Title&quot;)">
+        <PanelRef
+          def="ChargeBreakdownItemsLV(chargeInitializer)">
+          <Toolbar>
+            <IteratorButtons
+              addLabel="DisplayKey.get(&quot;Web.ChargeBreakdownItem.AddChargeBreakdown&quot;)"
+              iterator="ChargeBreakdownItemsLV.ItemIterator"
+              removeVisible="false"/>
+          </Toolbar>
+        </PanelRef>
+      </Card>
+    </CardViewPanel>
+  </ListDetailPanel>
+</PCF>

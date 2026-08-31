@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!-- =====================================================================  CltlBillingInstruction (supertype for collateral level billing instructions) ===================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Abstract base type for collateral related billing instructions"
+  entity="CltlBillingInstruction"
+  final="false"
+  supertype="AcctBillingInstruction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.billinginstruction.BillingInstructionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.billinginstruction.impl.CltlBillingInstructionImpl"/>
+</subtype>

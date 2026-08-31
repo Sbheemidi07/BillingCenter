@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Wizard flow that should guide the user through the process of creating a trouble ticket -->
+  <Wizard
+    beforeCommit="subrogation.doSubrogation()"
+    canVisit="perm.Transaction.subrtxn"
+    cancelWarning="DisplayKey.get(&quot;Web.CreateSubrogationWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="AccountCreateSubrogationWizard">
+    <LocationEntryPoint
+      signature="AccountCreateSubrogationWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new Subrogation(account.Currency)"
+      name="subrogation"
+      type="Subrogation"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.CreateSubrogationWizard.TargetStepLabel&quot;)"
+      onFirstEnter="subrogation.SourceAccount = account"
+      screen="AccountCreateSubrogationTargetsScreen(subrogation)"
+      title="DisplayKey.get(&quot;Web.CreateSubrogationWizard.TargetStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.CreateSubrogationWizard.InfoStepLabel&quot;)"
+      screen="CreateSubrogationInfoScreen(subrogation)"
+      title="DisplayKey.get(&quot;Web.CreateSubrogationWizard.InfoStepTitle&quot;)"/>
+    <WizardStep
+      id="Step3"
+      label="DisplayKey.get(&quot;Web.CreateSubrogationWizard.ConfirmStepLabel&quot;)"
+      screen="CreateSubrogationConfirmScreen(subrogation)"
+      title="DisplayKey.get(&quot;Web.CreateSubrogationWizard.ConfirmStepTitle&quot;)"/>
+  </Wizard>
+</PCF>

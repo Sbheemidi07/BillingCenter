@@ -1,0 +1,14 @@
+resources:
+  TestUtilOpenApiSchema:
+    permissions:
+      view: true
+  TestUtilPlan:
+    permissions:
+      view: false
+      edit: false
+      mark-in-use: false
+  TestUtilRoles:
+    permissions:
+      view: false
+      create: false
+    filter: gw.rest.core.bc.security.NoPermissionsQueryFilter

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  desc="Implements threshold overrides for  for automatic writeoffs and negative writeoffs"
+  xmlns="http://guidewire.com/datamodel"
+  entity="WOThresholdOverride"
+  table="wothresholdoverride"
+  type="retireable">
+  <implementsEntity
+    name="ThresholdOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.WOThresholdOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.WOThresholdOverrideImpl"/>
+  <typekey
+    desc="If any, the writeoff reason associated with this override"
+    name="WriteoffReason"
+    nullok="true"
+    typelist="WriteoffReason">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="DuplicateCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </typekey>
+  <array
+    arrayentity="WOThresholdOverrideAmt"
+    cascadeDelete="true"
+    desc="Currency specific write off threshold amounts for business rule execution"
+    name="WOThresholdOverrideAmts"/>
+  <events/>
+</entity>

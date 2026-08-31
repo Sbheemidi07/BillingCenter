@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:gwsoap="http://guidewire.com/ws/soapheaders" xmlns:gwwsdl="http://guidewire.com/pl/wsdl" xmlns:soap11="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://guidewire.com/pc/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI" name="PolicyRenewalAPI" targetNamespace="http://guidewire.com/pc/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI">
+  <wsdl:types>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://guidewire.com/pc/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI">
+      <xs:import namespace="http://guidewire.com/ws/soapheaders" schemaLocation="soapheaders.xsd"/>
+      <!-- confirmTerm(String, int, String) -->
+      <xs:element name="confirmTerm">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="policyNumber" type="xs:string"/>
+            <xs:element name="termNumber" type="xs:int"/>
+            <xs:element minOccurs="0" name="transactionId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="confirmTermResponse">
+        <xs:complexType/>
+      </xs:element>
+      <xs:element name="AlreadyExecutedException">
+        <xs:complexType/>
+      </xs:element>
+      <xs:element name="BadIdentifierException">
+        <xs:complexType/>
+      </xs:element>
+      <xs:element name="RequiredFieldException">
+        <xs:complexType/>
+      </xs:element>
+      <xs:element name="SOAPException">
+        <xs:complexType/>
+      </xs:element>
+      <xs:element name="WsiAuthenticationException">
+        <xs:complexType/>
+      </xs:element>
+      <!-- notifyPaymentReceivedForRenewalOffer(String, String, MonetaryAmount, String) : String -->
+      <xs:element name="notifyPaymentReceivedForRenewalOffer">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="offerID" type="xs:string"/>
+            <xs:element minOccurs="0" name="selectedPaymentPlanCode" type="xs:string"/>
+            <xs:element xmlns:gw="http://guidewire.com/xsd" gw:type="gw.pl.currency.MonetaryAmount" minOccurs="0" name="paymentAmount" type="xs:string"/>
+            <xs:element minOccurs="0" name="transactionId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="notifyPaymentReceivedForRenewalOfferResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ServerStateException">
+        <xs:complexType/>
+      </xs:element>
+      <!-- startRenewals(String[]) -->
+      <xs:element name="startRenewals">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:gw="http://guidewire.com/xsd" gw:viewas="array" minOccurs="0" name="policyNumbers">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element maxOccurs="unbounded" minOccurs="0" name="Entry" nillable="true" type="xs:string"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="startRenewalsResponse">
+        <xs:complexType/>
+      </xs:element>
+      <!-- startNewRenewal(String, String, String, String, String) : String -->
+      <xs:element name="startNewRenewal">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="accountNumber" type="xs:string"/>
+            <xs:element minOccurs="0" name="productCode" type="xs:string"/>
+            <xs:element minOccurs="0" name="producerCodeId" type="xs:string"/>
+            <xs:element minOccurs="0" name="policyPeriodData" type="xs:string"/>
+            <xs:element minOccurs="0" name="parseOptions" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="startNewRenewalResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DataConversionException">
+        <xs:complexType/>
+      </xs:element>
+      <!-- startConversionRenewal(String, String, String, String, String, String, String, String, String) : String -->
+      <xs:element name="startConversionRenewal">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="accountNumber" type="xs:string"/>
+            <xs:element minOccurs="0" name="productCode" type="xs:string"/>
+            <xs:element minOccurs="0" name="producerCodeId" type="xs:string"/>
+            <xs:element minOccurs="0" name="policyNumber" type="xs:string"/>
+            <xs:element minOccurs="0" name="policyPeriodData" type="xs:string"/>
+            <xs:element minOccurs="0" name="changesToApply" type="xs:string"/>
+            <xs:element minOccurs="0" name="parseOptions" type="xs:string"/>
+            <xs:element minOccurs="0" name="basedOnEffectiveDate" type="xs:string"/>
+            <xs:element minOccurs="0" name="basedOnExpirationDate" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="startConversionRenewalResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="return" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="FieldFormatException">
+        <xs:complexType/>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:portType name="PolicyRenewalAPIPortType">
+    <wsdl:operation name="confirmTerm">
+      <wsdl:input message="tns:confirmTerm" name="confirmTerm"/>
+      <wsdl:output message="tns:confirmTermResponse" name="confirmTermResponse"/>
+      <!-- If the transactionId is duplicated with that of any other previous requests -->
+      <wsdl:fault message="tns:AlreadyExecutedException" name="AlreadyExecutedException"/>
+      <!-- If no policy is found for the given policy number and term number, or if that policy is not bound -->
+      <wsdl:fault message="tns:BadIdentifierException" name="BadIdentifierException"/>
+      <!-- If policyNumber or termNumber are null -->
+      <wsdl:fault message="tns:RequiredFieldException" name="RequiredFieldException"/>
+      <!-- If communication errors occur -->
+      <wsdl:fault message="tns:SOAPException" name="SOAPException"/>
+      <wsdl:fault message="tns:WsiAuthenticationException" name="WsiAuthenticationException"/>
+    </wsdl:operation>
+    <wsdl:operation name="notifyPaymentReceivedForRenewalOffer">
+      <wsdl:input message="tns:notifyPaymentReceivedForRenewalOffer" name="notifyPaymentReceivedForRenewalOffer"/>
+      <wsdl:output message="tns:notifyPaymentReceivedForRenewalOfferResponse" name="notifyPaymentReceivedForRenewalOfferResponse"/>
+      <!-- If the transactionId is duplicated with that of any other previous requests -->
+      <wsdl:fault message="tns:AlreadyExecutedException" name="AlreadyExecutedException"/>
+      <!-- If the renewal offer specified cannot be found or if the offer expired -->
+      <wsdl:fault message="tns:BadIdentifierException" name="BadIdentifierException"/>
+      <!-- If any unexpected issue occurs -->
+      <wsdl:fault message="tns:ServerStateException" name="ServerStateException"/>
+      <!-- If communication errors occur -->
+      <wsdl:fault message="tns:SOAPException" name="SOAPException"/>
+      <wsdl:fault message="tns:WsiAuthenticationException" name="WsiAuthenticationException"/>
+    </wsdl:operation>
+    <wsdl:operation name="startRenewals">
+      <wsdl:input message="tns:startRenewals" name="startRenewals"/>
+      <wsdl:output message="tns:startRenewalsResponse" name="startRenewalsResponse"/>
+      <!-- If the <code>policyNumbers</code> argument is null -->
+      <wsdl:fault message="tns:RequiredFieldException" name="RequiredFieldException"/>
+      <!-- If any of the <code>policyNumbers</code> does not match a policy in the PolicyCenter database -->
+      <wsdl:fault message="tns:BadIdentifierException" name="BadIdentifierException"/>
+      <!-- If communication errors occur -->
+      <wsdl:fault message="tns:SOAPException" name="SOAPException"/>
+      <wsdl:fault message="tns:WsiAuthenticationException" name="WsiAuthenticationException"/>
+    </wsdl:operation>
+    <wsdl:operation name="startNewRenewal">
+      <wsdl:input message="tns:startNewRenewal" name="startNewRenewal"/>
+      <wsdl:output message="tns:startNewRenewalResponse" name="startNewRenewalResponse"/>
+      <!-- If any required field is null -->
+      <wsdl:fault message="tns:RequiredFieldException" name="RequiredFieldException"/>
+      <!-- If the specified account, product or producer code does not exist -->
+      <wsdl:fault message="tns:BadIdentifierException" name="BadIdentifierException"/>
+      <!-- If a policy period cannot be populated from policyPeriodData. -->
+      <wsdl:fault message="tns:DataConversionException" name="DataConversionException"/>
+      <!-- If communication fails -->
+      <wsdl:fault message="tns:SOAPException" name="SOAPException"/>
+      <wsdl:fault message="tns:WsiAuthenticationException" name="WsiAuthenticationException"/>
+    </wsdl:operation>
+    <wsdl:operation name="startConversionRenewal">
+      <wsdl:input message="tns:startConversionRenewal" name="startConversionRenewal"/>
+      <wsdl:output message="tns:startConversionRenewalResponse" name="startConversionRenewalResponse"/>
+      <!-- If any required field is null -->
+      <wsdl:fault message="tns:RequiredFieldException" name="RequiredFieldException"/>
+      <!-- If the specified account, product or producer code does not exist -->
+      <wsdl:fault message="tns:BadIdentifierException" name="BadIdentifierException"/>
+      <!-- If a policy period cannot be populated from policyPeriodData. -->
+      <wsdl:fault message="tns:DataConversionException" name="DataConversionException"/>
+      <!-- If communication fails -->
+      <wsdl:fault message="tns:SOAPException" name="SOAPException"/>
+      <!-- If either basedOnEffectiveDate or basedOnExpirationDate cannot be parsed -->
+      <wsdl:fault message="tns:FieldFormatException" name="FieldFormatException"/>
+      <wsdl:fault message="tns:WsiAuthenticationException" name="WsiAuthenticationException"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PolicyRenewalAPISoap12Binding" type="tns:PolicyRenewalAPIPortType">
+    <soap12:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="confirmTerm">
+      <soap12:operation soapActionRequired="false" style="document"/>
+      <wsdl:input name="confirmTerm">
+        <soap12:body use="literal"/>
+        <soap12:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap12:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="confirmTermResponse">
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="AlreadyExecutedException">
+        <soap12:fault name="AlreadyExecutedException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap12:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="RequiredFieldException">
+        <soap12:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap12:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap12:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="notifyPaymentReceivedForRenewalOffer">
+      <soap12:operation soapActionRequired="false" style="document"/>
+      <wsdl:input name="notifyPaymentReceivedForRenewalOffer">
+        <soap12:body use="literal"/>
+        <soap12:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap12:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="notifyPaymentReceivedForRenewalOfferResponse">
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="AlreadyExecutedException">
+        <soap12:fault name="AlreadyExecutedException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap12:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="ServerStateException">
+        <soap12:fault name="ServerStateException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap12:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap12:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="startRenewals">
+      <soap12:operation soapActionRequired="false" style="document"/>
+      <wsdl:input name="startRenewals">
+        <soap12:body use="literal"/>
+        <soap12:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap12:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="startRenewalsResponse">
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="RequiredFieldException">
+        <soap12:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap12:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap12:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap12:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="startNewRenewal">
+      <soap12:operation soapActionRequired="false" style="document"/>
+      <wsdl:input name="startNewRenewal">
+        <soap12:body use="literal"/>
+        <soap12:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap12:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="startNewRenewalResponse">
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="RequiredFieldException">
+        <soap12:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap12:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="DataConversionException">
+        <soap12:fault name="DataConversionException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap12:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap12:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="startConversionRenewal">
+      <soap12:operation soapActionRequired="false" style="document"/>
+      <wsdl:input name="startConversionRenewal">
+        <soap12:body use="literal"/>
+        <soap12:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap12:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="startConversionRenewalResponse">
+        <soap12:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="RequiredFieldException">
+        <soap12:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap12:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="DataConversionException">
+        <soap12:fault name="DataConversionException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap12:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="FieldFormatException">
+        <soap12:fault name="FieldFormatException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap12:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PolicyRenewalAPISoap11Binding" type="tns:PolicyRenewalAPIPortType">
+    <soap11:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="confirmTerm">
+      <soap11:operation style="document"/>
+      <wsdl:input name="confirmTerm">
+        <soap11:body use="literal"/>
+        <soap11:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap11:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="confirmTermResponse">
+        <soap11:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="AlreadyExecutedException">
+        <soap11:fault name="AlreadyExecutedException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap11:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="RequiredFieldException">
+        <soap11:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap11:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap11:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="notifyPaymentReceivedForRenewalOffer">
+      <soap11:operation style="document"/>
+      <wsdl:input name="notifyPaymentReceivedForRenewalOffer">
+        <soap11:body use="literal"/>
+        <soap11:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap11:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="notifyPaymentReceivedForRenewalOfferResponse">
+        <soap11:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="AlreadyExecutedException">
+        <soap11:fault name="AlreadyExecutedException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap11:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="ServerStateException">
+        <soap11:fault name="ServerStateException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap11:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap11:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="startRenewals">
+      <soap11:operation style="document"/>
+      <wsdl:input name="startRenewals">
+        <soap11:body use="literal"/>
+        <soap11:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap11:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="startRenewalsResponse">
+        <soap11:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="RequiredFieldException">
+        <soap11:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap11:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap11:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap11:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="startNewRenewal">
+      <soap11:operation style="document"/>
+      <wsdl:input name="startNewRenewal">
+        <soap11:body use="literal"/>
+        <soap11:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap11:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="startNewRenewalResponse">
+        <soap11:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="RequiredFieldException">
+        <soap11:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap11:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="DataConversionException">
+        <soap11:fault name="DataConversionException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap11:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap11:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="startConversionRenewal">
+      <soap11:operation style="document"/>
+      <wsdl:input name="startConversionRenewal">
+        <soap11:body use="literal"/>
+        <soap11:header message="tns:gw-authentication" part="gw-authentication" use="literal"/>
+        <soap11:header message="tns:gw-locale" part="gw-locale" use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="startConversionRenewalResponse">
+        <soap11:body use="literal"/>
+      </wsdl:output>
+      <wsdl:fault name="RequiredFieldException">
+        <soap11:fault name="RequiredFieldException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="BadIdentifierException">
+        <soap11:fault name="BadIdentifierException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="DataConversionException">
+        <soap11:fault name="DataConversionException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="SOAPException">
+        <soap11:fault name="SOAPException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="FieldFormatException">
+        <soap11:fault name="FieldFormatException" use="literal"/>
+      </wsdl:fault>
+      <wsdl:fault name="WsiAuthenticationException">
+        <soap11:fault name="WsiAuthenticationException" use="literal"/>
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PolicyRenewalAPI">
+    <wsdl:port binding="tns:PolicyRenewalAPISoap12Binding" name="PolicyRenewalAPISoap12Port">
+      <soap12:address location="http://autosandbox2:21006/pc/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI"/>
+      <gwwsdl:address location="${pc}/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI"/>
+    </wsdl:port>
+    <wsdl:port binding="tns:PolicyRenewalAPISoap11Binding" name="PolicyRenewalAPISoap11Port">
+      <soap11:address location="http://autosandbox2:21006/pc/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI/soap11"/>
+      <gwwsdl:address location="${pc}/ws/gw/webservice/pc/pc900/job/PolicyRenewalAPI/soap11"/>
+    </wsdl:port>
+  </wsdl:service>
+  <wsdl:message name="confirmTerm">
+    <wsdl:part element="tns:confirmTerm" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="confirmTermResponse">
+    <wsdl:part element="tns:confirmTermResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="AlreadyExecutedException">
+    <wsdl:part element="tns:AlreadyExecutedException" name="AlreadyExecutedException"/>
+  </wsdl:message>
+  <wsdl:message name="BadIdentifierException">
+    <wsdl:part element="tns:BadIdentifierException" name="BadIdentifierException"/>
+  </wsdl:message>
+  <wsdl:message name="RequiredFieldException">
+    <wsdl:part element="tns:RequiredFieldException" name="RequiredFieldException"/>
+  </wsdl:message>
+  <wsdl:message name="SOAPException">
+    <wsdl:part element="tns:SOAPException" name="SOAPException"/>
+  </wsdl:message>
+  <wsdl:message name="WsiAuthenticationException">
+    <wsdl:part element="tns:WsiAuthenticationException" name="WsiAuthenticationException"/>
+  </wsdl:message>
+  <wsdl:message name="notifyPaymentReceivedForRenewalOffer">
+    <wsdl:part element="tns:notifyPaymentReceivedForRenewalOffer" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="notifyPaymentReceivedForRenewalOfferResponse">
+    <wsdl:part element="tns:notifyPaymentReceivedForRenewalOfferResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="ServerStateException">
+    <wsdl:part element="tns:ServerStateException" name="ServerStateException"/>
+  </wsdl:message>
+  <wsdl:message name="startRenewals">
+    <wsdl:part element="tns:startRenewals" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="startRenewalsResponse">
+    <wsdl:part element="tns:startRenewalsResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="startNewRenewal">
+    <wsdl:part element="tns:startNewRenewal" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="startNewRenewalResponse">
+    <wsdl:part element="tns:startNewRenewalResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="DataConversionException">
+    <wsdl:part element="tns:DataConversionException" name="DataConversionException"/>
+  </wsdl:message>
+  <wsdl:message name="startConversionRenewal">
+    <wsdl:part element="tns:startConversionRenewal" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="startConversionRenewalResponse">
+    <wsdl:part element="tns:startConversionRenewalResponse" name="parameters"/>
+  </wsdl:message>
+  <wsdl:message name="FieldFormatException">
+    <wsdl:part element="tns:FieldFormatException" name="FieldFormatException"/>
+  </wsdl:message>
+  <wsdl:message name="gw-authentication">
+    <wsdl:part element="gwsoap:authentication" name="gw-authentication"/>
+  </wsdl:message>
+  <wsdl:message name="gw-locale">
+    <wsdl:part element="gwsoap:locale" name="gw-locale"/>
+  </wsdl:message>
+</wsdl:definitions>

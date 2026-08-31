@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="Multicurrency_SourceOfFundsPopup"
+    title="DisplayKey.get(&quot;Web.SourceOfFundsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_SourceOfFundsPopup(fundsSourceTracker :  FundsSourceTracker)"/>
+    <Variable
+      name="fundsSourceTracker"
+      type="FundsSourceTracker"/>
+    <Screen>
+      <DetailViewPanel>
+        <InputColumn>
+          <TextInput
+            action="fundsSourceTracker.openTrackableDetailsForAllCurrencies()"
+            actionAvailable="fundsSourceTracker.TypeBeingTracked != FundsSourceType.TC_UNAPPLIEDFUND"
+            boldValue="true"
+            id="source"
+            value="DisplayKey.get(&quot;Web.FundsSource.LongDescription&quot;, fundsSourceTracker.Description, fundsSourceTracker.EventDate.format(&quot;short&quot;), fundsSourceTracker.TotalAmount.render())"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="Multicurrency_FundsAllotmentLV(fundsSourceTracker)">
+        <Toolbar/>
+      </PanelRef>
+    </Screen>
+  </Popup>
+</PCF>

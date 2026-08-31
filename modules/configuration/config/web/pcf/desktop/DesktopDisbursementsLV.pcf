@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="DesktopDisbursementsLV"
+    stretch="true">
+    <Require
+      name="disbursements"
+      type="gw.api.database.IQueryBeanResult&lt;Disbursement&gt;"/>
+    <Variable
+      initialValue="new gw.api.web.payment.SuspensePaymentUtil()"
+      name="suspensePaymentUtil"
+      type="gw.api.web.payment.SuspensePaymentUtil"/>
+    <RowIterator
+      appendPageInfo="true"
+      editable="false"
+      elementName="disbursementVar"
+      numEntriesRequired="0"
+      value="disbursements"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.Disbursement&gt;">
+      <Row>
+        <DateCell
+          footerLabel="DisplayKey.get(&quot;Web.DesktopDisbursement.Total&quot;)"
+          id="trigger"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.CreateTime&quot;)"
+          value="disbursementVar.CreateTime"/>
+        <DateCell
+          id="due"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Due&quot;)"
+          sortBy="disbursementVar.DueDate"
+          value="((disbursementVar.Status != TC_REJECTED) and (disbursementVar.Status != TC_REAPPLIED)) ? disbursementVar.DueDate : null"/>
+        <TypeKeyCell
+          id="status"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Status&quot;)"
+          sortBy="disbursementVar.Status"
+          value="disbursementVar.Status"
+          valueType="typekey.DisbursementStatus"/>
+        <TypeKeyCell
+          action="DisbursementDetail.go(disbursementVar, true)"
+          id="reason"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Reason&quot;)"
+          value="disbursementVar.Reason"
+          valueType="typekey.Reason"/>
+        <MonetaryAmountCell
+          currency="disbursementVar.Currency"
+          footerSumValue="disbursementVar.Amount"
+          formatType="currency"
+          id="amount"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Amount&quot;)"
+          value="disbursementVar.Amount"/>
+        <TextCell
+          id="refNumber"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.RefNumber&quot;)"
+          sortBy="disbursementVar.OutgoingPayment.RefNumber"
+          value="disbursementVar.OutgoingPayment.RefNumber"/>
+        <TextCell
+          enableSort="false"
+          id="age"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Age&quot;)"
+          value="disbursementVar.Age"
+          valueType="java.math.BigDecimal"/>
+        <TextCell
+          action="AccountSummary.push((disbursementVar as AccountDisbursement).Account)"
+          available="disbursementVar typeis AccountDisbursement"
+          enableSort="false"
+          id="account"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.AccountNumber&quot;)"
+          value="disbursementVar typeis AccountDisbursement ? disbursementVar.Account.AccountNumber : null"
+          wrap="false"/>
+        <TextCell
+          enableSort="false"
+          id="unappliedFunds"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.UnappliedFund&quot;)"
+          value="disbursementVar typeis AccountDisbursement ? disbursementVar.UnappliedFund : null"
+          valueType="entity.UnappliedFund"/>
+        <TextCell
+          action="suspenseTransactionNumberAction(disbursementVar as SuspenseDisbursement)"
+          available="disbursementVar typeis SuspenseDisbursement"
+          enableSort="false"
+          id="suspenseTransactionNumber"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.SuspenseTransactionNumber&quot;)"
+          value="suspensePaymentUtil.getDesktopTransactionDisplayValue( (disbursementVar as SuspenseDisbursement).SuspensePayment)"
+          valueVisible="disbursementVar typeis SuspenseDisbursement"/>
+        <TextCell
+          action="AccountCollateral.push((disbursementVar as CollateralDisbursement).Collateral.Account)"
+          available="disbursementVar typeis CollateralDisbursement"
+          enableSort="false"
+          id="collateral"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Collateral&quot;)"
+          value="disbursementVar typeis CollateralDisbursement  ? disbursementVar.Collateral.Account.AccountNumber : null"/>
+        <TextCell
+          action="ProducerDetail.push((disbursementVar as AgencyDisbursement).Producer)"
+          available="disbursementVar typeis AgencyDisbursement"
+          enableSort="false"
+          id="producer"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.Producer&quot;)"
+          value="disbursementVar typeis AgencyDisbursement ? disbursementVar.Producer : null"
+          valueType="entity.Producer"
+          wrap="false"/>
+        <TextCell
+          enableSort="false"
+          grow="true"
+          id="assignedUser"
+          label="DisplayKey.get(&quot;Web.DesktopDisbursement.AssignedUser&quot;)"
+          value="getAssignedUser( disbursementVar )"/>
+      </Row>
+    </RowIterator>
+    <Code><![CDATA[function getAssignedUser(disbursementVar : Disbursement) : String{
+  if(disbursementVar.OpenApprovalActivity != null){
+    return disbursementVar.OpenApprovalActivity.AssignedUser.DisplayName
+  }
+  return null
+}
+
+function suspenseTransactionNumberAction(disbursement : SuspenseDisbursement) {
+  if (suspensePaymentUtil.getDesktopTransaction(disbursement.SuspensePayment) != null) {
+    TransactionDetailPopup.push(suspensePaymentUtil.getDesktopTransaction(disbursement.SuspensePayment))
+  } else {
+    SuspensePaymentMultipleTransactionsPopup.push(disbursement.SuspensePayment)
+  }
+}]]></Code>
+  </ListViewPanel>
+</PCF>

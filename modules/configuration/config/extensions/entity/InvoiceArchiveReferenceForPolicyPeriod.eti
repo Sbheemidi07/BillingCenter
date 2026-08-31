@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Summary info about the invoice items that belonged to the linked policy period on the linked invoice. These invoice items are probably either currently archived or soon to be archived, so this summary info give the replacement information for the archived data."
+  entity="InvoiceArchiveReferenceForPolicyPeriod"
+  final="true"
+  supertype="InvoiceArchiveReferenceByChargeOwner">
+  <foreignkey
+    archivingOwner="source"
+    columnName="PolicyPeriodID"
+    desc="The policy period that everything under this archive reference belonged to"
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="false"/>
+  <implementsInterface
+    iface="gw.archiving.ArchiveReferenceByChargeOwner"
+    impl="gw.archiving.InvoiceArchiveReferenceForPolicyPeriodImpl"/>
+</subtype>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Adjustment of the amount in an unapplied fund on an account"
+  displayName="Account Adjustment"
+  entity="AccountAdjustment"
+  supertype="AccountTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.AccountTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.AccountAdjustmentImpl"/>
+</subtype>

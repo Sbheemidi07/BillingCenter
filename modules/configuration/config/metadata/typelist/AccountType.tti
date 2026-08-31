@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AccountType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Valid types of accounts."
+  name="AccountType">
+  <typecode
+    code="insured"
+    desc="Insured.  Default."
+    name="Insured"
+    priority="1"/>
+  <typecode
+    code="payer"
+    desc="Payer Account"
+    name="Payer"
+    priority="2"/>
+  <typecode
+    code="ListBill"
+    desc="List Bill; List-Bill policies are paid by this account, and none are owned."
+    name="List Bill"
+    priority="3"/>
+  <typecode
+    code="collectionagency"
+    desc="Collection Agency Account"
+    name="Collection Agency"
+    priority="4"/>
+</typelist>

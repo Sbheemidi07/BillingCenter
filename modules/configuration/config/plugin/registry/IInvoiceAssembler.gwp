@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<plugin
+  name="IInvoiceAssembler">
+  <plugin-gosu
+    gosuclass="gw.plugin.invoice.impl.InvoiceAssembler"/>
+</plugin>

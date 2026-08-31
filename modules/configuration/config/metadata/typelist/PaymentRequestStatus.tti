@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PaymentRequestStatus  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the states a payment request can be in"
+  final="true"
+  name="PaymentRequestStatus">
+  <typecode
+    code="created"
+    desc="The payment has been created"
+    name="Created"/>
+  <typecode
+    code="requested"
+    desc="The payment has been requested"
+    name="Requested"/>
+  <typecode
+    code="fixed"
+    desc="Payment has been fixed"
+    name="Fixed"/>
+  <typecode
+    code="drafted"
+    desc="Payment has been drafted"
+    name="Drafted"/>
+  <typecode
+    code="closed"
+    desc="The Payment Request is Closed"
+    name="Closed"/>
+  <typecode
+    code="canceled"
+    desc="The payment request should no longer be made"
+    name="Canceled"/>
+</typelist>

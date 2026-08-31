@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<entity
+  ignoreForEvents="true"
+  xmlns="http://guidewire.com/datamodel"
+  entity="InvoiceItemCancellationSnapshot"
+  desc="Snapshot of a planned invoice item that was removed during cancellation, to be used during reinstatement to build original schedule."
+  table="invcitemcancelsnapshot"
+  type="keyable">
+  <typekey
+    desc="Type of the original invoice item"
+    name="Type"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="InvoiceItemType"/>
+  <column
+    name="EventDate"
+    nullok="false"
+    setterScriptability="hidden"
+    type="dateonly"/>
+  <column
+    desc="The number of this installment on the payment schedule"
+    name="InstallmentNumber"
+    nullok="true"
+    setterScriptability="hidden"
+    type="integer"/>
+  <foreignkey
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <monetaryamount
+    amountColumnName="Amount"
+    name="Amount"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    fkentity="ChargePattern"
+    name="ChargePattern"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <column
+    name="ChargeGroup"
+    nullok="true"
+    setterScriptability="hidden"
+    type="shorttext"/>
+  <array
+    arrayentity="InvoiceItemCommissionOverrideCancellationSnapshot"
+    name="CommissionRateOverrides"
+    owner="true"
+    setterScriptability="hidden">
+    <link-association>
+      <typelist-map
+        field="Role"/>
+    </link-association>
+  </array>
+  <array
+    arrayentity="InvoiceItemBreakdownItemCancellationSnapshot"
+    name="BreakdownItems"
+    owner="true"
+    setterScriptability="hidden">
+  </array>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.InvoiceItemCancelSnapshotPublicMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.InvoiceItemCancelSnapshotImpl"/>
+  <column
+    desc="The bill date of the invoice this item was placed on "
+    name="InvoiceBillDate"
+    nullok="false"
+    setterScriptability="hidden"
+    type="dateonly"/>
+  <column
+    desc="The due date of the invoice this item was placed on "
+    name="InvoiceDueDate"
+    nullok="false"
+    setterScriptability="hidden"
+    type="dateonly"/>
+  <column
+    default="false"
+    name="AdhocInvoice"
+    nullok="false"
+    setterScriptability="hidden"
+    type="bit"/>
+  <foreignkey
+    desc="The invoice stream this item was placed on"
+    fkentity="InvoiceStream"
+    name="InvoiceStream"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    desc="The account payer for this item, if any"
+    fkentity="Account"
+    name="AccountPayer"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    desc="The producer payer for this item, if any"
+    fkentity="Producer"
+    name="ProducerPayer"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    desc="The commission earner on this item, if the item is paid by a producer"
+    fkentity="ProducerCode"
+    name="PrimaryCommissionEarner"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.invoice.InvoiceItemCancelSnapshotInternalMethods"
+    impl="com.guidewire.bc.domain.invoice.impl.InvoiceItemCancelSnapshotImpl"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.accounting.InvoiceItemCancellationSnapshotItemizedAmountDBCheckBuilder"/>
+</entity>

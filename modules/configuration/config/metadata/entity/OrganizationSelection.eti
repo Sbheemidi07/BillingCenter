@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains a foreign key to an organization"
+  entity="OrganizationSelection">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    desc="Organization Wrapper"
+    fkentity="Organization"
+    name="Organization"
+    nullok="true"/>
+</nonPersistentEntity>

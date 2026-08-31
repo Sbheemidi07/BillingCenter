@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="An allotment of money from a fund source to a fund use"
+  entity="FundsAllotment"
+  loadable="false"
+  table="fundsallotment"
+  type="editable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsAllotmentInternalMethods"
+    impl="com.guidewire.bc.domain.fundstracking.impl.FundsAllotmentImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <monetaryamount
+    amountColumnName="AmountAllotted"
+    amountRange="nonnegative"
+    desc="The total amount allotted from the fund source to the fund use"
+    name="AmountAllotted"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <foreignkey
+    columnName="FundsSourceTrackerID"
+    desc="The tracker for the source of funds"
+    fkentity="FundsSourceTracker"
+    name="FundsSourceTracker"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <foreignkey
+    columnName="FundsUseTrackerID"
+    desc="The tracker for the use of funds"
+    fkentity="FundsUseTracker"
+    name="FundsUseTracker"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="There should only be one allotment between a funds source and a funds use"
+    name="uniqueallotment"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="FundsSourceTrackerID"/>
+    <indexcol
+      keyposition="2"
+      name="FundsUseTrackerID"/>
+  </index>
+</entity>

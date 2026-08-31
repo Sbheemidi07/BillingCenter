@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Entity
+  name="ArchiveChargePaidFromProducerRollupTxn">
+  <Columns>
+    <Column
+      beanPath="ArchiveChargePaidFromProducerRollupTxn.ChargePattern"
+      displayName="true"
+      name="ChargePattern"/>
+    <Column
+      beanPath="ArchiveChargePaidFromProducerRollupTxn.ProducerCode"
+      displayName="true"
+      name="ProducerCode"/>
+    <Column
+      beanPath="ArchiveChargePaidFromProducerRollupTxn.ProducerCode.Producer"
+      displayName="true"
+      name="Producer"/>
+  </Columns>
+  <DisplayName><![CDATA[gw.api.locale.DisplayKey.get('DisplayName.ArchiveChargePaidFromProducerRollupTxn', ChargePattern, Producer)]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[gw.api.locale.DisplayKey.get('DisplayName.ArchiveChargePaidFromProducerRollupTxn', ChargePattern, Producer)]]></DisplayName>
+  <DisplayName
+    type="Short"><![CDATA[gw.api.locale.DisplayKey.get('DisplayName.ArchiveChargePaidFromProducerRollupTxn.Short')]]></DisplayName>
+</Entity>

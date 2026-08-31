@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Simple funds entity used to support modifying the producer codes by policy role"
+  entity="ProducerCodeRoleEntry"
+  table="prodcoderoleentry"
+  type="retireable">
+  <column
+    desc="If non-null, overrides the base percentage on the commission plan when new Charges are created and associated with the PolicyCommission for this role entry."
+    exportable="false"
+    name="CmsnPlanOverridePercentage"
+    nullok="true"
+    type="percentagedec"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <implementsEntity
+    name="Extractable"/>
+  <typekey
+    desc="The role the producer code plays on the policy"
+    name="Role"
+    nullok="false"
+    setterScriptability="hidden"
+    typelist="PolicyRole"/>
+  <foreignkey
+    columnName="BillingInstructionID"
+    desc="The related billing instruction"
+    fkentity="BillingInstruction"
+    name="BillingInstruction"
+    nullok="true"/>
+  <foreignkey
+    columnName="ProducerCodeID"
+    desc="The related producer code"
+    fkentity="ProducerCode"
+    name="ProducerCode"
+    nullok="true"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The related producer, used for defining the range of available producer codes."
+    fkentity="Producer"
+    name="Producer"
+    nullok="true"/>
+</entity>

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  desc="Implements lead time overrides for disbursement thresholds"
+  xmlns="http://guidewire.com/datamodel"
+  entity="DisbThresholdOverride"
+  table="disbthresholdoverride"
+  type="retireable">
+  <implementsEntity
+    name="ThresholdOverride"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.businessruleoverride.DisbThresholdOverridePublicMethods"
+    impl="com.guidewire.bc.domain.businessruleoverride.impl.DisbThresholdOverrideImpl"/>
+  <typekey
+    desc="If any, the reason against which to map when finding the correct disbursement override"
+    name="DisbursementReason"
+    nullok="true"
+    typelist="Reason">
+    <tag
+      name="ClosestMatchCriteria"/>
+    <tag
+      name="LockedWhenRecordInUse"/>
+    <tag
+      name="DuplicateCriteria"/>
+  </typekey>
+  <array
+    arrayentity="DisbThresholdOverrideAmt"
+    cascadeDelete="true"
+    desc="Currency specific disbursement threshold amounts for business rule execution"
+    name="DisbThresholdOverrideAmts"/>
+  <events/>
+</entity>

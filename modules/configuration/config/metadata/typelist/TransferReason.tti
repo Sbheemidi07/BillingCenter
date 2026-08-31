@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TransferReason  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the reasons for a transfer"
+  name="TransferReason"/>

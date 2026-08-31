@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when a collateral is drawndown to the account.  Move amount from Collateral Reserve to Default unapplied and           moves amount from Collateral Held to Cash"
+  displayName="Drawdown Collateral"
+  entity="CollateralDrawdown"
+  supertype="CollateralTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.TransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollateralDrawdownImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.fundstracking.impl.FundsSource"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollateralDrawdownImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CollateralTransactionInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CollateralDrawdownImpl"/>
+</subtype>

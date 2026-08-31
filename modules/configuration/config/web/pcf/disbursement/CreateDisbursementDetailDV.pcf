@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="CreateDisbursementDetailDV">
+    <Require
+      name="disbursementVar"
+      type="Disbursement"/>
+    <Variable
+      initialValue="perm.Transaction.disbpayeeedit"
+      name="CanEditDisbursementPayee"
+      type="Boolean"/>
+    <Require
+      name="isAmountEditable"
+      type="boolean"/>
+    <InputColumn>
+      <Label
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.AmountToDisbursement&quot;)"/>
+      <MonetaryAmountInput
+        currency="disbursementVar.Currency"
+        editable="isAmountEditable"
+        id="amount"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.Amount&quot;)"
+        validationExpression="disbursementVar.validateManualDisbursement()"
+        value="disbursementVar.Amount"/>
+      <DateInput
+        editable="true"
+        id="effectiveDate"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.DueDate&quot;)"
+        validationExpression="validateDueDate()"
+        value="disbursementVar.DueDate"/>
+      <RangeInput
+        editable="true"
+        id="reason"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.Reason&quot;)"
+        value="disbursementVar.Reason"
+        valueRange="disbursementVar.VisibleDisbursementReasons"
+        valueType="typekey.Reason"/>
+      <Label
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.PayeeInfo&quot;)"/>
+      <TextInput
+        editable="CanEditDisbursementPayee"
+        id="payTo"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.PayTo&quot;)"
+        required="true"
+        value="disbursementVar.PayTo"/>
+      <TextInput
+        editable="CanEditDisbursementPayee"
+        id="mailTo"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.MailTo&quot;)"
+        required="true"
+        value="disbursementVar.MailTo"/>
+      <TextAreaInput
+        editable="CanEditDisbursementPayee"
+        id="mailToAddress"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.MailToAddress&quot;)"
+        numRows="4"
+        required="true"
+        value="disbursementVar.Address"/>
+      <TextInput
+        editable="CanEditDisbursementPayee"
+        id="memo"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.Memo&quot;)"
+        value="disbursementVar.Memo"/>
+      <TextInput
+        editable="CanEditDisbursementPayee"
+        id="internalComment"
+        label="DisplayKey.get(&quot;Web.CreateDisbursementDetailScreen.InternalComment&quot;)"
+        value="disbursementVar.InternalComment"/>
+    </InputColumn>
+    <Code><![CDATA[function validateDueDate() : String {
+  if (gw.api.util.DateUtil.verifyDateOnOrAfterToday(disbursementVar.DueDate)) {
+    if (disbursementVar typeis SuspenseDisbursement == false or gw.api.util.DateUtil.compareIgnoreTime((disbursementVar as SuspenseDisbursement).SuspensePayment.PaymentDate, disbursementVar.DueDate) <= 0) {
+      return null
+    }
+    return DisplayKey.get("Web.CreateDisbursementDetailScreen.DueDateBeforePaymentDate")
+  }
+  return DisplayKey.get("Web.CreateDisbursementDetailScreen.DueDateInPast")
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

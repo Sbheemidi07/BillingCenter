@@ -1,0 +1,24 @@
+Subject: [PATCH] Disable the Edge Servlets
+
+---
+
+diff --git a/modules/configuration/config/servlet/servlets.xml b/modules/configuration/config/servlet/servlets.xml
+--- a/modules/configuration/config/servlet/servlets.xml
++++ b/modules/configuration/config/servlet/servlets.xml
+@@ -38,8 +38,8 @@
+-  <servlet
+-    class="edge.servlet.jsonrpc.JsonRpcServlet"/>
+-  <servlet
+-    class="edge.servlet.jsonrpc.JsonRpcUnauthenticatedServlet"/>
+-  <servlet
+-    class="edge.di.servlet.HandlerStatusServlet"/>
+-  <servlet
+-    class="edge.di.servlet.DIConfigReloadServlet"/>
++<!--  <servlet-->
++<!--    class="edge.servlet.jsonrpc.JsonRpcServlet"/>-->
++<!--  <servlet-->
++<!--    class="edge.servlet.jsonrpc.JsonRpcUnauthenticatedServlet"/>-->
++<!--  <servlet-->
++<!--    class="edge.di.servlet.HandlerStatusServlet"/>-->
++<!--  <servlet-->
++<!--    class="edge.di.servlet.DIConfigReloadServlet"/>-->

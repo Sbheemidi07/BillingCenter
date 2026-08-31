@@ -1,0 +1,177 @@
+name: "Plan Admin"
+endpoints:
+- endpoint: /admin/v1/agency-bill-plans
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/agency-bill-plans/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: /admin/v1/billing-plans
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/billing-plans/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: /admin/v1/commission-plans
+  methods:
+  - GET
+- endpoint: "/admin/v1/commission-plans/*"
+  methods:
+  - GET
+- endpoint: /admin/v1/delinquency-plans
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/delinquency-plans/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: "/admin/v1/delinquency-plans/*/reasons"
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/delinquency-plans/*/reasons/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: "/admin/v1/delinquency-plans/*/reasons/*/events"
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/delinquency-plans/*/reasons/*/events/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: /admin/v1/payment-allocation-plans
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/payment-allocation-plans/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: /admin/v1/payment-plans
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/payment-plans/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: "/admin/v1/payment-plans/*/overrides"
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/payment-plans/*/overrides/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+- endpoint: /async/v1/openapi.json
+  methods:
+  - GET
+- endpoint: "/async/v1/requests/*"
+  methods:
+  - GET
+- endpoint: "/async/v1/requests/*/response"
+  methods:
+  - GET
+- endpoint: /billing/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /common/v1/activities
+  methods:
+  - GET
+- endpoint: "/common/v1/activities/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: "/common/v1/activities/*/approve"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/assign"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/assignees"
+  methods:
+  - GET
+- endpoint: "/common/v1/activities/*/complete"
+  methods:
+  - POST
+- endpoint: "/common/v1/activities/*/notes"
+  methods:
+  - GET
+  - POST
+- endpoint: "/common/v1/activities/*/skip"
+  methods:
+  - POST
+- endpoint: "/common/v1/documents/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: "/common/v1/documents/*/content"
+  methods:
+  - GET
+- endpoint: "/common/v1/notes/*"
+  methods:
+  - GET
+  - PATCH
+- endpoint: /common/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /composite/v1/composite
+  methods:
+  - POST
+- endpoint: /composite/v1/openapi.json
+  methods:
+  - GET
+- endpoint: /admin/v1/charge-patterns
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/charge-patterns/*"
+  methods:
+  - GET
+- endpoint: /billing/v1/invoices
+  methods:
+  - GET
+- endpoint: "/billing/v1/invoices/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods"
+  methods:
+  - GET
+- endpoint: "/billing/v1/accounts/*/policies/*/policy-periods/*"
+  methods:
+  - GET
+- endpoint: /admin/v1/return-premium-plans
+  methods:
+  - GET
+  - POST
+- endpoint: "/admin/v1/return-premium-plans/*"
+  methods:
+  - GET
+  - PATCH
+  - DELETE
+accessibleFields:
+  "*":
+    edit:
+    - "*public"
+    - "*internal"
+    view:
+    - "*public"
+    - "*internal"

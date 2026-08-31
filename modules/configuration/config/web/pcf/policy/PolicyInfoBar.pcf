@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InfoBar
+    id="PolicyInfoBar">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <InfoBarElement
+      icon="InfoBarHelper.InForceIcon"
+      iconType="svgFileName"
+      id="InForceFlag"
+      tooltip="InfoBarHelper.InForceTooltip"/>
+    <InfoBarElement
+      icon="&quot;delinquent&quot; "
+      iconType="svgFileName"
+      id="DelinquencyFlag"
+      tooltip="DisplayKey.get(&quot;Web.PolicyInfoBar.Delinquent&quot;)"
+      visible="policyPeriod.hasActiveDelinquencyProcess()"/>
+    <InfoBarElement
+      icon="&quot;trouble_ticket&quot;"
+      iconType="svgFileName"
+      id="TroubleTicketsFlag"
+      tooltip="DisplayKey.get(&quot;Web.PolicyInfoBar.HasTroubleTickets&quot;)"
+      visible="InfoBarHelper.HasActiveTroubleTickets"/>
+    <InfoBarElement
+      icon="InfoBarHelper.LineOfBusinessIcon"
+      iconType="svgFileName"
+      id="ProductType"
+      tooltip="policyPeriod.Policy.LOBCode == null ? DisplayKey.get(&quot;Web.PolicyInfoBar.PolicyNullProductType&quot;) : DisplayKey.get(&quot;Web.PolicyInfoBar.PolicyProductType&quot;, policyPeriod.Policy.LOBCode)"/>
+    <InfoBarElement
+      icon="InfoBarHelper.PolicyBillingMethodIcon"
+      iconType="svgFileName"
+      id="BillingType"
+      tooltip="policyPeriod.BillingMethod.DisplayName"/>
+    <InfoBarElement
+      action="PolicyOverview.go(policyPeriod)"
+      id="PolicyNumber"
+      label="DisplayKey.get(&quot;Web.PolicyInfoBar.PolicyNumber&quot;)"
+      value="policyPeriod.DisplayName"/>
+    <InfoBarElement
+      action="AccountSummary.push(policyPeriod.Account)"
+      id="AccountNumber"
+      label="DisplayKey.get(&quot;Web.PolicyInfoBar.AccountNumber&quot;)"
+      value="policyPeriod.Account.AccountNumber"/>
+    <InfoBarElement
+      action="ProducerDetail.go(policyPeriod.PrimaryProducerCode.Producer)"
+      id="ProducerName"
+      label="DisplayKey.get(&quot;Web.PolicyInfoBar.ProducerName&quot;)"
+      tooltip="DisplayKey.get(&quot;Web.PolicyInfoBar.ProducerCode&quot;, policyPeriod.PrimaryProducerCode)"
+      value="policyPeriod.PrimaryProducerCode.Producer.Name"
+      visible="policyPeriod.PrimaryProducerCode != null"/>
+    <InfoBarElement
+      id="CurrentDate"
+      value="java.util.Date.Today"/>
+    <Code><![CDATA[uses gw.web.policy.PolicyInfoBarHelper
+
+var _helper : PolicyInfoBarHelper
+
+property get InfoBarHelper() : PolicyInfoBarHelper {
+  if (_helper == null or _helper.PolicyPeriod != policyPeriod) {
+    _helper = new PolicyInfoBarHelper(policyPeriod)  
+  }
+  return _helper
+}]]></Code>
+  </InfoBar>
+</PCF>

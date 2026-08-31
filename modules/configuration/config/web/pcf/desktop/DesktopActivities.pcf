@@ -1,0 +1,166 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canEdit="true"
+    canVisit="perm.System.actview and perm.System.viewdesktop"
+    id="DesktopActivities"
+    title="DisplayKey.get(&quot;Web.DesktopActivities&quot;)">
+    <LocationEntryPoint
+      signature="DesktopActivities()"/>
+    <Variable
+      initialValue="Activity.finder.findActivitiesByAssignedUserOrShared(User.util.CurrentUser)"
+      name="activities"
+      recalculateOnRefresh="true"
+      type="gw.api.database.IQueryBeanResult&lt;entity.Activity&gt;"/>
+    <Variable
+      initialValue="new gw.api.web.activity.DesktopActivityFilterSet()"
+      name="filterSet"
+      type="gw.api.web.activity.DesktopActivityFilterSet"/>
+    <Variable
+      initialValue="gw.api.util.BCDateUtil.getWeekStartDate()"
+      name="weekStart"
+      type="java.util.Date"/>
+    <Variable
+      initialValue="gw.api.util.DateUtil.currentDate().addMonths( -1 )"
+      name="lastMonth"
+      type="java.util.Date"/>
+    <Screen
+      id="DesktopActivitiesScreen">
+      <TitleBar
+        title="DisplayKey.get(&quot;Web.DesktopActivities&quot;)"/>
+      <PanelRef>
+        <Toolbar
+          allowTitlePlacement="false">
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="AssignActivitiesPopup.push(new gw.api.web.activity.ActivityAssignmentPopup(CheckedValues))"
+            flags="all CanAssignActivity"
+            id="DesktopActivities_AssignButton"
+            iterator="DesktopActivitiesLV"
+            label="DisplayKey.get(&quot;Web.ActivitySearch.Results.Assign&quot;)"
+            shortcut="A"
+            visible="perm.System.actraown"/>
+          <ToolbarDivider/>
+          <CheckedValuesToolbarButton
+            allCheckedRowsAction="gw.api.web.activity.ActivityUtil.completeActivities(CheckedValues); CurrentLocation.startEditing(); CurrentLocation.commit()"
+            flags="all CanCompleteActivity"
+            id="DesktopActivities_CompleteButton"
+            iterator="DesktopActivitiesLV"
+            label="DisplayKey.get(&quot;Web.ActivitySearch.Results.Complete&quot;)"
+            shortcut="O"
+            visible="perm.System.actapproveany"/>
+          <ToolbarDivider/>
+        </Toolbar>
+        <ListViewPanel
+          id="DesktopActivitiesLV"
+          stretch="true">
+          <RowIterator
+            appendPageInfo="true"
+            editable="false"
+            elementName="activity"
+            hasCheckBoxes="true"
+            value="activities"
+            valueType="gw.api.database.IQueryBeanResult&lt;entity.Activity&gt;">
+            <ToolbarFilter
+              name="DesktopActivitiesFilter">
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;AllOpen&quot;, \ qf -&gt; {qf.compare(&quot;Status&quot;, Equals, ActivityStatus.TC_OPEN)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.AllOpen&quot;)"/>
+              <ToolbarFilterOption
+                filter="var localWeekStart = weekStart; return new gw.api.filters.StandardQueryFilter(&quot;OpenedThisWeek&quot;, \ qf -&gt; {qf.compare(&quot;Status&quot;, Equals, ActivityStatus.TC_OPEN); qf.compare(&quot;CreateTime&quot;, GreaterThanOrEquals, localWeekStart)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.OpenedThisWeek&quot;)"/>
+              <ToolbarFilterOption
+                filter="var localLastMonth = lastMonth; return new gw.api.filters.StandardQueryFilter(&quot;CompletedInLast30Days&quot;, \ qf -&gt; {qf.compare(&quot;Status&quot;, Equals, ActivityStatus.TC_COMPLETE); qf.compare(&quot;CloseDate&quot;, GreaterThanOrEquals, localLastMonth)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.CompletedInLastNDays&quot;, 30)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;OpenUrgent&quot;, \ qf -&gt; {qf.compare(&quot;Status&quot;, Equals, ActivityStatus.TC_OPEN); qf.compare(&quot;Priority&quot;, Equals, Priority.TC_URGENT)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.OpenUrgent&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;EscalatedFilter&quot;, \ qf -&gt; {qf.compare(&quot;Escalated&quot;, Equals, Boolean.TRUE)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.EscalatedFilter&quot;)"/>
+            </ToolbarFilter>
+            <ToolbarFilter
+              name="DesktopOwnerFilter">
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;All&quot;, \ qf -&gt; {})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.All&quot;)"
+                visible="perm.SharedActivity.view"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;Owned&quot;, \ qf -&gt; {qf.compare(&quot;AssignedUser&quot;, Equals, User.util.CurrentUser)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.Owned&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;Shared&quot;, \ qf -&gt; {qf.compare(&quot;Subtype&quot;, Equals, typekey.Activity.TC_SHAREDACTIVITY)})"
+                label="DisplayKey.get(&quot;Java.ActivityFilterSet.Shared&quot;)"
+                visible="perm.SharedActivity.view"/>
+            </ToolbarFilter>
+            <ToolbarFilter
+              name="ActivityPattern">
+              <ToolbarFilterOptionGroup
+                filters="new gw.activity.ActivityPatternFilterSet().FilterOptions"/>
+            </ToolbarFilter>
+            <ToolbarFlag
+              name="AlwaysTrue"/>
+            <ToolbarFlag
+              condition="activity.canAssign() and !(activity typeis SharedActivity)"
+              name="CanAssignActivity"/>
+            <ToolbarFlag
+              condition="activity.canComplete()"
+              name="CanCompleteActivity"/>
+            <Row>
+              <BooleanRadioCell
+                enableSort="false"
+                icon="&quot;new&quot;"
+                iconType="svgFileName"
+                iconLabel="DisplayKey.get(&quot;Web.DesktopActivitiesLV.UpdatedSinceLastViewedIconLabel&quot;)"
+                id="UpdatedSinceLastViewed"
+                tooltip="DisplayKey.get(&quot;Web.DesktopActivitiesLV.UpdatedSinceLastViewedIconLabel&quot;)"
+                value="activity.UpdatedSinceLastViewed"/>
+              <BooleanRadioCell
+                align="left"
+                icon="&quot;escalated&quot;"
+                iconColor="gw.api.web.color.GWColor.THEME_URGENCY_HIGH"
+                iconType="svgFileName"
+                iconLabel="DisplayKey.get(&quot;Web.DesktopActivitiesLV.EscalatedIconLabel&quot;)"
+                id="Escalated"
+                tooltip="DisplayKey.get(&quot;Web.DesktopActivitiesLV.EscalatedIconLabel&quot;)"
+                value="activity.Escalated"/>
+              <DateCell
+                id="CreateDate"
+                label="DisplayKey.get(&quot;Web.DesktopActivitiesLV.CreateDate&quot;)"
+                value="activity.CreateTime"/>
+              <DateCell
+                fontColor="activity.Overdue == true ? gw.api.web.color.GWColor.THEME_URGENCY_HIGH : null"
+                id="DueDate"
+                label="DisplayKey.get(&quot;Web.DesktopActivitiesLV.DueDate&quot;)"
+                sortDirection="descending"
+                value="activity.TargetDate"/>
+              <TypeKeyCell
+                id="Priority"
+                label="DisplayKey.get(&quot;Web.DesktopActivitiesLV.Priority&quot;)"
+                value="activity.Priority"
+                valueType="typekey.Priority"/>
+              <TypeKeyCell
+                id="Status"
+                label="DisplayKey.get(&quot;Web.DesktopActivitiesLV.Status&quot;)"
+                value="activity.Status"
+                valueType="typekey.ActivityStatus"/>
+              <TextCell
+                action="gw.activity.ActivityMethods.viewActivityDetails(activity)"
+                grow="true"
+                id="Subject"
+                label="DisplayKey.get(&quot;Web.DesktopActivitiesLV.Subject&quot;)"
+                value="activity.Subject"/>
+              <TextCell
+                action="TroubleTicketDetailsPopup.push(activity.TroubleTicket)"
+                id="TroubleTicketNumber"
+                label="DisplayKey.get(&quot;Web.DesktopActivitiesLV.TroubleTicketNumber&quot;)"
+                value="activity.TroubleTicket.TroubleTicketNumber"
+                wrap="false"/>
+            </Row>
+          </RowIterator>
+        </ListViewPanel>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

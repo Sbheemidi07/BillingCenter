@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="AgencyBillPolicyDetailsPopup"
+    title="DisplayKey.get(&quot;Web.AgencyBillPolicyDetailsPopup.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyBillPolicyDetailsPopup(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Screen>
+      <PanelRef
+        def="AgencyBillPolicySummaryDV(policyPeriod)"/>
+      <PanelRef
+        def="AgencyBillPolicyTxnsLV(policyPeriod)">
+      </PanelRef>
+    </Screen>
+  </Popup>
+</PCF>

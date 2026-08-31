@@ -1,0 +1,199 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="execute()"
+    canEdit="perm.PolicyPeriod.pmntscheplcyedit"
+    canVisit="perm.System.plcytabview and perm.System.plcypmntview"
+    id="ChangePaymentPlanPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.ChangePaymentPlan.Title&quot;)">
+    <LocationEntryPoint
+      signature="ChangePaymentPlanPopup(policyPeriod : PolicyPeriod)"/>
+    <Variable
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="policyPeriod.PaymentPlan"
+      name="paymentPlan"
+      type="PaymentPlan"/>
+    <Variable
+      initialValue="policyPeriod.AgencyBill ? gw.api.domain.invoice.PaymentHandlingDuringPaymentPlanChange.ReverseOnly : gw.api.domain.invoice.PaymentHandlingDuringPaymentPlanChange.ReverseAndRedistribute"
+      name="redistributePayments"
+      type="gw.api.domain.invoice.PaymentHandlingDuringPaymentPlanChange"/>
+    <Variable
+      initialValue="InvoiceItemFilterType.TC_ALLITEMS"
+      name="itemFilterType"
+      type="typekey.InvoiceItemFilterType"/>
+    <Variable
+      initialValue="false"
+      name="includeDownPaymentItems"
+      type="boolean"/>
+    <Variable
+      initialValue="createChanger()"
+      name="changer"
+      type="gw.api.domain.invoice.PaymentPlanChanger"/>
+    <Variable
+      initialValue="changer.InstallmentPreview"
+      name="entries"
+      type="java.util.List&lt;gw.api.domain.invoice.ChargeInstallmentChanger.Entry&gt;"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          editVisible="false"
+          updateConfirmMessage="gw.api.util.ChangePaymentPlanHelper.getPaymentPlanWarning(changer, redistributePayments)"
+          updateLabel="DisplayKey.get(&quot;Web.ChangePaymentPlan.Execute&quot;)"
+          updateVisible="true"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <RangeRadioInput
+            editable="true"
+            id="InvoiceItemFilterType"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.ItemsToProcess&quot;)"
+            required="true"
+            value="itemFilterType"
+            valueRange="InvoiceItemFilterType.getTypeKeys(false)"
+            valueType="typekey.InvoiceItemFilterType">
+            <PostOnChange
+              onChange="updateEntries()"/>
+          </RangeRadioInput>
+          <CheckBoxInput
+            available="itemFilterType != InvoiceItemFilterType.TC_ALLITEMS"
+            editable="true"
+            id="IncludeDownPaymentItems"
+            label="itemFilterType == InvoiceItemFilterType.TC_PLANNEDITEMS ? DisplayKey.get(&quot;Web.ChangePaymentPlan.IncludeBilledDueDownPaymentItems&quot;) : DisplayKey.get(&quot;Web.ChangePaymentPlan.IncludeFullyPaidDownPaymentItems&quot;)"
+            value="includeDownPaymentItems"
+            visible="itemFilterType != InvoiceItemFilterType.TC_ALLITEMS">
+            <PostOnChange
+              onChange="updateEntries()"/>
+          </CheckBoxInput>
+          <RangeRadioInput
+            editable="true"
+            id="RedistributePayments"
+            label="DisplayKey.get(&quot;Web.PolicyDetailPayments.RedistributePaymentsOption&quot;)"
+            required="true"
+            value="redistributePayments"
+            valueRange="gw.api.domain.invoice.PaymentHandlingDuringPaymentPlanChange.values()"
+            valueType="gw.api.domain.invoice.PaymentHandlingDuringPaymentPlanChange">
+            <PostOnChange
+              onChange="updateEntries()"/>
+          </RangeRadioInput>
+          <TextInput
+            id="OriginalPlan"
+            label="DisplayKey.get(&quot;Web.ChangePaymentPlan.OriginalPLan&quot;)"
+            value="policyPeriod.PaymentPlan"
+            valueType="entity.PaymentPlan"/>
+          <RangeInput
+            editable="true"
+            id="PaymentPlan"
+            label="DisplayKey.get(&quot;Web.ChangePaymentPlan.NewPlan&quot;)"
+            required="true"
+            value="paymentPlan"
+            valueRange="gw.api.web.plan.PaymentPlans.findEligibleVisiblePaymentPlansForPolicyPeriod(policyPeriod)"
+            valueType="entity.PaymentPlan">
+            <PostOnChange
+              onChange="updateEntries()"/>
+          </RangeInput>
+        </InputColumn>
+      </DetailViewPanel>
+      <ListViewPanel
+        id="InvoiceItemsLV">
+        <RowIterator
+          canPick="false"
+          editable="false"
+          elementName="entry"
+          forceRefreshDespiteChangedEntries="true"
+          value="entries"
+          valueType="java.util.List&lt;gw.api.domain.invoice.ChargeInstallmentChanger.Entry&gt;">
+          <Row
+            editable="entry.canSetAmount()"
+            useArchivedStyle="entry.removesItem() || entry.isInOrphanedState()">
+            <TextCell
+              align="right"
+              footerLabel="DisplayKey.get(&quot;Web.InvoiceItemsLV.Total&quot;)"
+              id="InstallmentNumber"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.InstallmentNumber&quot;)"
+              value="entry.InvoiceItem.InstallmentNumber"
+              valueType="java.lang.Integer"
+              visible="true"/>
+            <DateCell
+              id="EventDate"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.EventDate&quot;)"
+              required="true"
+              value="entry.EventDate"/>
+            <TextCell
+              id="Invoice"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Invoice&quot;)"
+              required="false"
+              value="entry.Invoice"
+              valueType="entity.Invoice"/>
+            <DateCell
+              id="DueDate"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.DueDate&quot;)"
+              value="entry.Invoice.DueDate"/>
+            <TextCell
+              enableSort="false"
+              id="itemPayer"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Payer&quot;)"
+              value="getPayerDisplay(entry.InvoiceItem)"/>
+            <TypeKeyCell
+              id="Type"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Type&quot;)"
+              value="entry.InvoiceItemType"
+              valueType="typekey.InvoiceItemType"/>
+            <MonetaryAmountCell
+              currency="entry.Amount.Currency"
+              footerSumValue="entry.Amount"
+              formatType="currency"
+              id="Amount"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.Amount&quot;)"
+              required="true"
+              value="entry.Amount">
+              <PostOnChange
+                deferUpdate="false"/>
+            </MonetaryAmountCell>
+            <TextCell
+              id="EditType"
+              label="DisplayKey.get(&quot;Web.PolicyDetailPayments.EditType&quot;)"
+              required="false"
+              value="entry.DisplayName"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+    <Code><![CDATA[uses gw.api.domain.invoice.PaymentPlanChanger
+uses gw.invoice.InvoiceItemFilter
+
+function updateEntries() {
+  changer.cleanup()
+  changer = createChanger()
+  entries = changer.InstallmentPreview
+}
+
+function createChanger() : PaymentPlanChanger {
+  return new PaymentPlanChanger(policyPeriod, paymentPlan, redistributePayments,
+      InvoiceItemFilter.getFilter(itemFilterType, includeDownPaymentItems))
+}
+
+function execute() {
+  changer.execute() 
+}
+
+function getPayerDisplay(invoiceItem : InvoiceItem) : String {
+  var invoiceHolder = invoiceItem.Payer
+  if (invoiceHolder == null) {
+    return invoiceItem.Charge.OwnerAccount as String
+  }
+  if (typeof invoiceHolder == Account or not invoiceItem.PolicyPeriodItem) {
+    return invoiceHolder as String
+  }
+  var itemCommission = invoiceItem.ActivePrimaryItemCommission
+  var producerCode = itemCommission.PolicyCommission.ProducerCode
+  var producer = producerCode.Producer
+  return producer.DisplayName + " " + producerCode.Code
+}
+]]></Code>
+  </Popup>
+</PCF>

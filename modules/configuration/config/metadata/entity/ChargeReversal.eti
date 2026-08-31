@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  entity="ChargeReversal"
+  loadable="false"
+  table="chargereversal"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.ChargeReversalPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeReversalImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.ChargeReversalInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeReversalImpl"/>
+  <implementsInterface
+    iface="gw.bc.approval.ActivityApprovable"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeReversalImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="Approvable"/>
+  <implementsInterface
+    iface="com.guidewire.pl.domain.approval.impl.ApprovableInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.impl.ChargeReversalImpl"/>
+  <implementsEntity
+    name="Extractable"/>
+  <foreignkey
+    columnName="ChargeID"
+    desc="The charge to reverse"
+    fkentity="Charge"
+    name="Charge"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <typekey
+    desc="The reason the transaction was reversed"
+    name="Reason"
+    nullok="true"
+    typelist="ReversalReason"/>
+  <array
+    arrayentity="ChrgRvslApprActivity"
+    name="ActivitiesCreatedByAppr"
+    setterScriptability="doesNotExist">
+    <link-association>
+      <typelist-map
+        field="Status"/>
+    </link-association>
+  </array>
+</entity>

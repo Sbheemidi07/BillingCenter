@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base class for payment items: Stores values to be applied to an invoice item as part of a payment"
+  entity="BasePaymentItem"
+  final="false"
+  supertype="BaseDistItem">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.impl.BasePaymentItemInternalMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BasePaymentItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.PaymentReceivedEarningTrigger"
+    impl="com.guidewire.bc.domain.payment.impl.BasePaymentItemImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.payment.BasePaymentItemPublicMethods"
+    impl="com.guidewire.bc.domain.payment.impl.BasePaymentItemImpl"/>
+  <array
+    arrayentity="ProducerContext"
+    desc="The set of producer contexts that are associated with this payment item."
+    getterScriptability="doesNotExist"
+    name="ProducerContexts"
+    setterScriptability="doesNotExist"/>
+  <array
+    arrayentity="ZeroCmsnEarnedMarker"
+    desc="The set of ZeroCmsnEarnedMarkers 'earned' from this payment item."
+    name="ZeroCmsnEarnedMarkers"
+    setterScriptability="hidden"/>
+</subtype>

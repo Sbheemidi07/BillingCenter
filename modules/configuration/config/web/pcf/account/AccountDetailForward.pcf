@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Note: This is called in BCConstructors.java -->
+  <Forward
+    canVisit="perm.System.accttabview and perm.System.acctsummview and account.ViewableByCurrentUser"
+    id="AccountDetailForward">
+    <LocationEntryPoint
+      signature="AccountDetailForward(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="gw.api.system.BCConfigParameters.MulticurrencyDedicatedUIEnabled.Value"
+      name="MulticurrencyDedicatedUIEnabled"
+      type="boolean"/>
+    <Variable
+      initialValue="account.isMulticurrencyAccount()"
+      name="MulticurrencyAccount"
+      type="boolean"/>
+    <Variable
+      initialValue="MulticurrencyDedicatedUIEnabled and MulticurrencyAccount"
+      name="RedirectMulticurrency"
+      type="boolean"/>
+    <ForwardCondition
+      action="AccountOverview.go(account)"
+      condition="not RedirectMulticurrency"/>
+    <ForwardCondition
+      action="Multicurrency_AccountOverview.go(account.MainAccount)"
+      condition="RedirectMulticurrency"/>
+  </Forward>
+</PCF>

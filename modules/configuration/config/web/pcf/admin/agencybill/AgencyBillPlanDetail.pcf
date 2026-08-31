@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    canEdit="perm.System.agencybillplanedit"
+    id="AgencyBillPlanDetail"
+    parent="AgencyBillPlans()"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AgencyBillPlanDetail.Title&quot;, agencyBillPlan.Name)">
+    <LocationEntryPoint
+      signature="AgencyBillPlanDetail(agencyBillPlan : AgencyBillPlan)"/>
+    <Variable
+      name="agencyBillPlan"
+      type="AgencyBillPlan"/>
+    <ScreenRef
+      def="AgencyBillPlanDetailScreen(agencyBillPlan)"/>
+  </Page>
+</PCF>

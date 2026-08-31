@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    afterReturnFromPopup="if (popupCommitted) CurrentLocation.commit()"
+    canEdit="true"
+    canVisit="perm.System.accttabview and perm.System.acctdisbview"
+    id="Multicurrency_AccountDetailDisbursements"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailDisbursements.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailDisbursements(account : Account)"/>
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailDisbursements(account : Account, initialSelectedDisbursement : Disbursement)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.api.web.disbursement.DisbursementUtil()"
+      name="disbursementUtil"
+      type="gw.api.web.disbursement.DisbursementUtil"/>
+    <Variable
+      initialValue="disbursementUtil.getAccountAndCollateralDisbursementsForAllCurrencies(account)"
+      name="disbursements"
+      recalculateOnRefresh="true"
+      type="java.util.List&lt;entity.Disbursement&gt;"/>
+    <Variable
+      name="initialSelectedDisbursement"
+      recalculateOnRefresh="true"
+      type="Disbursement"/>
+    <Screen
+      id="AccountDetailDisbursementsScreen">
+      <Toolbar>
+        <ToolbarFilter
+          id="selectedCurrencyFilter"
+          iterator="Multicurrency_DisbursementsLV.Multicurrency_DisbursementsLV"
+          label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+          name="selectedCurrencyFilter">
+          <ToolbarFilterOptionGroup
+            filters="gw.pcf.currencyfilters.AccountCurrencyFilters.getAccountDisbursementsCurrencyFilter(account)"/>
+        </ToolbarFilter>
+      </Toolbar>
+      <PanelRef
+        def="Multicurrency_DisbursementsLV(disbursements, initialSelectedDisbursement)">
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

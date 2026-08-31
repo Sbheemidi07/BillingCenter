@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Represents the default sub-plan. The default sub-plan has no conditions, and so may be applied when no other sub-plan applies."
+  entity="DefaultCmsnSubPlan"
+  supertype="CommissionSubPlan">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.CommissionSubPlanPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.DefaultCmsnSubPlanImpl"/>
+</subtype>

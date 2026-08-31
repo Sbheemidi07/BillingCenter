@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A role for a particular account contact"
+  displayName="Account Contact Role"
+  entity="AccountContactRole"
+  exportable="true"
+  platform="false"
+  table="accountcontactrole"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.impl.AccountContactRoleInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.AccountContactRoleImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.AccountContactRolePublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.AccountContactRoleImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <typekey
+    desc="The role"
+    name="Role"
+    nullok="false"
+    typelist="AccountRole"/>
+  <foreignkey
+    columnName="AccountContactID"
+    desc="The related account contact"
+    fkentity="AccountContact"
+    importableagainstexistingobject="false"
+    name="AccountContact"
+    nullok="false"/>
+</entity>

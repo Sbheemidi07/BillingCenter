@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="BillingPlanDisbursementInputSet"
+    mode="default">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Require
+      name="planNotInUse"
+      type="boolean"/>
+    <TypeKeyInput
+      editable="planNotInUse"
+      id="AvailableDisbAmtType"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.AvailableDisbAmtType&quot;)"
+      required="true"
+      value="billingPlan.AvailableDisbAmtType"
+      valueType="typekey.AvailableDisbAmtType"/>
+    <InputSetRef
+      def="PlanMultiCurrencyFeeThresholdInputSet(billingPlan, BillingPlan#DisbursementOverDefaults.PropertyInfo, DisplayKey.get(&quot;Web.BillingPlanDetailDV.DisbursementOver&quot;), true, false, null)"
+      id="DisbursementOverDefaults"/>
+    <Label
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.Approval&quot;)"/>
+    <BooleanRadioInput
+      editable="planNotInUse"
+      id="CreateApprActForAutoDisb"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.CreateApprActForAutoDisb&quot;)"
+      required="true"
+      value="billingPlan.CreateApprActForAutoDisb"/>
+    <InputSetRef
+      def="PlanMultiCurrencyFeeThresholdInputSet(billingPlan, BillingPlan#ReviewDisbursementOverDefaults.PropertyInfo, DisplayKey.get(&quot;Web.BillingPlanDetailDV.ReviewDisbursement&quot;), true, false, null)"
+      id="ReviewDisbursementOverDefaults"/>
+    <Label
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.SendDate&quot;)"/>
+    <TextInput
+      editable="planNotInUse"
+      id="DelayDisbursement"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.DelayDisbursement&quot;)"
+      required="true"
+      value="billingPlan.DelayDisbursement"
+      valueType="java.lang.Integer"/>
+  </InputSet>
+</PCF>

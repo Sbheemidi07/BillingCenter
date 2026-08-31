@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  desc="Base type for all commission-incurred transactions that first reserve the commission. Such commission         becomes payable according to the CommissionPlan for the ProducerCode on the PolicyPeriod."
+  displayName="Commissions Reserve transaction"
+  entity="CommissionsReserveTxn"
+  supertype="ProducerTransaction">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerTransactionPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.CommissionsReserveTxnImpl"/>
+</subtype>

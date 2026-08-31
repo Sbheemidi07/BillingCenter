@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "x-gw-combine": [
+    "gw.core.bc.framework.v1.framework_core-1.0",
+    "gw.core.pl.common.v1.common_pl-1.0"
+  ],
+  "definitions": {
+    "Activity": {
+      "properties": {
+        "disbursement": {
+          "title": "Disbursement",
+          "description": "The associated disbursement for approval",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.9.0",
+          "x-gw-extensions": {
+            "entitySubtype": "DisbApprActivity",
+            "resourceType": "Disbursement"
+          }
+        },
+        "subtype": {
+          "title": "Subtype",
+          "description": "The specific type of Activity that this `Activity` represents",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.9.0",
+          "x-gw-extensions": {
+            "typelist": "Activity"
+          }
+        }
+      }
+    },
+    "Document": {
+      "properties": {
+        "account": {
+          "title": "Account",
+          "description": "A reference to the `Account` that this document is associated with",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "resourceType": "Account"
+          }
+        },
+        "policy": {
+          "title": "Policy",
+          "description": "A reference to the `Policy` that this document is associated with",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "resourceType": "Policy"
+          }
+        },
+        "producer": {
+          "title": "Producer",
+          "description": "A reference to the `Producer` that this document is associated with",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.10.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "resourceType": "Producer"
+          }
+        }
+      }
+    },
+    "Note": {
+      "x-gw-sinceVersion": "1.7.0",
+      "properties": {
+        "account": {
+          "title": "Account",
+          "description": "A reference to the `Account` that this note is associated with",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "resourceType": "Account"
+          }
+        },
+        "language": {
+          "title": "Language",
+          "description": "The language in which this note is created",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "filterable": true,
+            "requiredForCreate": true,
+            "sortable": true,
+            "typelist": "LanguageType"
+          }
+        },
+        "policy": {
+          "title": "Policy",
+          "description": "A reference to the `Policy` that this note is associated with",
+          "$ref": "#/definitions/SimpleReference",
+          "readOnly": true,
+          "x-gw-sinceVersion": "1.8.0",
+          "x-gw-extensions": {
+            "defaultViews": [
+              "detail"
+            ],
+            "resourceType": "Policy"
+          }
+        },
+        "relatedTo": {
+          "title": "Related to",
+          "description": "The subject the note is related to",
+          "$ref": "#/definitions/TypeKeyReference",
+          "x-gw-nullable": true,
+          "x-gw-sinceVersion": "1.7.0",
+          "x-gw-extensions": {
+            "filterable": true,
+            "sortable": true,
+            "typelist": "RelatedTo"
+          }
+        },
+        "subject": {
+          "x-gw-nullable": false,
+          "x-gw-extensions": {
+            "requiredForCreate": true
+          }
+        }
+      }
+    }
+  }
+}

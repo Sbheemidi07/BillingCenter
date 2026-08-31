@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    id="ChargeSearchDV">
+    <Require
+      name="chargeSearch"
+      type="gw.search.ReversibleChargeSearchCriteria"/>
+    <Require
+      name="accountEditable"
+      type="Boolean"/>
+    <Variable
+      initialValue="new gw.api.web.account.AccountSearchConverter(StringCriterionMode.TC_STARTSWITH)"
+      name="accountSearchConverter"
+      type="gw.api.web.account.AccountSearchConverter"/>
+    <Variable
+      initialValue="new gw.api.web.policy.PolicySearchConverter(StringCriterionMode.TC_STARTSWITH)"
+      name="policySearchConverter"
+      type="gw.api.web.policy.PolicySearchConverter"/>
+    <InputColumn>
+      <Label
+        id="ChargeBasics"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.ChargeBasics&quot;)"/>
+      <RangeInput
+        editable="true"
+        id="ChargePatternCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.ChargePattern&quot;)"
+        noneSelectedLabel="DisplayKey.get(&quot;Web.ChargeSearchDV.ChargePattern.NonSelectedLabel&quot;)"
+        value="chargeSearch.ChargePattern"
+        valueRange="gw.api.web.accounting.ChargePatternHelper.getReversableChargePatterns()"
+        valueType="entity.ChargePattern"/>
+      <TypeKeyInput
+        editable="accountEditable &amp;&amp; gw.api.util.CurrencyUtil.isMultiCurrencyMode()"
+        id="CurrencyCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.Currency&quot;)"
+        value="chargeSearch.Currency"
+        valueType="typekey.Currency"
+        visible="gw.api.util.CurrencyUtil.isMultiCurrencyMode()">
+        <PostOnChange
+          onChange="blankMinimumAndMaximumFields()"/>
+      </TypeKeyInput>
+      <MonetaryAmountInput
+        available="chargeSearch.Currency != null || accountEditable == false"
+        currency="getAmountFieldCurrency()"
+        editable="true"
+        id="MinAmountCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.MinAmount&quot;)"
+        value="chargeSearch.MinAmount"/>
+      <MonetaryAmountInput
+        available="chargeSearch.Currency != null || accountEditable == false"
+        currency="getAmountFieldCurrency()"
+        editable="true"
+        id="MaxAmountCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.MaxAmount&quot;)"
+        value="chargeSearch.MaxAmount"/>
+      <Label
+        id="ChargeDatesCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.Dates&quot;)"/>
+      <DateInput
+        editable="true"
+        id="EarliestDateCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.EarliestDate&quot;)"
+        value="chargeSearch.EarliestDate"/>
+      <DateInput
+        editable="true"
+        id="LatestDateCriterion"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.LatestDate&quot;)"
+        value="chargeSearch.LatestDate"/>
+    </InputColumn>
+    <InputColumn>
+      <Label
+        id="RelatedItems"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.RelatedItems&quot;)"/>
+      <TextInput
+        editable="accountEditable"
+        id="AccountCriterion"
+        inputConversion="accountSearchConverter.getAccount(VALUE)"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.Account&quot;)"
+        value="chargeSearch.Account"
+        valueType="entity.Account">
+        <MenuItem
+          action="AccountSearchPopup.push()"
+          icon="&quot;search&quot;"
+          iconType="svgFileName"
+          id="AccountPicker"/>
+      </TextInput>
+      <TextInput
+        editable="true"
+        id="PolicyPeriodCriterion"
+        inputConversion="policySearchConverter.getPolicyPeriod(VALUE)"
+        label="DisplayKey.get(&quot;Web.ChargeSearchDV.Policy&quot;)"
+        value="chargeSearch.PolicyPeriod"
+        valueType="entity.PolicyPeriod">
+        <MenuItem
+          action="PolicySearchPopup.push()"
+          icon="&quot;search&quot;"
+          iconType="svgFileName"
+          id="PolicyPicker"/>
+      </TextInput>
+    </InputColumn>
+    <InputFooterSection>
+      <InputSetRef
+        def="SearchAndResetInputSet()"/>
+    </InputFooterSection>
+    <Code><![CDATA[function getAmountFieldCurrency() : Currency
+{
+  if (accountEditable) {
+    return gw.search.SearchHelper.getDefaultCurrencyIfNull(chargeSearch.Currency)
+  }
+  else {
+    return chargeSearch.Account.Currency
+  }
+}
+
+function blankMinimumAndMaximumFields() {
+  chargeSearch.MinAmount = null
+  chargeSearch.MaxAmount = null
+}]]></Code>
+  </DetailViewPanel>
+</PCF>

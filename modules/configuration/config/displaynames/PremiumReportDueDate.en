@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<Entity
+  name="PremiumReportDueDate">
+  <Columns>
+    <Column
+      beanPath="PremiumReportDueDate.PeriodStartDate"
+      name="startDate"/>
+    <Column
+      beanPath="PremiumReportDueDate.PeriodEndDate"
+      name="endDate"/>
+  </Columns>
+  <DisplayName><![CDATA[var sb = new java.lang.StringBuffer();
+    var close = false;
+    sb.append(PremiumReportDueDate);
+    if (startDate != null) {
+      close = true;
+      sb.append(" (");
+      sb.append(startDate?.format("short"))
+    }
+    if (endDate != null) {
+      sb.append(" - ");
+      sb.append(endDate?.format("short"))
+    }
+    if (close) {
+      sb.append(")");
+    }
+    var retString = sb.toString();
+    if (retString.length() == 0) {
+      retString = "(Newly Created)";
+    }
+    return retString;
+  ]]></DisplayName>
+</Entity>

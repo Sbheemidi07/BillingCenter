@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<module name="bc-cmdline" fingerprint="eWQr1J0Tc1L9dTLEo/Z1k+O2UOY=" xmlns="http://guidewire.com/xml/module">
+  <dependencies>
+    <dependency name="pl"/>
+  </dependencies>
+  <excludes>
+    <pattern>gw/xsd/guidewire/soapheaders.xsd</pattern>
+  </excludes>
+  <settings>
+    <setting name="gx.product" value="bc"/>
+  </settings>
+</module>

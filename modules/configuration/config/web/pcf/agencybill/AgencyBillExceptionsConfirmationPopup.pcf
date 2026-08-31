@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    afterEnter="gw.api.web.producer.agencybill.ExceptionItemUtil.writeoffInvoiceItems(exceptionItemViews, writeOffType, CurrentLocation)"
+    canEdit="true"
+    id="AgencyBillExceptionsConfirmationPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.AgencyBillExceptionsConfirmation.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyBillExceptionsConfirmationPopup(exceptionItemViews : gw.api.web.invoice.ExceptionItemView[], writeOffType : AgencyWriteoffType)"/>
+    <Variable
+      name="exceptionItemViews"
+      type="gw.api.web.invoice.ExceptionItemView[]"/>
+    <Variable
+      name="writeOffType"
+      type="AgencyWriteoffType"/>
+    <Screen>
+      <Toolbar>
+        <EditButtons
+          showUpdateConfirmMessage="false"
+          updateLabel="DisplayKey.get(&quot;Web.AgencyBillExceptionsConfirmation.Button.Update&quot;)"
+          updateShortcut="O"/>
+      </Toolbar>
+      <AlertBar
+        id="ApprovalActivityAlertBar"
+        label="DisplayKey.get(&quot;Web.AgencyBillExceptionsConfirmation.AgencyBillExceptionWriteoffRequiresApproval&quot;)"
+        visible="isApprovalRequiredToWriteoff()"/>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            label="DisplayKey.get(&quot;Web.AgencyBillExceptionsConfirmation.ConfirmExceptions&quot;, writeOffType)"/>
+        </InputColumn>
+      </DetailViewPanel>
+      <PanelRef
+        def="AgencyBillExceptionsLV(exceptionItemViews, false, true)"/>
+    </Screen>
+    <Code><![CDATA[function isApprovalRequiredToWriteoff() : Boolean {
+  
+  return exceptionItemViews.hasMatch( \ eachExceptionItemView -> eachExceptionItemView.ApprovalRequiredToWriteoff)
+}]]></Code>
+  </Popup>
+</PCF>

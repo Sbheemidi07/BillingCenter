@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SearchConfig
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="search-config.xsd"
+        version="1">
+
+    <!--
+    *******************************************************************************************************************
+    ***
+    ***    Search for some objects is now configured through gosu classes instead of in this file.
+    ***
+    ***    The following search criteria are still active:
+    ***     Address
+    ***     CommissionPlanSearchCriteria
+    ***     CreditSearchCriteria
+    ***     DocumentSearchCriteria
+    ***     NegWriteoffSearchCrit
+    ***     NoteSearchCriteria
+    ***
+    ***
+    ***    The following search criteria are no longer handled in this file.  Instead, use the following gosu classes:
+    ***     AccountSearchCriteria
+    ***     AcctDisbSearchCriteria
+    ***     ActivitySearchCriteria
+    ***     AgencyMoneyReceivedSearchCriteria
+    ***     AgcyDisbSearchCriteria
+    ***     CollDisbSearchCriteria
+    ***     DelinquencySearchCriteria
+    ***     DirectSuspPmntItemSearchCriteria
+    ***     InvoiceSearchCriteria
+    ***     OutgoingProducerPmntSearchCriteria
+    ***     PaymentRequestSearchCriteria
+    ***     PaymentSearchCriteria
+    ***     PolicySearchCriteria
+    ***     ProducerSearchCriteria
+    ***     ReversibleChargeSearchCriteria
+    ***     SuspDisbSearchCriteria
+    ***     TransactionSearchCriteria
+    ***     TroubleTicketSearchCriteria
+    ***     WriteoffSearchCriteria
+    *******************************************************************************************************************
+    -->
+
+
+    <!-- ==================================================================== -->
+    <!-- Mapping from Address to address table -->
+    <!-- ==================================================================== -->
+    <!-- Used by ContactSearchCriteriaBase -->
+    <CriteriaDef entity="Address" targetEntity="Address">
+        <Criterion property="City" matchType="startsWith"/>
+        <Criterion property="State" matchType="eq"/>
+        <Criterion property="PostalCode" matchType="startsWith"/>
+        <Criterion property="Country" matchType="eq"/>
+    </CriteriaDef>
+
+    <!-- ==================================================================== -->
+    <!-- Mapping from CommissionPlanSearchCriteria to commissionplan table -->
+    <!-- ==================================================================== -->
+
+    <CriteriaDef entity="CommissionPlanSearchCriteria" targetEntity="CommissionPlan">
+        <Criterion property="Name" matchType="startsWith"/>
+    </CriteriaDef>
+
+    <!-- ==================================================================== -->
+    <!-- Mapping from DocumentSearchCriteria to document table -->
+    <!-- ==================================================================== -->
+
+    <CriteriaDef entity="DocumentSearchCriteria" targetEntity="Document">
+        <CriterionChoice property="DateCriterionChoice"
+                         init="DateCriterionChoice.SearchType = TC_DOCUMENT; DateCriterionChoice.DateSearchType = TC_FROMLIST; DateCriterionChoice.DateRangeChoice = TC_N0; DateCriterionChoice.ChosenOption = &quot;Java.Criterion.Option.Document.DateCreated&quot;">
+            <Option label="Java.Criterion.Option.Document.DateCreated" targetProperty="CreateTime"/>
+            <Option label="Java.Criterion.Option.Document.DateModified" targetProperty="DateModified"/>
+        </CriterionChoice>
+        <Criterion property="Author" matchType="startsWith"/>
+        <Criterion property="Status" matchType="eq"/>
+        <Criterion property="Type" matchType="eq"/>
+    </CriteriaDef>
+
+    <!-- ==================================================================== -->
+    <!-- Mapping from NegativeWriteoffSearchCriteria to negativewriteoff table -->
+    <!-- ==================================================================== -->
+
+    <CriteriaDef entity="NegWriteoffSearchCrit" targetEntity="NegativeWriteoff"/>
+    <CriteriaDef entity="NegWriteoffSearchCrit" targetEntity="AcctNegativeWriteoff"/>
+
+    <!-- ==================================================================== -->
+    <!-- Mapping from NoteSearchCriteria to note table -->
+    <!-- ==================================================================== -->
+
+    <CriteriaDef entity="NoteSearchCriteria" targetEntity="Note">
+    </CriteriaDef>
+
+
+    <!-- ==================================================================== -->
+    <!-- Mapping from CreditSearchCriteria to transaction (account transaction) table -->
+    <!-- ==================================================================== -->
+
+    <CriteriaDef entity="CreditSearchCriteria" targetEntity="Credit">
+    </CriteriaDef>
+
+</SearchConfig>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="SelectMultiplePolicyPeriodsPopup"
+    returnType="PolicyPeriod[]"
+    title="DisplayKey.get(&quot;Web.TroubleTicket.SelectMultiplePolicyPeriodsPopup&quot;)">
+    <LocationEntryPoint
+      signature="SelectMultiplePolicyPeriodsPopup(policySearchCriteria : gw.search.PolicySearchCriteria)"/>
+    <Variable
+      name="policySearchCriteria"
+      type="gw.search.PolicySearchCriteria"/>
+    <ScreenRef
+      def="SelectMultiplePolicyPeriodsScreen(policySearchCriteria)"/>
+  </Popup>
+</PCF>

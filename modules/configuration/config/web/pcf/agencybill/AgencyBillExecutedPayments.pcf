@@ -1,0 +1,311 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodpmntview"
+    id="AgencyBillExecutedPayments"
+    title="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.Title&quot;)">
+    <LocationEntryPoint
+      signature="AgencyBillExecutedPayments(producer : Producer)"/>
+    <LocationEntryPoint
+      signature="AgencyBillExecutedPayments(producer : Producer, initialSelectedMoney : AgencyBillMoneyRcvd)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      name="initialSelectedMoney"
+      type="AgencyBillMoneyRcvd"/>
+    <Screen>
+      <ListDetailPanel
+        selectionName="selectedMoneyReceived"
+        selectionOnEnter="initialSelectedMoney"
+        selectionType="AgencyBillMoneyRcvd">
+        <Variable
+          initialValue="producer.findAgencyMoneyReceiveds()"
+          name="moneyReceiveds"
+          recalculateOnRefresh="true"
+          type="gw.api.database.IQueryBeanResult&lt;AgencyBillMoneyRcvd&gt;"/>
+        <PanelRef>
+          <Toolbar>
+            <ToolbarFilter
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.PaymentsReceivedFilter.Label&quot;)"
+              name="PaymentsReceivedFilter">
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseMoneyReceivedDateFilter(30)"
+                label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.PaymentsReceivedFilter.Last30Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseMoneyReceivedDateFilter(60)"
+                label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.PaymentsReceivedFilter.Last60Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.payment.BaseMoneyReceivedDateFilter(90)"
+                label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.PaymentsReceivedFilter.Last90Days&quot;)"/>
+              <ToolbarFilterOption
+                filter="new gw.api.filters.StandardQueryFilter(&quot;All&quot;, \ qf -&gt; {})"
+                label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.PaymentsReceivedFilter.All&quot;)"/>
+            </ToolbarFilter>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="AgencyDistributionWizard.go(producer, CheckedValue)"
+              flags="one Payment, all Executed, all NotReversedOrModified, no Frozen"
+              id="Edit"
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Edit&quot;)"
+              shortcut="E"/>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="AgencyDistributionReversalConfirmationPopup.push(CheckedValue)"
+              flags="one Payment, all NotReversedOrModified, no HasFrozenDistItem, no Frozen"
+              id="Reverse"
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Reverse&quot;)"
+              shortcut="R"/>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="AgencySuspenseItemsPopup.push(CheckedValue.BaseDist as AgencyCycleDist, false)"
+              flags="one Payment, all HaveSuspItems"
+              id="ViewSuspenseItems"
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.ViewSuspenseItems&quot;)"
+              shortcut="U"/>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="MoveAgencyPaymentConfirmationPopup.push(CheckedValue)"
+              flags="one Payment, all NotReversedOrModified, no HasFrozenDistItem, no Frozen"
+              id="MoveToDifferentProducer"
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.MoveToDifferentProducer&quot;)"
+              shortcut="M"/>
+            <ToolbarDivider/>
+            <CheckedValuesToolbarButton
+              checkedRowAction="AgencyPaymentSplitConfirmationPopup.push(CheckedValue)"
+              flags="one Payment, all NotReversedOrModified, no HasFrozenDistItem, no Frozen"
+              id="Split"
+              iterator="MoneyReceivedIterator"
+              label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Split&quot;)"
+              shortcut="S"/>
+          </Toolbar>
+          <ListViewPanel
+            id="PaymentsLV"
+            stretch="true">
+            <RowIterator
+              checkBoxVisible="true"
+              editable="false"
+              elementName="moneyReceived"
+              hasCheckBoxes="true"
+              id="MoneyReceivedIterator"
+              value="moneyReceiveds"
+              valueType="gw.api.database.IQueryBeanResult&lt;entity.AgencyBillMoneyRcvd&gt;">
+              <ToolbarFlag
+                name="Payment"/>
+              <ToolbarFlag
+                condition="moneyReceived.Executed"
+                name="Executed"/>
+              <ToolbarFlag
+                condition="not (moneyReceived.Reversed or moneyReceived.Modified) "
+                name="NotReversedOrModified"/>
+              <ToolbarFlag
+                condition="moneyReceived.BaseDist != null and moneyReceived.BaseDist.hasFrozenDistItem()"
+                name="HasFrozenDistItem"/>
+              <ToolbarFlag
+                condition="moneyReceived.BaseDist != null and moneyReceived.BaseDist.Frozen"
+                name="Frozen"/>
+              <ToolbarFlag
+                condition="(moneyReceived.BaseDist as AgencyCycleDist).SuspDistItemsThatHaveNotBeenReleased.HasElements"
+                name="HaveSuspItems"/>
+              <Row>
+                <DateCell
+                  id="Date"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Date&quot;)"
+                  sortDirection="descending"
+                  sortOrder="1"
+                  value="moneyReceived.ReceivedDate"/>
+                <TextCell
+                  action="TransactionDetailPopup.push(moneyReceived.MoneyReceivedTransaction)"
+                  enableSort="false"
+                  grow="true"
+                  id="TransactionNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.TransactionNumber&quot;)"
+                  value="moneyReceived.MoneyReceivedTransaction.TransactionNumber"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="ReceivedAmount"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.ReceivedAmount&quot;)"
+                  value="moneyReceived.TotalAmount"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="Distributed"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Distributed&quot;)"
+                  value="moneyReceived.NetAmountDistributed"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="Suspense"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Suspense&quot;)"
+                  value="moneyReceived.NetSuspenseAmount"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="Remaining"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Remaining&quot;)"
+                  value="moneyReceived.TotalAmount - moneyReceived.NetAmountDistributed - moneyReceived.NetSuspenseAmount"/>
+                <MonetaryAmountCell
+                  currency="producer.Currency"
+                  enableSort="false"
+                  formatType="currency"
+                  id="WriteOff"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.ProducerWriteOff&quot;)"
+                  value="moneyReceived.AgencyCyclePayment.ProducerWriteoffAmount == null ? new gw.pl.currency.MonetaryAmount(java.math.BigDecimal.ZERO, producer.Currency) : moneyReceived.AgencyCyclePayment.ProducerWriteoffAmount"/>
+                <BooleanRadioCell
+                  enableSort="false"
+                  id="Reversed"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.Reversed&quot;)"
+                  value="moneyReceived.Reversed"/>
+                <TextCell
+                  id="PaymentInstrument"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.PaymentInstrument&quot;)"
+                  value="moneyReceived.PaymentInstrument"
+                  valueType="entity.PaymentInstrument"/>
+                <TextCell
+                  enableSort="false"
+                  grow="true"
+                  id="RefNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentsLV.RefNumber&quot;)"
+                  value="moneyReceived.RefNumber"/>
+              </Row>
+            </RowIterator>
+          </ListViewPanel>
+        </PanelRef>
+        <CardViewPanel>
+          <Card
+            id="PaymentDetailCard"
+            title="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetail&quot;, selectedMoneyReceived.ReceivedDate.AsUIStyle)">
+            <PanelRef
+              def="AgencyBillDistArchiveWarningPanelSet(selectedMoneyReceived.BaseDist)"/>
+            <DetailViewPanel>
+              <InputColumn>
+                <Label
+                  id="PaymentDetails"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.Header&quot;)"/>
+                <TypeKeyInput
+                  id="Reversed"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.Reversed&quot;)"
+                  value="selectedMoneyReceived.ReversalReason"
+                  valueType="typekey.PaymentReversalReason"
+                  visible="selectedMoneyReceived.Reversed"/>
+                <DateInput
+                  id="ReceivedDate"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.ReceivedDate&quot;)"
+                  value="selectedMoneyReceived.ReceivedDate"/>
+                <DateInput
+                  id="DistributedDate"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.DistributedDate&quot;)"
+                  value="selectedMoneyReceived.BaseDist.DistributedDate"
+                  visible="selectedMoneyReceived.DistributedDenorm"/>
+                <TextInput
+                  action="TransactionDetailPopup.push(selectedMoneyReceived.MoneyReceivedTransaction)"
+                  actionAvailable="selectedMoneyReceived.MoneyReceivedTransaction != null"
+                  id="TransactionNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.TransactionNumber&quot;)"
+                  value="selectedMoneyReceived.MoneyReceivedTransaction.TransactionNumber"
+                  visible="selectedMoneyReceived.MoneyReceivedTransaction != null"/>
+                <TextInput
+                  id="Name"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.Name&quot;)"
+                  value="selectedMoneyReceived.Name"/>
+                <TextInput
+                  id="PaymentDescription"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.PaymentDescription&quot;)"
+                  value="selectedMoneyReceived.Description"/>
+                <TextInput
+                  action="AgencyBillSelectPaymentForward.go((selectedMoneyReceived.MovedFromPMR as AgencyBillMoneyRcvd).Producer, selectedMoneyReceived.MovedFromPMR as AgencyBillMoneyRcvd)"
+                  id="OriginalPayment"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentDetails.OriginalPayment&quot;)"
+                  value="selectedMoneyReceived.MovedFromPMR"
+                  valueType="entity.PaymentMoneyReceived"
+                  visible="selectedMoneyReceived.MovedFromPMR != null"/>
+              </InputColumn>
+              <InputColumn>
+                <Label
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentApplication.Header&quot;)"/>
+                <MonetaryAmountInput
+                  align="right"
+                  currency="selectedMoneyReceived.Currency"
+                  formatType="currency"
+                  id="ReceivedAmount"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentApplication.ReceivedAmount&quot;)"
+                  value="selectedMoneyReceived.TotalAmount"/>
+                <MonetaryAmountInput
+                  align="right"
+                  currency="selectedMoneyReceived.Currency"
+                  formatType="currency"
+                  id="Distributed"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentApplication.Distributed&quot;)"
+                  value="selectedMoneyReceived.NetAmountDistributed"/>
+                <MonetaryAmountInput
+                  align="right"
+                  currency="selectedMoneyReceived.Currency"
+                  formatType="currency"
+                  id="Suspense"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentApplication.Suspense&quot;)"
+                  value="selectedMoneyReceived.NetSuspenseAmount"/>
+                <TextInput
+                  align="right"
+                  formatType="currency"
+                  id="ProducerWriteOff"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentApplication.ProducerWriteOff&quot;)"
+                  value="selectedMoneyReceived.DistributedDenorm ? selectedMoneyReceived.AgencyCyclePayment.ProducerWriteoffAmount : 0"
+                  valueType="java.lang.Object"/>
+                <TextInput
+                  align="right"
+                  formatType="currency"
+                  id="ItemWriteOff"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentApplication.ItemWriteOff&quot;)"
+                  value="selectedMoneyReceived.DistributedDenorm ? selectedMoneyReceived.AgencyCyclePayment.ItemWriteOffAmount : 0"
+                  valueType="java.lang.Object"/>
+                <MonetaryAmountInput
+                  align="right"
+                  currency="selectedMoneyReceived.Currency"
+                  formatType="currency"
+                  id="RemainingAmount"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.SavedPayments.PaymentApplication.Remaining&quot;)"
+                  value="selectedMoneyReceived.TotalAmount - selectedMoneyReceived.NetAmountDistributed - selectedMoneyReceived.NetSuspenseAmount"/>
+              </InputColumn>
+              <InputColumn>
+                <Label
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentInstrument.Header&quot;)"/>
+                <TextInput
+                  id="PaymentInstrument"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentInstrument.PaymentInstrument&quot;)"
+                  value="selectedMoneyReceived.PaymentInstrument"
+                  valueType="entity.PaymentInstrument"/>
+                <TextInput
+                  id="RefNumber"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentInstrument.RefNumber&quot;)"
+                  value="selectedMoneyReceived.RefNumber"/>
+                <TextInput
+                  id="PaymentInstrumentToken"
+                  label="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.PaymentInstrument.PaymentInstrumentToken&quot;)"
+                  value="selectedMoneyReceived.PaymentInstrument.Token"/>
+              </InputColumn>
+            </DetailViewPanel>
+            <PanelRef
+              def="AgencyDistItemsReadOnlyCV(selectedMoneyReceived.BaseDist as AgencyCycleDist)">
+              <TitleBar
+                id="DistributionHeader"
+                title="DisplayKey.get(&quot;Web.AgencyBillPayments.Executed.AgencyDistItemsLV&quot;)"/>
+              <Toolbar/>
+            </PanelRef>
+          </Card>
+        </CardViewPanel>
+      </ListDetailPanel>
+    </Screen>
+  </Page>
+</PCF>

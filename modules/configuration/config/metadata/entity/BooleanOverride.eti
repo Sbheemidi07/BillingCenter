@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<delegate
+  extendable="true"
+  xmlns="http://guidewire.com/datamodel"
+  name="BooleanOverride">
+  <fulldescription>Abstract base delegate for business rule overrides on basic yes no decisions</fulldescription>
+  <implementsEntity
+    name="BusinessRuleOverride"/>
+  <column
+    desc="Simple yes or no value for a given business rule override"
+    name="OverrideBit"
+    nullok="false"
+    type="bit">
+    <tag
+      name="LockedWhenRecordInUse"/>
+  </column>
+</delegate>

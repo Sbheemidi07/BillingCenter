@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Temp table used during PolicyPeriod T-Account removal during upgrade."
+  entity="TmpModifier"
+  exportable="false"
+  loadable="false"
+  platform="false"
+  table="TmpModifier"
+  temporary="true"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="ID for PaymentPlanModifier"
+    name="ModifierID"
+    nullok="true"
+    type="softentityreference"/>
+  <column
+    desc="ID for ReferenceCharge"
+    name="ChargeID"
+    nullok="true"
+    type="softentityreference"/>
+  <index
+    desc="Legacy"
+    name="Modifier"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="ModifierID"/>
+  </index>
+</entity>

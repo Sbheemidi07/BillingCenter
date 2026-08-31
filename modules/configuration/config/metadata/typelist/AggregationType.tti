@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AggregationType ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the types of granularity of transactions on invoices"
+  name="AggregationType">
+  <typecode
+    code="policies"
+    desc="line items are policies"
+    name="Policies"
+    priority="1"/>
+  <typecode
+    code="contexts"
+    desc="line items are billing instructions"
+    name="Billing Instructions"
+    priority="2"/>
+  <typecode
+    code="categories"
+    desc="line items are charge patterns"
+    name="Charge Patterns"
+    priority="3"/>
+  <typecode
+    code="chargegroups"
+    desc="line items are charge groups"
+    name="Charge Groups"
+    priority="4"/>
+  <typecode
+    code="charges"
+    desc="line items are invoice items"
+    name="Invoice Items"
+    priority="5"/>
+</typelist>

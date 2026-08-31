@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A collateral bucket"
+  entity="Collateral"
+  table="collateral"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.account.impl.CollateralImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountOwnerImplCallback"
+    impl="com.guidewire.bc.domain.account.impl.CollateralImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.CollateralPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.CollateralImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.impl.CollateralInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.CollateralImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.account.impl.CollateralImpl"/>
+  <implementsEntity
+    name="TAccountOwner"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.impl.TAccountOwnerInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.CollateralImpl"/>
+  <array
+    arrayentity="CollateralRequirement"
+    desc="Requirements on this collateral"
+    name="Requirements"
+    owner="true"/>
+  <array
+    arrayentity="LetterOfCredit"
+    desc="LOCs on this collateral"
+    name="LetterOfCredits"
+    owner="true"/>
+  <column
+    default="false"
+    desc="Denormalized field. True if at least one charge on this collateral is currently held. Only valid for database queries"
+    name="ChargeHeld"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+  <typekey
+    default="compliant"
+    desc="Whether the Collateral is compliant"
+    name="Compliance"
+    nullok="false"
+    setterScriptability="hidden"
+    typefilter="Collateral"
+    typelist="ComplianceStatus"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account the collateral is on"
+    fkentity="Account"
+    importableagainstexistingobject="false"
+    name="Account"
+    nullok="false"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="HiddenTAccountContainerID"
+    exportable="false"
+    fkentity="CollTAcctContainer"
+    getterScriptability="doesNotExist"
+    importableagainstexistingobject="false"
+    name="HiddenTAccountContainer"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <monetaryamount
+    amountColumnName="TotalLOCValue"
+    amountRange="nonnegative"
+    desc="the total value of the current LOCs on file"
+    name="TotalLOCValue"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <monetaryamount
+    amountColumnName="TotalCashValueAtRequirements"
+    currencyColumnName="TotalCashValueAtRequirmnts_cur"
+    desc="the denormalized value of the total cash held in segregated requirements"
+    name="TotalCashValueAtRequirements"
+    nullok="false"
+    scaleToCurrency="true"
+    setterScriptability="doesNotExist"
+    soapnullok="true">
+    <tag
+      name="DefaultValueZero"/>
+  </monetaryamount>
+  <index
+    desc="Legacy"
+    name="taccountcontainer"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="HiddenTAccountContainerID"/>
+  </index>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.account.CollateralDBCheckBuilder"/>
+</entity>

@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    beforeCommit="paymentView.execute( CurrentLocation )"
+    canEdit="true"
+    canVisit="perm.DirectBillMoneyRcvd.pmntmanproc"
+    id="Multicurrency_MoveDirectBillPayment"
+    parent="Multicurrency_AccountGroup( account.MainCurrencyAccount )"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.MoveDirectBillPayment.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_MoveDirectBillPayment(account: Account, originalMoney : DirectBillMoneyRcvd)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      name="originalMoney"
+      type="DirectBillMoneyRcvd"/>
+    <Variable
+      initialValue="gw.payment.web.Multicurrency_DBPaymentScreenHelper.createMoveDBPaymentView(account, originalMoney)"
+      name="paymentView"
+      type="gw.api.web.payment.MoveDirectBillPaymentView"/>
+    <ScreenRef
+      def="Multicurrency_EditDBPaymentScreen(paymentView) "/>
+  </Page>
+</PCF>

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="FundsXferApprActivity"
+  final="true"
+  supertype="ActivityCreatedByAppr">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ApprovableActivitySharedInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.FundsXferApprActivityImpl"/>
+  <foreignkey
+    columnName="FundsTransferID"
+    desc="The associated funds transfer for approval"
+    fkentity="FundsTransfer"
+    name="FundsTransfer"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

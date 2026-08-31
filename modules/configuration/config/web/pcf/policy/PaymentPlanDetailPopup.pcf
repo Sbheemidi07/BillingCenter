@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="perm.System.pmntplanedit"
+    id="PaymentPlanDetailPopup"
+    title="DisplayKey.get(&quot;Web.PaymentPlanDetail.Title&quot;, paymentPlan.Name)">
+    <LocationEntryPoint
+      signature="PaymentPlanDetailPopup(paymentPlan : PaymentPlan)"/>
+    <Variable
+      name="paymentPlan"
+      type="PaymentPlan"/>
+    <ScreenRef
+      def="PaymentPlanDetailScreen(paymentPlan, false/* null if not allowing edit */)"/>
+  </Popup>
+</PCF>

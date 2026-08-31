@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  entity="ChrgRvslApprActivity"
+  final="true"
+  supertype="ActivityCreatedByAppr">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.activity.impl.ApprovableActivitySharedInternalMethods"
+    impl="com.guidewire.bc.domain.activity.impl.ChrgRvslApprActivityImpl"/>
+  <foreignkey
+    columnName="ChargeReversalID"
+    desc="The associated charge reversal for approval"
+    fkentity="ChargeReversal"
+    name="ChargeReversal"
+    nullok="false"
+    setterScriptability="hidden"/>
+</subtype>

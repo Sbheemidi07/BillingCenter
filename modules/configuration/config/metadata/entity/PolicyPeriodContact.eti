@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Join Entity between a Contact and a policy period"
+  displayName="PolicyPeriod Contact"
+  entity="PolicyPeriodContact"
+  table="policyperiodcontact"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.PolicyPeriodContactPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodContactImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.impl.PolicyPeriodContactInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodContactImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.RemoveCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodContactImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.InsertCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodContactImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyPeriodContactImpl"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="PolicyPeriodID"
+    desc="The related policy period"
+    fkentity="PolicyPeriod"
+    importableagainstexistingobject="false"
+    name="PolicyPeriod"
+    nullok="false"/>
+  <foreignkey
+    columnName="ContactID"
+    desc="The related contact"
+    fkentity="Contact"
+    importableagainstexistingobject="false"
+    name="Contact"
+    nullok="false"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="PrimaryPolicyPeriodID"
+    desc="The policy period for which this is the primary insured. Referenced by onetoone"
+    fkentity="PolicyPeriod"
+    importableagainstexistingobject="false"
+    name="PrimaryPolicyPeriod"
+    nullok="true"/>
+  <array
+    arrayentity="PolPeriodContactRole"
+    desc="The roles for this policy period contact"
+    name="Roles"
+    owner="true"/>
+  <array
+    arrayentity="PlcyCorrespondenceEntry"
+    desc="Types of correspondence that this PolicyPeriodContact should receive"
+    exportable="false"
+    name="CorrespondenceTypes"
+    owner="true">
+    <link-association>
+      <typelist-map
+        field="PlcyCorrespondenceType"/>
+    </link-association>
+  </array>
+</entity>

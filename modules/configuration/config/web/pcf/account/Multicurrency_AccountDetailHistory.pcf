@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.accttabview and perm.System.accthistview"
+    id="Multicurrency_AccountDetailHistory"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.AccountDetailHistory.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountDetailHistory(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="account.AllAssociatedAccounts"
+      name="allAssociatedAccounts"
+      type="Account[]"/>
+    <Variable
+      initialValue="new gw.api.web.account.Multicurrency_AccountDetailHistoryHelper()"
+      name="uiHelper"
+      type="gw.api.web.account.Multicurrency_AccountDetailHistoryHelper"/>
+    <Screen
+      id="AccountDetailHistoryScreen">
+      <Toolbar/>
+      <ListViewPanel
+        id="AccountDetailHistoryLV"
+        stretch="true">
+        <RowIterator
+          editable="false"
+          elementName="accountHistory"
+          id="AccountHistoryIterator"
+          value="uiHelper.getAccountHistories(allAssociatedAccounts)"
+          valueType="gw.api.database.IQueryBeanResult&lt;entity.AccountHistory&gt;">
+          <ToolbarFilter
+            id="selectedCurrencyFilter"
+            label="DisplayKey.get(&quot;Web.Multicurrency.CurrencyFilter&quot;)"
+            name="selectedCurrency">
+            <ToolbarFilterOptionGroup
+              filterType="gw.api.filters.IQueryFilter"
+              filters="gw.pcf.currencyfilters.AccountCurrencyFilters.getAccountHistoriesCurrencyFilter(account)"/>
+          </ToolbarFilter>
+          <ToolbarFilter
+            label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.FilterByEventDate&quot;)"
+            name="DateFilter">
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.Last30Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.Last60Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.Last90Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.Last120Days()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.Last180Days()"
+              selectOnEnter="true"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.LastYear()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.Last3Years()"/>
+            <ToolbarFilterOption
+              filter="new gw.api.web.history.AccountHistoriesFilters.All()"/>
+          </ToolbarFilter>
+          <ToolbarFilter
+            label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.FilterByEventType&quot;)"
+            name="HistoryEventTypeFilter">
+            <ToolbarFilterOptionGroup
+              filters="new gw.api.filters.TypeKeyFilterSet( History.Type.TypeInfo.getProperty( &quot;EventType&quot; ) ).getFilterOptions()"/>
+          </ToolbarFilter>
+          <Row>
+            <DateCell
+              id="Date"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.Date&quot;)"
+              sortOrder="1"
+              value="accountHistory.EventDate"/>
+            <TextCell
+              action="TransactionDetailPopup.push(accountHistory.Transaction)"
+              grow="true"
+              id="Transaction"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.Transaction&quot;)"
+              value="accountHistory.Transaction.TransactionNumber"/>
+            <TextCell
+              action="PolicyTransferDetail.go(accountHistory as PolicyHistory)"
+              available="(accountHistory.EventType == HistoryEventType.TC_POLICYTRANSFERRED)"
+              grow="true"
+              id="Description"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.Description&quot;)"
+              sortOrder="2"
+              value="accountHistory.Description"/>
+            <TextCell
+              grow="true"
+              id="RefNumber"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.RefNumber&quot;)"
+              value="accountHistory.RefNumber"/>
+            <MonetaryAmountCell
+              align="left"
+              currency="accountHistory.Amount.getCurrency()"
+              enableSort="false"
+              formatType="currency"
+              id="TransactionAmount"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.TransactionAmount&quot;)"
+              value="accountHistory.Amount"/>
+            <TextCell
+              action="UserDetailPage.push(accountHistory.User)"
+              id="User"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.User&quot;)"
+              value="accountHistory.User"
+              valueType="entity.User"
+              wrap="false"/>
+            <TypeKeyCell
+              id="Currency"
+              label="DisplayKey.get(&quot;Web.AccountDetailHistoryLV.Currency&quot;)"
+              value="accountHistory.Account.Currency"
+              valueType="typekey.Currency"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+  </Page>
+</PCF>

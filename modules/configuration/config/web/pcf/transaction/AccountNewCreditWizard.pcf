@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="credit.execute()"
+    canVisit="perm.Transaction.gentxn"
+    cancelWarning="DisplayKey.get(&quot;Web.NewCreditWizard.CancelConfirmation&quot;)"
+    id="AccountNewCreditWizard">
+    <LocationEntryPoint
+      signature="AccountNewCreditWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="createCredit()"
+      name="credit"
+      type="Credit"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.NewCreditWizard.Charges.Label&quot;)"
+      onExit="credit.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="CreditDetailsScreen(account, credit)"
+      title="DisplayKey.get(&quot;Web.NewCreditWizard.Credit.Title&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.NewCreditWizard.Confirmation.Label&quot;)"
+      screen="CreditDetailsConfirmationScreen(account, credit)"
+      title="DisplayKey.get(&quot;Web.NewCreditWizard.Confirmation.Title&quot;)"/>
+    <Code><![CDATA[function createCredit() : Credit {
+  var theCredit = new entity.Credit(account.Currency)
+  theCredit.Account = account
+  return theCredit
+  }]]></Code>
+  </Wizard>
+</PCF>

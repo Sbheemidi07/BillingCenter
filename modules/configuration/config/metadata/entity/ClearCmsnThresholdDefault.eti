@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<entity
+  admin="true"
+  desc="The default ClearCommissionThreshold value in a given currency for the AgencyBillPlan it is linked with"
+  loadable="false"
+  xmlns="http://guidewire.com/datamodel"
+  entity="ClearCmsnThresholdDefault"
+  table="clearcmsnthresholddefault"
+  type="retireable"
+  extendable="false">
+  <implementsEntity
+    name="FeeThresholdDefault"/>
+  <foreignkey
+    columnName="AgencyBillPlanID"
+    desc="The agency bill plan this threshold is associated with"
+    fkentity="AgencyBillPlan"
+    name="AgencyBillPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"></foreignkey>
+</entity>

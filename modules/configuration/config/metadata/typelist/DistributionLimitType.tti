@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  DistributionLimitType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the different types of limits that the system can impose on payment distribution"
+  final="true"
+  name="DistributionLimitType">
+  <typecode
+    code="nextinvoice"
+    desc="Distribute payment up to amount outstanding plus amount of invoice items on next planned invoice"
+    name="Up to next invoice"/>
+  <typecode
+    code="outstanding"
+    desc="Distribute payment up to amount outstanding but use amount billed for display name"
+    name="Up to amount billed"/>
+  <typecode
+    code="undercontract"
+    desc="Distribute the payment up to the amount under contract"
+    name="Up to amount under contract"/>
+  <typecode
+    code="pastDue"
+    desc="Distribute the payment up to the amount past due"
+    name="Up to amount past due"/>
+</typelist>

@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <ListViewPanel
+    editable="false"
+    id="CollectionAgencyAccountsLV">
+    <Require
+      name="collectionAgency"
+      type="CollectionAgency"/>
+    <RowIterator
+      canPick="false"
+      editable="false"
+      elementName="account"
+      value="gw.api.database.Query.make(Account).compare(&quot;CollectionAgency&quot;, Equals, collectionAgency).select()"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.Account&gt;">
+      <Row
+        editable="false">
+        <TextCell
+          action="AccountOverview.go(account)"
+          id="accountnumber"
+          label="DisplayKey.get(&quot;Web.CollectionAgencyAccountsLV.AccountNumber&quot;)"
+          value="account.AccountNumber"
+          wrap="false"/>
+        <TextCell
+          id="accountName"
+          label="DisplayKey.get(&quot;Web.CollectionAgencyAccountsLV.AccountName&quot;)"
+          sortBy="account.AccountName"
+          value="account.AccountNameLocalized"/>
+        <TypeKeyCell
+          id="accountSegment"
+          label="DisplayKey.get(&quot;Web.CollectionAgencyAccountsLV.AccountSegment&quot;)"
+          value="account.Segment"
+          valueType="typekey.AccountSegment"/>
+        <DateCell
+          id="accountCreationDate"
+          label="DisplayKey.get(&quot;Web.CollectionAgencyAccountsLV.AccountCreationDate&quot;)"
+          value="account.CreateTime"/>
+        <TypeKeyCell
+          id="accountDelinquencyStatus"
+          label="DisplayKey.get(&quot;Web.CollectionAgencyAccountsLV.AccountDelinquencyStatus&quot;)"
+          value="account.DelinquencyStatus"
+          valueType="typekey.DelinquencyStatus"/>
+        <TextCell
+          id="collecting"
+          label="DisplayKey.get(&quot;Web.CollectionAgencyAccountsLV.Collecting&quot;)"
+          sortBy="account.Collecting"
+          value="account.Collecting ? &quot;Yes&quot; : &quot;No&quot;"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

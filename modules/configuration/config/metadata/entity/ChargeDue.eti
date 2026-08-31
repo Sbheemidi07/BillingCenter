@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when some portion of a charge becomes due. Moves the amount due from the charge type's &quot;Billed&quot; T-Account to its &quot;Due&quot; T-Account."
+  displayName="Charge Due"
+  entity="ChargeDue"
+  supertype="ChargeInvoicingTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargeInvoicingTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeDueImpl"/>
+</subtype>

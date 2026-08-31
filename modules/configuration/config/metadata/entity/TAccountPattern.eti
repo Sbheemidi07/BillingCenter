@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  TAccountPattern  ==================================================================== -->
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  abstract="true"
+  admin="true"
+  desc="A pattern for a t-account."
+  entity="TAccountPattern"
+  final="false"
+  loadable="false"
+  platform="false"
+  table="TAccountPattern"
+  type="retireable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The unique name of this t-account pattern."
+    name="TAccountName"
+    nullok="false"
+    setterScriptability="hidden"
+    type="shorttext"/>
+  <typekey
+    name="TAccountType"
+    nullok="false"
+    typelist="TAccountType"/>
+  <foreignkey
+    columnName="TAccountOwnerPatternID"
+    desc="The related t-account owner pattern."
+    fkentity="TAccountOwnerPattern"
+    name="TAccountOwnerPattern"
+    nullok="false"/>
+</entity>

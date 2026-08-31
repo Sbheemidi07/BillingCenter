@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="InvoiceStreamAnchorDateInputSet"
+    mode="twicepermonth">
+    <Require
+      name="invoiceDayChangeHelper"
+      type="gw.api.web.invoice.InvoiceDayChangeHelper"/>
+    <Require
+      name="isEditMode"
+      type="boolean"/>
+    <TextInput
+      id="AccountInvoiceDays"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.AccountTwicePerMonthInvoiceDays&quot;)"
+      value="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.AccountTwicePerMonthInvoiceDayValues&quot;, invoiceDayChangeHelper.PayerDefaultAnchorDateViews[0].DayOfMonth, invoiceDayChangeHelper.PayerDefaultAnchorDateViews[1].DayOfMonth)"/>
+    <TextInput
+      id="OverridingInvoiceDays"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverridingTwicePerMonthInvoiceDays&quot;)"
+      value="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.AccountTwicePerMonthInvoiceDayValues&quot;, invoiceDayChangeHelper.OverridingAnchorDateViews[0].DayOfMonth, invoiceDayChangeHelper.OverridingAnchorDateViews[1].DayOfMonth)"
+      visible="invoiceDayChangeHelper.OverrideAnchorDates &amp;&amp; !CurrentLocation.InEditMode"/>
+    <BooleanRadioInput
+      editable="isEditMode"
+      id="OverrideInvoiceDayOfMonth"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverrideAccountInvoiceDays&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverrideAnchorDates"
+      visible="CurrentLocation.InEditMode">
+      <PostOnChange/>
+    </BooleanRadioInput>
+    <TextInput
+      editable="isEditMode &amp;&amp; invoiceDayChangeHelper.OverrideAnchorDates"
+      id="OverridingFirstInvoiceDayOfMonth"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverridingTwicePerMonthFirstInvoiceDay&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverridingAnchorDateViews[0].DayOfMonth"
+      valueType="java.lang.Integer"
+      visible="invoiceDayChangeHelper.OverrideAnchorDates &amp;&amp; CurrentLocation.InEditMode">
+      <PostOnChange/>
+    </TextInput>
+    <TextInput
+      editable="isEditMode &amp;&amp; invoiceDayChangeHelper.OverrideAnchorDates"
+      id="OverridingSecondInvoiceDayOfMonth"
+      label="DisplayKey.get(&quot;Web.AccountDetailInvoices.InvoiceStream.OverridingTwicePerMonthSecondInvoiceDay&quot;)"
+      required="true"
+      value="invoiceDayChangeHelper.OverridingAnchorDateViews[1].DayOfMonth"
+      valueType="java.lang.Integer"
+      visible="invoiceDayChangeHelper.OverrideAnchorDates &amp;&amp; CurrentLocation.InEditMode">
+      <PostOnChange/>
+    </TextInput>
+  </InputSet>
+</PCF>

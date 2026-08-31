@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Entity
+  name="AccountGoodwillTxn">
+  <Columns>
+    <Column
+      beanPath="Transaction.Subtype"
+      name="Subtype"/>
+    <Column
+      beanPath="Transaction.ReversedTransaction.TransactionNumber"
+      name="ReversedTransactionNumber"/>
+    <Column
+      beanPath="Transaction.Amount"
+      name="Amount"/>
+    <Column
+      beanPath="AccountGoodwillTxn.CreditContext.Account"
+      displayName="true"
+      name="Account"/>
+    <Column
+      beanPath="AccountGoodwillTxn.Reversed"
+      name="Reversed"/>
+  </Columns>
+  <DisplayName
+    type="Short"><![CDATA[
+gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.AccountGoodwillTxn.Short"), ReversedTransactionNumber)
+    
+  ]]></DisplayName>
+  <DisplayName
+    type="Long"><![CDATA[
+gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(gw.api.locale.DisplayKey.get("DisplayName.AccountGoodwillTxn.Long", gw.api.financials.MonetaryAmounts.render(Amount), Account), ReversedTransactionNumber)
+    
+  ]]></DisplayName>
+  <DisplayName><![CDATA[
+gw.api.domain.accounting.ReversibleUtil.formatReversibleDisplayName(Subtype.DisplayName, ReversedTransactionNumber)
+    
+  ]]></DisplayName>
+  <DisplayName
+    type="FundsSource"><![CDATA[if(!Reversed){
+  return gw.api.locale.DisplayKey.get("DisplayName.AccountGoodwillTxn.FundsSource")
+} else {
+  return gw.api.locale.DisplayKey.get("DisplayName.AccountGoodwillTxn.FundsSource.Reversed")
+}]]></DisplayName>
+  <DisplayName
+    type="FundsSourceReversal"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.AccountGoodwillTxn.FundsSourceReversal")]]></DisplayName>
+  <DisplayName
+    type="FundsSourcePredatesFundsTracking"><![CDATA[gw.api.locale.DisplayKey.get("DisplayName.AccountGoodwillTxn.FundsSource.PredatesFundsTracking")]]></DisplayName>
+</Entity>

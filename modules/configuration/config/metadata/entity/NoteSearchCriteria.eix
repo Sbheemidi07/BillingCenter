@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><internalExtension xmlns="http://guidewire.com/datamodel" entityName="NoteSearchCriteria">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.impl.NoteSearchCriteriaCoreExtMethods"
+    impl="com.guidewire.bc.domain.note.impl.NoteSearchCriteriaCoreExtMethodsImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.impl.NoteSearchCriteriaCoreExtInternalMethods"
+    impl="com.guidewire.bc.domain.note.impl.NoteSearchCriteriaCoreExtMethodsImpl"/>
+  <implementsEntity name="NotInCurrencySilo"/>
+  <column default="false" desc="Sort ascending or not" name="SortAscending" nullok="true" type="bit"/>
+  <typekey desc="the entity the note was originally related to" name="RelatedToEntity" nullok="true" typelist="RelatedTo"/>
+  <foreignkey columnName="DateCriterionChoiceID" desc="Date search" fkentity="DateCriterionChoice" name="DateCriterionChoice" nullok="true"/>
+  <foreignkey columnName="AccountID" desc="The related account, if any" fkentity="Account" name="Account" nullok="true"/>
+  <foreignkey columnName="PolicyID" desc="The related policy, if any" fkentity="Policy" name="Policy" nullok="true"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    desc="A PolicyPeriod, if any, whose Policy is related if a Policy has not been specified."
+    fkentity="PolicyPeriod"
+    name="PolicyPeriod"
+    nullok="true"/>
+  <foreignkey columnName="ProducerID" desc="The related producer, if any" fkentity="Producer" name="Producer" nullok="true"/>
+</internalExtension>

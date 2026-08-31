@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    beforeCommit="disbursement.executeDisbursementOrCreateApprovalActivityIfNeeded()"
+    canVisit="perm.Transaction.disbcreate"
+    cancelWarning="DisplayKey.get(&quot;Web.CreateDisbursementWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="SuspenseCreateDisbursementWizard">
+    <LocationEntryPoint
+      signature="SuspenseCreateDisbursementWizard(suspensePayment : SuspensePayment)"/>
+    <Variable
+      initialValue="newDisbursement()"
+      name="disbursement"
+      type="SuspenseDisbursement"/>
+    <Variable
+      name="suspensePayment"
+      type="SuspensePayment"/>
+    <WizardStep
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.DetailsStepLabel&quot;)"
+      onExit="disbursement.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="CreateSuspenseDisbursementDetailScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.DetailsStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.ConfirmStepLabel&quot;)"
+      screen="CreateDisbursementConfirmScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.AccountCreateDisbursementWizard.ConfirmStepTitle&quot;)"/>
+    <Code><![CDATA[function newDisbursement() : SuspenseDisbursement{
+  var disb = new SuspenseDisbursement(suspensePayment.Currency)
+  disb.setSuspensePaymentAndFields(suspensePayment)
+  return disb;
+}]]></Code>
+  </Wizard>
+</PCF>

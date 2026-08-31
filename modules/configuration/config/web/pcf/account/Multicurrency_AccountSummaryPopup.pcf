@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    canEdit="false"
+    canVisit="perm.System.accttabview and perm.System.acctsummview"
+    id="Multicurrency_AccountSummaryPopup"
+    title="DisplayKey.get(&quot;Web.AccountDetailSummary.Title&quot;)">
+    <LocationEntryPoint
+      signature="Multicurrency_AccountSummaryPopup(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <ScreenRef
+      def="Multicurrency_AccountSummaryScreen(account)"/>
+  </Popup>
+</PCF>

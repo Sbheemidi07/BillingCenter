@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Forward
+    canVisit="perm.System.prodtabview"
+    id="ProducerForward">
+    <LocationEntryPoint
+      signature="ProducerForward()"/>
+    <!-- Set gotoMostRecentProducer variable to true to have this forward go to the most recently viewed producer,
+         false to have this forward go to the Producers search page -->
+    <Variable
+      initialValue="false"
+      name="gotoMostRecentProducer"
+      type="Boolean"/>
+    <ForwardCondition
+      action="gw.api.web.producer.ProducerUtil.getMostRecentlyViewedProducerInfo().goToDestination()"
+      condition="gotoMostRecentProducer and (gw.api.web.producer.ProducerUtil.getMostRecentlyViewedProducerInfo() != null)"/>
+    <ForwardCondition
+      action="Multicurrency_ProducersGroup.go()"
+      condition="gw.api.util.CurrencyUtil.isMulticurrencyDedicatedUIEnabled() and gw.api.util.CurrencyUtil.isMultiCurrencyMode()"/>
+    <ForwardCondition
+      action="ProducersGroup.go()"/>
+  </Forward>
+</PCF>

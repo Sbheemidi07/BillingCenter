@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <InputSet
+    id="CoinsuranceDetailInputSet"
+    mode="coinsuredlayer">
+    <Require
+      name="policyPeriod"
+      type="PolicyPeriod"/>
+    <Variable
+      initialValue="policyPeriod.RiskLayer"
+      name="coinsuredLayer"
+      type="PolicyPeriodLayer"/>
+    <Label
+      label="DisplayKey.get(&quot;Web.PolicyDetailDV.Layers.Detail&quot;)"/>
+    <TypeKeyInput
+      id="CoinsuranceModel"
+      label="DisplayKey.get(&quot;Web.PolicyDetailDV.Coinsurance.Model&quot;)"
+      value="coinsuredLayer.Model"
+      valueType="typekey.CoinsuranceModel"/>
+    <TypeKeyInput
+      id="CoinsuranceRole"
+      label="DisplayKey.get(&quot;Web.PolicyDetailDV.Coinsurance.Role&quot;)"
+      value="coinsuredLayer.OurRole"
+      valueType="typekey.CoinsuranceRole"/>
+    <TextInput
+      id="CoinsuranceLeader"
+      label="DisplayKey.get(&quot;Web.PolicyDetailDV.Coinsurance.Leader&quot;)"
+      value="coinsuredLayer.Parties.firstWhere(\party -&gt; party.CoinsuranceRole == TC_LEAD).Party.DisplayName"/>
+    <TextInput
+      id="LeaderFee"
+      label="DisplayKey.get(&quot;Web.PolicyDetailDV.Coinsurance.LeaderFee&quot;)"
+      outputConversion="gw.api.util.StringUtil.formatPercentagePoints(VALUE, 2)"
+      value="coinsuredLayer.LeadersFee"
+      valueType="java.math.BigDecimal"/>
+  </InputSet>
+</PCF>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Debits CommissionsPayable t-account of one producer, credits CommissionsPayable t-account of another producer"
+  displayName="Producer CommissionsPayable Transfer Transaction"
+  entity="ProducerPayableTransferTxn"
+  supertype="CommissionEarned">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPayableTransferTxnInternalMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPayableTransferTxnImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ProducerPayableTransferTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ProducerPayableTransferTxnImpl"/>
+</subtype>

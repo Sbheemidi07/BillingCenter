@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  AcctCorrespondenceType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Correspondence Type for Account Contacts"
+  name="AcctCorrespondenceType">
+  <typecode
+    code="Invoice"
+    desc="Invoice"
+    name="Invoice"/>
+</typelist>

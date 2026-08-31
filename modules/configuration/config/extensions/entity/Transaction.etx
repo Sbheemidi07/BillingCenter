@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<extension
+  xmlns="http://guidewire.com/datamodel"
+  entityName="Transaction">
+  <index
+    desc="Covers the dbcc check buildCurrenciesMatchSqlForRegularForeignKey"
+    name="idx_uk_txid_cr_ret"
+    unique="true">
+    <indexcol keyposition="1" name="ID"/>
+    <indexcol keyposition="2" name="Currency"/>
+    <indexcol keyposition="3" name="Retired"/>
+  </index>
+</extension>

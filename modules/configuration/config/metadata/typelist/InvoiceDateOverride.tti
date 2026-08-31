@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Overrides the bill or due date of an InvoiceItem."
+  name="InvoiceDateOverride">
+  <typecode
+    code="none"
+    desc="no override"
+    name="None"/>
+  <typecode
+    code="billtoday"
+    desc="Overrides the item's bill date to be today"
+    name="Bill Today"/>
+  <typecode
+    code="billduetoday"
+    desc="Overrides the item's bill and due dates to be today"
+    name="Bill And Due Today"/>
+  <typecode
+    code="billonitemeventdate"
+    desc="Overrides the item's bill date to be the item's event date"
+    name="Bill On Item Event Date"/>
+  <typecode
+    code="dueonitemeventdate"
+    desc="Overrides the item's due date to be the item's event date"
+    name="Due On Item Event Date"/>
+</typelist>

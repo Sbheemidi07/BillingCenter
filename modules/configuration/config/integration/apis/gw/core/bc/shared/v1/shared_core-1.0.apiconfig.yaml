@@ -1,0 +1,561 @@
+resources:
+  Account:
+    resource: gw.rest.core.bc.billing.v1.account.AccountCoreResource
+  AccountCharges:
+    resource: gw.rest.core.bc.billing.v1.account.charge.AccountChargesCoreResource
+    collectionBacking: Query
+    defaultSort:
+    - "-chargeDate"
+  AccountContact:
+    resource: gw.rest.core.bc.billing.v1.account.AccountContactCoreResource
+  AccountContacts:
+    resource: gw.rest.core.bc.billing.v1.account.AccountContactsCoreResource
+    defaultSort:
+    - "-primaryPayer"
+  AccountDelinquencyProcess:
+    resource: gw.rest.core.bc.billing.v1.account.delinquencyprocess.AccountDelinquencyProcessCoreResource
+  AccountDelinquencyProcesses:
+    resource: gw.rest.core.bc.billing.v1.account.delinquencyprocess.AccountDelinquencyProcessesCoreResource
+    defaultSort:
+    - "-startDate"
+  AccountDocuments:
+    resource: gw.rest.core.bc.billing.v1.account.document.AccountDocumentsCoreResource
+    defaultSort:
+    - "-dateModified"
+  AccountInvoiceStream:
+    resource: gw.rest.core.bc.billing.v1.account.invoice.AccountInvoiceStreamCoreResource
+  AccountInvoiceStreams:
+    resource: gw.rest.core.bc.billing.v1.account.invoice.AccountInvoiceStreamsCoreResource
+    defaultSort:
+    - periodicity
+    - creationOrder
+  AccountInvoices:
+    resource: gw.rest.core.bc.billing.v1.account.invoice.AccountInvoicesCoreResource
+    defaultSort:
+    - eventDate
+  AccountNotes:
+    resource: gw.rest.core.bc.billing.v1.account.note.AccountNotesCoreResource
+    defaultSort:
+    - "-createdDate"
+  AccountPaymentInstrument:
+    resource: gw.rest.core.bc.billing.v1.account.paymentinstrument.AccountPaymentInstrumentCoreResource
+  AccountPaymentInstruments:
+    resource: gw.rest.core.bc.billing.v1.account.paymentinstrument.AccountPaymentInstrumentsCoreResource
+    defaultSort:
+    - paymentMethod
+    - token
+  AccountUnappliedFunds:
+    resource: gw.rest.core.bc.billing.v1.account.unappliedfund.AccountUnappliedFundsCoreResource
+    collectionBacking: Query
+    defaultSort:
+    - tAccount
+  Accounts:
+    resource: gw.rest.core.bc.billing.v1.account.AccountsCoreResource
+    defaultSort:
+    - accountNumber
+  Activities:
+    resource: gw.rest.core.bc.common.v1.activities.ActivitiesCoreResource
+    defaultSort:
+    - priority
+    - subject
+  Activity:
+    resource: gw.rest.core.bc.common.v1.activities.ActivityCoreResource
+  ActivityAssignees:
+    resource: gw.rest.core.bc.common.v1.activities.ActivityAssigneesCoreResource
+    defaultSort:
+    - name
+  ActivityNotes:
+    resource: gw.rest.core.bc.common.v1.activities.ActivityNotesCoreResource
+    defaultSort:
+    - "-createdDate"
+  ActivityPattern:
+    resource: gw.rest.core.bc.common.v1.activitypatterns.ActivityPatternCoreResource
+  ActivityPatterns:
+    resource: gw.rest.core.bc.common.v1.activitypatterns.ActivityPatternsCoreResource
+    defaultPageSize: 100
+    maxPageSize: 500
+    defaultSort:
+    - code
+  AdminOpenApiSchema:
+    resource: gw.api.modules.rest.framework.v1.openapi.v3.OpenApiJsonPlatformResource
+  AgencyBillCycle:
+    resource: gw.rest.core.bc.billing.v1.producer.agencybillcycle.AgencyBillCycleCoreResource
+  AgencyBillCycles:
+    resource: gw.rest.core.bc.billing.v1.producer.agencybillcycle.AgencyBillCyclesCoreResource
+    defaultSort:
+    - statementDate
+  AgencyBillPlan:
+    resource: gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlanCoreResource
+  AgencyBillPlans:
+    resource: gw.rest.core.bc.admin.v1.agencybillplan.AgencyBillPlansCoreResource
+    defaultSort:
+    - planOrder
+  AssignableQueue:
+    resource: gw.rest.core.bc.admin.v1.assignablequeue.AssignableQueueCoreResource
+  AssignableQueues:
+    resource: gw.rest.core.bc.admin.v1.assignablequeue.AssignableQueuesCoreResource
+    defaultSort:
+    - name
+  Assignee:
+    resource: gw.rest.core.bc.common.v1.assignment.AssigneeCoreResource
+  AuthorityLimit:
+    resource: gw.rest.core.bc.admin.v1.authoritylimitprofile.authoritylimit.AuthorityLimitCoreResource
+  AuthorityLimitProfile:
+    resource: gw.rest.core.bc.admin.v1.authoritylimitprofile.AuthorityLimitProfileCoreResource
+  AuthorityLimitProfiles:
+    resource: gw.rest.core.bc.admin.v1.authoritylimitprofile.AuthorityLimitProfilesCoreResource
+    defaultSort:
+    - name
+  AuthorityLimits:
+    resource: gw.rest.core.bc.admin.v1.authoritylimitprofile.authoritylimit.AuthorityLimitsCoreResource
+    defaultSort:
+    - limitType
+  BillingGraphSchema:
+    resource: gw.rest.core.bc.billing.v1.graphschema.BillingGraphSchemaCoreResource
+  BillingOpenApiSchema:
+    resource: gw.api.modules.rest.framework.v1.openapi.v3.OpenApiJsonPlatformResource
+  BillingPlan:
+    resource: gw.rest.core.bc.admin.v1.billingplan.BillingPlanCoreResource
+  BillingPlans:
+    resource: gw.rest.core.bc.admin.v1.billingplan.BillingPlansCoreResource
+    defaultSort:
+    - planOrder
+  Cancellation:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.cancellation.CancellationCoreResource
+  Cancellations:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.cancellation.CancellationsCoreResource
+    defaultSort:
+    - "-createTime"
+  Charge:
+    resource: gw.rest.core.bc.billing.v1.charge.ChargeCoreResource
+  ChargeInvoiceItems:
+    resource: gw.rest.core.bc.billing.v1.charge.invoiceitem.ChargeInvoiceItemsCoreResource
+    defaultSort:
+    - eventDate
+  ChargePattern:
+    resource: gw.rest.core.bc.admin.v1.chargepattern.ChargePatternCoreResource
+  ChargePatterns:
+    resource: gw.rest.core.bc.admin.v1.chargepattern.ChargePatternsCoreResource
+    defaultSort:
+    - chargeCode
+  Charges:
+    resource: gw.rest.core.bc.billing.v1.charge.ChargesCoreResource
+  CommissionPlan:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.CommissionPlanCoreResource
+  CommissionPlans:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.CommissionPlansCoreResource
+    defaultSort:
+    - planOrder
+  CommissionSubPlan:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CommissionSubPlanCoreResource
+  CommissionSubPlanChargePatternRate:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.chargepatternrate.CommissionSubPlanChargePatternRateCoreResource
+  CommissionSubPlanChargePatternRates:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.chargepatternrate.CommissionSubPlanChargePatternRatesCoreResource
+    defaultSort:
+    - chargePattern
+    - role
+  CommissionSubPlanRate:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.commissionsubplanrate.CommissionSubPlanRateCoreResource
+  CommissionSubPlanRates:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.commissionsubplanrate.CommissionSubPlanRatesCoreResource
+    defaultSort:
+    - role
+  CommissionSubPlanSectionRate:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.sectionrate.CommissionSubPlanSectionRateCoreResource
+  CommissionSubPlanSectionRates:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.sectionrate.CommissionSubPlanSectionRatesCoreResource
+    defaultSort:
+    - sectionType
+    - role
+  CommissionSubPlans:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.CommissionSubPlansCoreResource
+    defaultSort:
+    - subPlanOrder
+  CommissionableChargeItem:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.commissionablechargeitem.CommissionableChargeItemCoreResource
+  CommissionableChargeItems:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.commissionablechargeitem.CommissionableChargeItemsCoreResource
+    defaultSort:
+    - chargePattern
+  CommonOpenApiSchema:
+    resource: gw.api.modules.rest.framework.v1.openapi.v3.OpenApiJsonPlatformResource
+  DelinquencyPlan:
+    resource: gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanCoreResource
+  DelinquencyPlanEvent:
+    resource: gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanEventCoreResource
+  DelinquencyPlanEvents:
+    resource: gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanEventsCoreResource
+    defaultSort:
+    - eventName
+  DelinquencyPlanReason:
+    resource: gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanReasonCoreResource
+  DelinquencyPlanReasons:
+    resource: gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlanReasonsCoreResource
+    defaultSort:
+    - delinquencyReason
+  DelinquencyPlans:
+    resource: gw.rest.core.bc.admin.v1.delinquencyplan.DelinquencyPlansCoreResource
+    defaultSort:
+    - planOrder
+  DirectBillMoneyRcvd:
+    resource: gw.rest.core.bc.billing.v1.account.directbillmoneyrcvd.DirectBillMoneyRcvdCoreResource
+  DirectBillMoneyRcvds:
+    resource: gw.rest.core.bc.billing.v1.account.directbillmoneyrcvd.DirectBillMoneyRcvdsCoreResource
+  Disbursement:
+    resource: gw.rest.core.bc.billing.v1.disbursement.DisbursementCoreResource
+  Disbursements:
+    resource: gw.rest.core.bc.billing.v1.disbursement.DisbursementsCoreResource
+    defaultSort:
+    - disbursementNumber
+  Document:
+    resource: gw.rest.core.bc.common.v1.documents.DocumentCoreResource
+  DocumentContent:
+    resource: gw.rest.core.bc.common.v1.documents.DocumentContentCoreResource
+  Documents:
+    resource: gw.rest.core.bc.common.v1.documents.DocumentsCoreResource
+    defaultSort:
+    - name
+  EntitySchema:
+    resource: gw.rest.core.bc.common.v1.schema.EntitySchemaCoreResource
+  EntitySchemas:
+    resource: gw.rest.core.bc.common.v1.schema.EntitySchemasCoreResource
+  GeographicZone:
+    resource: gw.rest.core.bc.admin.v1.geographiczone.GeographicZoneCoreResource
+  GeographicZones:
+    resource: gw.rest.core.bc.admin.v1.geographiczone.GeographicZonesCoreResource
+    defaultSort:
+    - country
+    - zoneType
+    - code
+  Group:
+    resource: gw.rest.core.bc.admin.v1.group.GroupCoreResource
+  GroupUser:
+    resource: gw.rest.core.bc.admin.v1.group.GroupUserCoreResource
+  GroupUsers:
+    resource: gw.rest.core.bc.admin.v1.group.GroupUsersCoreResource
+    defaultSort:
+    - user
+  Groups:
+    resource: gw.rest.core.bc.admin.v1.group.GroupsCoreResource
+    defaultSort:
+    - name
+  HistoryEvent:
+    resource: gw.rest.core.bc.common.v1.historyevent.HistoryEventCoreResource
+  HistoryEvents:
+    resource: gw.rest.core.bc.common.v1.historyevent.HistoryEventsCoreResource
+    defaultSort:
+    - "-eventTimestamp"
+  Incentive:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.incentive.IncentiveCoreResource
+  Incentives:
+    resource: gw.rest.core.bc.admin.v1.commissionplan.commissionsubplan.incentive.IncentivesCoreResource
+    defaultSort:
+    - subtype
+    - name
+  Invoice:
+    resource: gw.rest.core.bc.billing.v1.invoice.InvoiceCoreResource
+  InvoiceInvoiceItems:
+    resource: gw.rest.core.bc.billing.v1.invoice.invoiceitem.InvoiceInvoiceItemsCoreResource
+    defaultSort:
+    - eventDate
+    - amount
+  InvoiceItem:
+    resource: gw.rest.core.bc.billing.v1.charge.invoiceitem.InvoiceItemCoreResource
+  Invoices:
+    resource: gw.rest.core.bc.billing.v1.invoice.InvoicesCoreResource
+  Issuance:
+    resource: gw.rest.core.bc.billing.v1.account.issuance.IssuanceCoreResource
+  Issuances:
+    resource: gw.rest.core.bc.billing.v1.account.issuance.IssuancesCoreResource
+    defaultSort:
+    - "-createTime"
+  Note:
+    resource: gw.rest.core.bc.common.v1.notes.NoteCoreResource
+  Notes:
+    resource: gw.rest.core.bc.common.v1.notes.NotesCoreResource
+    defaultSort:
+    - "-createdDate"
+  PaymentAllocationPlan:
+    resource: gw.rest.core.bc.admin.v1.paymentallocationplan.PaymentAllocationPlanCoreResource
+  PaymentAllocationPlans:
+    resource: gw.rest.core.bc.admin.v1.paymentallocationplan.PaymentAllocationPlansCoreResource
+    defaultSort:
+    - planOrder
+  PaymentPlan:
+    resource: gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanCoreResource
+  PaymentPlanOverride:
+    resource: gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanOverrideCoreResource
+  PaymentPlanOverrides:
+    resource: gw.rest.core.bc.admin.v1.paymentplan.PaymentPlanOverridesCoreResource
+    defaultSort:
+    - downPaymentSecondInstallment
+  PaymentPlans:
+    resource: gw.rest.core.bc.admin.v1.paymentplan.PaymentPlansCoreResource
+    defaultSort:
+    - planOrder
+  PaymentRequest:
+    resource: gw.rest.core.bc.billing.v1.account.paymentrequest.PaymentRequestCoreResource
+  PaymentRequests:
+    resource: gw.rest.core.bc.billing.v1.account.paymentrequest.PaymentRequestsCoreResource
+    defaultSort:
+    - requestDate
+  Policies:
+    resource: gw.rest.core.bc.billing.v1.account.policy.PoliciesCoreResource
+    collectionBacking: Query
+    defaultSort:
+    - pcPublicID
+  Policy:
+    resource: gw.rest.core.bc.billing.v1.account.policy.PolicyCoreResource
+  PolicyCommission:
+    resource: gw.rest.core.bc.billing.v1.producer.code.policycommission.PolicyCommissionCoreResource
+  PolicyDocuments:
+    resource: gw.rest.core.bc.billing.v1.account.policy.document.PolicyDocumentsCoreResource
+    defaultSort:
+    - "-dateModified"
+  PolicyNotes:
+    resource: gw.rest.core.bc.billing.v1.account.policy.note.PolicyNotesCoreResource
+    defaultSort:
+    - "-createdDate"
+  PolicyPeriod:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.PolicyPeriodCoreResource
+  PolicyPeriodCharges:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.charge.PolicyPeriodChargesCoreResource
+    defaultSort:
+    - "-chargeDate"
+  PolicyPeriodContact:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.contact.PolicyPeriodContactCoreResource
+  PolicyPeriodContacts:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.contact.PolicyPeriodContactsCoreResource
+    defaultSort:
+    - "-primaryPolicyPeriod"
+  PolicyPeriodPolicyCommissions:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.policycommission.PolicyPeriodPolicyCommissionsCoreResource
+    defaultSort:
+    - role
+  PolicyPeriods:
+    resource: gw.rest.core.bc.billing.v1.account.policy.policyperiod.PolicyPeriodsCoreResource
+    defaultSort:
+    - policyNumber
+    - policyNumberLong
+  Producer:
+    resource: gw.rest.core.bc.billing.v1.producer.ProducerCoreResource
+  ProducerCode:
+    resource: gw.rest.core.bc.billing.v1.producer.code.ProducerCodeCoreResource
+  ProducerCodePolicyCommissions:
+    resource: gw.rest.core.bc.billing.v1.producer.code.policycommission.ProducerCodePolicyCommissionsCoreResource
+    defaultSort:
+    - role
+    - policyPeriod
+  ProducerCodes:
+    resource: gw.rest.core.bc.billing.v1.producer.code.ProducerCodesCoreResource
+    defaultSort:
+    - code
+  ProducerContact:
+    resource: gw.rest.core.bc.billing.v1.producer.contact.ProducerContactCoreResource
+  ProducerContacts:
+    resource: gw.rest.core.bc.billing.v1.producer.contact.ProducerContactsCoreResource
+    defaultSort:
+    - "-primaryProducer"
+  ProducerDocuments:
+    resource: gw.rest.core.bc.billing.v1.producer.document.ProducerDocumentsCoreResource
+    defaultSort:
+    - "-dateModified"
+  Producers:
+    resource: gw.rest.core.bc.billing.v1.producer.ProducersCoreResource
+  ReturnPremiumPlan:
+    resource: gw.rest.core.bc.admin.v1.returnpremiumplan.ReturnPremiumPlanCoreResource
+  ReturnPremiumPlans:
+    resource: gw.rest.core.bc.admin.v1.returnpremiumplan.ReturnPremiumPlansCoreResource
+    defaultSort:
+    - planOrder
+  Role:
+    resource: gw.rest.core.bc.admin.v1.role.RoleCoreResource
+  RolePermission:
+    resource: gw.rest.core.bc.admin.v1.role.permission.RolePermissionCoreResource
+  RolePermissions:
+    resource: gw.rest.core.bc.admin.v1.role.permission.RolePermissionsCoreResource
+    defaultSort:
+    - permission
+  Roles:
+    resource: gw.rest.core.bc.admin.v1.role.RolesCoreResource
+    defaultSort:
+    - name
+  SecurityZone:
+    resource: gw.rest.core.bc.admin.v1.securityzone.SecurityZoneCoreResource
+  SecurityZones:
+    resource: gw.rest.core.bc.admin.v1.securityzone.SecurityZonesCoreResource
+    defaultSort:
+    - name
+  StatementInvoices:
+    resource: gw.rest.core.bc.billing.v1.producer.invoice.StatementInvoicesCoreResource
+    defaultSort:
+    - eventDate
+  SuspenseDisbursements:
+    resource: gw.rest.core.bc.billing.v1.suspensepayment.SuspenseDisbursementsCoreResource
+    defaultSort:
+    - disbursementNumber
+  SuspensePayment:
+    resource: gw.rest.core.bc.billing.v1.suspensepayment.SuspensePaymentCoreResource
+  SuspensePayments:
+    resource: gw.rest.core.bc.billing.v1.suspensepayment.SuspensePaymentsCoreResource
+  TypeList:
+    resource: gw.rest.core.bc.common.v1.metadata.TypelistCoreResource
+  TypeLists:
+    resource: gw.rest.core.bc.common.v1.metadata.TypelistsCoreResource
+  UnappliedFund:
+    resource: gw.rest.core.bc.billing.v1.account.unappliedfund.UnappliedFundCoreResource
+  UniversalPaymentInstrument:
+    resource: gw.rest.core.bc.billing.v1.universalpaymentinstrument.UniversalPaymentInstrumentCoreResource
+  UniversalPaymentInstruments:
+    resource: gw.rest.core.bc.billing.v1.universalpaymentinstrument.UniversalPaymentInstrumentsCoreResource
+  User:
+    resource: gw.rest.core.bc.admin.v1.user.UserCoreResource
+  Users:
+    resource: gw.rest.core.bc.admin.v1.user.UsersCoreResource
+basePaths:
+  admin: /admin/v1
+  billing: /billing/v1
+  common: /common/v1
+mappingFiles:
+- gw.core.bc.common.v1.common_core-1.0
+- gw.core.bc.admin.v1.admin_core-1.0
+- gw.core.bc.billing.v1.billing_core-1.0
+updaterFiles:
+- gw.core.bc.common.v1.common_core-1.0
+- gw.core.bc.admin.v1.admin_core-1.0
+- gw.core.bc.billing.v1.billing_core-1.0
+resourceAccess:
+  internal:
+    yaml: core.shared.v1.internal_core-1.0
+  service:
+    yaml: core.shared.v1.service_core-1.0
+  unauthenticated:
+    yaml: core.shared.v1.unauthenticated_core-1.0
+rootCollections:
+  Role: Roles
+  User: Users
+entityURIMappings:
+  Account:
+    uri: "/billing/v1/accounts/${Account.RestId}"
+  AccountContact:
+    uri: "${parentUri}/contacts/${AccountContact.RestId}"
+    parent: AccountContact.Account
+  Activity:
+    uri: "/common/v1/activities/${Activity.RestId}"
+  AgencyBillCycle:
+    uri: "${parentUri}/agency-bill-cycles/${AgencyBillCycle.RestId}"
+    parent: AgencyBillCycle.Producer
+  AgencyBillPlan:
+    uri: "/admin/v1/billing-plans/${AgencyBillPlan.RestId}"
+  AuthorityLimit:
+    uri: "${parentUri}/authority-limits/${AuthorityLimit.RestId}"
+    parent: AuthorityLimit.Profile
+  AuthorityLimitProfile:
+    uri: "/admin/v1/authority-limit-profiles/${AuthorityLimitProfile.RestId}"
+  BillingPlan:
+    uri: "/admin/v1/billing-plans/${BillingPlan.RestId}"
+  Charge:
+    uri: "/billing/v1/charges/${Charge.RestId}"
+  ChargePattern:
+    uri: "/admin/v1/charge-patterns/${ChargePattern.RestId}"
+  ChargeSlicingOverrides:
+    uri: "${parentUri}/overrides/${ChargeSlicingOverrides.RestId}"
+    parent: ChargeSlicingOverrides.ChargeSlicingModifier.PaymentPlan
+  CommissionPlan:
+    uri: "/admin/v1/commission-plans/${CommissionPlan.RestId}"
+  CommissionSubPlan:
+    uri: "${parentUri}/commission-sub-plans/${CommissionSubPlan.RestId}"
+    parent: CommissionSubPlan.CommissionPlan
+  CommissionSubPlanChargePatternRate:
+    uri: "${parentUri}/charge-pattern-rates/${CommissionSubPlanChargePatternRate.RestId}"
+    parent: CommissionSubPlanChargePatternRate.CommissionSubPlan
+  CommissionSubPlanRate:
+    uri: "${parentUri}/commission-sub-plan-rates/${CommissionSubPlanRate.RestId}"
+    parent: CommissionSubPlanRate.CommissionSubPlan
+  CommissionSubPlanSectionRate:
+    uri: "${parentUri}/section-rates/${CommissionSubPlanSectionRate.RestId}"
+    parent: CommissionSubPlanSectionRate.CommissionSubPlan
+  CommissionableChargeItem:
+    uri: "${parentUri}/commissionable-charge-items/${CommissionableChargeItem.RestId}"
+    parent: CommissionableChargeItem.CommissionSubPlan
+  DelinquencyPlan:
+    uri: "/admin/v1/delinquency-plans/${DelinquencyPlan.RestId}"
+  DelinquencyPlanEvent:
+    uri: "${parentUri}/events/${DelinquencyPlanEvent.RestId}"
+    parent: DelinquencyPlanEvent.DelinquencyPlanReason
+  DelinquencyPlanReason:
+    uri: "${parentUri}/reasons/${DelinquencyPlanReason.RestId}"
+    parent: DelinquencyPlanReason.DelinquencyPlan
+  DelinquencyProcess:
+    uri: "${parentUri}/delinquencies/${DelinquencyProcess.RestId}"
+    parent: DelinquencyProcess.Account
+  DirectBillMoneyRcvd:
+    uri: "${parentUri}/db-money-rcvds/${DirectBillMoneyRcvd.RestId}"
+    parent: DirectBillMoneyRcvd.Account
+  Disbursement:
+    uri: "/billing/v1/disbursements/${Disbursement.RestId}"
+  Document:
+    uri: "/common/v1/documents/${Document.RestId}"
+  Group:
+    uri: "/admin/v1/groups/${Group.RestId}"
+  Incentive:
+    uri: "${parentUri}/incentives/${Incentive.RestId}"
+    parent: Incentive.CommissionSubPlan
+  Invoice:
+    uri: "/billing/v1/invoices/${Invoice.RestId}"
+  InvoiceItem:
+    uri: "${parentUri}/invoice-items/${InvoiceItem.RestId}"
+    parent: InvoiceItem.Charge
+  InvoiceStream:
+    uri: "${parentUri}/invoice-streams/${InvoiceStream.RestId}"
+    parent: InvoiceStream.Account
+  Note:
+    uri: "/common/v1/notes/${Note.RestId}"
+  PaymentAllocationPlan:
+    uri: "/admin/v1/payment-allocation-plans/${PaymentAllocationPlan.RestId}"
+  PaymentInstrument:
+    uri: "${PaymentInstrument.RestV1_EntityUri}"
+  PaymentPlan:
+    uri: "/admin/v1/payment-plans/${PaymentPlan.RestId}"
+  PaymentRequest:
+    uri: "${parentUri}/payment-requests/${PaymentRequest.RestId}"
+    parent: PaymentRequest.Account
+  Policy:
+    uri: "${parentUri}/policies/${Policy.RestId}"
+    parent: Policy.Account
+  PolicyCommission:
+    uri: "${parentUri}/policy-commissions/${PolicyCommission.RestId}"
+    parent: PolicyCommission.ProducerCode
+  PolicyPeriod:
+    uri: "${parentUri}/policy-periods/${PolicyPeriod.RestId}"
+    parent: PolicyPeriod.Policy
+  Producer:
+    uri: "/billing/v1/producers/${Producer.RestId}"
+  ProducerCode:
+    uri: "${parentUri}/producer-codes/${ProducerCode.RestId}"
+    parent: ProducerCode.Producer
+  ProducerContact:
+    uri: "${parentUri}/contacts/${ProducerContact.RestId}"
+    parent: ProducerContact.Producer
+  ReturnPremiumPlan:
+    uri: "/admin/v1/return-premium-plans/${ReturnPremiumPlan.RestId}"
+  Role:
+    uri: "/admin/v1/roles/${Role.RestId}"
+  RolePrivilege:
+    uri: "${parentUri}/permissions/${RolePrivilege.RestId}"
+    parent: RolePrivilege.Role
+  SecurityZone:
+    uri: "/admin/v1/security-zones/${SecurityZone.RestId}"
+  SuspensePayment:
+    uri: "/billing/v1/suspense-payments/${SuspensePayment.RestId}"
+  UnappliedFund:
+    uri: "${parentUri}/unapplied-funds/${UnappliedFund.RestId}"
+    parent: UnappliedFund.Account
+  User:
+    uri: "/admin/v1/users/${User.RestId}"
+dataGraph:
+  graphRoots:
+    Account:
+      schema: gw.core.bc.billing.v1.billing_graph_core-1.0
+      uriPrefix: "/billing/v1/accounts/{accountId}"

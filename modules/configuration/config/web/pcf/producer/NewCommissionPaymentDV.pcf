@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <DetailViewPanel
+    editable="true"
+    id="NewCommissionPaymentDV">
+    <Require
+      name="standardPayment"
+      type="StandardCmsnPayment"/>
+    <Variable
+      initialValue="gw.util.concurrent.LocklessLazyVar.make(\ -&gt; standardPayment.StandardProducerCode.TotalCommissionPayable)"
+      name="currentPayable"
+      recalculateOnRefresh="true"
+      type="gw.util.concurrent.LocklessLazyVar&lt;gw.pl.currency.MonetaryAmount&gt;"/>
+    <InputColumn>
+      <Label
+        id="paymentType"
+        label="DisplayKey.get(&quot;Web.NewCommissionPaymentDV.PaymentType&quot;)"/>
+      <Choice
+        id="AllCurrentChoice"
+        option="&quot;allcurrent&quot;"
+        value="standardPayment.PaymentType"
+        valueType="typekey.CommissionPaymentType">
+        <TextInput
+          id="AllCurrent"
+          label="DisplayKey.get(&quot;Web.NewCommissionPaymentDV.AllCurrent&quot;, currentPayable.get().render())"
+          value="null"
+          valueType="java.lang.Object"/>
+      </Choice>
+      <Choice
+        id="OtherAmountChoice"
+        option="&quot;other&quot;"
+        value="standardPayment.PaymentType"
+        valueType="typekey.CommissionPaymentType">
+        <MonetaryAmountInput
+          currency="standardPayment.Currency"
+          editable="true"
+          id="OtherAmount"
+          label="DisplayKey.get(&quot;Web.NewCommissionPaymentDV.OtherAmount&quot;)"
+          required="true"
+          validationExpression="standardPayment.Amount == null or standardPayment.Amount &lt;= currentPayable.get() ? null : DisplayKey.get(&quot;Web.NewCommissionPaymentDV.OtherAmountInvalid&quot;, standardPayment.Amount.render(), currentPayable.get().render())"
+          value="standardPayment.Amount"/>
+      </Choice>
+    </InputColumn>
+  </DetailViewPanel>
+</PCF>

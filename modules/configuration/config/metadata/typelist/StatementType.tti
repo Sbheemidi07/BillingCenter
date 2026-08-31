@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  StatementType  ==================================================================== -->
+<typelist
+  xmlns="http://guidewire.com/typelists"
+  desc="Defines the types of statements sent "
+  name="StatementType">
+  <typecode
+    code="directbill"
+    desc="A direct Bill"
+    name="Direct Bill"/>
+</typelist>

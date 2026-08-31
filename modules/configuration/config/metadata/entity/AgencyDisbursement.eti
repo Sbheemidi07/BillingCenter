@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="A disbursement from a Producer"
+  displayName="Agency Disbursement"
+  entity="AgencyDisbursement"
+  supertype="Disbursement">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.disbursement.AgencyDisbursementPublicMethods"
+    impl="com.guidewire.bc.domain.disbursement.impl.AgencyDisbursementImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.disbursement.impl.AgencyDisbursementInternalMethods"
+    impl="com.guidewire.bc.domain.disbursement.impl.AgencyDisbursementImpl"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="The associated producer, if applicable"
+    fkentity="Producer"
+    importableagainstexistingobject="true"
+    name="Producer"
+    nullok="true"/>
+  <foreignkey
+    columnName="AgencyCyclePaymentID"
+    desc="The associated agency cycle payment, applicable when create disbursement from credit invoice items"
+    fkentity="AgencyCyclePayment"
+    name="AgencyCyclePayment"
+    nullok="true"/>
+</subtype>

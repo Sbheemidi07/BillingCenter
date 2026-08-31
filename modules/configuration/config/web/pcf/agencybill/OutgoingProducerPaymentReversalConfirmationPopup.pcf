@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    beforeCommit="reversePayment()"
+    canEdit="true"
+    id="OutgoingProducerPaymentReversalConfirmationPopup"
+    startInEditMode="true"
+    title="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.Title&quot;)">
+    <LocationEntryPoint
+      signature="OutgoingProducerPaymentReversalConfirmationPopup(payment : ProducerPaymentSent)"/>
+    <Variable
+      name="payment"
+      type="ProducerPaymentSent"/>
+    <Variable
+      name="reason"
+      type="PaymentReversalReason"/>
+    <Variable
+      initialValue="false"
+      name="reverseOnlyPaymentSent"
+      type="boolean"/>
+    <Screen
+      id="NSFConfirmationScreen">
+      <Toolbar>
+        <EditButtons
+          updateLabel="DisplayKey.get(&quot;Button.OK&quot;)"/>
+      </Toolbar>
+      <DetailViewPanel>
+        <InputColumn>
+          <Label
+            id="Confirmation"
+            label="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.Confirmation&quot;, payment.Amount.render())"/>
+          <TypeKeyInput
+            editable="true"
+            id="Reason"
+            label="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.Reason&quot;)"
+            required="true"
+            value="reason"
+            valueType="typekey.PaymentReversalReason"/>
+          <RangeInput
+            editable="true"
+            id="PaidCommissionReversalType"
+            label="DisplayKey.get(&quot;Web.PaymentReversalConfirmation.ReverseOption&quot;)"
+            optionLabel="VALUE ? DisplayKey.get(&quot;Web.PaymentReversalConfirmation.PaymentSentOnly&quot;) : DisplayKey.get(&quot;Web.PaymentReversalConfirmation.PaymentSentAndAssociatedTxns&quot;)"
+            required="true"
+            value="reverseOnlyPaymentSent"
+            valueRange="{false, true}"
+            valueType="java.lang.Boolean"/>
+        </InputColumn>
+      </DetailViewPanel>
+    </Screen>
+    <Code><![CDATA[function reversePayment() {
+  if (reverseOnlyPaymentSent) {
+    payment.ProducerPayment.handlePaymentReversalOnlyReversingPaymentSent(reason)
+  } else {
+    payment.ProducerPayment.handlePaymentReversal(reason)
+  }
+}]]></Code>
+  </Popup>
+</PCF>

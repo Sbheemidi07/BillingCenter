@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- Displays list of Transactions in a special format using nested row iterators.  The main row represents a
+  Transaction and also displays information about the first line item in the transaction.  The subrows represent the
+  subsequent (2nd,3rd..) line items in the Transaction. -->
+  <ListViewPanel
+    id="TroubleTicketTransactionsLV">
+    <ExposeIterator
+      flags="transaction"
+      valueType="entity.Transaction"
+      widget="TroubleTicketTransactionsLV"/>
+    <!-- The list of Transactions to display -->
+    <Require
+      name="transactions"
+      type="entity.Transaction[]"/>
+    <Require
+      name="showCheckboxes"
+      type="Boolean"/>
+    <!-- Outermost RowIterator is over Transactions.  If showCheckboxes=true, show a checkbox in each main row. -->
+    <RowIterator
+      checkBoxVisible="showCheckboxes"
+      editable="true"
+      elementName="transaction"
+      hasCheckBoxes="true"
+      id="Transactions"
+      value="transactions"
+      valueType="entity.Transaction[]">
+      <!-- Main row represents the Transaction itself, but also displays info about first line item in Transaction -->
+      <ToolbarFlag
+        name="transaction"/>
+      <Row>
+        <DateCell
+          dateFormat="short"
+          id="TransactionDate"
+          label="DisplayKey.get(&quot;Web.TransactionsLV.TransactionDate&quot;)"
+          sortOrder="1"
+          timeFormat="long"
+          value="transaction.TransactionDate"/>
+        <TextCell
+          action="TransactionDetailPopup.push(transaction)"
+          enableSort="false"
+          id="TransactionNumber"
+          label="DisplayKey.get(&quot;Web.TransactionsLV.TransactionNumber&quot;)"
+          value="transaction.TransactionNumber"/>
+        <TextCell
+          enableSort="false"
+          id="Description"
+          label="DisplayKey.get(&quot;Web.TransactionsLV.Description&quot;)"
+          value="transaction.LongDisplayName"/>
+        <TextCell
+          enableSort="false"
+          id="TAccount"
+          label="DisplayKey.get(&quot;Web.TransactionsLV.TAccount&quot;)"
+          value="transaction.FirstLineItem.TAccount.TAccountOwnerTypeNameTAccountName"/>
+        <MonetaryAmountCell
+          currency="transaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Debit"
+          label="DisplayKey.get(&quot;Web.TransactionsLV.Debit&quot;)"
+          value="getDebitAmount(transaction)"/>
+        <MonetaryAmountCell
+          currency="transaction.Currency"
+          enableSort="false"
+          formatType="currency"
+          id="Credit"
+          label="DisplayKey.get(&quot;Web.TransactionsLV.Credit&quot;)"
+          value="getCreditAmount(transaction)"/>
+      </Row>
+      <!-- Subrows represent the subsequent line items in the Transaction, which might be credits or debits -->
+      <RowIterator
+        editable="false"
+        elementName="LineItem"
+        id="OtherDebits"
+        pageSize="0"
+        value="org.apache.commons.lang3.ArrayUtils.remove(transaction.DebitLineItems, 0) as LineItem[]"
+        valueType="entity.LineItem[]">
+        <Row>
+          <TextCell
+            id="TransactionDate"
+            value="&quot;&quot;"/>
+          <TextCell
+            id="TransactionNumber"
+            value="&quot;&quot;"/>
+          <TextCell
+            id="Description"
+            value="&quot;&quot;"/>
+          <TextCell
+            id="TAccount"
+            value="LineItem.TAccount.TAccountOwnerTypeNameTAccountName"/>
+          <MonetaryAmountCell
+            currency="LineItem.Currency"
+            formatType="currency"
+            id="Debit"
+            value="LineItem.Amount"/>
+          <TextCell
+            formatType="currency"
+            id="Credit"
+            value="0.0"
+            valueType="java.lang.Double"/>
+        </Row>
+      </RowIterator>
+      <RowIterator
+        editable="false"
+        elementName="LineItem"
+        id="OtherCredits"
+        pageSize="0"
+        value="transaction.CreditLineItems"
+        valueType="entity.LineItem[]">
+        <Row>
+          <TextCell
+            id="TransactionDate"
+            value="&quot;&quot;"/>
+          <TextCell
+            id="TransactionNumber"
+            value="&quot;&quot;"/>
+          <TextCell
+            id="Description"
+            value="&quot;&quot;"/>
+          <TextCell
+            id="TAccount"
+            value="LineItem.TAccount.TAccountOwnerTypeNameTAccountName"/>
+          <TextCell
+            formatType="currency"
+            id="Debit"
+            value="0.0"
+            valueType="java.lang.Double"/>
+          <MonetaryAmountCell
+            currency="LineItem.Currency"
+            formatType="currency"
+            id="Credit"
+            value="LineItem.Amount"/>
+        </Row>
+      </RowIterator>
+    </RowIterator>
+    <Code><![CDATA[uses gw.pl.currency.MonetaryAmount
+
+function getDebitAmount(transaction : Transaction) : MonetaryAmount {
+  var debitAmount = transaction.FirstLineItem.Type == TC_DEBIT ? transaction.FirstLineItem.Amount : 0
+  return ((debitAmount) as java.math.BigDecimal).ofCurrency(transaction.Currency)
+}
+
+function getCreditAmount(transaction : Transaction) : MonetaryAmount {
+  var debitAmount = transaction.FirstLineItem.Type == TC_CREDIT ? transaction.FirstLineItem.Amount : 0
+  return ((debitAmount) as java.math.BigDecimal).ofCurrency(transaction.Currency)
+}]]></Code>
+  </ListViewPanel>
+</PCF>

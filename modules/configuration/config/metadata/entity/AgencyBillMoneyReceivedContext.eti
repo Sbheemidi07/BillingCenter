@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Context for AgencyBillMoneyReceived transactions."
+  entity="AgencyBillMoneyReceivedContext"
+  ignoreForEvents="true"
+  overwrittenInStagingTable="true"
+  table="agencymoneyrcvdcontext"
+  type="editable">
+  <implementsEntity
+    name="TransactionContext"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <foreignkey
+    columnName="ProducerID"
+    desc="Reference to the Producer from which this payment was received."
+    fkentity="Producer"
+    ignoreforevents="true"
+    name="Producer"
+    nullok="false"
+    setterScriptability="hidden"/>
+  <foreignkey
+    columnName="PaymentMoneyReceivedID"
+    desc="Reference to the AgencyBillMoneyReceived payment details that goes with this transaction."
+    fkentity="PaymentMoneyReceived"
+    ignoreforevents="true"
+    name="PaymentMoneyReceived"
+    nullok="true"
+    setterScriptability="hidden"/>
+  <foreignkey
+    archivingOwner="source"
+    columnName="TransactionID"
+    desc="Reference to AgencyBillMoneyReceivedTxn transaction"
+    fkentity="AgencyBillMoneyReceivedTxn"
+    name="Transaction"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+</entity>

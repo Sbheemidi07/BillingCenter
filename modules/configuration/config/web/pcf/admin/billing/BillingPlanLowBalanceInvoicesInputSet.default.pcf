@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <InputSet
+    id="BillingPlanLowBalanceInvoicesInputSet"
+    mode="default">
+    <Require
+      name="billingPlan"
+      type="BillingPlan"/>
+    <Require
+      name="planNotInUse"
+      type="boolean"/>
+    <BooleanRadioInput
+      editable="planNotInUse"
+      id="SuppressLowBalInvoices"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.SuppressLowBalInvoices&quot;)"
+      value="billingPlan.SuppressLowBalInvoices">
+      <PostOnChange/>
+    </BooleanRadioInput>
+    <InputSetRef
+      def="PlanMultiCurrencyFeeThresholdInputSet(billingPlan, BillingPlan#LowBalanceThresholdDefaults.PropertyInfo, DisplayKey.get(&quot;Web.BillingPlanDetailDV.LowBalanceThreshold&quot;), billingPlan.SuppressLowBalInvoices, false, null)"
+      editable="billingPlan.SuppressLowBalInvoices"
+      id="LowBalanceThresholdDefaults"/>
+    <TypeKeyInput
+      editable="planNotInUse and billingPlan.SuppressLowBalInvoices"
+      id="LowBalanceMethod"
+      label="DisplayKey.get(&quot;Web.BillingPlanDetailDV.LowBalanceMethod&quot;)"
+      required="billingPlan.SuppressLowBalInvoices"
+      value="billingPlan.LowBalanceMethod"
+      valueType="typekey.LowBalanceMethod"/>
+  </InputSet>
+</PCF>

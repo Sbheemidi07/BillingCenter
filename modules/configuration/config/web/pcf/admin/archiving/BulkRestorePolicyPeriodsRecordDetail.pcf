@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Page
+    afterEnter="bulkRestoreArchivedPolicyPeriodsHelper.printMessagesToUI(responseInfo)"
+    canEdit="false"
+    canVisit="true"
+    id="BulkRestorePolicyPeriodsRecordDetail"
+    parent="BulkRestoreArchivedPolicyPeriodsRestoreRecord()"
+    showUpLink="true"
+    title="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.BulkRestorePolicyPeriodsRecordDetail&quot;)">
+    <LocationEntryPoint
+      signature="BulkRestorePolicyPeriodsRecordDetail(bulkRestorePoliciesRecord : entity.BulkRestoreRecord)"/>
+    <LocationEntryPoint
+      signature="BulkRestorePolicyPeriodsRecordDetail(bulkRestorePoliciesRecord : entity.BulkRestoreRecord, responseInfo : gw.api.archiving.BulkRestoreArchivedEntitiesResponseInfo)"/>
+    <Variable
+      name="bulkRestorePoliciesRecord"
+      recalculateOnRefresh="true"
+      type="entity.BulkRestoreRecord"/>
+    <Variable
+      initialValue="new gw.api.archive.BulkRestoreArchivedPolicyPeriodsHelper()"
+      name="bulkRestoreArchivedPolicyPeriodsHelper"
+      recalculateOnRefresh="true"
+      type="gw.api.archiving.IBulkRestoreArchivedEntitiesHelper"/>
+    <Variable
+      name="archiveStateCount"
+      recalculateOnRefresh="true"
+      type="gw.api.archiving.IBulkRestoreArchivedEntitiesHelper.ArchiveStateCount"
+      initialValue="bulkRestoreArchivedPolicyPeriodsHelper.getArchiveStateCountFromBulkRestoreRecord(bulkRestorePoliciesRecord)"/>
+    <Variable
+      name="responseInfo"
+      recalculateOnRefresh="true"
+      type="gw.api.archiving.BulkRestoreArchivedEntitiesResponseInfo"/>    
+    <Screen
+      id="PoliciesRestoreRecordDetailScreen">
+      <Toolbar>
+        <ToolbarButton
+          action="null"
+          hideIfEditable="true"
+          id="RefreshButton"
+          label="DisplayKey.get(&quot;Web.Admin.Utilities.BulkRestoreArchivedPolicies.BulkRestorePolicyPeriodsRecordDetail.Button.Refresh&quot;)"/>
+      </Toolbar>
+      <PanelRef
+        def="BulkRestorePolicyPeriodsRecordDetailDV(bulkRestorePoliciesRecord, archiveStateCount)"/>
+    </Screen>
+  </Page>
+</PCF>

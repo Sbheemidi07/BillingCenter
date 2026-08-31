@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Entity
+  name="WriteoffReversal">
+  <Columns>
+    <Column
+      beanPath="WriteoffReversal.Writeoff"
+      name="WriteOff"/>
+  </Columns>
+  <DisplayName><![CDATA[
+      gw.api.locale.DisplayKey.get("Java.WriteoffReversal.DisplayName", WriteOff)]]></DisplayName>
+</Entity>

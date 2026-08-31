@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Issued when some portion of a charge is billed. Moves the amount billed from the charge type's &quot;Unbilled&quot; T-Account to its &quot;Billed&quot; T-Account."
+  displayName="Charge Billed"
+  entity="ChargeBilled"
+  supertype="ChargeInvoicingTxn">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.accounting.transaction.ChargeInvoicingTxnPublicMethods"
+    impl="com.guidewire.bc.domain.accounting.transaction.impl.ChargeBilledImpl"/>
+</subtype>

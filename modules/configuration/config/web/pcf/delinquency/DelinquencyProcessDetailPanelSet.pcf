@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <!-- This is a panel set that can be reused among various screens that display the details of a delinquency process -->
+  <PanelSet
+    id="DelinquencyProcessDetailPanelSet">
+    <Require
+      name="delinquencyProcess"
+      type="DelinquencyProcess"/>
+    <PanelRef
+      def="DelinquencyProcessDetailsDV(delinquencyProcess)"
+      editable="false"></PanelRef>
+    <DetailViewPanel>
+      <InputColumn>
+        <Label
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessDetailsDV.AccountEvaluation&quot;)"/>
+        <InputSetRef
+          def="AccountEvaluationInputSet(delinquencyProcess.Account, delinquencyProcess)"/>
+        <ListViewInput
+          boldLabel="true"
+          def="DelinquencyProcessActivitiesLV(delinquencyProcess)"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessDetailPanelSet.Activities&quot;)">
+          <Toolbar/>
+        </ListViewInput>
+        <ListViewInput
+          boldLabel="true"
+          def="DelinquencyProcessEventsLV(delinquencyProcess)"
+          label="DisplayKey.get(&quot;Web.DelinquencyProcessDetailPanelSet.Events&quot;)">
+          <Toolbar/>
+        </ListViewInput>
+      </InputColumn>
+    </DetailViewPanel>
+  </PanelSet>
+</PCF>

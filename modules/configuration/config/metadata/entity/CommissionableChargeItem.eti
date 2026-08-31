@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  admin="true"
+  desc="Represents an entry in the CommissionSubPlan's CommissionableChargeItems array."
+  entity="CommissionableChargeItem"
+  loadable="false"
+  platform="false"
+  table="commissionablechargeitem"
+  type="versionable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <foreignkey
+    columnName="ChargePatternID"
+    desc="The name of the charge."
+    fkentity="ChargePattern"
+    name="ChargePattern"
+    nullok="false"/>
+  <foreignkey
+    columnName="CommissionSubPlanID"
+    desc="FK to container."
+    fkentity="CommissionSubPlan"
+    getterScriptability="doesNotExist"
+    name="CommissionSubPlan"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <index
+    desc="Legacy"
+    name="cmsnablechargeitem"
+    unique="true">
+    <indexcol
+      keyposition="1"
+      name="CommissionSubPlanID"/>
+    <indexcol
+      keyposition="2"
+      name="ChargePatternID"/>
+  </index>
+</entity>

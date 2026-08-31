@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="Contains the foreign key to the Disbursement bean"
+  entity="DisbAuthEvent"
+  final="true"
+  supertype="AuthorityEvent">
+  <foreignkey
+    columnName="DisbursementID"
+    desc="The associated approvable bean."
+    fkentity="Disbursement"
+    name="Disbursement"
+    nullok="false"/>
+</subtype>

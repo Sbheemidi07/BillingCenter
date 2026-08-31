@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  UI entities  ==================================================================== -->
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  entity="OverrideCommissionPlanSettingSet">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.commission.OverrideCommissionPlanSettingSetPublicMethods"
+    impl="com.guidewire.bc.domain.commission.impl.OverrideCommissionPlanSettingSetImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <array
+    arrayentity="OverrideCommissionPlanSetting"
+    name="Settings"/>
+</nonPersistentEntity>

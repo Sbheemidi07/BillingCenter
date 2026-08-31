@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A container entity for policy periods"
+  entity="Policy"
+  table="policy"
+  type="retireable">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.impl.PolicyInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.account.PolicyPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.pl.system.bundle.UpdateCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.impl.HoldRelatedEntityImplCallback"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsEntity
+    name="Validatable"/>
+  <implementsEntity
+    name="NoteContainer"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.NoteContainerPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.note.impl.NoteContainerInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsEntity
+    name="DocumentContainer"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.document.DocumentContainerPublicMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsEntity
+    name="HoldRelatedEntity"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.troubleticket.impl.HoldRelatedEntityInternalMethods"
+    impl="com.guidewire.bc.domain.account.impl.PolicyImpl"/>
+  <implementsEntity
+    name="InCurrencySilo"/>
+  <typekey
+    desc="The line of business to which this policy belongs"
+    name="LOBCode"
+    nullok="true"
+    typelist="LOBCode"/>
+  <foreignkey
+    columnName="AccountID"
+    desc="The account onto which this policy is attached"
+    fkentity="Account"
+    importableagainstexistingobject="false"
+    name="Account"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <column
+    default="false"
+    desc="Do not archive any of the PolicyPeriods for this Policy. PolicyPeriods that are already archived will not be automatically retrieved."
+    name="DoNotArchive"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+  <!-- Because trouble tickets cannot be loaded, Policies can only be loaded with HeldForInvoiceSending=false -->
+  <column
+    default="false"
+    desc="Denormalized flag that tracks whether there exists a trouble ticket on this policy with a hold with type InvoiceSending."
+    loadable="false"
+    name="HeldForInvoiceSending"
+    nullok="false"
+    setterScriptability="doesNotExist"
+    type="bit"/>
+  <column
+    desc="PolicyCenter's public ID of the Policy"
+    name="PCPublicID"
+    nullok="true"
+    type="shorttext"/>
+  <array
+    arrayentity="UnappliedFund"
+    desc="The designated UnappliedFunds for this policy if the account type has policy-level billing with cash separation"
+    name="DesignatedUnappliedFunds"
+    owner="true"
+    setterScriptability="doesNotExist"/>
+  <array
+    arrayentity="PolicyPeriod"
+    desc="The policy periods associated with this policy"
+    name="PolicyPeriods"
+    owner="true"/>
+  <array
+    arrayentity="TroubleTicketJoinEntity"
+    desc="Join entity that provides relationship with the trouble tickets associated with this policy"
+    name="TroubleTicketJoinEntities"/>
+  <array
+    arrayentity="InvoiceStream"
+    name="InvoiceStreams"
+    setterScriptability="doesNotExist"/>
+  <events/>
+  <index
+    desc="Index to improve the performance of previewIssuanceInvoices"
+    name="idx_uk_plcy_pcpub"
+    unique="true">
+    <indexcol keyposition="1" name="PCPublicID"/>
+    <indexcol keyposition="2" name="Retired"/>
+    <indexcol keyposition="3" name="ID"/>
+  </index>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.account.PolicyHeldForInvoiceSendingDenormDBCheckBuilder"/>
+</entity>

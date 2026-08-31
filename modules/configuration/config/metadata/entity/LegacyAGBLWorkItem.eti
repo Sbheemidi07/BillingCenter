@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<entity
+  xmlns="http://guidewire.com/datamodel"
+  desc="A legacy agency bill work item"
+  entity="LegacyAGBLWorkItem"
+  loadable="false"
+  platform="false"
+  table="legacyagblworkitem"
+  type="keyable">
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <implementsEntity
+    name="WorkItem"/>
+  <foreignkey
+    columnName="AgencyCycleProcessID"
+    desc="The agency cycle process in need of a workflow"
+    exportable="false"
+    fkentity="AgencyCycleProcess"
+    getterScriptability="doesNotExist"
+    name="AgencyCycleProcess"
+    nullok="true"
+    setterScriptability="doesNotExist"/>
+</entity>

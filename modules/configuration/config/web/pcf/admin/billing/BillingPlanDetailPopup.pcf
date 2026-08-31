@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="perm.System.billplanedit"
+    id="BillingPlanDetailPopup"
+    title="DisplayKey.get(&quot;Web.BillingPlanDetail.Title&quot;, billingPlan.Name)">
+    <LocationEntryPoint
+      signature="BillingPlanDetailPopup(billingPlan : BillingPlan)"/>
+    <Variable
+      name="billingPlan"
+      type="BillingPlan"/>
+    <ScreenRef
+      def="BillingPlanDetailScreen(billingPlan)"/>
+  </Popup>
+</PCF>

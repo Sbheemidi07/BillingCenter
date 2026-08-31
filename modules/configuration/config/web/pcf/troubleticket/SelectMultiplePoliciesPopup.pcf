@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Popup
+    id="SelectMultiplePoliciesPopup"
+    returnType="Policy[]"
+    title="DisplayKey.get(&quot;Web.TroubleTicket.SelectMultiplePoliciesPopup&quot;)">
+    <LocationEntryPoint
+      signature="SelectMultiplePoliciesPopup()"/>
+    <ScreenRef
+      def="SelectMultiplePoliciesScreen()"/>
+  </Popup>
+</PCF>

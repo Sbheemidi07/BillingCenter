@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Page
+    canVisit="perm.System.prodtabview and perm.System.prodabopenitemsview"
+    id="AgencyBillOpenItems"
+    title="DisplayKey.get(&quot;Web.AgencyBillOpenItems.Title&quot;, producer)">
+    <LocationEntryPoint
+      signature="AgencyBillOpenItems(producer : Producer)"/>
+    <Variable
+      name="producer"
+      type="Producer"/>
+    <Variable
+      initialValue="InvoiceItemViewOption.TC_BILLED"
+      name="viewOption"
+      type="InvoiceItemViewOption"/>
+    <Variable
+      initialValue="StatementViewOption.TC_BYITEM"
+      name="showByPolicy"
+      type="typekey.StatementViewOption"/>
+    <Variable
+      initialValue="gw.api.web.invoice.AgencyBillStatementView.createStatementViewForOpenItems(producer)"
+      name="agencyBillStatementView"
+      type="gw.api.web.invoice.AgencyBillStatementView"/>
+    <Screen
+      id="AgencyBillOpenItemsScreen">
+      <PanelRef
+        def="PolicyActivityLV(agencyBillStatementView, viewOption)"
+        mode="showByPolicy == StatementViewOption.TC_BYITEM ? &quot;itemlevel&quot; : &quot;policylevel&quot;">
+        <Toolbar
+          visible="agencyBillStatementView != null">
+          <ToolbarRangeInput
+            editable="true"
+            id="DisplayMode"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.Show&quot;)"
+            required="true"
+            value="viewOption"
+            valueRange="InvoiceItemViewOption.getTypeKeys( false )"
+            valueType="typekey.InvoiceItemViewOption">
+            <PostOnChange/>
+          </ToolbarRangeInput>
+          <ToolbarRangeInput
+            id="ByItemOrPolicy"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.Show&quot;)"
+            required="true"
+            value="showByPolicy"
+            valueRange="StatementViewOption.getTypeKeys( false )"
+            valueType="typekey.StatementViewOption">
+            <PostOnChange/>
+          </ToolbarRangeInput>
+          <ToolbarDivider/>
+          <ToolbarInput
+            editable="true"
+            id="PolicyPeriodFilter"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.PolicyPeriodFilter&quot;)"
+            value="agencyBillStatementView.PolicyPeriodFilter"
+            valueType="java.lang.String"/>
+          <ToolbarButton
+            action="null"
+            default="true"
+            id="PolicyFilterGoButton"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.PolicyPeriodFilterGoButton&quot;)"/>
+          <ToolbarButton
+            action="agencyBillStatementView.PolicyPeriodFilter = null"
+            id="PolicyFilterClearButton"
+            label="DisplayKey.get(&quot;Web.AgencyPaymentWizard.AgencyPaymentItemsLV.PolicyPeriodFilterClearButton&quot;)"/>
+        </Toolbar>
+      </PanelRef>
+    </Screen>
+  </Page>
+</PCF>

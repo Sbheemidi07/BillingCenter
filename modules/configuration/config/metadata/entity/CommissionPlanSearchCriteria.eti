@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<nonPersistentEntity
+  xmlns="http://guidewire.com/datamodel"
+  desc="Search criteria for commission plans"
+  entity="CommissionPlanSearchCriteria">
+  <implementsInterface
+    iface="java.io.Serializable"
+    impl="com.guidewire.bc.domain.search.impl.CommissionPlanSearchCriteriaImpl"/>
+  <implementsInterface
+    iface="com.guidewire.bc.domain.search.CommissionPlanSearchCriteriaPublicMethods"
+    impl="com.guidewire.bc.domain.search.impl.CommissionPlanSearchCriteriaImpl"/>
+  <implementsEntity
+    name="NotInCurrencySilo"/>
+  <column
+    desc="The name of the commission plan"
+    name="Name"
+    nullok="true"
+    type="shorttext"/>
+  <typekey
+    desc="The tier of the commission plan"
+    name="Tier"
+    nullok="true"
+    typelist="ProducerTier"/>
+</nonPersistentEntity>

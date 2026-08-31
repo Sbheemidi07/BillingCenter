@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Screen
+    id="CommissionReceivableReductionWizardConfirmationStepScreen">
+    <Require
+      name="helper"
+      type="gw.producer.CommissionReceivableReductionHelper"/>
+    <Toolbar>
+      <WizardButtons/>
+    </Toolbar>
+    <DetailViewPanel
+      id="ReserveWriteoffDV">
+      <InputColumn>
+        <MonetaryAmountInput
+          currency="helper.Producer.Currency"
+          formatType="currency"
+          id="PayableBalance"
+          label="DisplayKey.get(&quot;Web.CommissionReceivableReductionWizardConfirmationStepScreen.PayableBalance&quot;)"
+          required="true"
+          value="helper.ProducerCode.TotalCommissionPayable"/>
+        <MonetaryAmountInput
+          currency="helper.Producer.Currency"
+          formatType="currency"
+          id="Amount"
+          label="DisplayKey.get(&quot;Web.CommissionReceivableReductionWizardConfirmationStepScreen.Amount&quot;)"
+          value="helper.Amount"/>
+        <TextInput
+          id="ProducerCode"
+          label="DisplayKey.get(&quot;Web.CommissionReceivableReductionWizardConfirmationStepScreen.ProducerCode&quot;)"
+          value="helper.ProducerCode"
+          valueType="entity.ProducerCode"/>
+      </InputColumn>
+    </DetailViewPanel>
+  </Screen>
+</PCF>

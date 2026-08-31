@@ -1,0 +1,24 @@
+{
+  "schemaName": "gw.content.bc.admin.v1.admin_content-1.0",
+  "combine": [
+    "gw.content.bc.common.v1.common_content-1.0",
+    "gw.core.bc.admin.v1.admin_core-1.0"
+  ],
+  "updaters": {
+    "Incentive": {
+      "schemaDefinition": "Incentive",
+      "root": "entity.Incentive",
+      "properties": {
+        "bonusPercentage": {
+          "path": "(Incentive as PremiumIncentive).BonusPercentage"
+        },
+        "threshold": {
+          "path": "(Incentive as PremiumIncentive).Threshold",
+          "valueResolver": {
+            "typeName": "MonetaryAmountValueResolver"
+          }
+        }
+      }
+    }
+  }
+}

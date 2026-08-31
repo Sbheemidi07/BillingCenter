@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <ListViewPanel
+    id="PoliciesLV">
+    <Require
+      name="policies"
+      type="gw.api.database.IQueryBeanResult&lt;Policy&gt;"/>
+    <RowIterator
+      editable="false"
+      elementName="policy"
+      value="policies"
+      valueType="gw.api.database.IQueryBeanResult&lt;entity.Policy&gt;">
+      <Row>
+        <TextCell
+          enableSort="false"
+          id="Number"
+          label="DisplayKey.get(&quot;Web.AccountDetailPolicyPeriodsLV.PolicyNumber&quot;)"
+          value="policy.DisplayName"
+          wrap="false"/>
+        <TextCell
+          enableSort="false"
+          id="Insured"
+          label="DisplayKey.get(&quot;Web.AccountDetailPolicyPeriodsLV.PrimaryInsured&quot;)"
+          value="policy.LatestPolicyPeriod.PrimaryInsured"
+          valueType="entity.PolicyPeriodContact"/>
+      </Row>
+    </RowIterator>
+  </ListViewPanel>
+</PCF>

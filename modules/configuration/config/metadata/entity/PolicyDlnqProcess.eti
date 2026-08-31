@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!-- ====================================================================  PolicyDlnqProcess  ==================================================================== -->
+<subtype
+  xmlns="http://guidewire.com/datamodel"
+  desc="DelinquencyProcess for a policy"
+  entity="PolicyDlnqProcess"
+  supertype="DelinquencyProcess">
+  <implementsInterface
+    iface="com.guidewire.bc.domain.delinquency.impl.PolicyDlnqProcessInternalMethods"
+    impl="com.guidewire.bc.domain.delinquency.impl.PolicyDlnqProcessImpl"/>
+  <foreignkey
+    columnName="PolicyPeriodID"
+    fkentity="PolicyPeriod"
+    importableagainstexistingobject="false"
+    name="PolicyPeriod"
+    nullok="false"
+    setterScriptability="doesNotExist"/>
+  <dbcheckbuilder
+    className="com.guidewire.bc.system.database.dbchecks.delinquency.DelinquencyProcessDBCheckBuilder"/>
+  <implementsEntity
+    name="Extractable"/>
+</subtype>

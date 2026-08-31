@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../../pcf.xsd">
+  <Popup
+    canEdit="perm.System.delplanedit"
+    id="DelinquencyPlanDetailPopup"
+    title="DisplayKey.get(&quot;Web.DelinquencyPlan.Title&quot;,  delinquencyPlan )">
+    <LocationEntryPoint
+      signature="DelinquencyPlanDetailPopup(delinquencyPlan : DelinquencyPlan)"/>
+    <Variable
+      name="delinquencyPlan"
+      type="DelinquencyPlan"/>
+    <ScreenRef
+      def="DelinquencyPlanDetailScreen(delinquencyPlan)"/>
+  </Popup>
+</PCF>

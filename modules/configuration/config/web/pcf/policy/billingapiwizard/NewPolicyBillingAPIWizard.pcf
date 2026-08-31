@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="AccountOverview.go(account)"
+    afterFinish="issuanceHelper.execute(issuanceMessage); AccountDetailForward.go(account)"
+    beforeCommit="chargesStepView.beforeCommit(); createAndPopulateIssuanceMessage(); CurrentLocation.cancel()// ensure no contacts created are actually persisted at this time"
+    canVisit="perm.PolicyPeriod.create"
+    id="NewPolicyBillingAPIWizard">
+    <LocationEntryPoint
+      signature="NewPolicyBillingAPIWizard(account : Account)"/>
+    <Variable
+      name="account"
+      type="Account"/>
+    <Variable
+      initialValue="new gw.web.policy.billingapiwizard.IssuanceBillingAPIWizardHelper(account)"
+      name="issuanceHelper"
+      type="gw.web.policy.billingapiwizard.IssuanceBillingAPIWizardHelper"/>
+    <Variable
+      initialValue="new gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView(issuanceHelper)"
+      name="chargesStepView"
+      type="gw.web.policy.billingapiwizard.PolicyBillingAPIWizardChargeStepScreenView"/>
+    <Variable
+      name="issuanceMessage"
+      type="gw.webservice.policycenter.bc5080.entity.types.complex.IssuePolicyInfo"/>
+    <WizardStep
+      allowFinish="false"
+      id="CurrencyStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Currencies.Label&quot;)"
+      onExit="gw.api.web.account.AccountUtil.validatePlansAreSupported(account, issuanceHelper.InvolvedCurrencies.toTypedArray())"
+      screen="NewPolicyBillingAPIWizardCurrenciesStepScreen(issuanceHelper)"
+      title="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Currencies.Title&quot;)"/>
+    <WizardStep
+      id="BasicsStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Basics.Label&quot;)"
+      onExit="issuanceHelper.validatePlansSupported()"
+      screen="NewPolicyBillingAPIWizardSummaryStepScreen(issuanceHelper)"
+      title="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Basics.Title&quot;)"/>
+    <WizardStep
+      allowFinish="true"
+      id="MultiCurrencyChargeStep"
+      label="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Charges.Label&quot;)"
+      onEnter="issuanceHelper.beforeCommit()"
+      screen="NewPolicyBillingAPIWizardChargeStepScreen(issuanceHelper, chargesStepView)"
+      title="DisplayKey.get(&quot;Web.NewPolicyMulticurrencyWizard.Charges.Title&quot;)"
+      visible="true"/>
+    <Code>function createAndPopulateIssuanceMessage() {
+  issuanceMessage = issuanceHelper.buildMessage() as gw.webservice.policycenter.bc5080.entity.types.complex.IssuePolicyInfo
+}</Code>
+  </Wizard>
+</PCF>

@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+  <Wizard
+    afterCancel="DesktopDisbursements.go()"
+    afterFinish="DesktopDisbursements.go()"
+    beforeCommit="disbursement.executeDisbursementOrCreateApprovalActivityIfNeeded()"
+    canVisit="perm.Transaction.disbcreate"
+    cancelWarning="DisplayKey.get(&quot;Web.CreateDisbursementWizard.CancelConfirmation&quot;)"
+    countsAsWork="false"
+    id="CreateDisbursementWizard">
+    <LocationEntryPoint
+      signature="CreateDisbursementWizard()"/>
+    <Variable
+      name="relatedEntity"
+      type="KeyableBean"/>
+    <Variable
+      initialValue="new gw.api.web.accounting.TAccountOwnerReference()"
+      name="tAccountOwnerReference"
+      type="gw.api.web.accounting.TAccountOwnerReference"/>
+    <Variable
+      name="disbursement"
+      type="AccountDisbursement"/>
+    <WizardStep
+      allowNext="tAccountOwnerReference.TAccountOwner != null"
+      id="Step1"
+      label="DisplayKey.get(&quot;Web.CreateDisbursementWizard.AccountStepLabel&quot;)"
+      onExit="setUpDisbursement()"
+      screen="WizardsStep1AccountPolicySearchScreen(tAccountOwnerReference, TAccountOwnerType.TC_ACCOUNT, false, true)"
+      title="DisplayKey.get(&quot;Web.CreateDisbursementWizard.AccountStepTitle&quot;)"/>
+    <WizardStep
+      id="Step2"
+      label="DisplayKey.get(&quot;Web.CreateDisbursementWizard.DetailsStepLabel&quot;)"
+      onExit="disbursement.initiateApprovalActivityIfUserLacksAuthority()"
+      screen="CreateDisbursementDetailScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.CreateDisbursementWizard.DetailsStepTitle&quot;)"/>
+    <WizardStep
+      id="Step3"
+      label="DisplayKey.get(&quot;Web.CreateDisbursementWizard.ConfirmStepLabel&quot;)"
+      screen="CreateDisbursementConfirmScreen(disbursement)"
+      title="DisplayKey.get(&quot;Web.CreateDisbursementWizard.ConfirmStepTitle&quot;)"/>
+    <Code><![CDATA[uses gw.account.CreateDisbursementWizardHelper
+
+function setUpDisbursement() {
+  var account = tAccountOwnerReference.TAccountOwner as Account
+  if (disbursement == null) {
+    disbursement = CreateDisbursementWizardHelper.createDisbursement(account)
+  }
+  else if (disbursement.Currency != account.Currency)
+  {
+    disbursement.remove()
+    disbursement = CreateDisbursementWizardHelper.createDisbursement(account)
+  }
+}]]></Code>
+  </Wizard>
+</PCF>
