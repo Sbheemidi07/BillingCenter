@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<PCF
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="../../../../../pcf.xsd">
+
+  <Page
+    canEdit="false"
+
+    canVisit="plcyPeriod.AgencyBill"
+    id="AgencyInfo"
+    title="DisplayKey.get(&quot;Web.AgencyInfo.Title&quot;)">
+
+    <LocationEntryPoint signature="AgencyInfo(plcyPeriod : PolicyPeriod)"/>
+    <Variable name="plcyPeriod" type="PolicyPeriod"/>
+    <Variable
+      initialValue="plcyPeriod.InvoiceItemsSortedByEventDate"
+      name="invoiceItems"
+      type="InvoiceItem[]"/>
+    <Screen
+      id="AgencyInfoScreen">
+      <Toolbar id="AgencyInfoToolbar">
+        <ToolbarFilter
+          id="InvoiceFilter"
+          label="InvoiceItemFilterType"
+          name="Invoice Filter Type"
+          iterator="invoiceItems"/>
+      </Toolbar>
+      <ListViewPanel
+        id="AgencyInfoLV">
+        <RowIterator
+          editable="false"
+          elementName="invoiceItem"
+          value="invoiceItems"
+          valueType="InvoiceItem[]">
+          <Row>
+            <TextCell
+              action="AgencyBillStatementDetail.go((invoiceItem.Invoice as StatementInvoice).AgencyBillCycle)"
+              actionAvailable="invoiceItem.Invoice typeis StatementInvoice"
+              id="StatementNumber"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.StatementNumber&quot;)"
+              value="(invoiceItem.Invoice as StatementInvoice).InvoiceNumber"/>
+            <TextCell
+              id="InvoiceStatus"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.Status&quot;)"
+              value="(invoiceItem.Invoice as StatementInvoice).DisplayStatus"
+              width="120"/>
+            <DateCell
+              footerLabel="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.Total&quot;)"
+              id="StatementDate"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.StatementDate&quot;)"
+              value="invoiceItem.Invoice.EventDate"/>
+            <DateCell
+              id="DueDate"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.Dates.DueDate&quot;)"
+              value="invoiceItem.InvoiceDueDate">
+              <PostOnChange/>
+            </DateCell>
+            <RangeCell
+              id="ItemDescription"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.ItemDescription&quot;)"
+              value="invoiceItem.Type"
+              valueRange="gw.api.web.invoice.InvoiceUtil.getUserVisibleInvoiceItemTypes()"
+              valueType="typekey.InvoiceItemType"/>
+            <TextCell
+              id="ItemContext"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.ItemContext&quot;)"
+              value="invoiceItem.Charge.BillingInstruction"
+              valueType="entity.BillingInstruction"/>
+            <MonetaryAmountCell
+              currency="invoiceItem.Currency"
+              footerSumValue="invoiceItem.getAmount()"
+              formatType="currency"
+              id="Amount"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.GrossAmount&quot;)"
+              value="invoiceItem.Amount"/>
+            <MonetaryAmountCell
+              currency="invoiceItem.Currency"
+              footerSumValue="invoiceItem.NetAmount"
+              formatType="currency"
+              id="NetAmount"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.NetAmount&quot;)"
+              value="invoiceItem.NetAmount"/>
+            <MonetaryAmountCell
+              currency="invoiceItem.Currency"
+              footerSumValue="invoiceItem.getPrimaryCommissionAmount()"
+              formatType="currency"
+              id="CommissionAmount"
+              label="DisplayKey.get(&quot;Web.AgencyBillStatementDetail.PolicyActivityLV.CommissionAmount&quot;)"
+              value="invoiceItem.getPrimaryCommissionAmount()"/>
+            <MonetaryAmountCell
+              currency="invoiceItem.Currency"
+              id="PaidAmount"
+              label="DisplayKey.get(&quot;Web.InvoiceItemsLV.PaidAmount&quot;)"
+              value="invoiceItem.PaidAmount"/>
+          </Row>
+        </RowIterator>
+      </ListViewPanel>
+    </Screen>
+  </Page>
+</PCF>
